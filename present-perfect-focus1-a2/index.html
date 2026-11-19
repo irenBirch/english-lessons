@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Just, Already, Yet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+/* Concept: a messenger. The lesson is a chat with your teacher: each task arrives as a message card, the dialogue is real chat bubbles, and the last button sends the homework to the teacher in Telegram. */
+:root{
+  --bg:#EAF1FB; --paper:#FFFFFF; --ink:#14213D; --muted:#5A6785; --rule:rgba(20,33,61,.12); --soft:#F2F6FC;
+  --blue:#2F80ED; --blue2:#DCEBFF; --pink:#FF5C8A; --yellow:#FFC93C; --green:#20B26B; --violet:#7B61FF;
+  --me:#2F80ED; --them:#FFFFFF; --ok:#1E9E5E; --bad:#E5484D;
+  --f-d:"Unbounded","Arial Black",system-ui,sans-serif; --f-b:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1625; --paper:#18223A; --ink:#EAF0FF; --muted:#A4B0CC; --rule:rgba(234,240,255,.12); --soft:#1F2B46;
+  --blue:#5A9BFF; --blue2:#22365C; --pink:#FF7AA0; --yellow:#FFD45C; --green:#3DD08A; --violet:#9C88FF;
+  --me:#3D7FE6; --them:#22304F; --ok:#3DD08A; --bad:#FF6B6F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1625; --paper:#18223A; --ink:#EAF0FF; --muted:#A4B0CC; --rule:rgba(234,240,255,.12); --soft:#1F2B46;
+  --blue:#5A9BFF; --blue2:#22365C; --pink:#FF7AA0; --yellow:#FFD45C; --green:#3DD08A; --violet:#9C88FF;
+  --me:#3D7FE6; --them:#22304F; --ok:#3DD08A; --bad:#FF6B6F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.55;font-weight:600;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:50}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:40px 18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.kick{font-weight:900;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem);margin-top:8px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero .lede{margin-top:14px;color:var(--muted);max-width:48ch}
+.name{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--paper);border-radius:18px;padding:10px 12px;box-shadow:0 0 0 1px var(--rule)}
+.name label{font-weight:900}
+.name input{flex:1 1 180px;min-width:0;border:0;background:var(--soft);border-radius:12px;padding:9px 12px;font-weight:800}
+.hero svg{width:100%;height:auto;max-width:300px;justify-self:center}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .6s ease both}.pop.d2{animation-delay:.25s}.pop.d3{animation-delay:.5s}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}}
+
+/* phrase bank */
+.bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.ph{background:var(--paper);border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px var(--rule);display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--c)}
+.ph b{font-size:1.02rem}
+.ph span{color:var(--muted);font-size:.9rem}
+
+/* task cards (messages) */
+.task{margin-top:28px;background:var(--paper);border-radius:26px 26px 26px 8px;box-shadow:0 1px 0 var(--rule),0 0 0 1px var(--rule);overflow:hidden}
+.th{display:flex;gap:14px;align-items:center;padding:16px 20px;background:color-mix(in srgb,var(--c) 14%,var(--paper));border-bottom:1px solid var(--rule)}
+.av{width:44px;height:44px;flex:0 0 auto;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--f-d);font-size:1.05rem}
+.th h2{font-size:1.15rem}
+.th p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.tb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.mark{margin-left:auto;font-weight:900;font-size:.9rem;white-space:nowrap}
+.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.rule{border-radius:16px;padding:12px 14px;background:var(--soft);display:flex;flex-direction:column;gap:4px}
+.rule b{font-family:var(--f-d);font-size:1rem;color:color-mix(in srgb,var(--c) 72%,var(--ink))}
+.rule small{color:var(--muted);font-weight:800}
+.rule i{font-style:normal;font-weight:800}
+.formula{display:flex;flex-wrap:wrap;gap:8px}
+.formula span{background:var(--blue2);border-radius:10px;padding:4px 10px;font-weight:800}
+
+/* inputs */
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:l}
+.lines li{counter-increment:l;line-height:2.3}
+.lines li::before{content:counter(l) ". ";color:var(--muted);font-weight:900}
+input.t{border:0;border-bottom:2.5px solid var(--muted);background:var(--soft);border-radius:8px 8px 0 0;padding:0 8px;height:1.9em;width:7.5em;max-width:100%;font-weight:800}
+input.t.w{width:11em}
+input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-bottom-color:var(--bad);color:var(--bad)}
+.hint{color:var(--muted);font-weight:700;font-size:.92em}
+.fix{color:var(--ok);font-weight:900;font-size:.86em;margin-left:4px}
+.mc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.mc li{counter-increment:q;display:flex;flex-direction:column;gap:6px}
+.mc .s::before{content:counter(q) ". ";color:var(--muted);font-weight:900}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2.5px dashed var(--blue);text-align:center;color:var(--blue);font-weight:900}
+.gap.ok{color:var(--ok);border-color:var(--ok);border-bottom-style:solid}.gap.no{color:var(--bad);border-color:var(--bad)}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opt{border:2px solid var(--rule);background:var(--soft);border-radius:99px;padding:4px 14px;cursor:pointer;font-weight:800}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue2)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--paper))}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;background:var(--soft);border-radius:20px;padding:16px;background-image:radial-gradient(color-mix(in srgb,var(--blue) 14%,transparent) 1px,transparent 1px);background-size:18px 18px}
+.msg{max-width:86%;padding:9px 14px;border-radius:18px;line-height:2.1;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg .who{display:block;font-size:.78rem;font-weight:900;line-height:1.4;opacity:.85}
+.msg.l{align-self:flex-start;background:var(--them);border-bottom-left-radius:6px}
+.msg.r{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px}
+.msg.r input.t{background:rgba(255,255,255,.18);border-bottom-color:rgba(255,255,255,.7);color:#fff}
+.msg.r input.t.ok{border-bottom-color:#9DFFC9}.msg.r input.t.no{border-bottom-color:#FFB3B5}
+.msg.r .hint{color:rgba(255,255,255,.8)}.msg.r .fix{color:#B8FFD8}
+select.p{border:2px solid var(--rule);background:var(--paper);border-radius:10px;padding:3px 6px;font-weight:800;max-width:100%}
+.msg.r select.p{background:rgba(255,255,255,.95);color:#14213D}
+select.p.ok{border-color:var(--ok)}select.p.no{border-color:var(--bad)}
+.time{display:block;text-align:right;font-size:.7rem;opacity:.6;line-height:1}
+
+/* word order */
+.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:o}
+.ord li{counter-increment:o;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--soft);border:2px solid transparent}
+.ord li::before{content:counter(o);font-weight:900;color:var(--muted);font-size:.8rem}
+.ord .ans{min-height:46px;border-radius:12px;border:2px dashed var(--rule);display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-items:center;background:var(--paper)}
+.ord .pool{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:5px 12px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--rule);cursor:pointer;font-weight:800}
+.ans .tile{background:var(--blue2);box-shadow:none}
+.ord li.ok{border-color:var(--ok)}.ord li.no{border-color:var(--bad)}
+.ord .fix{display:block;margin:0}
+/* open answers */
+.open{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:o}
+.open li{counter-increment:o;display:flex;flex-direction:column;gap:6px}
+.open li>span::before{content:counter(o) ". ";color:var(--muted);font-weight:900}
+.open textarea{border:2px solid var(--rule);background:var(--soft);border-radius:14px;padding:9px 12px;min-height:58px;resize:vertical;width:100%;font-weight:700}
+.open small{color:var(--muted)}
+
+/* send */
+.send{margin-top:30px;border-radius:28px;background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.send svg{width:64px;height:64px}
+.send h2{font-size:1.4rem}
+.send p{opacity:.92;margin-top:4px}
+.sbtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;cursor:pointer;font-weight:900;border-radius:99px;padding:12px 24px;background:#fff;color:#1A84C8;font-size:1.02rem}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+.status{font-weight:800}
+.result{grid-column:1/-1;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;font-weight:800;white-space:pre-line}
+.reset{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-weight:800;margin-top:14px}
+.reset.arm{color:var(--bad)}
+footer{padding-block:30px 40px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:220px}.bank{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}.msg{max-width:94%}}
+@media (max-width:420px){.th,.tb{padding-left:14px;padding-right:14px}.send{grid-template-columns:minmax(0,1fr)}.send svg{width:48px;height:48px}}
+</style>
+
+</head>
+<body>
+<header class="wrap hero">
+  <div>
+    <div class="kick">Focus 1 · Present Perfect · A2</div>
+    <h1>Just, already, <em>yet</em>, ever &amp; never</h1>
+    <p class="lede">Five tasks: the rules for just, already, yet, ever and never, practice, a chat with new phrases and word order. When you finish, press <b>Send to teacher</b> and your answers will go straight to Telegram.</p>
+    <div class="name"><label for="who">Your name:</label><input id="who" autocomplete="name" placeholder="e.g. Sofia K."></div>
+  </div>
+  <svg viewBox="0 0 300 320" role="img" aria-label="A phone with chat messages: 'Have you finished yet?', 'I've just started!', 'Keep me posted!'">
+    <rect x="60" y="10" width="180" height="300" rx="30" fill="var(--ink)"/>
+    <rect x="72" y="30" width="156" height="262" rx="18" fill="var(--soft)"/>
+    <rect x="125" y="18" width="50" height="6" rx="3" fill="var(--muted)"/>
+    <g class="pop"><rect x="82" y="50" width="120" height="40" rx="14" fill="var(--paper)"/><text x="92" y="75" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="var(--ink)">Have you finished yet?</text></g>
+    <g class="pop d2"><rect x="100" y="104" width="118" height="40" rx="14" fill="var(--me)"/><text x="110" y="129" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#fff">I've just started! 😅</text></g>
+    <g class="pop d3"><rect x="82" y="158" width="110" height="40" rx="14" fill="var(--paper)"/><text x="92" y="183" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="var(--ink)">Keep me posted!</text></g>
+    <circle cx="246" cy="236" r="42" fill="var(--yellow)"/><circle cx="246" cy="236" r="32" fill="var(--paper)"/><path d="M246 214 V236 L262 246" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M30 120 l10 -18 l10 18 l-10 -6z" fill="var(--pink)"/><circle cx="40" cy="250" r="10" fill="var(--green)"/>
+  </svg>
+</header>
+
+<main class="wrap">
+
+<section class="task" id="task1" style="--c:var(--blue)">
+  <div class="th"><span class="av">1</span><div><h2>Grammar focus</h2><p>Read the rule. Then complete the sentences with the Present Perfect.</p></div><span class="mark" id="m1"></span></div>
+  <div class="tb">
+    <div class="formula"><span>I / you / we / they + <b>have</b> + V3</span><span>he / she / it + <b>has</b> + V3</span><span>V3: visited, seen, been, done…</span></div>
+    <div class="rules">
+      <div class="rule" style="--c:var(--blue)"><b>just</b><small>только что</small><p>Только что произошло. Ставим между have и V3.</p><i>She has <u>just</u> arrived.</i></div>
+      <div class="rule" style="--c:var(--pink)"><b>already</b><small>уже</small><p>Произошло раньше, чем ожидали. В утверждениях, между have и V3.</p><i>He has <u>already</u> visited 20 countries.</i></div>
+      <div class="rule" style="--c:var(--green)"><b>yet</b><small>ещё не / уже?</small><p>В отрицаниях и вопросах. Всегда <b>в конце</b> предложения.</p><i>Has she been there <u>yet</u>? No, she hasn't been there <u>yet</u>.</i></div>
+      <div class="rule" style="--c:var(--violet)"><b>ever</b><small>когда-либо</small><p>Чаще всего в вопросах об опыте. Ставим между подлежащим и V3.</p><i>Have you <u>ever</u> been to Paris?</i></div>
+      <div class="rule" style="--c:var(--yellow)"><b>never</b><small>никогда</small><p>Уже отрицание, поэтому <b>без not</b>. Ставим между have и V3.</p><i>I have <u>never</u> tried sushi. <s>I haven't never</s> ✗</i></div>
+    </div>
+    <ol class="lines" id="t1"></ol>
+  </div>
+</section>
+
+<section class="task" style="--c:var(--pink)">
+  <div class="th"><span class="av">2</span><div><h2>just, already, yet, ever or never?</h2><p>Choose the correct word.</p></div><span class="mark" id="m2"></span></div>
+  <div class="tb"><ol class="mc" id="t2"></ol></div>
+</section>
+
+<section class="task" style="--c:var(--violet)">
+  <div class="th"><span class="av">3</span><div><h2>Make it Present Perfect</h2><p>Write the verbs in the Present Perfect. Short forms (I've, hasn't) are OK.</p></div><span class="mark" id="m3"></span></div>
+  <div class="tb"><ol class="lines" id="t3"></ol></div>
+</section>
+
+<section class="task" style="--c:var(--green)">
+  <div class="th"><span class="av">4</span><div><h2>Phrase part: a chat</h2><p>Max and Sofia are doing a school project. Choose the right phrase for each gap and write the verbs in the Present Perfect.</p></div><span class="mark" id="m4"></span></div>
+  <div class="tb">
+    <div class="bank">
+      <div class="ph" style="--c:var(--blue)"><b>keep me posted</b><span>держи меня в курсе</span></div>
+      <div class="ph" style="--c:var(--pink)"><b>never mind</b><span>ничего страшного, забей</span></div>
+      <div class="ph" style="--c:var(--yellow)"><b>how come?</b><span>как так?</span></div>
+      <div class="ph" style="--c:var(--green)"><b>it's up to you</b><span>тебе решать</span></div>
+    </div>
+    <div class="chat" id="chat"></div>
+  </div>
+</section>
+
+<section class="task" style="--c:var(--yellow)">
+  <div class="th"><span class="av">5</span><div><h2>Word order</h2><p>Tap the words in the right order to make sentences. Tap a word again to move it back.</p></div><span class="mark" id="m5"></span></div>
+  <div class="tb"><ol class="ord" id="t5"></ol></div>
+</section>
+
+<section class="send" aria-labelledby="sendh">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M14 31 L48 17 L42 47 L32 39 L26 45 L27 36 L42 23 L23 34Z" fill="#229ED9"/></svg>
+  <div><h2 id="sendh">Finished? Send it!</h2><p id="sendTxt">Your answers are checked automatically and sent straight to your teacher in Telegram.</p></div>
+  <div class="sbtns"><button class="btn" type="button" id="send">Send to teacher ✈</button><button class="btn ghost" type="button" id="copy" hidden>Copy the message</button><span class="status" id="status" aria-live="polite"></span></div>
+  <div class="result" id="result" hidden></div>
+</section>
+<button class="reset" type="button" id="reset">Clear all my answers</button>
+</main>
+<footer class="wrap">English A2 · Focus 1 · Present Perfect with just, already and yet. Your answers are saved in this browser until you clear them.</footer>
+
+<script>
+const TEACHER='ndlrina';
+/* Telegram bot: paste the token from @BotFather and your chat ID. If they are empty, the page opens Telegram with a ready message instead. */
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc';
+const CHAT_ID='1197920759';
+const T1=[
+ ["Look! Tom ",["have / has","has"]," just ",["arrive","arrived"]," at the airport."],
+ ["My grandma ",["have / has","has"]," already ",["visit","visited"]," ten countries."],
+ ["",["have / has","Has"]," your sister ",["be","been"]," to London yet?"],
+ ["No, she ",["not","hasn't|has not"]," ",["be","been"]," there yet."]];
+const T2=[
+ ["I've ___ finished my homework. I finished it two minutes ago!",["just","yet","already"]],
+ ["Have you done the washing-up ___?",["yet","just","already"]],
+ ["We haven't been to the new café ___.",["yet","already","just"]],
+ ["She's only twelve, but she's ___ visited forty countries!",["already","yet","just"]],
+ ["The bus has ___ left. Look, it's still at the corner!",["just","yet","already"]],
+ ["Don't buy any milk. I've ___ bought some.",["already","yet","just"]],
+ ["Has Tom called you ___?",["yet","already","just"]],
+ ["It's only 10 a.m., but I've ___ eaten all my sandwiches!",["already","yet","just"]],
+ ["Have you ___ been to London?",["ever","never","yet"]],
+ ["I've ___ eaten sushi, but I'd like to try it.",["never","ever","yet"]],
+ ["My cousin lives in Egypt. She has ___ seen snow!",["never","ever","already"]],
+ ["This is the best pizza I've ___ eaten!",["ever","never","yet"]]];
+const T3=[
+ ["I ",["never / try","have never tried"]," sushi."],
+ ["My parents ",["buy","have bought"]," a new car."],
+ ["",["have / has","Have"]," you ever ",["be","been"]," to Kyiv?"],
+ ["Ann ",["not / finish","hasn't finished"]," her project yet."],
+ ["We ",["just / see","have just seen"]," a fantastic film."],
+ ["",["have / has","Has"]," he ",["do","done"]," his homework yet?"],
+ ["They ",["already / eat","have already eaten"]," all the pizza!"],
+ ["I ",["lose","have lost"]," my keys. Can you help me?"],
+ ["",["have / has","Has"]," your dad ever ",["drive","driven"]," a sports car?"],
+ ["We ",["never / be","have never been"]," to the mountains."]];
+const PH=["keep me posted","never mind","how come","it's up to you"];
+const CHAT=[
+ ["l","Max",["Hi Sofia! Have you finished our project yet?"]],
+ ["r","Sofia",["No, I haven't ",["start","started"]," it yet 🙈"]],
+ ["l","Max",[["P","how come"],"? It's for tomorrow!"]],
+ ["r","Sofia",["I've just ",["come","come"]," back from Lviv. My cousin has already ",["show","shown"]," me the whole city!"]],
+ ["l","Max",["Cool! Well, I've already ",["write","written"]," the introduction. Should we make a poster or a presentation?"]],
+ ["r","Sofia",[["P","it's up to you"],". You're better at design."]],
+ ["l","Max",["OK, a presentation. Oh no, I've ",["lose","lost"]," the USB stick… Wait, it's in my bag. ",["P","never mind"],"!"]],
+ ["r","Sofia",["Ha-ha! Text me when you've done the slides, OK? ",["P","keep me posted"],"!"]],
+ ["l","Max",["Sure! 👍"]]];
+const T5=["Have you finished your homework yet?","I have just seen a great film.","She hasn't called me yet.","We have already bought the tickets.","How come you haven't eaten yet?","Keep me posted when you have finished.","Have you ever been to Italy?","I have never seen this film."];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const KEY='pp-focus1-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function norm(s){return(' '+(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[?.!,]/g,' ')+' ').replace(/won't/g,'will not').replace(/n't/g,' not').replace(/'ve/g,' have').replace(/'s/g,' has').replace(/\s+/g,' ').trim()}
+const okv=(v,a)=>a.split('|').some(x=>norm(x)===norm(v));
+function inp(spec,id,cls){const w=document.createElement('span');const i=document.createElement('input');i.className='t'+(spec[1].length>9?' w':'');i.id=id;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.dataset.a=spec[1];i.setAttribute('aria-label',spec[0]);
+ if(st[id])i.value=st[id];i.addEventListener('input',()=>{st[id]=i.value;save();i.classList.remove('ok','no')});
+ const h=document.createElement('span');h.className='hint';h.textContent=' ('+spec[0]+') ';const f=document.createElement('span');f.className='fix';f.hidden=true;f.textContent='→ '+spec[1].split('|')[0]+' ';w.append(i,h,f);return w}
+function lines(el,data,key){let k=0;data.forEach(parts=>{const li=document.createElement('li');parts.forEach(p=>{if(typeof p==='string')li.append(p);else li.append(inp(p,key+(k++)))});el.appendChild(li)})}
+lines($('t1'),T1,'a');lines($('t3'),T3,'c');
+T2.forEach(([s,o],qi)=>{const li=document.createElement('li');li.dataset.a=o[0];const p=s.split('___');li.innerHTML=`<span class="s">${p[0]}<span class="gap">?</span>${p[1]}</span><div class="opts"></div>`;const box=li.querySelector('.opts');
+ const pick=b=>{box.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')});b.setAttribute('aria-pressed','true');li.dataset.v=b.dataset.v;const g=li.querySelector('.gap');g.textContent=b.dataset.v;g.classList.remove('ok','no')};
+ shuffle(o).forEach(v=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v;b.dataset.v=v;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{pick(b);st['b'+qi]=v;save()});box.appendChild(b);if(st['b'+qi]===v)pick(b)});$('t2').appendChild(li)});
+let ck=0,cp=0;CHAT.forEach(([side,who,parts],mi)=>{const d=document.createElement('div');d.className='msg '+side;d.innerHTML=`<span class="who">${who}</span>`;
+ parts.forEach(p=>{if(typeof p==='string')d.append(p);else if(p[0]==='P'){const id='p'+(cp++);const s=document.createElement('select');s.className='p';s.id=id;s.dataset.a=p[1];s.setAttribute('aria-label','phrase');
+   s.innerHTML='<option value="">choose a phrase…</option>'+PH.map(x=>`<option>${x}</option>`).join('');if(st[id])s.value=st[id];s.addEventListener('change',()=>{st[id]=s.value;save();s.classList.remove('ok','no')});d.append(s)}
+  else d.append(inp(p,'d'+(ck++)))});
+ const t=document.createElement('span');t.className='time';t.textContent='17:'+String(2+mi*2).padStart(2,'0');d.append(t);$('chat').appendChild(d)});
+T5.forEach((sent,qi)=>{const li=document.createElement('li');li.dataset.a=sent;const words=sent.split(' ');let sh;do{sh=shuffle(words)}while(sh.join(' ')===sent);
+ li.innerHTML='<div class="ans" aria-label="Your sentence"></div><div class="pool"></div><span class="fix" hidden>→ '+sent+'</span>';const ans=li.querySelector('.ans'),pool=li.querySelector('.pool');
+ const saveOrd=()=>{li.classList.remove('ok','no')};
+ const tiles=sh.map((w,k)=>{const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=w;b.dataset.k=k;b.addEventListener('click',()=>{(b.parentElement===pool?ans:pool).appendChild(b);saveOrd()});pool.appendChild(b);return b});
+ $('t5').appendChild(li)});
+if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+
+/* ---------- check + send ---------- */
+function checkInputs(root,mistakes,label){let o=0,n=0,idx=0;root.querySelectorAll('input.t').forEach(i=>{n++;idx++;const g=okv(i.value,i.dataset.a);if(g)o++;else mistakes.push(`${label}: “${i.value||'—'}” → ${i.dataset.a.split('|')[0]}`);
+  i.classList.toggle('ok',g);i.classList.toggle('no',!g);i.parentElement.querySelector('.fix').hidden=g});return [o,n]}
+function setMark(id,o,n){const m=$(id);m.textContent=o+' / '+n;m.className='mark '+(o===n?'ok':'no')}
+function checkAll(){const mis={1:[],2:[],3:[],4:[],5:[]};
+ const r1=checkInputs($('t1'),mis[1],'gap');
+ let o2=0,n2=0;$('t2').querySelectorAll('li').forEach((li,i)=>{n2++;const g=li.dataset.v===li.dataset.a;if(g)o2++;else mis[2].push(`${i+1}: “${li.dataset.v||'—'}” → ${li.dataset.a}`);
+  li.querySelectorAll('.opt').forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===li.dataset.v)b.classList.add(g?'right':'wrong')});const gp=li.querySelector('.gap');gp.classList.toggle('ok',g);gp.classList.toggle('no',!g)});
+ const r3=checkInputs($('t3'),mis[3],'gap');
+ const r4a=checkInputs($('chat'),mis[4],'verb');let o4=r4a[0],n4=r4a[1];
+ $('chat').querySelectorAll('select.p').forEach(s=>{n4++;const g=s.value===s.dataset.a;if(g)o4++;else mis[4].push(`phrase: “${s.value||'—'}” → ${s.dataset.a}`);s.classList.toggle('ok',g);s.classList.toggle('no',!g)});
+ setMark('m1',...r1);setMark('m2',o2,n2);setMark('m3',...r3);setMark('m4',o4,n4);
+ mis[5]=[];let o5=0,n5=0;$('t5').querySelectorAll('li').forEach((li,i)=>{n5++;const v=[...li.querySelectorAll('.ans .tile')].map(b=>b.textContent).join(' ');const g=v===li.dataset.a;if(g)o5++;else mis[5].push(`${i+1}: “${v||'—'}” → ${li.dataset.a}`);
+  li.classList.toggle('ok',g);li.classList.toggle('no',!g);li.querySelector('.fix').hidden=g});setMark('m5',o5,n5);
+ return {sc:[r1,[o2,n2],r3,[o4,n4],[o5,n5]],mis}}
+function buildMsg(r){const name=($('who').value||'').trim();const tot=r.sc.reduce((s,x)=>s+x[0],0),max=r.sc.reduce((s,x)=>s+x[1],0);
+ const titles=['Grammar focus','just / already / yet / ever / never','Present Perfect forms','Chat (phrases + verbs)','Word order'];
+ let m=`📘 Present Perfect: just, already, yet, ever, never (Focus 1)\n👤 ${name}\n✅ Score: ${tot} / ${max}\n`;
+ r.sc.forEach((x,i)=>{m+=`\n${i+1}. ${titles[i]}: ${x[0]}/${x[1]}`;if(r.mis[i+1].length)m+='\n   ✗ '+r.mis[i+1].join('\n   ✗ ')});
+  return {m,tot,max}}
+let lastMsg='';
+$('send').addEventListener('click',()=>{const name=($('who').value||'').trim();if(!name){$('status').textContent='⬆ Please write your name first.';$('who').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+ const r=checkAll();const {m,tot,max}=buildMsg(r);lastMsg=m;
+ $('result').hidden=false;$('result').textContent=`Your score: ${tot} / ${max}. Mistakes are marked in red, the right answers in green.`;
+ const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(m.slice(0,3800))}`;
+ const viaLink=()=>{const w=window.open(url,'_blank','noopener');$('status').innerHTML=w?'Telegram is opening… press Send there!':`<a href="${url}" target="_blank" rel="noopener" style="color:#fff">Open Telegram</a>`;$('copy').hidden=false};
+ if(BOT_TOKEN&&CHAT_ID){$('send').disabled=true;$('status').textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:m.slice(0,4000)})})
+   .then(r=>r.json()).then(j=>{if(j.ok){$('status').textContent='✅ Sent! Your teacher has got your answers.'}else{throw new Error(j.description||'error')}})
+   .catch(()=>{$('status').textContent='Could not send automatically.';viaLink()}).finally(()=>{$('send').disabled=false})}
+ else viaLink();
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastMsg);$('status').textContent=`Copied! Paste it in a message to @${TEACHER}.`}catch(e){const ta=document.createElement('textarea');ta.value=lastMsg;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('status').textContent='Copied!'}catch(_){$('status').textContent='Could not copy.'}ta.remove()}});
+let armT;$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Click again to clear everything';armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='Clear all my answers'},3500);return}
+ clearTimeout(armT);st={};save();location.reload()});
+</script>
+
+</body>
+</html>
