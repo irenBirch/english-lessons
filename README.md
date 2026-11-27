@@ -16,5 +16,6 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Revision Road Trip: Focus 2 Units 1–8 | A2+ | `focus2-review-u1-6/` |
 | Grammar Flashcards: tenses, passive, reported speech, conditionals | A2–B2 | `grammar-flashcards/` |
 | Just, already, yet, ever, never: Present Perfect (Focus 1) + Telegram homework | A2 | `present-perfect-focus1-a2/` |
+| Violent Earth: Focus 3 Unit 5, Use of English + Writing | B1+ | `focus3-unit5-violent-earth/` |
 
 Live site: https://irenbirch.github.io/english-lessons/

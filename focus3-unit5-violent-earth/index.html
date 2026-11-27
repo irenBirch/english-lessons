@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Violent Earth</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Concept: a TV news channel, "Violent Earth". Lesson 1 is the newsroom (breaking-news ticker, alert colours, disaster icons); Lesson 2 is the opinion desk (essay paper, linkers as coloured tags). Tasks are numbered "segments" with on-air times. */
+:root{
+  --bg:#F3F1EC; --paper:#FFFFFF; --ink:#141B2D; --muted:#5D6578; --rule:rgba(20,27,45,.12); --soft:#ECE9E2;
+  --navy:#16213E; --alert:#E63946; --orange:#F77F00; --amber:#FCBF49; --teal:#2A9D8F; --sky:#3A86FF; --violet:#7B5CF5;
+  --ok:#1E9E5E; --bad:#D93A45;
+  --f-d:"Oswald","Arial Narrow",Impact,sans-serif; --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1220; --paper:#171D30; --ink:#EEF1F8; --muted:#A3AABD; --rule:rgba(238,241,248,.12); --soft:#20283F;
+  --navy:#0A0F1E; --alert:#FF5C66; --orange:#FF9A33; --amber:#FFD166; --teal:#3CC2B2; --sky:#6AA5FF; --violet:#9C85FF;
+  --ok:#3DD08A; --bad:#FF6B73; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1220; --paper:#171D30; --ink:#EEF1F8; --muted:#A3AABD; --rule:rgba(238,241,248,.12); --soft:#20283F;
+  --navy:#0A0F1E; --alert:#FF5C66; --orange:#FF9A33; --amber:#FFD166; --teal:#3CC2B2; --sky:#6AA5FF; --violet:#9C85FF;
+  --ok:#3DD08A; --bad:#FF6B73; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.55;font-weight:600;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:60}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.05;letter-spacing:.005em;text-wrap:balance;font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-block:34px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:end}
+.live{display:inline-flex;align-items:center;gap:8px;background:var(--alert);color:#fff;font-family:var(--f-d);letter-spacing:.12em;padding:3px 12px;border-radius:4px;font-size:.9rem}
+.live i{width:9px;height:9px;border-radius:50%;background:#fff}
+@media (prefers-reduced-motion:no-preference){.live i{animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.2}}}
+.hero h1{font-size:clamp(3.4rem,11vw,7rem);text-transform:uppercase;margin-top:12px;line-height:.92}
+.hero h1 span{color:var(--orange)}
+.hero .lede{margin:14px 0 26px;color:#C9D0E3;max-width:52ch}
+.globe{width:100%;max-width:380px;justify-self:center;height:auto;display:block}
+.ticker{background:var(--alert);color:#fff;font-family:var(--f-d);letter-spacing:.04em;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:1rem}
+.ticker div{display:inline-block;padding-left:100%}
+@media (prefers-reduced-motion:no-preference){.ticker div{animation:tk 38s linear infinite}@keyframes tk{to{transform:translateX(-100%)}}}
+@media (prefers-reduced-motion:reduce){.ticker div{padding-left:16px}}
+
+/* tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs .wrap{display:flex;gap:8px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:0 0 auto;border:0;border-radius:10px;padding:9px 16px;background:var(--soft);font-weight:800;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab b{font-family:var(--f-d);font-weight:600;letter-spacing:.06em;color:var(--alert)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab[aria-selected="true"] b{color:var(--amber)}
+
+/* segments */
+.seg{margin-top:26px;background:var(--paper);border-radius:22px;box-shadow:0 0 0 1px var(--rule);overflow:hidden;scroll-margin-top:70px}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.segno{font-family:var(--f-d);font-size:1.5rem;color:#fff;background:var(--c,var(--navy));border-radius:10px;min-width:52px;text-align:center;padding:2px 8px}
+.sh h2{font-size:1.45rem;text-transform:uppercase}
+.sh p{color:var(--muted);font-size:.93rem;margin-top:2px}
+.tm{font-family:var(--f-d);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+.sb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.tag{display:inline-block;font-family:var(--f-d);letter-spacing:.08em;font-size:.8rem;padding:2px 9px;border-radius:4px;background:var(--c,var(--navy));color:#fff;vertical-align:middle}
+.lessonhead{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
+.lessonhead h2{font-size:clamp(2rem,5vw,3rem);text-transform:uppercase}
+.lessonhead p{color:var(--muted);flex-basis:100%}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;cursor:pointer;font-weight:800;padding:10px 20px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.hot{background:var(--alert);color:#fff}
+.msg{font-weight:800}.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--soft);border-radius:16px;padding:14px 16px;min-width:0}
+.ql{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:7px}
+.note{border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--paper));border-radius:0 12px 12px 0;padding:10px 14px;font-size:.95rem}
+
+/* disaster cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc{border:2px solid var(--rule);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--paper)}
+.pc .pic{aspect-ratio:16/10;max-width:100%;border-radius:10px;display:grid;place-items:center;background:var(--bgc)}
+.pc .pic svg{width:62%;height:auto;max-height:100%}
+.pc p{font-size:.9rem}
+.pc.ok{border-color:var(--ok)}.pc.no{border-color:var(--bad)}
+
+/* mc */
+.mc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.mc>li{counter-increment:q;display:flex;flex-direction:column;gap:6px}
+.mc .s::before{content:counter(q) ". ";color:var(--muted);font-weight:800}
+.gap{display:inline-block;min-width:4.2em;border-bottom:2.5px dashed var(--c,var(--sky));text-align:center;color:var(--c,var(--sky));font-weight:800}
+.gap.ok{color:var(--ok);border-color:var(--ok);border-bottom-style:solid}.gap.no{color:var(--bad);border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--rule);background:var(--soft);border-radius:9px;padding:4px 12px;cursor:pointer;font-weight:700}
+.opt[aria-pressed="true"]{border-color:var(--c,var(--sky));background:color-mix(in srgb,var(--c,var(--sky)) 14%,var(--paper))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--paper))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--paper))}
+
+/* text with choices */
+.article{background:var(--soft);border-radius:16px;padding:16px 18px;line-height:2.15}
+.article h3{font-size:1.6rem;line-height:1.1;margin-bottom:6px}
+.sel{border:2px solid var(--rule);background:var(--paper);border-radius:8px;padding:2px 6px;font-weight:800;max-width:100%}
+.sel.ok{border-color:var(--ok);color:var(--ok)}.sel.no{border-color:var(--bad);color:var(--bad)}
+.sup{font-size:.72em;color:var(--muted);font-weight:800;vertical-align:super}
+
+/* typed */
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:l}
+.lines li{counter-increment:l;line-height:2.25}
+.lines li::before{content:counter(l) ". ";color:var(--muted);font-weight:800}
+.lines .orig{display:block;color:var(--muted);line-height:1.5;font-size:.95rem}
+input.t{border:0;border-bottom:2.5px solid var(--muted);background:var(--soft);border-radius:8px 8px 0 0;padding:0 8px;height:1.9em;width:12em;max-width:100%;font-weight:800}
+input.t.s{width:8em}
+input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-bottom-color:var(--bad);color:var(--bad)}
+.hint{color:var(--muted);font-weight:700;font-size:.9em}
+.fix{color:var(--ok);font-weight:800;font-size:.86em;margin-left:4px}
+
+/* order */
+.ord{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:o}
+.ord li{counter-increment:o;display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:14px;background:var(--soft);border:2px solid transparent}
+.ord li::before{content:counter(o);font-weight:800;color:var(--muted);font-size:.8rem}
+.ans{min-height:44px;border-radius:10px;border:2px dashed var(--rule);display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-items:center;background:var(--paper)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:8px;padding:5px 11px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--rule);cursor:pointer;font-weight:700}
+.ans .tile{background:color-mix(in srgb,var(--c,var(--sky)) 16%,var(--paper));box-shadow:none}
+.ord li.ok{border-color:var(--ok)}.ord li.no{border-color:var(--bad)}
+.ord .fix{display:block;margin:0}
+
+/* rule box */
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rule>div{border-radius:16px;padding:14px;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-top:5px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.rule h3{font-size:1.15rem;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.rule em{font-style:normal;font-weight:800}
+.rule em b{color:var(--alert)}
+.ru{color:var(--muted);font-size:.92rem}
+
+/* speaking cards */
+.deal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.qcard{border-radius:20px;background:var(--navy);color:#fff;padding:22px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:relative;overflow:hidden}
+.qcard .k{font-family:var(--f-d);letter-spacing:.12em;color:var(--amber);font-size:.9rem}
+.qcard .q{font-family:var(--f-d);font-size:clamp(1.4rem,3.6vw,2.1rem);line-height:1.15;font-weight:600}
+.qcard .side{display:inline-block;font-family:var(--f-d);letter-spacing:.1em;padding:3px 12px;border-radius:6px;background:var(--alert)}
+.qcard .side.for{background:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-family:var(--f-d);font-size:2.4rem;line-height:1;letter-spacing:.04em}
+.timer.end{color:var(--alert)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--rule);background:var(--paper);border-radius:99px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ranking */
+.rank{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.rk b{width:30px;height:30px;border-radius:50%;background:var(--c,var(--navy));color:#fff;display:grid;place-items:center;font-family:var(--f-d)}
+.rk .mv{display:flex;gap:4px}
+.rk .mv button{border:0;background:var(--paper);border-radius:8px;width:34px;height:34px;cursor:pointer;font-weight:800;box-shadow:0 0 0 1px var(--rule)}
+
+/* essay */
+.essay{background:var(--paper);border-radius:6px;box-shadow:0 0 0 1px var(--rule),6px 6px 0 var(--soft);padding:22px 24px;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.7;font-weight:400;display:flex;flex-direction:column;gap:12px}
+.essay h3{font-family:var(--f-d);font-size:1.5rem}
+.essay p{position:relative;padding-left:34px}
+.essay p::before{content:attr(data-p);position:absolute;left:0;top:2px;font-family:var(--f-d);font-size:.85rem;background:var(--ink);color:var(--bg);border-radius:5px;padding:0 6px}
+.lk{background:color-mix(in srgb,var(--violet) 18%,transparent);color:color-mix(in srgb,var(--violet) 75%,var(--ink));font-weight:700;border-radius:4px;padding:0 3px}
+.match{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.match li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--soft)}
+.match select{border:2px solid var(--rule);background:var(--paper);border-radius:9px;padding:4px 8px;font-weight:800}
+.match select.ok{border-color:var(--ok)}.match select.no{border-color:var(--bad)}
+.fa{display:flex;border:2px solid var(--rule);border-radius:9px;overflow:hidden}
+.fa button{border:0;background:var(--paper);padding:4px 12px;cursor:pointer;font-family:var(--f-d);letter-spacing:.06em}
+.fa button+button{border-left:2px solid var(--rule)}
+.fa button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+li.ok{outline:2px solid var(--ok)}li.no{outline:2px solid var(--bad)}
+.ltable{width:100%;border-collapse:collapse}
+.ltable td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:middle;line-height:2.1}
+.ltable td:first-child{font-weight:800;width:30%}
+.ltable input.t.s{width:10.5em}
+
+/* planner */
+.plan{display:flex;flex-direction:column;gap:12px}
+.plan label{font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan label small{color:var(--muted);font-weight:700}
+.plan textarea{border:2px solid var(--rule);background:var(--soft);border-radius:14px;padding:10px 12px;min-height:96px;resize:vertical;width:100%;font-weight:600}
+.wc{font-family:var(--f-d);font-size:1.3rem}
+.wc.good{color:var(--ok)}
+.namef{border:2px solid var(--rule);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:800;min-width:0;flex:1 1 200px}
+.hw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--amber);color:#1F1600;border-radius:16px;padding:14px 18px;margin-top:22px;font-weight:800}
+.hw b{font-family:var(--f-d);letter-spacing:.08em;font-size:1.1rem}
+footer{padding-block:44px 40px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.globe{max-width:240px}.grid2,.deal{grid-template-columns:minmax(0,1fr)}.sh{grid-template-columns:auto minmax(0,1fr)}.sh .tm{grid-column:2}}
+@media (max-width:420px){.sh,.sb{padding-left:14px;padding-right:14px}.cards{gap:8px}.pc{padding:8px}.essay{padding:16px}.essay p{padding-left:0;padding-top:22px}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="live"><i></i>LIVE · FOCUS 3 · UNIT 5</span>
+      <h1>Violent <span>Earth</span></h1>
+      <p class="lede">Two lessons, two hours. Lesson 1: prepositions at the end of clauses, natural disasters and lots of speaking. Lesson 2: the “for and against” essay, linkers, debates and your own essay plan.</p>
+    </div>
+    <svg class="globe" viewBox="0 0 380 260" role="img" aria-label="An illustrated Earth with a volcano, a storm cloud with lightning and a wave">
+      <circle cx="190" cy="250" r="190" fill="#2A9D8F"/>
+      <path d="M40 200 Q90 150 140 190 T250 170 T360 200 V260 H20Z" fill="#1E7A6F"/>
+      <path d="M110 200 L160 110 L210 200Z" fill="#6B4E3D"/><path d="M148 132 L160 110 L172 132 Q160 140 148 132Z" fill="#F77F00"/>
+      <g fill="#C9D0E3" opacity=".9"><circle cx="158" cy="92" r="16"/><circle cx="176" cy="74" r="20"/><circle cx="150" cy="62" r="14"/></g>
+      <g transform="translate(250 40)"><circle cx="20" cy="30" r="22" fill="#8D99AE"/><circle cx="50" cy="22" r="28" fill="#A5B0C4"/><circle cx="80" cy="34" r="20" fill="#8D99AE"/><rect x="0" y="30" width="100" height="22" rx="11" fill="#8D99AE"/><path d="M52 52 L40 80 H54 L44 108" stroke="#FCBF49" stroke-width="6" fill="none" stroke-linejoin="round"/></g>
+      <path d="M220 230 q30 -40 60 -20 q-20 -2 -24 16 q30 -30 60 0 q30 30 64 0 V260 H220Z" fill="#3A86FF"/>
+    </svg>
+  </div>
+  <div class="ticker" aria-hidden="true"><div>BREAKING ● Volcano erupts on remote island: the village the lava is heading for has been evacuated ● Tropical storm hits the coast: farmers lose the crops they rely on ● Forest fire: firefighters don't know which areas to focus on ● What are scientists most worried about? Find out in today's lesson ●</div></div>
+</header>
+
+<nav class="tabs" aria-label="Lessons"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" type="button" data-l="1" aria-selected="true"><b>LESSON 1</b>Use of English</button>
+  <button class="tab" role="tab" type="button" data-l="2" aria-selected="false"><b>LESSON 2</b>Writing</button>
+</div></nav>
+
+<main class="wrap">
+<!-- ======================= LESSON 1 ======================= -->
+<div id="L1">
+  <div class="lessonhead"><span class="tag" style="--c:var(--alert)">5.6</span><h2>Prepositions at the end of clauses</h2><p>The newsroom. Natural disasters, a grammar point that sounds very natural in English, and plenty of talking.</p></div>
+
+  <section class="seg" style="--c:var(--alert)">
+    <div class="sh"><span class="segno">01</span><div><h2>Warm-up: disaster zone</h2><p>Look at the pictures and name the natural disasters. Then discuss the questions.</p></div><span class="tm">10 MIN</span></div>
+    <div class="sb">
+      <div class="cards" id="dis"></div>
+      <div class="foot"><button class="btn" type="button" data-chk="dis">Check</button><span class="msg" id="dis-m"></span></div>
+      <div class="grid2">
+        <div class="box"><ol class="ql"><li>Which of these disasters are the most dangerous? Why?</li><li>What other natural disasters can you name?</li><li>Which natural disasters are common in your country?</li><li>Have you ever experienced extreme weather or a natural disaster? What happened?</li></ol></div>
+        <div class="box"><ol class="ql" start="5"><li>Which disaster would be the most frightening to experience? Why?</li><li>Do you think natural disasters are happening more often now? Why?</li><li>Would you like to be a storm chaser or a volcanologist? Why or why not?</li><li>If you could stop one type of disaster forever, which would it be?</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--sky)">
+    <div class="sh"><span class="segno">02</span><div><h2>Grammar: the preposition goes last</h2><p>In English, the preposition often comes at the very end of the sentence.</p></div><span class="tm">8 MIN</span></div>
+    <div class="sb">
+      <div class="rule">
+        <div style="--c:var(--sky)"><h3>1 · Relative clauses</h3><p class="ru">Предлог «отрывается» от слова и уходит в конец придаточного.</p><em>This is the scientist I've been waiting <b>for</b>.</em><em>Hiking in the mountains is something I'm keen <b>on</b>.</em></div>
+        <div style="--c:var(--orange)"><h3>2 · Wh- questions</h3><p class="ru">Глагол или прилагательное + предлог (listen to, afraid of): предлог остаётся после них, в конце вопроса.</p><em>What are you afraid <b>of</b>?</em><em>Who are you talking <b>to</b>?</em></div>
+        <div style="--c:var(--teal)"><h3>3 · Infinitive structures</h3><p class="ru">Прилагательное + to + глагол с предлогом.</p><em>The island is a dangerous place to live <b>on</b>.</em><em>These are the rules you need to be aware <b>of</b>.</em></div>
+      </div>
+      <div class="note">⚠ По-русски мы говорим «<b>о чём</b> ты думаешь?», а по-английски предлог «отрывается»: <b>What</b> are you thinking <b>about</b>? Не путай: <s>About what are you thinking?</s> звучит очень официально и почти не используется в разговорной речи.</div>
+      <div class="box"><b>Quick test.</b> Say the questions aloud, adding the missing preposition: What are you interested __? · Who do you live __? · What are you looking __? · Which app do you spend most time __?</div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--orange)">
+    <div class="sh"><span class="segno">03</span><div><h2>News flash: word order</h2><p>Put the words in order to make sentences and questions from a news report. What type of word comes at the end of each one?</p></div><span class="tm">8 MIN</span></div>
+    <div class="sb"><ol class="ord" id="ord1"></ol><div class="foot"><button class="btn" type="button" data-chk="ord1">Check</button><span class="msg" id="ord1-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--violet)">
+    <div class="sh"><span class="segno">04</span><div><h2>Say it another way</h2><p>Complete the second sentence so that it has a similar meaning to the first. End it with a preposition.</p></div><span class="tm">10 MIN</span></div>
+    <div class="sb"><ol class="lines" id="tr"></ol><div class="foot"><button class="btn" type="button" data-chk="tr">Check</button><span class="msg" id="tr-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--teal)">
+    <div class="sh"><span class="segno">05</span><div><h2>Mum goes plastic-free</h2><p>Choose the correct preposition for each gap.</p></div><span class="tm">6 MIN</span></div>
+    <div class="sb"><div class="article" id="art"></div><div class="foot"><button class="btn" type="button" data-chk="art">Check</button><span class="msg" id="art-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--sky)">
+    <div class="sh"><span class="segno">06</span><div><h2>Finish the dialogues</h2><p>Complete the sentences using the prompts in brackets. Do not change the order of the words. Add or change words if necessary.</p></div><span class="tm">7 MIN</span></div>
+    <div class="sb"><ol class="lines" id="dlg"></ol><div class="foot"><button class="btn" type="button" data-chk="dlg">Check</button><span class="msg" id="dlg-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--alert)">
+    <div class="sh"><span class="segno">07</span><div><h2>Speaking: ask me anything</h2><p>Take turns. Pull a card, ask the question, answer for 30 seconds. Then ask a follow-up question that also ends with a preposition!</p></div><span class="tm">6 MIN</span></div>
+    <div class="sb">
+      <div class="deal"><div class="qcard"><span class="k">QUESTION CARD</span><p class="q" id="ask-q">Press “New card”.</p><div class="row"><button class="btn hot" type="button" id="ask-n">New card</button><span class="timer" id="ask-t">0:30</span><button class="btn alt" type="button" id="ask-s">Start timer</button></div></div>
+      <div class="box"><b>Follow-up starters</b><ul class="ql" style="list-style:square"><li>Who did you go there <b>with</b>?</li><li>What was it <b>about</b>?</li><li>Which one are you most excited <b>about</b>?</li><li>What are you worried <b>about</b>?</li><li>Who did you hear it <b>from</b>?</li></ul></div></div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--orange)">
+    <div class="sh"><span class="segno">08</span><div><h2>Speaking: Violent Earth, live!</h2><p>Role-play. One person is the TV presenter in the studio, the other is the reporter at the scene. The reporter must use at least three sentences that end with a preposition.</p></div><span class="tm">10 MIN</span></div>
+    <div class="sb">
+      <div class="deal"><div class="qcard"><span class="k">REPORT FROM THE SCENE</span><p class="q" id="rep-q">Press “New story”.</p><div class="row"><button class="btn hot" type="button" id="rep-n">New story</button><span class="timer" id="rep-t">1:30</span><button class="btn alt" type="button" id="rep-s">Start timer</button></div></div>
+      <div class="box"><b>Presenter's questions</b><ol class="ql"><li>What exactly are we looking at behind you?</li><li>What are local people most worried about?</li><li>Who are the rescue teams waiting for?</li><li>What do people need help with most?</li><li>What should viewers be aware of?</li></ol><p style="margin-top:10px"><b>Reporter's toolbox:</b> <i>the area people are moving to · the help they are waiting for · the road they depend on · a place that is impossible to drive through</i></p></div></div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--teal)">
+    <div class="sh"><span class="segno">09</span><div><h2>Speaking: the survival kit</h2><p>A storm warning! You can only take five things. Choose them, then explain your choices to your partner. Try to agree on one list.</p></div><span class="tm">5 MIN</span></div>
+    <div class="sb"><div class="chips" id="kit"></div><p class="box">Useful language: <i>It's something we can't live <b>without</b>. · It's the thing I'd be most worried <b>about</b>. · That's not something we need to think <b>about</b>. · It's useful to cook <b>with</b>.</i> <span id="kitc" style="font-weight:800"></span></p></div>
+  </section>
+  <div class="hw"><b>HOMEWORK</b> Workbook p. 67, exercises 4 and 5</div>
+</div>
+
+<!-- ======================= LESSON 2 ======================= -->
+<div id="L2" hidden>
+  <div class="lessonhead"><span class="tag" style="--c:var(--violet)">5.7</span><h2>A “for and against” essay</h2><p>The opinion desk. How to look at both sides of a problem, use linkers and plan your own essay.</p></div>
+
+  <section class="seg" style="--c:var(--violet)">
+    <div class="sh"><span class="segno">01</span><div><h2>Warm-up: could you live without it?</h2><p>Put these things in order, from the most difficult (1) to the easiest to live without. Then compare with your partner and explain.</p></div><span class="tm">8 MIN</span></div>
+    <div class="sb"><div class="grid2"><div class="rank" id="rank"></div><div class="box"><b>Discuss</b><ol class="ql"><li>Which would you miss after one day? After one month?</li><li>Millions of people live without running water or electricity. How is their life different from yours?</li><li>Should rich countries help people who don't have these things? How?</li><li>Some tribes in the Amazon have never had contact with the outside world. Should we contact them? Why or why not?</li></ol><p style="margin-top:10px"><i>For me, … is the hardest thing to live without, because… · I could easily live without… · On the one hand… on the other hand…</i></p></div></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--sky)">
+    <div class="sh"><span class="segno">02</span><div><h2>Read a model essay</h2><p>Read the essay and answer: how many arguments for and against does the writer give? Do you agree with the writer's opinion?</p></div><span class="tm">8 MIN</span></div>
+    <div class="sb">
+      <div class="essay">
+        <h3>Should people be allowed to build homes in areas at risk of natural disasters?</h3>
+        <p data-p="1">Every year, floods, earthquakes and volcanic eruptions destroy thousands of homes. Many of these homes are in places where scientists know disasters are likely to happen. Some people believe that building in these areas should be banned, while others think people should be free to live wherever they want.</p>
+        <p data-p="2"><span class="lk">On the one hand</span>, there are strong arguments for a ban. <span class="lk">First of all</span>, it would save lives. <span class="lk">For example</span>, fewer people would be in danger when a river floods. <span class="lk">Furthermore</span>, governments would spend less money on rescue operations and rebuilding towns.</p>
+        <p data-p="3"><span class="lk">On the other hand</span>, many families have lived in these areas for generations. <span class="lk">For instance</span>, farmers often stay near volcanoes because the soil there is very rich. <span class="lk">In addition</span>, a ban would force people to leave their communities, which could be very painful.</p>
+        <p data-p="4"><span class="lk">To sum up</span>, there are good arguments on both sides. <span class="lk">Personally, I think</span> building should not be banned completely, but new homes in dangerous areas must be built to be much safer.</p>
+      </div>
+      <div class="grid2">
+        <div class="box"><ol class="mc" id="q2"></ol><div class="foot" style="margin-top:10px"><button class="btn" type="button" data-chk="q2">Check</button><span class="msg" id="q2-m"></span></div></div>
+        <div class="box"><b>Speak:</b> Do you agree with the writer? Give one more argument for and one more against. Use the purple linkers.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--teal)">
+    <div class="sh"><span class="segno">03</span><div><h2>Essay structure</h2><p>In which paragraph(s) does the writer…</p></div><span class="tm">6 MIN</span></div>
+    <div class="sb">
+      <ul class="match" id="para"></ul><div class="foot"><button class="btn" type="button" data-chk="para">Check</button><span class="msg" id="para-m"></span></div>
+      <div class="rule">
+        <div style="--c:var(--sky)"><h3>Paragraph 1 · Introduction</h3><p>General comments or facts about the topic. End with a sentence that mentions <b>both sides</b>.</p></div>
+        <div style="--c:var(--teal)"><h3>Paragraphs 2 &amp; 3 · For / Against</h3><p>Two or three arguments in each paragraph, with <b>examples</b> to support them.</p></div>
+        <div style="--c:var(--violet)"><h3>Paragraph 4 · Conclusion</h3><p>A summarising statement, then <b>your personal opinion</b>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--violet)">
+    <div class="sh"><span class="segno">04</span><div><h2>Linkers</h2><p>Complete the table with the purple linkers from the essay.</p></div><span class="tm">5 MIN</span></div>
+    <div class="sb"><table class="ltable" id="lt"></table><div class="foot"><button class="btn" type="button" data-chk="lt">Check</button><span class="msg" id="lt-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--orange)">
+    <div class="sh"><span class="segno">05</span><div><h2>Fast fashion: choose the linkers</h2><p>Read the short essay and choose the correct linkers.</p></div><span class="tm">6 MIN</span></div>
+    <div class="sb"><div class="article" id="ff"></div><div class="foot"><button class="btn" type="button" data-chk="ff">Check</button><span class="msg" id="ff-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--sky)">
+    <div class="sh"><span class="segno">06</span><div><h2>Add the linkers</h2><p>Complete the social media post with appropriate linkers. More than one answer may be possible.</p></div><span class="tm">6 MIN</span></div>
+    <div class="sb"><div class="article" id="post"></div><div class="foot"><button class="btn" type="button" data-chk="post">Check</button><span class="msg" id="post-m"></span></div></div>
+  </section>
+
+  <section class="seg" style="--c:var(--teal)">
+    <div class="sh"><span class="segno">07</span><div><h2>Zoos: for or against?</h2><p>You're going to write an essay about keeping animals in zoos. First, mark each argument F (for) or A (against). Then match the examples to the arguments.</p></div><span class="tm">7 MIN</span></div>
+    <div class="sb"><div class="grid2"><ul class="match" id="fa"></ul><ul class="match" id="ex"></ul></div><div class="foot"><button class="btn" type="button" data-chk="zoo">Check</button><span class="msg" id="zoo-m"></span></div>
+    <p class="box">Now think of two more arguments, one for and one against, each with an example. Tell your partner.</p></div>
+  </section>
+
+  <section class="seg" style="--c:var(--alert)">
+    <div class="sh"><span class="segno">08</span><div><h2>Speaking: debate arena</h2><p>Pull a topic. The card tells you which side to argue. Speak for 1 minute and try to use at least four linkers: tick them as you go! Then your partner argues the other side.</p></div><span class="tm">12 MIN</span></div>
+    <div class="sb">
+      <div class="deal"><div class="qcard"><span class="k">THE MOTION</span><p class="q" id="deb-q">Press “New topic”.</p><span class="side" id="deb-s" hidden></span><div class="row"><button class="btn hot" type="button" id="deb-n">New topic</button><span class="timer" id="deb-t">1:00</span><button class="btn alt" type="button" id="deb-x">Start timer</button></div></div>
+      <div class="box"><b>Linkers used</b> <span id="deb-c" style="color:var(--muted)">0</span><div class="chips" id="deb-l" style="margin-top:8px"></div><button class="btn alt" type="button" id="deb-r" style="margin-top:10px">Reset ticks</button></div></div>
+    </div>
+  </section>
+
+  <section class="seg" style="--c:var(--violet)">
+    <div class="sh"><span class="segno">09</span><div><h2>Plan &amp; write your essay</h2><p>Topic: <b>Write an essay in which you present arguments for and against keeping animals in zoos.</b> Plan it here in class, finish it at home (180–220 words) and send it to your teacher.</p></div><span class="tm">10 MIN</span></div>
+    <div class="sb">
+      <div class="chips" id="ins" aria-label="Tap a linker to add it to the paragraph you are writing"></div>
+      <div class="plan" id="plan"></div>
+      <div class="row"><span class="wc" id="wc">0 words</span><span style="color:var(--muted);font-weight:700">target: 180–220</span></div>
+      <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn hot" type="button" id="send">Send essay to teacher ✈</button></div>
+      <span class="msg" id="send-m" aria-live="polite"></span>
+    </div>
+  </section>
+  <div class="hw"><b>HOMEWORK</b> Student's Book p. 27, exercise 11: finish the zoo essay and send it with the button above.</div>
+</div>
+</main>
+<footer class="wrap">Focus 3, Unit 5: Use of English (5.6) and Writing (5.7). Exercises written for this lesson in the style of the book; the illustrations were made for it too. Answers are saved in this browser.</footer>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc', CHAT_ID='1197920759', TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='violent-earth-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function norm(s){return(' '+(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[?.!,]/g,' ')+' ').replace(/won't/g,'will not').replace(/can't/g,'can not').replace(/n't/g,' not').replace(/'re/g,' are').replace(/'m/g,' am').replace(/'ve/g,' have').replace(/'ll/g,' will').replace(/\s+/g,' ').trim()}
+const okv=(v,a)=>a.split('|').some(x=>norm(x)===norm(v));
+const CHK={};function mark(id,o,n){const m=$(id+'-m');m.className='msg '+(o===n?'ok':'no');m.textContent=o===n?'All correct!':o+' / '+n+' correct'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b&&CHK[b.dataset.chk]){const [o,n]=CHK[b.dataset.chk]();mark(b.dataset.chk,o,n)}});
+
+/* tabs */
+function showL(l){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.l===l?'true':'false'));$('L1').hidden=l!=='1';$('L2').hidden=l!=='2';st.tab=l;save()}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{showL(t.dataset.l);window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})}));
+
+/* ICONS */
+const IC={
+ hurricane:['#DCEBFF',`<svg viewBox="0 0 100 100"><path d="M50 50 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="#16213E"/><path d="M50 14 C 76 14 88 34 80 52 C 74 40 62 36 50 38 M50 86 C 24 86 12 66 20 48 C 26 60 38 64 50 62" fill="none" stroke="#3A86FF" stroke-width="9" stroke-linecap="round"/></svg>`],
+ volcano:['#FFE8D6',`<svg viewBox="0 0 100 100"><path d="M10 90 L40 40 H60 L90 90Z" fill="#6B4E3D"/><path d="M40 40 L50 58 L60 40Z" fill="#F77F00"/><path d="M46 46 q4 20 -6 34 M54 46 q2 14 8 24" stroke="#F77F00" stroke-width="5" fill="none"/><g fill="#8D99AE"><circle cx="46" cy="28" r="10"/><circle cx="60" cy="18" r="12"/><circle cx="40" cy="12" r="8"/></g></svg>`],
+ fire:['#FFE3E3',`<svg viewBox="0 0 100 100"><path d="M24 90 L36 56 L48 90Z M56 90 L70 50 L84 90Z" fill="#2A9D8F"/><path d="M50 88 C 26 86 28 60 42 46 C 42 58 48 60 50 56 C 46 40 56 26 64 18 C 64 36 80 46 74 70 C 72 82 62 88 50 88Z" fill="#E63946"/><path d="M52 86 C 42 84 42 70 50 62 C 52 70 58 70 58 64 C 64 74 62 84 52 86Z" fill="#FCBF49"/></svg>`],
+ flood:['#DCEBFF',`<svg viewBox="0 0 100 100"><path d="M24 54 L44 36 L64 54 V70 H24Z" fill="#E63946"/><rect x="36" y="58" width="12" height="12" fill="#fff"/><path d="M6 66 q11 -8 22 0 t22 0 t22 0 t22 0 V96 H6Z" fill="#3A86FF"/><path d="M6 78 q11 -8 22 0 t22 0 t22 0 t22 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg>`],
+ earthquake:['#F1E9DA',`<svg viewBox="0 0 100 100"><rect x="18" y="26" width="26" height="50" fill="#5D6578" transform="rotate(-8 31 51)"/><rect x="54" y="34" width="26" height="42" fill="#8D99AE" transform="rotate(6 67 55)"/><path d="M6 80 H40 L46 72 L52 88 L58 76 H94" stroke="#16213E" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M8 20 l6 4 M86 18 l-6 6 M12 34 l6 0" stroke="#F77F00" stroke-width="4" stroke-linecap="round"/></svg>`],
+ tsunami:['#DCF5F2',`<svg viewBox="0 0 100 100"><path d="M6 90 V60 C 10 30 40 14 66 20 C 50 24 44 36 52 46 C 58 54 72 50 76 42 C 86 54 90 72 94 90Z" fill="#3A86FF"/><path d="M66 20 C 50 24 44 36 52 46 C 58 54 72 50 76 42" fill="none" stroke="#fff" stroke-width="4"/><rect x="74" y="72" width="8" height="18" fill="#6B4E3D"/><circle cx="78" cy="68" r="9" fill="#2A9D8F"/></svg>`],
+ drought:['#FFF1D6',`<svg viewBox="0 0 100 100"><circle cx="72" cy="26" r="14" fill="#FCBF49"/><path d="M8 70 H92 V92 H8Z" fill="#D9A55B"/><path d="M20 76 l8 6 l-4 8 M46 74 l-6 8 l8 6 M70 76 l6 6 l-6 8" stroke="#8A5A2B" stroke-width="3" fill="none"/><path d="M30 70 V54 M30 60 l-8 -6 M30 58 l7 -6" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/></svg>`],
+ tornado:['#E6E8EE',`<svg viewBox="0 0 100 100"><g stroke="#5D6578" stroke-width="7" stroke-linecap="round"><path d="M14 18 H86"/><path d="M22 32 H78"/><path d="M30 46 H70"/><path d="M38 60 H62"/><path d="M44 74 H56"/><path d="M48 88 H52"/></g></svg>`],
+ avalanche:['#EAF2FF',`<svg viewBox="0 0 100 100"><path d="M6 92 L54 16 L94 92Z" fill="#8D99AE"/><path d="M54 16 L30 54 Q50 62 70 50Z" fill="#fff"/><g fill="#fff"><circle cx="30" cy="70" r="9"/><circle cx="44" cy="78" r="11"/><circle cx="22" cy="84" r="8"/></g></svg>`]
+};
+const DIS=[["hurricane","A very strong tropical storm with violent winds and heavy rain.",["hurricane","tornado","drought"]],
+ ["volcano","Hot lava, ash and gas come out of a mountain.",["volcanic eruption","earthquake","forest fire"]],
+ ["fire","Trees and bushes burn over a huge area.",["forest fire","drought","volcanic eruption"]],
+ ["flood","A river overflows and water covers streets and fields.",["flood","tsunami","hurricane"]],
+ ["earthquake","The ground shakes and buildings can fall down.",["earthquake","avalanche","tornado"]],
+ ["tsunami","A giant wave caused by an earthquake under the sea.",["tsunami","flood","hurricane"]],
+ ["drought","No rain for months, so crops die and rivers dry up.",["drought","forest fire","flood"]],
+ ["tornado","A spinning column of air that destroys everything in its path.",["tornado","hurricane","avalanche"]],
+ ["avalanche","A huge amount of snow suddenly falls down a mountain.",["avalanche","earthquake","tsunami"]]];
+
+/* generic: option buttons */
+function optGroup(box,opts,key,onpick){const btns=shuffle(opts).map(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.dataset.v=o;b.setAttribute('aria-pressed','false');box.appendChild(b);return b});
+ const pick=b=>{btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')});b.setAttribute('aria-pressed','true');onpick(b.dataset.v)};
+ btns.forEach(b=>{b.addEventListener('click',()=>{pick(b);st[key]=b.dataset.v;save()});if(st[key]===b.dataset.v)pick(b)});return btns}
+function paint(btns,v,g){btns.forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===v)b.classList.add(g?'right':'wrong')})}
+
+/* 01 cards */
+(()=>{const g=$('dis');const items=DIS.map(([ic,txt,opts],i)=>{const c=document.createElement('div');c.className='pc';const [bg,svg]=IC[ic];
+ c.innerHTML=`<div class="pic" style="--bgc:${bg}" aria-hidden="true">${svg}</div><p>${txt}</p><div class="opts"></div>`;let v=null;
+ const btns=optGroup(c.querySelector('.opts'),opts,'dis'+i,x=>{v=x;c.classList.remove('ok','no')});g.appendChild(c);return {c,btns,a:opts[0],get v(){return v}}});
+ CHK.dis=()=>{let o=0;items.forEach(it=>{const ok=it.v===it.a;if(ok)o++;it.c.classList.toggle('ok',ok);it.c.classList.toggle('no',!ok);paint(it.btns,it.v,ok)});return [o,items.length]}})();
+
+/* order */
+function buildOrder(id,list){const ol=$(id);const rows=list.map(sent=>{const li=document.createElement('li');const words=sent.split(' ');let sh;do{sh=shuffle(words)}while(sh.join(' ')===sent);
+ li.innerHTML='<div class="ans" aria-label="Your sentence"></div><div class="pool"></div><span class="fix" hidden>→ '+sent+'</span>';const ans=li.querySelector('.ans'),pool=li.querySelector('.pool');
+ sh.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=w;b.addEventListener('click',()=>{(b.parentElement===pool?ans:pool).appendChild(b);li.classList.remove('ok','no')});pool.appendChild(b)});ol.appendChild(li);return {li,ans,sent}});
+ CHK[id]=()=>{let o=0;rows.forEach(r=>{const v=[...r.ans.children].map(b=>b.textContent).join(' ');const g=v===r.sent;if(g)o++;r.li.classList.toggle('ok',g);r.li.classList.toggle('no',!g);r.li.querySelector('.fix').hidden=g});return [o,rows.length]}}
+buildOrder('ord1',["A hurricane is something we should all be prepared for.","What are the rescue teams looking for?","This is the river that the whole town depends on.","Which countries are the volunteers coming from?","The island is a dangerous place to live on.","Who are the firefighters waiting for?","These are the families we need to take care of."]);
+
+/* typed lines */
+function mkInput(spec,id,small){const w=document.createElement('span');const i=document.createElement('input');i.className='t'+(small?' s':'');i.id=id;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.dataset.a=spec[1];i.setAttribute('aria-label',spec[0]||'answer');
+ if(st[id])i.value=st[id];i.addEventListener('input',()=>{st[id]=i.value;save();i.classList.remove('ok','no')});w.append(i);
+ if(spec[0]){const h=document.createElement('span');h.className='hint';h.textContent=' ('+spec[0]+') ';w.append(h)}
+ const f=document.createElement('span');f.className='fix';f.hidden=true;f.textContent='→ '+spec[1].split('|')[0]+' ';w.append(f);return w}
+function checkInputs(root){let o=0,n=0;root.querySelectorAll('input.t').forEach(i=>{n++;const g=okv(i.value,i.dataset.a);if(g)o++;i.classList.toggle('ok',g);i.classList.toggle('no',!g);i.parentElement.querySelector('.fix').hidden=g});return [o,n]}
+function buildLines(id,items){const ol=$(id);let k=0;items.forEach(it=>{const li=document.createElement('li');if(it.o){const s=document.createElement('span');s.className='orig';s.innerHTML=it.o;li.appendChild(s)}
+ it.p.forEach(p=>{if(typeof p==='string'){const s=document.createElement('span');s.innerHTML=p;li.append(s)}else li.append(mkInput(p,id+(k++)))});ol.appendChild(li)});CHK[id]=()=>checkInputs(ol)}
+buildLines('tr',[
+ {o:'My brother is really afraid of thunderstorms.',p:['Thunderstorms are something my brother ',['','is really afraid of'],'.']},
+ {o:'It\'s hard to cope with extreme heat.',p:['Extreme heat is hard ',['','to cope with'],'.']},
+ {o:'We are worried about rising sea levels.',p:['Rising sea levels are something we ',['','are worried about'],'.']},
+ {o:'It\'s interesting to read about volcanoes.',p:['Volcanoes are interesting ',['','to read about'],'.']},
+ {o:'She\'s very good at first aid.',p:['First aid is something she ',['','is very good at'],'.']},
+ {o:'It\'s dangerous to walk on thin ice.',p:['Thin ice is dangerous ',['','to walk on'],'.']},
+ {o:'Can you rely on the weather forecast?',p:['Is the weather forecast something you ',['','can rely on'],'?']},
+ {o:'Our town is famous for its old bridge.',p:['The old bridge is what our town ',['','is famous for'],'.']}]);
+buildLines('dlg',[
+ {o:'A: I\'m giving a talk at school tomorrow.',p:['B: Which topic ',['you / going / talk','are you going to talk about'],'?']},
+ {o:'A: Floods are a real problem in our region.',p:['B: Is it something ',['the government / should / prepare','the government should prepare for'],'?']},
+ {o:'A: Who\'s that man in the red jacket?',p:['B: He\'s the volunteer ',['I / tell / you / yesterday','I told you about yesterday|that I told you about yesterday|who I told you about yesterday'],'.']},
+ {o:'A: The village still has no clean water.',p:['B: That\'s a problem ',['we / must / deal','we must deal with|that we must deal with|which we must deal with'],'.']},
+ {o:'A: Grandpa lived through a huge earthquake in 1988.',p:['B: Is that the story ',['he / always / talk','he always talks about|that he always talks about|which he always talks about'],'?']},
+ {o:'A: I can\'t find my phone anywhere!',p:['B: Which bag ',['it / be','is it in|was it in'],'?']}]);
+document.querySelectorAll('#tr input.t').forEach(i=>{i.dataset.a={'is really afraid of':'is really afraid of|is afraid of|is really scared of','is very good at':'is very good at|is good at|is really good at','are worried about':'are worried about|are really worried about|are very worried about'}[i.dataset.a]||i.dataset.a});
+
+/* article with selects */
+function buildArticle(id,title,parts){const el=$(id);if(title){const h=document.createElement('h3');h.textContent=title;el.appendChild(h)}let k=0;const p=document.createElement('p');
+ parts.forEach(x=>{if(typeof x==='string'){p.append(x);return}const key=id+(k);const sup=document.createElement('span');sup.className='sup';sup.textContent=(++k);
+  const s=document.createElement('select');s.className='sel';s.dataset.a=x[0];s.setAttribute('aria-label','gap '+k);s.innerHTML='<option value="">…</option>'+shuffle(x).map(o=>`<option>${o}</option>`).join('');
+  if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});p.append(sup,s)});el.appendChild(p);
+ CHK[id]=()=>{let o=0,n=0;el.querySelectorAll('select').forEach(s=>{n++;const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,n]}}
+buildArticle('art','Mum goes plastic-free',["Plastic waste is something my mum has always been angry ",["about","with","for","of"],". Last year she watched a documentary about ocean pollution that she became totally obsessed ",["with","on","by","at"],". Soon our kitchen was full of glass jars that she was really proud ",["of","for","about","with"],". At first, plastic-free shopping wasn't something my dad was keen ",["on","in","for","at"],", and my little brother kept asking, “What are all these jars ",["for","of","at","with"],"?” But then Mum found a small local shop that she could always rely ",["on","in","to","at"],". Now even Dad agrees it's a lifestyle worth fighting ",["for","with","about","on"],"."]);
+buildArticle('ff','Fast fashion',["Clothes have never been cheaper, and many teenagers buy something new every week. This has both positive and negative effects. ",["First of all","For instance","However"],", fast fashion means that almost everyone can afford to look stylish. ",["For example","However","To sum up"],", a T-shirt can cost less than a sandwich. ",["Furthermore","On the other hand","For instance"],", fashion shops create thousands of jobs. ",["On the other hand","In addition","For example"],", fast fashion is very bad for the planet. ",["For instance","Personally","Firstly"],", it takes around 2,700 litres of water to make one cotton T-shirt. ",["In addition","To sum up","However"],", many factory workers are badly paid. ",["In conclusion","For example","Furthermore"],", cheap clothes have some advantages, but their real cost is very high. ",["Personally, I think","Furthermore","For instance"]," we should buy fewer clothes and keep them for longer."]);
+
+/* post with typed linkers */
+(()=>{const el=$('post');const parts=["My cousin wants to spend her summer helping to rebuild a village after a hurricane. ",["","personally|in my opinion|personally i think|i think"],", it's a brilliant idea. ",["","first of all|firstly|first|to begin with"],", she will learn a lot about another culture. ",["","secondly|furthermore|in addition|moreover|what is more|also"],", local people really need help. ",["","however|on the other hand|but"],", some experts say that volunteers without special skills can cause problems. ",["","for example|for instance"],", they might take jobs that local builders could do. ",["","to sum up|in conclusion|all in all|overall"],", I think she should go, but only with a serious, well-known organisation."];
+ const p=document.createElement('p');let k=0;parts.forEach(x=>{if(typeof x==='string')p.append(x);else{const sup=document.createElement('span');sup.className='sup';sup.textContent=(k+1);p.append(sup,mkInput(x,'post'+(k++),true))}});
+ el.appendChild(p);el.querySelectorAll('.fix').forEach(f=>{f.textContent='→ '+f.textContent.slice(2).replace(/^./,c=>c.toUpperCase())});CHK.post=()=>checkInputs(el)})();
+/* fix #1: "Personally, I think" + ", I think" duplication: accept "personally" */
+
+/* speaking decks */
+function timerUI(tid,sid,secs){let left=secs,iv=null;const t=$(tid),b=$(sid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+function deck(qid,nid,list,reset,extra){let d=shuffle(list),i=0;$(nid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}const x=d[i++];$(qid).textContent=typeof x==='string'?x:x.t;if(extra)extra(x);reset()})}
+const ASK=["What are you most proud of?","What are you worried about at the moment?","Who do you usually go on holiday with?","What kind of music are you into?","What's something you'd like to learn more about?","Which app do you spend the most time on?","Who do you look up to? Why?","What do you usually argue about with your family?","What are you looking forward to this month?","What's a film you'd never get bored of?","Which subject are you best at?","What's something you can't live without?","Which natural disaster are you most afraid of?","Who do you talk to when you have a problem?","What's a place you'd love to travel to?","What's a hobby you're really keen on?"];
+deck('ask-q','ask-n',ASK,timerUI('ask-t','ask-s',30));
+const REP=["A volcano has erupted on a small island. Ash is falling on the only town.","A forest fire is moving towards a village in the mountains.","After three days of heavy rain, the river has flooded the city centre.","An avalanche has blocked the only road to a ski resort.","A hurricane is about to hit a busy holiday coast.","A strong earthquake has shaken the capital in the middle of the night.","A drought has lasted for six months. Farmers have nothing to sell.","A tornado has just passed through a small town."];
+deck('rep-q','rep-n',REP,timerUI('rep-t','rep-s',90));
+(()=>{const K=["bottled water","a torch","a first-aid kit","a power bank","tinned food","a radio","warm blankets","a mobile phone","a tent","money","important documents","a pet carrier","a knife","matches","a book","a toothbrush"];
+ const box=$('kit');let picked=st.kit||[];const upd=()=>{$('kitc').textContent=` Chosen: ${picked.length} / 5`};
+ K.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=k;b.setAttribute('aria-pressed',picked.includes(k)?'true':'false');
+  b.addEventListener('click',()=>{if(picked.includes(k))picked=picked.filter(x=>x!==k);else{if(picked.length>=5){$('kitc').textContent=' Only five! Remove something first.';return}picked.push(k)}b.setAttribute('aria-pressed',picked.includes(k)?'true':'false');st.kit=picked;save();upd()});box.appendChild(b)});upd()})();
+
+/* ===== LESSON 2 ===== */
+(()=>{const items=st.rank||["electricity","medicine","school","shops","running water","the internet","a mobile phone"];const box=$('rank');
+ const draw=()=>{box.innerHTML='';items.forEach((it,i)=>{const r=document.createElement('div');r.className='rk';r.innerHTML=`<b>${i+1}</b><span>${it}</span><span class="mv"><button type="button" aria-label="Move ${it} up">↑</button><button type="button" aria-label="Move ${it} down">↓</button></span>`;
+  const [u,d]=r.querySelectorAll('button');u.addEventListener('click',()=>{if(i>0){[items[i-1],items[i]]=[items[i],items[i-1]];st.rank=items;save();draw()}});d.addEventListener('click',()=>{if(i<items.length-1){[items[i+1],items[i]]=[items[i],items[i+1]];st.rank=items;save();draw()}});box.appendChild(r)})};draw()})();
+(()=>{const ol=$('q2');const Q=[["How many arguments FOR a ban does the writer give?",["two","one","three"]],["How many arguments AGAINST a ban?",["two","three","four"]],["What is the writer's opinion?",["Building should be allowed, but homes must be safer.","Building in these areas should be banned.","People should leave dangerous areas now."]]];
+ const rows=Q.map(([s,o],i)=>{const li=document.createElement('li');li.innerHTML=`<span class="s">${s}</span><div class="opts"></div>`;let v=null;const btns=optGroup(li.querySelector('.opts'),o,'q2'+i,x=>v=x);ol.appendChild(li);return {btns,a:o[0],get v(){return v}}});
+ CHK.q2=()=>{let o=0;rows.forEach(r=>{const g=r.v===r.a;if(g)o++;paint(r.btns,r.v,g)});return [o,rows.length]}})();
+function buildMatch(id,items,opts,ck){const ul=$(id);const rows=items.map(([t,a],i)=>{const li=document.createElement('li');const key=id+i;li.innerHTML=`<span>${t}</span><select aria-label="answer"><option value="">…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+ const s=li.querySelector('select');s.dataset.a=a;if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});ul.appendChild(li);return s});
+ const f=()=>{let o=0;rows.forEach(s=>{const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,rows.length]};if(ck)CHK[ck]=f;return f}
+buildMatch('para',[["a  give a personal opinion?","P4"],["b  present arguments against the topic?","P3"],["c  introduce both sides of the issue?","P1"],["d  present arguments for the topic?","P2"],["e  make some general or factual comments about the topic?","P1"],["f  make a statement summarising the main arguments?","P4"],["g  support arguments with examples?","P2 & P3"]],["P1","P2","P3","P4","P2 & P3"],'para');
+(()=>{const tb=$('lt');const rows=[["List arguments",[["first of all|firstly"],", Firstly, Secondly, ",["furthermore|in addition"],", In addition, Finally"]],["Give examples",["For example, ",["for instance"]]],["Show contrast",["However, ",["on the other hand|on the one hand"]]],["Give a personal opinion",["In my opinion, ",["personally, i think|personally|i think"]]],["Introduce a conclusion",["In conclusion, ",["to sum up"]]]];
+ let k=0;rows.forEach(([lab,cells])=>{const tr=document.createElement('tr');const td1=document.createElement('td');td1.textContent=lab;const td2=document.createElement('td');
+  cells.forEach(c=>{if(typeof c==='string'){const s=document.createElement('i');s.textContent=c;td2.append(s)}else td2.append(mkInput(['',c[0]],'lt'+(k++),true))});
+  tr.append(td1,td2);tb.appendChild(tr)});tb.querySelectorAll('.fix').forEach(f=>{f.textContent=f.textContent.replace(/→ (.)/,(m,c)=>'→ '+c.toUpperCase())});CHK.lt=()=>checkInputs(tb)})();
+/* zoo */
+(()=>{const ARG=[["1  Zoos help to protect endangered species.","F"],["2  Many animals live in small cages.","A"],["3  Children can learn about animals they would never see otherwise.","F"],["4  Animals can't behave naturally in a zoo.","A"],["5  Zoos raise money for conservation projects.","F"],["6  Animals become stressed because of noisy visitors.","A"]];
+ const ul=$('fa');const rows=ARG.map(([t,a],i)=>{const li=document.createElement('li');li.innerHTML=`<span>${t}</span><span class="fa"><button type="button" aria-pressed="false">F</button><button type="button" aria-pressed="false">A</button></span>`;const key='fa'+i;
+  const bs=li.querySelectorAll('button');const pick=b=>{bs.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');li.dataset.v=b.textContent;li.classList.remove('ok','no')};
+  bs.forEach(b=>{b.addEventListener('click',()=>{pick(b);st[key]=b.textContent;save()});if(st[key]===b.textContent)pick(b)});li.dataset.a=a;ul.appendChild(li);return li});
+ const m=buildMatch('ex',[["a  For instance, some tigers walk up and down all day in a tiny space.","2"],["b  For example, school trips to the zoo help pupils understand biology.","3"],["c  For instance, the Arabian oryx was saved from extinction thanks to zoo breeding programmes.","1"],["d  For example, elephants in the wild walk many kilometres a day, but zoo elephants can't.","4"],["e  For instance, part of the money from every ticket can pay for protecting rainforests.","5"],["f  For example, loud music and camera flashes can frighten shy animals.","6"]],["1","2","3","4","5","6"]);
+ CHK.zoo=()=>{let o=0;rows.forEach(li=>{const g=li.dataset.v===li.dataset.a;if(g)o++;li.classList.toggle('ok',g);li.classList.toggle('no',!g)});const [o2,n2]=m();return [o+o2,rows.length+n2]}})();
+/* debate */
+const LINK=["First of all","Secondly","Furthermore","In addition","For example","For instance","However","On the other hand","In my opinion","Personally","To sum up","In conclusion"];
+(()=>{const box=$('deb-l');const upd=()=>{$('deb-c').textContent=box.querySelectorAll('[aria-pressed="true"]').length+' / 4+'};
+ LINK.forEach(l=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()});box.appendChild(b)});
+ $('deb-r').addEventListener('click',()=>{box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));upd()});upd();
+ const T=["Tourists shouldn't visit places that have just been hit by a natural disaster.","All zoos should be closed.","Mobile phones should be banned at school.","Everyone should stop eating meat to save the planet.","Plastic bags should be completely banned.","School should start at 10 a.m.","Children under 14 shouldn't have social media.","Cars should be banned from city centres.","Homework should be optional.","It's better to live in the countryside than in a city.","Space exploration is a waste of money.","Uncontacted tribes should be left alone."];
+ const reset=timerUI('deb-t','deb-x',60);deck('deb-q','deb-n',T,()=>{reset();$('deb-r').click()},()=>{const s=$('deb-s');const f=Math.random()<.5;s.hidden=false;s.className='side'+(f?' for':'');s.textContent=f?'ARGUE FOR':'ARGUE AGAINST'})})();
+/* planner */
+(()=>{const P=[["Paragraph 1 · Introduction","General facts about zoos. End with a sentence mentioning both sides."],["Paragraph 2 · Arguments for","Two or three arguments for zoos, each with an example."],["Paragraph 3 · Arguments against","Two or three arguments against zoos, with examples."],["Paragraph 4 · Conclusion","Summarise, then give your personal opinion."]];
+ const box=$('plan');let last=null;const tas=P.map(([l,h],i)=>{const lab=document.createElement('label');lab.innerHTML=`<span>${l}</span><small>${h}</small>`;const ta=document.createElement('textarea');ta.id='pl'+i;ta.setAttribute('aria-label',l);lab.htmlFor=ta.id;
+  if(st['pl'+i])ta.value=st['pl'+i];ta.addEventListener('input',()=>{st['pl'+i]=ta.value;save();wc()});ta.addEventListener('focus',()=>last=ta);box.append(lab,ta);return ta});
+ const wc=()=>{const n=tas.map(t=>t.value.trim()).join(' ').split(/\s+/).filter(Boolean).length;const el=$('wc');el.textContent=n+' words';el.classList.toggle('good',n>=180&&n<=220)};wc();
+ LINK.concat(["Finally","Firstly"]).forEach(l=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=l;b.addEventListener('mousedown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{const ta=last||tas[0];const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;const ins=l+', ';ta.value=ta.value.slice(0,s)+ins+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+ins.length;ta.dispatchEvent(new Event('input'))});$('ins').appendChild(b)});
+ if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+ $('send').addEventListener('click',()=>{const name=$('who').value.trim();const m=$('send-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';$('who').focus();return}
+  const text=tas.map(t=>t.value.trim()).filter(Boolean);if(!text.length){m.className='msg no';m.textContent='Your essay is empty.';return}
+  const n=text.join(' ').split(/\s+/).filter(Boolean).length;const msg=`📝 Focus 3 Unit 5: for and against essay (zoos)\n👤 ${name}\n🔢 ${n} words\n\n`+text.join('\n\n');
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
+  $('send').disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your essay.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+
+showL(st.tab==='2'?'2':'1');
+</script>
+
+</body>
+</html>
