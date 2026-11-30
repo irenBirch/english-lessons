@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Focus 2 Level Up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: a retro video game. Six levels = Focus 2 Units 1–6 (up to 6.5), each with "quests" (tasks). An XP bar fills as you check answers; a lamp button opens a grammar hint in Ukrainian; the final boss sends everything to the teacher in Telegram. */
+:root{
+  --bg:#EFEAFB; --paper:#FFFFFF; --ink:#1D1733; --muted:#5E5878; --rule:rgba(29,23,51,.12); --soft:#F4F1FC;
+  --l1:#FF5D73; --l2:#3E8BFF; --l3:#B357F5; --l4:#19B37D; --l5:#FF9D1C; --l6:#13B5C8; --boss:#1D1733;
+  --gold:#FFC531; --ok:#1C9C5B; --bad:#E2434F;
+  --f-p:"Press Start 2P",ui-monospace,monospace; --f-b:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#120E22; --paper:#1C1730; --ink:#F1EDFF; --muted:#ADA6C9; --rule:rgba(241,237,255,.13); --soft:#251F3D;
+  --l1:#FF7A8C; --l2:#6FA8FF; --l3:#C784FF; --l4:#3DD49B; --l5:#FFB54D; --l6:#3FD3E3; --boss:#F1EDFF;
+  --gold:#FFD25C; --ok:#45D68E; --bad:#FF6B75; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#120E22; --paper:#1C1730; --ink:#F1EDFF; --muted:#ADA6C9; --rule:rgba(241,237,255,.13); --soft:#251F3D;
+  --l1:#FF7A8C; --l2:#6FA8FF; --l3:#C784FF; --l4:#3DD49B; --l5:#FFB54D; --l6:#3FD3E3; --boss:#F1EDFF;
+  --gold:#FFD25C; --ok:#45D68E; --bad:#FF6B75; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.px{font-family:var(--f-p);font-weight:400;letter-spacing:.02em}
+
+/* hero */
+.hero{padding-block:40px 20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.hero .px.k{font-size:.62rem;color:var(--l3)}
+.hero h1{font-family:var(--f-p);font-weight:400;font-size:clamp(1.8rem,6vw,3.2rem);line-height:1.25;margin-top:14px}
+.hero h1 span{color:var(--l1)}
+.hero .lede{margin-top:16px;color:var(--muted);max-width:52ch}
+.player{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 12px}
+.player label{font-weight:800}
+.player input{flex:1 1 180px;min-width:0;border:0;background:var(--soft);padding:9px 12px;font-weight:700}
+.sprite{width:100%;max-width:280px;justify-self:center;image-rendering:pixelated}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:3px solid var(--ink)}
+.hud .wrap{display:flex;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.xp{flex:1 1 200px;height:18px;border:3px solid var(--ink);background:var(--soft);position:relative}
+.xp i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,#FFAA00 10px 12px);transition:width .4s}
+.hud .px{font-size:.6rem}
+.lv{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.lv a{flex:0 0 auto;text-decoration:none;font-family:var(--f-p);font-size:.55rem;padding:6px 8px;border:2px solid var(--ink);background:var(--c);color:#fff}
+.lv a.boss{background:var(--ink);color:var(--paper)}
+
+/* level */
+.level{margin-top:40px;scroll-margin-top:70px}
+.lh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.lh .badge{font-family:var(--f-p);font-size:.7rem;background:var(--c);color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 10px}
+.lh h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800}
+.lh p{color:var(--muted);flex-basis:100%}
+.quest{margin-top:18px;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--c)}
+.qh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:3px solid var(--ink);background:color-mix(in srgb,var(--c) 12%,var(--paper))}
+.qn{font-family:var(--f-p);font-size:.62rem;background:var(--ink);color:var(--paper);padding:6px 7px}
+.qh h3{font-size:1.1rem;font-weight:800}
+.qh p{color:var(--muted);font-size:.9rem}
+.hintbtn{border:2px solid var(--ink);background:var(--gold);color:#1D1733;font-weight:800;padding:6px 10px;cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.hintbtn[aria-expanded="true"]{box-shadow:none;transform:translate(3px,3px)}
+.hint{margin:0;padding:14px 16px;background:color-mix(in srgb,var(--gold) 18%,var(--paper));border-bottom:3px solid var(--ink);font-size:.95rem;display:flex;flex-direction:column;gap:6px}
+.hint b{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.hint ul{margin:0;padding-left:1.2em}
+.hint i{font-style:normal;font-weight:700;background:var(--paper);padding:0 4px}
+.qb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:3px solid var(--ink);cursor:pointer;font-weight:800;padding:8px 18px;background:var(--c,var(--ink));color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.score{font-family:var(--f-p);font-size:.72rem}
+.score.ok{color:var(--ok)}.score.no{color:var(--bad)}
+
+/* mc */
+.mc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.mc>li{counter-increment:q;display:flex;flex-direction:column;gap:6px}
+.mc .s::before{content:counter(q) ". ";color:var(--muted);font-weight:800}
+.gap{display:inline-block;min-width:4em;border-bottom:3px dotted var(--c);text-align:center;color:color-mix(in srgb,var(--c) 70%,var(--ink));font-weight:800}
+.gap.ok{color:var(--ok);border-color:var(--ok);border-bottom-style:solid}.gap.no{color:var(--bad);border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--rule);background:var(--soft);padding:4px 12px;cursor:pointer;font-weight:700}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:color-mix(in srgb,var(--c) 20%,var(--paper))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--paper))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--paper))}
+.why{font-size:.9rem;padding:6px 10px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--paper))}
+.why.good{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--paper))}
+
+/* typed */
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:l}
+.lines li{counter-increment:l;line-height:2.25}
+.lines li::before{content:counter(l) ". ";color:var(--muted);font-weight:800}
+.story{line-height:2.3}
+input.t{border:0;border-bottom:3px solid var(--muted);background:var(--soft);padding:0 8px;height:1.9em;width:8.5em;max-width:100%;font-weight:700}
+input.t.w{width:11.5em}
+input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-bottom-color:var(--bad);color:var(--bad)}
+.hn{color:var(--muted);font-size:.9em}
+.fix{color:var(--ok);font-weight:800;font-size:.86em;margin-left:4px}
+.open{display:flex;flex-direction:column;gap:10px}
+.open label{display:flex;flex-direction:column;gap:5px;font-weight:700}
+.open textarea{border:2px solid var(--rule);background:var(--soft);padding:9px 12px;min-height:64px;resize:vertical;font-weight:600}
+
+/* boss */
+.bossbox{margin-top:40px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:8px 8px 0 var(--gold);padding:22px;display:flex;flex-direction:column;gap:14px}
+.bossbox .px{font-size:.8rem;color:var(--gold)}
+.bossbox h2{font-size:1.7rem}
+.bossbox .open textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--paper)}
+.bossbox .btn{background:var(--gold);color:#1D1733;border-color:var(--gold);box-shadow:4px 4px 0 #000}
+.sumtbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.sumtbl span{background:rgba(255,255,255,.08);padding:6px 8px;font-size:.85rem}
+.status{font-weight:700}
+footer{padding-block:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.sprite{max-width:180px}.qh{grid-template-columns:auto minmax(0,1fr)}.qh .hintbtn{grid-column:1/-1;justify-self:start}}
+@media (max-width:420px){.qh,.qb,.hint{padding-left:12px;padding-right:12px}}
+</style>
+
+</head>
+<body>
+<header class="wrap hero">
+  <div>
+    <div class="px k">FOCUS 2 · UNITS 1–6.5 · REVISION</div>
+    <h1>LEVEL <span>UP!</span></h1>
+    <p class="lede">Six levels, eighteen quests: vocabulary and grammar from Focus 2, Units 1–6. Stuck? Press <b>💡 Підказка</b> to see the rule in Ukrainian. After you check, you'll see why an answer is wrong. At the end, beat the final boss and send all your answers to your teacher in Telegram.</p>
+    <div class="player"><label for="who">Player name:</label><input id="who" autocomplete="name" placeholder="e.g. Max K."></div>
+  </div>
+  <svg class="sprite" viewBox="0 0 16 16" role="img" aria-label="A pixel-art trophy with a star">
+    <rect x="4" y="2" width="8" height="1" fill="#FFAA00"/><rect x="3" y="3" width="10" height="4" fill="#FFC531"/><rect x="2" y="3" width="1" height="3" fill="#FFAA00"/><rect x="13" y="3" width="1" height="3" fill="#FFAA00"/><rect x="4" y="7" width="8" height="2" fill="#FFC531"/><rect x="6" y="9" width="4" height="2" fill="#FFAA00"/><rect x="7" y="11" width="2" height="1" fill="#FFAA00"/><rect x="5" y="12" width="6" height="2" fill="#1D1733"/><rect x="7" y="4" width="2" height="2" fill="#fff"/>
+  </svg>
+</header>
+
+<div class="hud"><div class="wrap"><span class="px">XP</span><div class="xp" aria-hidden="true"><i id="xpbar"></i></div><span class="px" id="xptxt">0 / 0</span><nav class="lv" id="lvnav" aria-label="Levels"></nav></div></div>
+
+<main class="wrap" id="main"></main>
+
+<section class="wrap"><div class="bossbox" id="boss">
+  <span class="px">FINAL BOSS</span>
+  <h2>Write about you, then send everything!</h2>
+  <p>Finish the sentences so they're true for you. Then press the button: all your answers from every level will be checked and sent to your teacher.</p>
+  <div class="open" id="bossq"></div>
+  <div class="sumtbl" id="sum"></div>
+  <div class="foot"><button class="btn" type="button" id="send">Send all to teacher ✈</button><button class="btn" type="button" id="copy" hidden style="background:transparent;color:var(--paper);border-color:var(--paper)">Copy the message</button><span class="status" id="status" aria-live="polite"></span></div>
+</div></section>
+<footer class="wrap">Focus 2 revision, Units 1–6 (up to 6.5). All sentences were written for this lesson. Your answers are saved in this browser.</footer>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const LEVELS=[
+{n:1,name:'Personality',c:'var(--l1)',d:'Unit 1: personality adjectives, negative prefixes, questions, verb + -ing / to',q:[
+ {t:'What are they like?',d:'Choose the best adjective.',type:'mc',hint:`<b>Прикметники характеру</b><ul><li>selfish: егоїстичний · generous: щедрий</li><li>reliable: надійний · bossy: любить командувати</li><li>outgoing: товариський · shy: сором'язливий</li><li>creative: творчий · lazy: лінивий · rude: грубий</li></ul>`,items:[
+  ["My brother never helps anyone. He only thinks about himself: he's really ___.",["selfish","generous","reliable"],"selfish: думає лише про себе."],
+  ["Anna is always on time and does what she promises. She's very ___.",["reliable","lazy","rude"],"reliable: на неї можна покластися."],
+  ["Tom loves meeting new people and talking at parties. He's ___.",["outgoing","shy","mean"],"outgoing: товариський, легко знайомиться."],
+  ["My grandma is very ___: she gives presents to everyone.",["generous","selfish","bossy"],"generous: щедрий, любить ділитися."],
+  ["Don't be so ___! Let other people decide too.",["bossy","creative","patient"],"bossy: той, хто постійно командує."],
+  ["Kate is so ___: she paints, writes stories and makes videos.",["creative","lazy","impatient"],"creative: творчий, з багатою уявою."]]},
+ {t:'Make the opposite',d:'Write the opposite of the word in brackets.',type:'lines',hint:`<b>Заперечні префікси</b><ul><li><b>un-</b>: unkind, unfriendly, unbelievable</li><li><b>im-</b> перед p і m: impossible, impatient, impolite</li><li><b>ir-</b> перед r: irresponsible · <b>il-</b> перед l: illegal</li><li><b>dis-</b>: dishonest, disagree, dislike</li><li><b>in-</b>: incorrect, informal</li></ul>`,items:[
+  ["It's ",["possible","impossible"]," to learn English in one week!"],["He forgot his little brother at the park. That was really ",["responsible","irresponsible"],"."],["I'm sorry, but I ",["agree","disagree"]," with you."],["Don't talk with your mouth full: it's ",["polite","impolite"],"."],["The ending of the film was ",["believable","unbelievable"],"! Nobody expected it."],["My dad is very ",["patient","impatient"]," in traffic jams. He hates waiting."]]},
+ {t:'Ask the right question',d:'Subject or object question? Choose the correct form.',type:'mc',hint:`<b>Питання до підмета і до додатка</b><ul><li>Питаємо про <b>підмет</b> (хто зробив?): без do / does / did. <i>Who broke the window?</i></li><li>Питаємо про <b>додаток</b> (кого? що?): з do / does / did. <i>Who did you call?</i></li><li>Прийменник іде в кінець: <i>Who are you waiting for?</i></li></ul>`,items:[
+  ["Who ___ the last piece of cake? It's gone!",["ate","did eat","does eat"],"Питаємо, хто з'їв (підмет), тому без did."],
+  ["What ___ you do after school yesterday?",["did","were","do"],"Питання про додаток у Past Simple: What did you do?"],
+  ["Who ___ you usually sit next to in class?",["do","does","are"],"«З ким ти сидиш?»: питання до додатка, тому do."],
+  ["Which band ___ the most tickets this year?",["sold","did sell","does sell"],"Which band — підмет (який гурт продав?), тому без did."],
+  ["What ___ your sister interested in?",["is","does","do"],"be interested in: What is she interested in?"],
+  ["Who ___ you waiting for?",["are","do","is"],"Present Continuous: Who are you waiting for?"]]},
+ {t:'-ing or to?',d:'Choose the correct form of the verb.',type:'mc',hint:`<b>Дієслово + -ing або to</b><ul><li><b>-ing</b>: enjoy, love, hate, can't stand, avoid, mind, fancy, finish</li><li><b>to + V</b>: want, decide, hope, promise, refuse, agree, plan, would like</li><li>Після прийменника завжди <b>-ing</b>: good at <i>dancing</i>, interested in <i>reading</i></li></ul>`,items:[
+  ["I can't stand ___ in the rain.",["walking","to walk"],"can't stand + -ing."],["We've decided ___ a band.",["to start","starting"],"decide + to."],["Would you like ___ to the cinema with us?",["to come","coming"],"would like + to."],["She's really good at ___ jokes.",["telling","to tell"],"Після прийменника (at) завжди -ing."],["He refused ___ me his phone.",["to give","giving"],"refuse + to."],["Do you fancy ___ out tonight?",["going","to go"],"fancy + -ing."]]}
+]},
+{n:2,name:'Invention',c:'var(--l2)',d:'Unit 2: technology, phrasal verbs, Past Simple vs Past Continuous, used to',q:[
+ {t:'Tech talk',d:'Choose the correct word.',type:'mc',hint:`<b>Фразові дієслова про техніку</b><ul><li>turn on / off, switch on / off: увімкнути / вимкнути</li><li>turn up / down: зробити голосніше / тихіше</li><li>plug in: увімкнути в розетку · log in / out: увійти / вийти</li><li>touch screen: сенсорний екран · password: пароль</li></ul>`,items:[
+  ["Can you turn ___ the TV? I'm trying to sleep.",["off","up","on"],"turn off: вимкнути."],["Press this button to switch ___ the computer.",["on","in","up"],"switch on: увімкнути."],["My phone's battery is dead. Where can I plug it ___?",["in","on","off"],"plug in: увімкнути в розетку."],["Don't forget to log ___ when you finish.",["out","off","down"],"log out: вийти з акаунта."],["My laptop has a touch ___, so I don't need a mouse.",["screen","board","pad"],"touch screen: сенсорний екран."],["Type your user name and ___ to log in.",["password","keyboard","download"],"password: пароль."]]},
+ {t:'An interrupted evening',d:'Past Simple or Past Continuous? Write the verbs in the correct form.',type:'story',hint:`<b>Past Continuous vs Past Simple</b><ul><li><b>was / were + -ing</b>: довга дія, процес, фон. <i>I was reading…</i></li><li><b>Past Simple</b>: коротка дія, яка перервала процес. <i>…when the phone rang.</i></li><li><b>while</b> + довга дія, <b>when</b> + коротка.</li></ul>`,parts:["Yesterday at 7 p.m. I ",["do","was doing"]," my homework when my phone ",["ring","rang"],". It was my friend Max. While we ",["talk","were talking"],", my little brother ",["take","took"]," my laptop. When I finally ",["find","found"]," him, he ",["watch","was watching"]," cartoons on it!"]},
+ {t:'Then and now',d:'Choose the correct form of used to.',type:'mc',hint:`<b>used to</b>: колишні звички і стани, яких зараз немає.<ul><li>+ <i>I used to play outside every day.</i></li><li>– <i>I didn't use to like vegetables.</i> (після didn't без -d!)</li><li>? <i>Did you use to have a pet?</i></li></ul>`,items:[
+  ["When I was little, I ___ be afraid of the dark.",["used to","use to","was used to"],"Ствердження: used to + V."],["My dad ___ have a mobile phone at school.",["didn't use to","didn't used to","not used to"],"Заперечення: didn't use to (без -d)."],["___ you use to play computer games when you were six?",["Did","Were","Used"],"Питання: Did you use to…?"],["People ___ send letters instead of emails.",["used to","use to","using to"],"Минула звичка: used to."],["Did your grandparents ___ have a TV?",["use to","used to","using"],"Після did: use to (без -d)."]]}
+]},
+{n:3,name:'The Arts',c:'var(--l3)',d:'Unit 3: films, books and art, Present Perfect vs Past Simple, comparatives, too / enough',q:[
+ {t:'Arts and entertainment',d:'Choose the correct word.',type:'mc',hint:`<b>Слова про мистецтво</b><ul><li>comedy: комедія · soundtrack: музика до фільму</li><li>poet: поет · performance: виступ, вистава</li><li>gripping: захопливий · gallery: галерея</li></ul>`,items:[
+  ["I laughed all the time. It was a brilliant ___.",["comedy","horror film","documentary"],"comedy: комедія, смішний фільм."],["A ___ is a person who writes poems.",["poet","novelist","director"],"poet: той, хто пише вірші."],["Everyone clapped at the end of the ___.",["performance","exhibition","novel"],"performance: виступ, вистава."],["I love the music in this film. I've downloaded the ___.",["soundtrack","script","trailer"],"soundtrack: музика до фільму."],["This book is really ___: I couldn't put it down.",["gripping","boring","disappointing"],"gripping: настільки цікавий, що не можна відірватися."],["There's a new exhibition at the art ___.",["gallery","stage","studio"],"art gallery: картинна галерея."]]},
+ {t:'Present Perfect or Past Simple?',d:'Choose the correct option.',type:'mc',hint:`<b>Present Perfect (have / has + V3)</b>: досвід, результат зараз, час не вказаний.<ul><li><b>ever</b> (колись, у питаннях), <b>never</b> (ніколи, без not)</li><li><b>just</b>: щойно · <b>already</b>: вже · <b>yet</b>: ще не / вже? (у кінці)</li></ul><b>Past Simple</b>: є точний час: yesterday, last week, in 2020, ago.`,items:[
+  ["I ___ this film three times. I love it!",["have seen","saw","see"],"Досвід без точного часу → Present Perfect."],["We ___ to a concert last Saturday.",["went","have gone","have been"],"last Saturday: точний час → Past Simple."],["Have you ___ been to a theatre?",["ever","never","yet"],"ever у питаннях про досвід: Have you ever…?"],["She has ___ finished her painting. Don't touch it, it's still wet!",["just","yet","ever"],"just: щойно."],["I haven't read the book ___.",["yet","already","just"],"yet: у запереченнях, у кінці речення."],["My friend has ___ been to a ballet. She thinks it's boring.",["never","ever","yet"],"never: ніколи (без not)."]]},
+ {t:'Compare it!',d:'Write the correct form of the word in brackets, or too / enough.',type:'lines',hint:`<b>Ступені порівняння</b><ul><li>короткі: big → bigger → the biggest</li><li>довгі: exciting → more exciting → the most exciting</li><li>неправильні: good → better → the best; bad → worse → the worst</li><li><b>too</b> + прикметник (занадто); прикметник + <b>enough</b> (достатньо)</li></ul>`,items:[
+  ["This book is ",["exciting","more exciting"]," than the film."],["It's the ",["good","best"]," concert of the year!"],["My drawing is ",["bad","worse"]," than yours."],["It's the ",["big","biggest"]," museum in the city."],["I'm not tall ",["too / enough","enough"]," to see the stage."],["This song is ",["too / enough","too"]," loud. Turn it down!"]]}
+]},
+{n:4,name:'Living',c:'var(--l4)',d:'Unit 4: home, make / do, Present Perfect with for / since, future forms',q:[
+ {t:'Home sweet home',d:'Choose the correct word.',type:'mc',hint:`<b>Дім</b><ul><li>fridge: холодильник · wardrobe: шафа для одягу</li><li>semi-detached house: будинок на дві родини · flat: квартира</li><li><b>make</b> the bed, a mess, a noise · <b>do</b> the washing-up, homework, the shopping</li></ul>`,items:[
+  ["We keep food cold in the ___.",["fridge","cooker","wardrobe"],"fridge: холодильник."],["Put your clothes in the ___, please.",["wardrobe","bath","fridge"],"wardrobe: шафа для одягу."],["Our house is joined to the next house on one side. It's a semi-___ house.",["detached","terraced","cottage"],"semi-detached: будинок на дві родини."],["I have to ___ my bed every morning.",["make","do"],"make the bed."],["Can you ___ the washing-up tonight?",["do","make"],"do the washing-up."],["We live in a ___ on the fifth floor.",["flat","cottage","garden"],"flat: квартира."]]},
+ {t:'for or since?',d:'Choose the correct option.',type:'mc',hint:`<b>Present Perfect + for / since</b>: дія почалася в минулому і триває зараз.<ul><li><b>for</b> + період: for three years, for ages, for a week</li><li><b>since</b> + момент: since 2018, since Monday, since I was ten</li><li><i>How long have you lived here?</i></li></ul>`,items:[
+  ["We've lived in this house ___ 2018.",["since","for"],"since + момент (рік)."],["I've known my best friend ___ six years.",["for","since"],"for + період часу."],["She has had her cat ___ she was ten.",["since","for"],"since + момент: since she was ten."],["How long ___ you had your bike?",["have","did","are"],"How long have you had…? — Present Perfect."],["They ___ in Lviv since last year.",["have lived","live","lived"],"since: дія триває досі → Present Perfect."],["I haven't seen him ___ ages.",["for","since"],"for ages: дуже давно (період)."]]},
+ {t:'Talking about the future',d:'Choose the best future form.',type:'mc',hint:`<b>Майбутнє</b><ul><li><b>will</b>: рішення зараз, обіцянка, думка (I think…). <i>I'll help you!</i></li><li><b>be going to</b>: план, намір або прогноз за ознаками. <i>Look at the clouds! It's going to rain.</i></li><li><b>Present Continuous</b>: домовленість (є час, місце, квитки). <i>I'm meeting Ann at 5.</i></li></ul>`,items:[
+  ["I'm hungry. — OK, I ___ make you a sandwich!",["'ll","'m going to","'m making"],"Рішення в момент мовлення → will."],["We ___ our grandparents on Sunday. We've already bought the train tickets.",["are visiting","will visit","visit"],"Домовленість (є квитки) → Present Continuous."],["Look at the sky! It ___ snow.",["is going to","will","snows"],"Прогноз за ознаками → be going to."],["I think robots ___ teach us in the future.",["will","are going","are teaching"],"Думка про майбутнє (I think) → will."],["My sister ___ study medicine. She decided last year.",["is going to","will","studies"],"План, рішення прийняте раніше → going to."],["Don't worry, I ___ tell anyone.",["won't","'m not going","don't"],"Обіцянка → will / won't."]]}
+]},
+{n:5,name:'School',c:'var(--l5)',d:'Unit 5: school life, First Conditional, relative clauses',q:[
+ {t:'School life',d:'Choose the correct word.',type:'mc',hint:`<b>Школа</b><ul><li>pass / fail an exam: скласти / провалити іспит</li><li>hand in: здати (роботу) · put up your hand: підняти руку</li><li>catch up (with): наздогнати · subject: предмет</li></ul>`,items:[
+  ["I ___ my exam! I got an A!",["passed","failed","took"],"pass an exam: скласти іспит."],["If you don't understand, put ___ your hand.",["up","in","on"],"put up your hand: підняти руку."],["Please hand ___ your homework by Friday.",["in","out","up"],"hand in: здати роботу."],["I missed a week of school, so I need to catch ___.",["up","on","in"],"catch up: наздогнати пропущене."],["We do experiments in ___ lessons.",["chemistry","history","geography"],"chemistry: хімія (досліди)."],["My favourite ___ is history.",["subject","lesson","mark"],"subject: шкільний предмет."]]},
+ {t:'First Conditional',d:'Write the verbs in the correct form.',type:'lines',hint:`<b>First Conditional</b>: реальна умова в майбутньому.<ul><li><b>If + Present Simple, will + V</b></li><li><i>If you study, you'll pass.</i></li><li>Після <b>if</b> ніколи не ставимо will!</li></ul>`,items:[
+  ["If you ",["not / study","don't study"],", you ",["fail","will fail"]," the test."],["We ",["be","will be"]," late if we ",["not / hurry","don't hurry"],"."],["If it ",["rain","rains"]," tomorrow, the school trip ",["be","will be"]," cancelled."],["If she ",["get","gets"]," a good mark, her parents ",["buy","will buy"]," her a new phone."],["I ",["help","will help"]," you if you ",["ask","ask"]," me."]]},
+ {t:'who, which, where or whose?',d:'Choose the correct word.',type:'mc',hint:`<b>Підрядні означальні</b><ul><li><b>who</b> (або that): люди</li><li><b>which</b> (або that): речі</li><li><b>where</b>: місця</li><li><b>whose</b>: чий</li></ul>`,items:[
+  ["That's the teacher ___ helped me with maths.",["who","which","where"],"who: для людей."],["This is the classroom ___ we have English.",["where","which","who"],"where: для місць."],["Is this the book ___ you lost?",["which","who","where"],"which: для речей."],["I have a friend ___ mum is a doctor.",["whose","who","which"],"whose: чий (мама друга)."],["The test ___ we did yesterday was easy.",["that","who","whose"],"that = which: для речей."],["The girl ___ sits next to me is from Poland.",["who","which","whose"],"who: для людей."]]}
+]},
+{n:6,name:'Working life',c:'var(--l6)',d:'Unit 6 (up to 6.5): jobs, Second Conditional, obligation and permission',q:[
+ {t:'Jobs and work',d:'Choose the correct word.',type:'mc',hint:`<b>Робота</b><ul><li>mechanic: механік · vet: ветеринар</li><li>work <b>as</b> a nurse · work <b>for</b> a company · work <b>in</b> a hospital</li><li>part-time / full-time · well-paid · work long hours</li></ul>`,items:[
+  ["A ___ repairs cars.",["mechanic","plumber","vet"],"mechanic: ремонтує машини."],["A ___ looks after sick animals.",["vet","nurse","farmer"],"vet: ветеринар."],["My aunt works ___ a nurse.",["as","like","for"],"work as + професія."],["He has a ___ job. He only works in the mornings.",["part-time","full-time","well-paid"],"part-time: неповний робочий день."],["Firefighters often work long ___.",["hours","days","times"],"work long hours: працювати довго."],["Doctors are usually well-___.",["paid","paying","pay"],"well-paid: добре оплачуваний."]]},
+ {t:'Second Conditional',d:'Write the verbs in the correct form.',type:'lines',hint:`<b>Second Conditional</b>: уявна, малоймовірна ситуація зараз або в майбутньому.<ul><li><b>If + Past Simple, would + V</b></li><li><i>If I had a million, I'd travel the world.</i></li><li><i>If I were you…</i> (were для всіх осіб)</li></ul>`,items:[
+  ["If I ",["have","had"]," a million dollars, I ",["travel","would travel"]," around the world."],["If she ",["be","were|was"]," a pilot, she ",["fly","would fly"]," to Japan."],["I ",["not / work","wouldn't work"]," in an office if I ",["can","could"]," choose."],["If we ",["live","lived"]," by the sea, we ",["go","would go"]," swimming every day."],["What ",["you / do","would you do"]," if you ",["find","found"]," a wallet in the street?"]]},
+ {t:'Rules at work and school',d:'Choose the correct modal verb.',type:'mc',hint:`<b>Обов'язок і дозвіл (6.5)</b><ul><li><b>must / have to</b>: треба, обов'язково</li><li><b>mustn't</b>: не можна, заборонено!</li><li><b>don't have to</b>: не обов'язково (можна, але не треба)</li><li><b>can / be allowed to</b>: можна · <b>can't / not allowed to</b>: не можна</li><li>Минуле: <b>had to</b>, <b>could</b>, <b>was allowed to</b></li></ul>`,items:[
+  ["You ___ wear a helmet when you ride a motorbike. It's the law.",["must","mustn't","don't have to"],"must: обов'язково (закон)."],["You ___ use your phone during the test. It's forbidden!",["mustn't","don't have to","have to"],"mustn't: заборонено."],["Tomorrow is Sunday, so I ___ get up early.",["don't have to","mustn't","can't"],"don't have to: немає потреби, не обов'язково."],["At my school we ___ wear a uniform. It's a rule.",["have to","can","don't have to"],"have to: мусимо (правило)."],["___ I open the window, please?",["Can","Must","Have"],"Can I…?: просимо дозволу."],["Students aren't ___ to eat in the library.",["allowed","can","must"],"be (not) allowed to: (не) дозволено."],["Last year my brother ___ work every Saturday.",["had to","must","has to"],"У минулому must / have to → had to."]]}
+]}];
+const BOSS=["If I had a superpower, I would…","I have never… , but I'd like to…","At my school we have to… , but we don't have to…","Next weekend I'm going to…","When I was little, I used to…"];
+
+/* ===== ENGINE ===== */
+const $=id=>document.getElementById(id);
+const KEY='focus2-levelup-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function norm(s){return(' '+(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[?.!,]/g,' ')+' ').replace(/won't/g,'will not').replace(/can't/g,'can not').replace(/n't/g,' not').replace(/'ll/g,' will').replace(/'d/g,' would').replace(/'re/g,' are').replace(/'m/g,' am').replace(/\s+/g,' ').trim()}
+const okv=(v,a)=>a.split('|').some(x=>norm(x)===norm(v));
+const QUESTS=[];const total=()=>QUESTS.reduce((s,q)=>s+q.n,0);
+function xp(){let o=0;QUESTS.forEach(q=>{const r=st['sc_'+q.key];if(r)o+=r[0]});$('xpbar').style.width=(o/total()*100)+'%';$('xptxt').textContent=o+' / '+total()}
+
+function mkInput(spec,id){const w=document.createElement('span');const i=document.createElement('input');i.className='t'+(spec[1].length>11?' w':'');i.id=id;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.dataset.a=spec[1];i.setAttribute('aria-label',spec[0]);
+ if(st[id])i.value=st[id];i.addEventListener('input',()=>{st[id]=i.value;save();i.classList.remove('ok','no')});const h=document.createElement('span');h.className='hn';h.textContent=' ('+spec[0]+') ';const f=document.createElement('span');f.className='fix';f.hidden=true;f.textContent='→ '+spec[1].split('|')[0]+' ';w.append(i,h,f);return w}
+
+const main=$('main');
+LEVELS.forEach(L=>{const sec=document.createElement('section');sec.className='level';sec.id='lv'+L.n;sec.style.setProperty('--c',L.c);
+ sec.innerHTML=`<div class="lh"><span class="badge">LEVEL ${L.n}</span><h2>${L.name}</h2><p>${L.d}</p></div>`;
+ const a=document.createElement('a');a.href='#lv'+L.n;a.textContent='L'+L.n;a.style.setProperty('--c',L.c);$('lvnav').appendChild(a);
+ L.q.forEach((Q,qi)=>{const key=L.n+'-'+(qi+1);const box=document.createElement('article');box.className='quest';
+  box.innerHTML=`<div class="qh"><span class="qn">${key}</span><div><h3>${Q.t}</h3><p>${Q.d}</p></div><button class="hintbtn" type="button" aria-expanded="false">💡 Підказка</button></div><div class="hint" hidden>${Q.hint}</div><div class="qb"></div>`;
+  const hb=box.querySelector('.hintbtn'),hp=box.querySelector('.hint');hb.addEventListener('click',()=>{hp.hidden=!hp.hidden;hb.setAttribute('aria-expanded',String(!hp.hidden))});
+  const body=box.querySelector('.qb');let check,n;
+  if(Q.type==='mc'){const ol=document.createElement('ol');ol.className='mc';body.appendChild(ol);n=Q.items.length;
+   const rows=Q.items.map(([s,o,why],i)=>{const li=document.createElement('li');const p=s.split('___');li.innerHTML=`<span class="s">${p[0]}<span class="gap">?</span>${p[1]||''}</span><div class="opts"></div><p class="why" hidden></p>`;const g=li.querySelector('.gap'),w=li.querySelector('.why');let v=null;const sk='m'+key+'_'+i;
+    const btns=shuffle(o).map(x=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=x;b.setAttribute('aria-pressed','false');li.querySelector('.opts').appendChild(b);return b});
+    const pick=b=>{btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')});b.setAttribute('aria-pressed','true');v=b.textContent;g.textContent=v;g.classList.remove('ok','no');w.hidden=true};
+    btns.forEach(b=>{b.addEventListener('click',()=>{pick(b);st[sk]=b.textContent;save()});if(st[sk]===b.textContent)pick(b)});ol.appendChild(li);return {s,a:o[0],why,btns,g,w,get v(){return v}}});
+   check=()=>{let ok=0;const mis=[];rows.forEach((r,i)=>{const c=r.v===r.a;if(c)ok++;else mis.push(`${i+1}) ${r.v||'—'} → ${r.a}`);r.btns.forEach(b=>{b.classList.remove('right','wrong');if(b.textContent===r.v)b.classList.add(c?'right':'wrong')});r.g.classList.toggle('ok',c);r.g.classList.toggle('no',!c);
+    r.w.hidden=false;r.w.className='why'+(c?' good':'');r.w.textContent=(c?'✓ ':'✗ ')+r.why});return [ok,rows.length,mis]}}
+  else{const root=document.createElement(Q.type==='story'?'p':'ol');root.className=Q.type==='story'?'story':'lines';body.appendChild(root);let k=0;
+   const add=(parent,parts)=>parts.forEach(p=>{if(typeof p==='string')parent.append(p);else parent.append(mkInput(p,'i'+key+'_'+(k++)))});
+   if(Q.type==='story')add(root,Q.parts);else Q.items.forEach(parts=>{const li=document.createElement('li');add(li,parts);root.appendChild(li)});n=k;
+   check=()=>{let ok=0,i=0;const mis=[];root.querySelectorAll('input.t').forEach(x=>{i++;const g=okv(x.value,x.dataset.a);if(g)ok++;else mis.push(`${i}) ${x.value||'—'} → ${x.dataset.a.split('|')[0]}`);x.classList.toggle('ok',g);x.classList.toggle('no',!g);x.parentElement.querySelector('.fix').hidden=g});return [ok,i,mis]}}
+  const ft=document.createElement('div');ft.className='foot';ft.innerHTML=`<button class="btn" type="button">Check</button><span class="score"></span>`;body.appendChild(ft);
+  const sc=ft.querySelector('.score');const run=()=>{const [o,t,mis]=check();sc.className='score '+(o===t?'ok':'no');sc.textContent=o===t?'PERFECT! +'+o+' XP':o+' / '+t+' XP';st['sc_'+key]=[o,t];save();xp();return [o,t,mis]};
+  ft.querySelector('.btn').addEventListener('click',run);QUESTS.push({key,title:Q.t,lvl:L.name,n,run});box.style.setProperty('--c',L.c);sec.appendChild(box)});
+ main.appendChild(sec)});
+const ba=document.createElement('a');ba.href='#boss';ba.className='boss';ba.textContent='BOSS';$('lvnav').appendChild(ba);
+BOSS.forEach((q,i)=>{const l=document.createElement('label');l.innerHTML=`<span>${q}</span><textarea id="b${i}" aria-label="${q}"></textarea>`;const ta=l.querySelector('textarea');if(st['b'+i])ta.value=st['b'+i];ta.addEventListener('input',()=>{st['b'+i]=ta.value;save()});$('bossq').appendChild(l)});
+if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+xp();
+
+/* ===== SEND ===== */
+let lastParts=[];
+function tgSend(text){return fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0})}
+$('send').addEventListener('click',async()=>{const name=$('who').value.trim();const S=$('status');
+ if(!name){S.textContent='⬆ Write your player name at the top first.';$('who').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+ let o=0,t=0;const lines=[];const sum=$('sum');sum.innerHTML='';
+ QUESTS.forEach(q=>{const [a,b,mis]=q.run();o+=a;t+=b;lines.push(`${q.key} ${q.title}: ${a}/${b}`+(mis.length?'\n   ✗ '+mis.join('\n   ✗ '):''));const s=document.createElement('span');s.textContent=`${q.key} · ${a}/${b}`;sum.appendChild(s)});
+ const boss=BOSS.map((q,i)=>`${i+1}) ${($('b'+i).value||'').trim()||'—'}`).join('\n');
+ const msg=`🎮 Focus 2 Level Up (Units 1–6.5)\n👤 ${name}\n⭐ Score: ${o} / ${t} (${Math.round(o/t*100)}%)\n\n${lines.join('\n')}\n\n👾 Final boss:\n${boss}`;
+ const parts=[];let cur='';msg.split('\n').forEach(l=>{if((cur+l).length>3800){parts.push(cur);cur=''}cur+=l+'\n'});if(cur)parts.push(cur);lastParts=parts;
+ $('send').disabled=true;S.textContent='Sending…';
+ try{for(const p of parts)await tgSend(p);S.textContent=`✅ Sent! Score: ${o} / ${t}. Your teacher has got all your answers.`}
+ catch(e){const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');S.innerHTML=`Could not send automatically. Telegram is opening: press Send there. <a href="${url}" target="_blank" rel="noopener" style="color:var(--gold)">Open Telegram</a>`;$('copy').hidden=false}
+ finally{$('send').disabled=false}});
+$('copy').addEventListener('click',async()=>{const txt=lastParts.join('');try{await navigator.clipboard.writeText(txt);$('status').textContent=`Copied! Paste it in a message to @${TEACHER}.`}catch(e){$('status').textContent='Could not copy.'}});
+</script>
+
+</body>
+</html>
