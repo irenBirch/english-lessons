@@ -178,6 +178,33 @@ input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-botto
 .namef{flex:1 1 200px;width:auto}
 .hw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--yellow);color:#2B2118;border-radius:4px;padding:14px 18px;margin-top:26px;font-weight:800;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(-.4deg)}
 .hw b{font-family:var(--f-h);font-size:1.6rem}
+/* flatmatch */
+.fm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start}
+.fmform{display:flex;flex-direction:column;gap:12px}
+.fmform label{display:flex;flex-direction:column;gap:5px;font-weight:900}
+.fmform label small{font-weight:700;color:var(--muted)}
+.fmform textarea{border:2px solid var(--rule);background:var(--soft);border-radius:10px;padding:9px 12px;min-height:70px;resize:vertical;font-weight:700}
+.fmform .namef{width:100%;flex:none}
+.emo{border:2px solid var(--rule);background:var(--paper);border-radius:10px;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.emo[aria-pressed="true"]{border-color:var(--red);background:var(--pink)}
+.cnt{font-weight:900;padding:4px 10px;border-radius:99px;background:var(--soft)}
+.cnt.done{background:var(--green);color:#1E3313}
+.phone{position:sticky;top:70px;background:#1E1A16;border-radius:34px;padding:12px;box-shadow:0 18px 36px rgba(0,0,0,.25);max-width:320px;justify-self:center;width:100%}
+.scr{background:#FFF7EE;color:#2B2118;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:520px}
+.app{font-family:var(--f-h);font-size:1.8rem;color:#D9472B;text-align:center;line-height:1}
+.pf{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.av{width:78px;height:78px;border-radius:50%;background:#FFE36E;display:grid;place-items:center;font-size:2.4rem}
+.pf b{font-size:1.2rem}
+.pf small{color:#6E5F50;font-weight:800}
+.pblk{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.pblk span{font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#D9472B}
+.pblk p{font-size:.86rem;white-space:pre-wrap;word-break:break-word}
+.sw{display:flex;justify-content:center;gap:30px;margin-top:auto}
+.sw span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sw span+span{color:#D9472B}
+.stars button{border:0;background:none;font-size:1.8rem;cursor:pointer;color:var(--muted);padding:0 2px}
+.stars button.on{color:#E9A100}
+@media (max-width:760px){.fm{grid-template-columns:minmax(0,1fr)}.phone{position:static}}
 footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 
 @media (max-width:860px){.cities,.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.sortbox{grid-template-columns:repeat(2,minmax(0,1fr))}.rules3{grid-template-columns:minmax(0,1fr)}}
@@ -202,7 +229,7 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 </header>
 
 <nav class="nav" aria-label="Tasks"><div class="wrap">
-  <a href="#t1"><b>1</b>Warm-up</a><a href="#t2"><b>2</b>Quantifiers</a><a href="#t3"><b>3</b>Vlog</a><a href="#t4"><b>4</b>of or no of?</a><a href="#t5"><b>5</b>True for you</a><a href="#t6"><b>6</b>Two truths</a><a href="#t7"><b>7</b>Flat factors</a><a href="#t8"><b>8</b>Phrases</a><a href="#t9"><b>9</b>Dialogue</a><a href="#t10"><b>10</b>Furnish the flat</a><a href="#t11"><b>11</b>Homework</a>
+  <a href="#t1"><b>1</b>Warm-up</a><a href="#t2"><b>2</b>Quantifiers</a><a href="#t3"><b>3</b>Vlog</a><a href="#t4"><b>4</b>of or no of?</a><a href="#t5"><b>5</b>True for you</a><a href="#t6"><b>6</b>Two truths</a><a href="#t7"><b>7</b>Flat factors</a><a href="#t8"><b>8</b>Phrases</a><a href="#t9"><b>9</b>Dialogue</a><a href="#t10"><b>10</b>Furnish the flat</a><a href="#t11"><b>11</b>Dilemmas</a><a href="#t12"><b>12</b>FlatMatch</a>
 </div></nav>
 
 <main class="wrap">
@@ -292,16 +319,32 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
   </div>
 </article>
 
-<article class="card" id="t11" style="--c:var(--red)">
-  <div class="ch"><span class="num" style="--n:var(--orange)">11</span><div><h3>Homework: message to your future flatmate</h3><p>Write a message (100–120 words) to the person you're going to share a flat with. Describe yourself and your habits, suggest how to organise the flat and the bills. Use at least <b>four quantifiers</b> and <b>three phrases</b> from Task 8. Then send it to your teacher.</p></div><span class="tm">home</span></div>
-  <div class="cb plan">
-    <textarea id="essay" aria-label="Your message" placeholder="Hi! I'm… I've got a couple of… Most of my things… What do you think about…?"></textarea>
-    <div class="row"><b id="wc">0 words</b><span style="color:var(--muted);font-weight:800">target: 100–120</span></div>
-    <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn hot" type="button" id="send">Send to teacher ✈</button></div>
-    <span class="msg" id="send-m" aria-live="polite"></span>
-  </div>
+<article class="card" id="t11" style="--c:var(--violet)">
+  <div class="ch"><span class="num" style="--n:var(--blue)">11</span><div><h3>Speaking: flatmate dilemmas</h3><p>Your flatmate has done something annoying! Pull a card. One of you explains the problem, the other defends themselves. Use objecting and compromising phrases and find a solution in 1 minute.</p></div><span class="tm">8 min</span></div>
+  <div class="cb"><div class="deal"><div class="qcard"><span style="font-weight:900;letter-spacing:.1em;font-size:.8rem">DILEMMA</span><p class="q" id="dq">Press “New dilemma”.</p><div class="row"><button class="btn hot" type="button" id="dn">New dilemma</button><span class="timer" id="dt">1:00</span><button class="btn alt" type="button" id="ds">Start timer</button></div></div>
+  <div class="box"><b>Score the solution</b><p style="margin:6px 0 10px">Was it a fair compromise? Tap the stars.</p><div class="row" id="stars"></div><p style="margin-top:10px"><i>I know what you mean, but… · Fair? That's completely unfair! · If you…, I'll… · Why don't we take turns? · OK, that seems like a fair compromise.</i></p></div></div></div>
 </article>
-<div class="hw"><b>Homework</b> the message above · plus the workbook pages for 3.5 and 3.6 your teacher gives you</div>
+
+<article class="card" id="t12" style="--c:var(--red)">
+  <div class="ch"><span class="num" style="--n:var(--orange)">12</span><div><h3>Homework: create your FlatMatch profile</h3><p>FlatMatch is an app that helps students abroad find the perfect flatmate. Fill in your profile in English and watch it appear on the phone. Use at least <b>five quantifiers</b> and <b>three phrases</b> for suggesting or compromising: the counters will tell you. Then send it to your teacher.</p></div><span class="tm">home</span></div>
+  <div class="cb"><div class="fm">
+    <div class="fmform">
+      <label>Your name<input class="namef" id="who" placeholder="Sofia" autocomplete="name"></label>
+      <label>City you want to study in<select class="sel" id="fcity"><option>Edinburgh</option><option>Toronto</option><option>Barcelona</option><option>Seoul</option><option>Melbourne</option><option>Amsterdam</option></select></label>
+      <div style="display:flex;flex-direction:column;gap:5px;font-weight:900">Pick your vibe<span class="row" id="emo" role="group" aria-label="Pick your vibe"></span></div>
+      <label>About me <small>(2–3 sentences: your habits, hobbies, how tidy you are)</small><textarea id="f1" placeholder="I've got loads of books and a couple of plants. Most of my clothes are…"></textarea></label>
+      <label>Things I can't live without<textarea id="f2" placeholder="plenty of coffee, a few good films, my guitar…"></textarea></label>
+      <label>My suggestions for the flat <small>(cleaning, bills, guests…)</small><textarea id="f3" placeholder="What do you think about a cleaning rota? We could split the bills…"></textarea></label>
+      <label>Deal-breakers <small>(what you won't accept)</small><textarea id="f4" placeholder="No way to loud music after midnight! I'm not convinced about pets…"></textarea></label>
+      <div class="row"><span class="cnt" id="cq">quantifiers: 0 / 5</span><span class="cnt" id="cp">phrases: 0 / 3</span></div>
+      <div class="row"><button class="btn hot" type="button" id="send">Send profile to teacher ✈</button><span class="msg" id="send-m" aria-live="polite"></span></div>
+    </div>
+    <div class="phone" aria-live="polite"><div class="scr"><div class="app">FlatMatch</div><div class="pf"><div class="av" id="pav">🙂</div><b id="pname">Your name</b><small id="pcity">Edinburgh · student</small></div>
+      <div class="pblk"><span>About me</span><p id="p1">…</p></div><div class="pblk"><span>Can't live without</span><p id="p2">…</p></div><div class="pblk"><span>Suggestions</span><p id="p3">…</p></div><div class="pblk"><span>Deal-breakers</span><p id="p4">…</p></div>
+      <div class="sw"><span>✕</span><span>♥</span></div></div></div>
+  </div></div>
+</article>
+<div class="hw"><b>Homework</b> your FlatMatch profile · plus the workbook pages for 3.5 and 3.6 your teacher gives you</div>
 </section>
 </main>
 <footer class="wrap">Focus 4, Unit 3: 3.5 Grammar (quantifiers) and 3.6 Speaking (organising a place to live). Texts and tasks written for this lesson; answers are saved in this browser.</footer>
@@ -390,15 +433,30 @@ QB.forEach(w=>{const s=document.createElement('span');s.className='chip';s.style
   b.addEventListener('click',()=>{picked=picked.includes(i)?picked.filter(x=>x!==i):[...picked,i];b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');st.shop=picked;save();upd()});box.appendChild(b)});upd();
  document.querySelectorAll('.secret').forEach(s=>{const t=()=>s.classList.toggle('on');s.addEventListener('click',t);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})})();
 
-/* 11 send */
-(()=>{const ta=$('essay');if(st.essay)ta.value=st.essay;const wc=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;const el=$('wc');el.textContent=n+' words';el.style.color=n>=100&&n<=120?'var(--ok)':''};ta.addEventListener('input',()=>{st.essay=ta.value;save();wc()});wc();
- if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+/* 11 dilemmas */
+(()=>{const D=["Your flatmate ate the cake you bought for your mum's birthday.","Your flatmate plays loud music every night until 2 a.m.","Your flatmate never does the washing-up. The kitchen is a disaster.","Your flatmate's boyfriend/girlfriend practically lives in your flat, but doesn't pay any rent.","Your flatmate wants to get a big dog. You're allergic to dogs.","Your flatmate uses your shampoo, your towels and your phone charger.","The Wi-Fi bill is huge because your flatmate streams films all day.","Your flatmate wants to paint the living room bright orange.","Your flatmate invited 20 people to a party the night before your exam.","Your flatmate always takes 45-minute showers and there's no hot water left for you."];
+ let d=shuffle(D),k=0;let left=60,iv=null;const t=$('dt'),b=$('ds');const fmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');const reset=()=>{clearInterval(iv);iv=null;left=60;t.textContent=fmt(60);b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.textContent="Time's up!";b.textContent='Start timer';left=60}},1000)});
+ $('dn').addEventListener('click',()=>{if(k>=d.length){d=shuffle(D);k=0}$('dq').textContent=d[k++];reset();drawStars(0)});
+ const sb=$('stars');sb.classList.add('stars');const drawStars=n=>{sb.innerHTML='';for(let i=1;i<=5;i++){const x=document.createElement('button');x.type='button';x.textContent='★';x.className=i<=n?'on':'';x.setAttribute('aria-label',i+' stars');x.addEventListener('click',()=>drawStars(i));sb.appendChild(x)}};drawStars(0)})();
+
+/* 12 FlatMatch */
+(()=>{const ids=['f1','f2','f3','f4'];const EM=['🙂','😎','🎧','📚','🌱','🍕','🎮','🎨'];let em=st.emo||'🙂';
+ EM.forEach(e=>{const b=document.createElement('button');b.type='button';b.className='emo';b.textContent=e;b.setAttribute('aria-label','vibe '+e);b.setAttribute('aria-pressed',e===em?'true':'false');b.addEventListener('click',()=>{em=e;st.emo=e;save();document.querySelectorAll('.emo').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));upd()});$('emo').appendChild(b)});
+ const QRE=/\b(all|most|some|several|a few|few|a little|little|a couple of|a lot of|lots of|loads of|plenty of|a great deal of|a number of|much|many|none of|no|every|each|both|either|neither)\b/gi;
+ const PRE=/(what do you think about|maybe we ought to|what would you say if|given the choice|i'?d rather|no way|you must be joking|wouldn'?t it be better|i'?m not convinced|i know what you mean|we could split|split the|go halves|meet halfway|why don'?t we|if you agree to|i guess so|that could work|fair compromise|that'?s settled|you'?re absolutely right|i fully agree|totally)/gi;
+ if(st.who)$('who').value=st.who;if(st.fcity)$('fcity').value=st.fcity;ids.forEach(i=>{if(st[i])$(i).value=st[i]});
+ function upd(){const all=ids.map(i=>$(i).value).join(' ');const q=(all.match(QRE)||[]).length,p=(all.match(PRE)||[]).length;
+  $('cq').textContent='quantifiers: '+Math.min(q,99)+' / 5';$('cq').classList.toggle('done',q>=5);$('cp').textContent='phrases: '+p+' / 3';$('cp').classList.toggle('done',p>=3);
+  $('pname').textContent=$('who').value.trim()||'Your name';$('pcity').textContent=$('fcity').value+' · student';$('pav').textContent=em;ids.forEach((i,n)=>{$('p'+(n+1)).textContent=$(i).value.trim()||'…'})}
+ [...ids,'who'].forEach(i=>$(i).addEventListener('input',()=>{st[i]=$(i).value;save();upd()}));$('fcity').addEventListener('change',()=>{st.fcity=$('fcity').value;save();upd()});upd();
  $('send').addEventListener('click',()=>{const name=$('who').value.trim(),m=$('send-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';$('who').focus();return}
-  const text=ta.value.trim();if(!text){m.className='msg no';m.textContent='Your message is empty.';return}
-  const n=text.split(/\s+/).length;const msg=`🏠 ${LESSON}: message to a flatmate\n👤 ${name}\n🔢 ${n} words\n\n${text}`;
+  if(!ids.some(i=>$(i).value.trim())){m.className='msg no';m.textContent='Your profile is empty.';return}
+  const lab=['About me','Can’t live without','My suggestions','Deal-breakers'];
+  const msg=`🏠 ${LESSON}: FlatMatch profile\n👤 ${name} ${em} · ${$('fcity').value}\n${$('cq').textContent} · ${$('cp').textContent}\n\n`+ids.map((i,n)=>`${lab[n]}:\n${$(i).value.trim()||'—'}`).join('\n\n');
   const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
   $('send').disabled=true;m.className='msg';m.textContent='Sending…';
-  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your message.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your profile.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
 </script>
 
 </body>

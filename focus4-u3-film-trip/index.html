@@ -149,6 +149,26 @@ input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-botto
 .namef{border:2px solid var(--rule);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:800;flex:1 1 200px;min-width:0}
 .hw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--gold);color:#1B1A22;border-radius:14px;padding:14px 18px;margin-top:24px;font-weight:800}
 .hw b{font-family:var(--f-d);font-weight:400;font-size:1.4rem;letter-spacing:.06em}
+/* trivia */
+.trivia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:tq}
+.tq{counter-increment:tq;border-radius:12px;padding:12px;background:var(--tc);color:#F2EFE8;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tq::before{content:"Q" counter(tq);font-family:var(--f-d);font-size:1.3rem;color:var(--gold);line-height:1}
+.tq p{font-weight:700;font-size:.95rem}
+.tq .opts .opt{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#F2EFE8}
+.tq .opts .opt[aria-pressed="true"]{background:var(--gold);color:#1B1A22;border-color:var(--gold)}
+.tq .opts .opt.right{background:#3DBB78;border-color:#3DBB78;color:#06210F}.tq .opts .opt.wrong{background:#E5484D;border-color:#E5484D;color:#fff}
+/* reel */
+.reelgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rs{border-radius:14px;background:var(--stage);color:#F2EFE8;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:280px;min-width:0}
+.rs b{font-family:var(--f-d);font-weight:400;font-size:1.3rem;color:var(--gold);letter-spacing:.04em;line-height:1}
+.rs select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#F2EFE8;padding:4px 6px;font-weight:700;font-size:.85rem}
+.rs select option{color:#1B1A22}
+.rs textarea{flex:1;min-height:180px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;color:#F2EFE8;padding:8px;resize:none;font-weight:600;font-size:.9rem;min-height:110px}
+.rs small{color:#ABA7B8;font-weight:700}
+.cnt{font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft)}
+.cnt.done{background:var(--gold);color:#1B1A22}
+@media (max-width:860px){.trivia,.reelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.trivia{grid-template-columns:minmax(0,1fr)}.rs{aspect-ratio:auto}}
 footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 
 @media (max-width:860px){.posts,.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
@@ -163,7 +183,7 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
     <div>
       <div class="k">Focus 4 · Unit 3 · 3.7 Use of English · B2</div>
       <h1>Film <span>Location</span> Trip</h1>
-      <p class="lede">Real places from famous films: a hobbit village, a Greek island, a Scottish bridge and more. Learn to use <b>both, each, every, all, whole</b> and <b>another, other, others, each other</b>, then plan your own film-location road trip.</p>
+      <p class="lede">Real places from famous films: a hobbit village, District 12 from The Hunger Games, Doctor Strange's Kathmandu and more. Learn to use <b>both, each, every, all, whole</b> and <b>another, other, others, each other</b>, then plan your own film-location road trip.</p>
       <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <svg class="reel" viewBox="0 0 300 220" role="img" aria-label="An illustrated film reel next to a map pin and a ticket">
@@ -179,7 +199,7 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 </header>
 
 <nav class="nav" aria-label="Scenes"><div class="wrap">
-  <a href="#s1"><b>1</b>Guess the film</a><a href="#s2"><b>2</b>Grammar</a><a href="#s3"><b>3</b>Review</a><a href="#s4"><b>4</b>Ask &amp; answer</a><a href="#s5"><b>5</b>Another / other</a><a href="#s6"><b>6</b>Key words</a><a href="#s7"><b>7</b>Speaking cards</a><a href="#s8"><b>8</b>Road trip</a><a href="#s9"><b>9</b>Homework</a>
+  <a href="#s1"><b>1</b>Guess the film</a><a href="#s2"><b>2</b>Grammar</a><a href="#s3"><b>3</b>Review</a><a href="#s4"><b>4</b>Ask &amp; answer</a><a href="#s5"><b>5</b>Another / other</a><a href="#s6"><b>6</b>Key words</a><a href="#s7"><b>7</b>Speaking cards</a><a href="#s8"><b>8</b>Road trip</a><a href="#s9"><b>9</b>Trivia</a><a href="#s10"><b>10</b>Reel</a>
 </div></nav>
 
 <main class="wrap">
@@ -242,15 +262,19 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 </section>
 
 <section class="scene" id="s9">
-  <div class="sh"><span class="clap">9</span><div><h3>Homework: a film-location review</h3><p>Imagine you visited one of the locations from today's lesson. Write a short review (120–150 words): where it is, what you saw and did, what you thought of it. Use at least <b>six</b> words from the grammar box. Send it to your teacher.</p></div><span class="tm">HOME</span></div>
-  <div class="sb write">
-    <textarea id="essay" aria-label="Your review" placeholder="My fantastic trip to… Every film fan should… We spent the whole day… Both of my…"></textarea>
-    <div class="row"><b id="wc">0 words</b><span style="color:var(--muted);font-weight:800">target: 120–150</span></div>
-    <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn hot" type="button" id="send">Send to teacher ✈</button></div>
-    <span class="msg" id="send-m" aria-live="polite"></span>
-  </div>
+  <div class="sh"><span class="clap">9</span><div><h3>Trivia battle: Panem vs the Avengers</h3><p>Hunger Games and Marvel facts with determiners. Play in two teams or against the clock: choose the correct word. Every right answer = 1 point!</p></div><span class="tm">7 MIN</span></div>
+  <div class="sb"><div class="trivia" id="triv"></div><div class="foot"><button class="btn" type="button" data-chk="triv">Check</button><span class="msg" id="triv-m"></span></div>
+  <div class="box"><b>Team game:</b> Team A reads a question aloud and answers; if they're wrong, Team B can steal the point. After the check, explain each answer with the grammar box!</div></div>
 </section>
-<div class="hw"><b>HOMEWORK</b> the review above · plus the workbook page for 3.7 your teacher gives you</div>
+
+<section class="scene" id="s10">
+  <div class="sh"><span class="clap">10</span><div><h3>Homework: your travel Reel</h3><p>You're a travel influencer! Write the script for a 60-second Reel called <b>“Film locations every fan must see”</b>. Six short scenes: what we see on screen and what you say. Use at least <b>six determiners</b> (the counter checks). Then send it to your teacher. Bonus: film it for real!</p></div><span class="tm">HOME</span></div>
+  <div class="sb"><div class="reelgrid" id="reelw"></div>
+    <div class="row"><span class="cnt" id="dc">determiners: 0 / 6</span><span class="cnt" id="rw">0 words</span></div>
+    <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn hot" type="button" id="send">Send Reel script to teacher ✈</button></div>
+    <span class="msg" id="send-m" aria-live="polite"></span></div>
+</section>
+<div class="hw"><b>HOMEWORK</b> your Reel script · plus the workbook page for 3.7 your teacher gives you</div>
 </main>
 <footer class="wrap">Focus 4, Unit 3: 3.7 Use of English (determiners). Texts, tasks and illustrations made for this lesson; film titles belong to their owners. Answers are saved in this browser.</footer>
 
@@ -275,8 +299,10 @@ const ART={
  bridge:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#C9D9E6"/><path d="M0 70 Q40 40 80 60 T160 55 V100 H0Z" fill="#5E8A4A"/><path d="M0 50 H160" stroke="#8C6E57" stroke-width="8"/><g fill="none" stroke="#8C6E57" stroke-width="5">${Array.from({length:7},(_,i)=>`<path d="M${i*24} 100 V64 Q${i*24+12} 52 ${i*24+24} 64 V100"/>`).join('')}</g><rect x="60" y="38" width="40" height="10" fill="#C8323C"/><rect x="100" y="40" width="22" height="8" fill="#C8323C"/><circle cx="58" cy="30" r="6" fill="#fff" opacity=".8"/><circle cx="50" cy="22" r="8" fill="#fff" opacity=".7"/></svg>`,
  island:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#AFC3D1"/><rect y="64" width="160" height="36" fill="#3E6A8A"/><path d="M40 70 L78 14 L92 30 L120 70Z" fill="#5C6B5A"/><g fill="#C9C2B4"><rect x="70" y="40" width="6" height="5"/><rect x="80" y="46" width="6" height="5"/><rect x="74" y="52" width="6" height="5"/></g><path d="M20 86 q10 -4 20 0 t20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>`,
  petra:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E7A774"/><path d="M0 0 H40 V100 H0Z M120 0 H160 V100 H120Z" fill="#B9653F"/><rect x="52" y="22" width="56" height="78" fill="#D98A5C"/><path d="M48 40 H112 L80 22Z" fill="#C97A4E"/><g fill="#B9653F"><rect x="58" y="48" width="6" height="40"/><rect x="72" y="48" width="6" height="40"/><rect x="86" y="48" width="6" height="40"/><rect x="98" y="48" width="6" height="40"/></g><rect x="76" y="70" width="12" height="30" fill="#5A2E1A"/></svg>`,
+ district:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#B9C3C9"/><path d="M0 52 Q30 36 60 48 T120 42 T160 46 V100 H0Z" fill="#3D5A3A"/><g fill="#8C7A66"><path d="M18 78 V60 L32 50 L46 60 V78Z"/><path d="M62 80 V62 L76 52 L90 62 V80Z"/><path d="M106 78 V60 L120 50 L134 60 V78Z"/></g><g fill="#3B302A"><rect x="28" y="66" width="8" height="12"/><rect x="72" y="68" width="8" height="12"/><rect x="116" y="66" width="8" height="12"/></g><rect y="80" width="160" height="20" fill="#6E6152"/><circle cx="140" cy="20" r="9" fill="#F2C75C" opacity=".8"/><path d="M134 24 l5 -10 l5 10 l-5 -3z" fill="#C8323C"/></svg>`,
+ stupa:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#F6D7A7"/><path d="M0 18 Q40 30 80 20 T160 22" stroke="#C8323C" stroke-width="2" fill="none"/><g>${['#3C7FD9','#fff','#C8323C','#4E9A3A','#E9B949'].map((c,i)=>`<rect x="${10+i*14}" y="${19+i*1.5}" width="9" height="10" fill="${c}"/><rect x="${92+i*14}" y="${21-i*.4}" width="9" height="10" fill="${c}"/>`).join('')}</g><ellipse cx="80" cy="84" rx="58" ry="14" fill="#fff"/><path d="M38 84 Q80 34 122 84Z" fill="#fff"/><rect x="66" y="44" width="28" height="14" fill="#E9B949"/><path d="M70 50 q4 -3 8 0 M82 50 q4 -3 8 0" stroke="#3C7FD9" stroke-width="2" fill="none"/><path d="M80 44 L72 14 H88Z" fill="#E9B949"/></svg>`,
  glacier:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#D9E6EF"/><path d="M0 50 L30 20 L60 46 L90 16 L130 44 L160 26 V100 H0Z" fill="#6E7F8C"/><path d="M0 70 Q40 50 80 66 T160 62 V100 H0Z" fill="#EAF6FF"/><path d="M20 80 L50 72 M70 84 L110 74 M120 86 L150 78" stroke="#9CC9E6" stroke-width="3"/><circle cx="96" cy="70" r="3" fill="#C8323C"/></svg>`};
-const POSTS=[["hobbit","Matamata, New Zealand","A green hill village with 44 round, colourful doors.",["The Hobbit","Shrek","Frozen"]],["greek","Skopelos, Greece","A tiny church on top of a rock, with steps all the way up from the sea.",["Mamma Mia!","Titanic","Moana"]],["bridge","Glenfinnan Viaduct, Scotland","A long curved railway bridge where a red steam train crosses the valley.",["Harry Potter","James Bond","Paddington"]],["island","Skellig Michael, Ireland","A steep rocky island with old stone huts from the 6th century.",["Star Wars","Pirates of the Caribbean","Avatar"]],["petra","Petra, Jordan","A huge temple cut into pink rock at the end of a narrow canyon.",["Indiana Jones and the Last Crusade","The Lion King","Aladdin"]],["glacier","Svínafellsjökull, Iceland","A blue-and-white glacier used for scenes on an icy, faraway planet.",["Interstellar","Dune","The Martian"]]];
+const POSTS=[["hobbit","Matamata, New Zealand","A green hill village with 44 round, colourful doors.",["The Hobbit","Shrek","Frozen"]],["greek","Skopelos, Greece","A tiny church on top of a rock, with steps all the way up from the sea.",["Mamma Mia!","Titanic","Moana"]],["bridge","Glenfinnan Viaduct, Scotland","A long curved railway bridge where a red steam train crosses the valley.",["Harry Potter","James Bond","Paddington"]],["island","Skellig Michael, Ireland","A steep rocky island with old stone huts from the 6th century.",["Star Wars","Pirates of the Caribbean","Avatar"]],["petra","Petra, Jordan","A huge temple cut into pink rock at the end of a narrow canyon.",["Indiana Jones and the Last Crusade","The Lion King","Aladdin"]],["glacier","Svínafellsjökull, Iceland","A blue-and-white glacier used for scenes on an icy, faraway planet.",["Interstellar","Dune","The Martian"]],["district","Henry River Mill Village, USA","An empty old village of wooden houses in North Carolina that became the poor coal-mining District 12.",["The Hunger Games","Twilight","Stranger Things"]],["stupa","Kathmandu, Nepal","Narrow streets, prayer flags and old temples, where a famous surgeon learns magic.",["Doctor Strange","Iron Man","Black Panther"]]];
 (()=>{const g=$('posts');const rows=POSTS.map(([a,place,txt,opts],i)=>{const c=document.createElement('div');c.className='pc';c.innerHTML=`<div class="art" aria-hidden="true">${ART[a]}</div><div class="tx"><b>${place}</b><p>${txt}</p><div class="opts"></div></div>`;let v=null;
  const btns=optGroup(c.querySelector('.opts'),opts,'p'+i,x=>{v=x;c.classList.remove('ok','no')});g.appendChild(c);return {c,btns,a:opts[0],get v(){return v}}});
  CHK.posts=()=>{let o=0;rows.forEach(r=>{const ok=r.v===r.a;if(ok)o++;r.c.classList.toggle('ok',ok);r.c.classList.toggle('no',!ok);r.btns.forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===r.v)b.classList.add(ok?'right':'wrong')})});return [o,rows.length]}})();
@@ -318,25 +344,36 @@ buildLines('kw',[
 function timerUI(tid,sid,secs){let left=secs,iv=null;const t=$(tid),b=$(sid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);b.textContent='Start timer'};
  b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
-(()=>{const Q=["Describe a film that EVERY teenager should see.","Talk about a series you watched the WHOLE of in a very short time.","Describe two actors you like. What do BOTH of them have in common?","Which film would you like to see ANOTHER part of? Why?","Talk about a film where the characters help EACH OTHER.","Describe your family's taste in films. Does EACH person like something different?","Is there a film ALL your friends love but you don't? Why?","Talk about a film location you'd visit EVERY year if you could.","Describe a film you watched with OTHER people that made everyone laugh.","Which book should become ANOTHER film or series? Why?"];
+(()=>{const Q=["Describe a film that EVERY teenager should see.","Talk about a series you watched the WHOLE of in a very short time.","Describe two actors you like. What do BOTH of them have in common?","Which film would you like to see ANOTHER part of? Why?","Talk about a film where the characters help EACH OTHER.","Describe your family's taste in films. Does EACH person like something different?","Is there a film ALL your friends love but you don't? Why?","Talk about a film location you'd visit EVERY year if you could.","Describe a film you watched with OTHER people that made everyone laugh.","Which book should become ANOTHER film or series? Why?","If you lived in Panem, which district would you choose for your WHOLE life? Why?","Which Marvel hero would you like to spend a WHOLE day with? What would you do?","Would you volunteer for the Hunger Games to save a member of your family? Would EVERY person do it?","Describe two superheroes. What do BOTH of them have in common?","In Marvel films, heroes often fight EACH OTHER before they become friends. Why do you think writers do this?"];
  let d=shuffle(Q),i=0;const reset=timerUI('ft','fs',40);$('fn').addEventListener('click',()=>{if(i>=d.length){d=shuffle(Q);i=0}$('fq').textContent=d[i++];reset()})})();
 
 /* 8 trip */
-(()=>{const L=[["Hobbiton","New Zealand · The Hobbit",3],["Skopelos","Greece · Mamma Mia!",2],["Glenfinnan","Scotland · Harry Potter",1],["Skellig Michael","Ireland · Star Wars",2],["Petra","Jordan · Indiana Jones",2],["Iceland glaciers","Iceland · Interstellar",2],["Alnwick Castle","England · Harry Potter",1],["New York","USA · Spider-Man, Home Alone 2",3],["Paris","France · Ratatouille",2],["Kyoto","Japan · Memoirs of a Geisha",3],["Dubrovnik","Croatia · Star Wars: The Last Jedi",2],["Monument Valley","USA · Back to the Future III",2]];
+(()=>{const L=[["Hobbiton","New Zealand · The Hobbit",3],["Skopelos","Greece · Mamma Mia!",2],["Glenfinnan","Scotland · Harry Potter",1],["Skellig Michael","Ireland · Star Wars",2],["Petra","Jordan · Indiana Jones",2],["Iceland glaciers","Iceland · Interstellar",2],["Alnwick Castle","England · Harry Potter",1],["New York","USA · Spider-Man, Home Alone 2",3],["Paris","France · Ratatouille",2],["Kyoto","Japan · Memoirs of a Geisha",3],["Dubrovnik","Croatia · Star Wars: The Last Jedi",2],["Monument Valley","USA · Back to the Future III",2],["Henry River Mill Village","USA · The Hunger Games",2],["Venice","Italy · Spider-Man: Far From Home",2],["Kathmandu","Nepal · Doctor Strange",3]];
  const box=$('plan');let picked=st.trip||[];const upd=()=>{const ch=L.filter((x,i)=>picked.includes(i));const d=ch.reduce((s,x)=>s+x[2],0);$('tk').textContent=`Your trip: ${ch.length} / 4 locations`;$('tkl').textContent=ch.length?ch.map(x=>x[0]).join(' → '):'Choose four places.';
   const el=$('days');el.textContent=d+' days';el.style.color=d>10?'var(--red)':'var(--gold)';if(d>10)$('tkl').textContent+=' · Too long! Your trip is only 10 days.'};
  L.forEach(([n,s,d],i)=>{const b=document.createElement('button');b.type='button';b.className='loc';b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');b.innerHTML=`<b>${n}</b><small>${s}</small><small>${d} day${d>1?'s':''}</small>`;
   b.addEventListener('click',()=>{if(picked.includes(i))picked=picked.filter(x=>x!==i);else{if(picked.length>=4)return;picked.push(i)}b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');st.trip=picked;save();upd()});box.appendChild(b)});upd()})();
 
-/* 9 send */
-(()=>{const ta=$('essay');if(st.essay)ta.value=st.essay;const wc=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;const el=$('wc');el.textContent=n+' words';el.style.color=n>=120&&n<=150?'var(--ok)':''};ta.addEventListener('input',()=>{st.essay=ta.value;save();wc()});wc();
+/* 9 trivia */
+(()=>{const T=[["In The Hunger Games, ___ district has to send one girl and one boy to the Games.",["each","both","whole"],"#2A2733"],["Katniss and her little sister Prim live in District 12. ___ sisters love each other very much.",["Both","Each","Every"],"#3A1E22"],["In the arena, the tributes have to fight ___ until only one is left.",["each other","another","the other"],"#2A2733"],["At the end of the first film, Katniss and Peeta win together, so ___ of them survive.",["both","either","all"],"#3A1E22"],["In Avengers: Endgame, ___ the heroes come together for the final battle against Thanos.",["all","whole","every"],"#1E2A3A"],["After Thanos's snap, half of ___ living thing in the universe disappears.",["every","all","both"],"#1E2A3A"],["In Spider-Man: Far From Home, Peter and MJ really like ___, but they are both too shy to say it.",["each other","another","the other"],"#1E2A3A"],["Doctor Strange can open doors to ___ dimensions.",["other","another","the other"],"#1E2A3A"],["Thor has lost his hammer, so he needs ___ weapon.",["another","other","others"],"#1E2A3A"]];
+ const box=$('triv');const rows=T.map(([q,o,c],i)=>{const d=document.createElement('div');d.className='tq';d.style.setProperty('--tc',c);d.innerHTML=`<p>${q.replace('___','<span class="gap" style="border-bottom:2px dashed var(--gold);display:inline-block;min-width:3em"></span>')}</p><div class="opts"></div>`;let v=null;
+  const btns=optGroup(d.querySelector('.opts'),o,'tv'+i,x=>v=x);box.appendChild(d);return {btns,a:o[0],get v(){return v}}});
+ CHK.triv=()=>{let ok=0;rows.forEach(r=>{const g=r.v===r.a;if(g)ok++;r.btns.forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===r.v)b.classList.add(g?'right':'wrong')})});return [ok,rows.length]}})();
+
+/* 10 reel */
+(()=>{const SC=[["Scene 1 · Hook","Start with a question or a surprising fact to stop people scrolling."],["Scene 2 · Stop 1","Where are you? What can every fan see here?"],["Scene 3 · Stop 2","What did you do there? Who was with you?"],["Scene 4 · Stop 3","Show something funny or unexpected."],["Scene 5 · Top tip","Give your followers one useful tip."],["Scene 6 · Outro","Ask followers a question. Say goodbye."]];
+ const SHOTS=["selfie video","drone shot","close-up","slow motion","walking shot","time-lapse","split screen: film scene / real place"];
+ const w=$('reelw');const tas=[];SC.forEach(([t,h],i)=>{const d=document.createElement('div');d.className='rs';d.innerHTML=`<b>${t}</b><select aria-label="${t} shot">${SHOTS.map(x=>`<option>${x}</option>`).join('')}</select><textarea aria-label="${t} script" placeholder="${h}"></textarea>`;
+  const s=d.querySelector('select'),ta=d.querySelector('textarea');if(st['rs'+i])s.value=st['rs'+i];if(st['rt'+i])ta.value=st['rt'+i];s.addEventListener('change',()=>{st['rs'+i]=s.value;save()});ta.addEventListener('input',()=>{st['rt'+i]=ta.value;save();cnt()});tas.push([s,ta]);w.appendChild(d)});
+ const DRE=/\b(both|each|every|all|whole|another|other|others|each other|one another|either|neither)\b/gi;
+ function cnt(){const all=tas.map(x=>x[1].value).join(' ');const n=(all.match(DRE)||[]).length;const words=all.trim().split(/\s+/).filter(Boolean).length;$('dc').textContent='determiners: '+n+' / 6';$('dc').classList.toggle('done',n>=6);$('rw').textContent=words+' words'}cnt();
  if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
  $('send').addEventListener('click',()=>{const name=$('who').value.trim(),m=$('send-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';$('who').focus();return}
-  const text=ta.value.trim();if(!text){m.className='msg no';m.textContent='Your review is empty.';return}
-  const msg=`🎬 ${LESSON}: film-location review\n👤 ${name}\n🔢 ${text.split(/\s+/).length} words\n\n${text}`;
+  if(!tas.some(x=>x[1].value.trim())){m.className='msg no';m.textContent='Your script is empty.';return}
+  const msg=`🎬 ${LESSON}: travel Reel script\n👤 ${name}\n${$('dc').textContent} · ${$('rw').textContent}\n\n`+tas.map(([s,ta],i)=>`${SC[i][0]} [${s.value}]\n${ta.value.trim()||'—'}`).join('\n\n');
   const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
   $('send').disabled=true;m.className='msg';m.textContent='Sending…';
-  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your review.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your Reel script.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
 </script>
 
 </body>
