@@ -17,5 +17,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Grammar Flashcards: tenses, passive, reported speech, conditionals | A2–B2 | `grammar-flashcards/` |
 | Just, already, yet, ever, never: Present Perfect (Focus 1) + Telegram homework | A2 | `present-perfect-focus1-a2/` |
 | Violent Earth: Focus 3 Unit 5, Use of English + Writing | B1+ | `focus3-unit5-violent-earth/` |
+| Study Abroad: Focus 4 3.5 Quantifiers + 3.6 Speaking | B2 | `focus4-u3-study-abroad/` |
+| Film Location Trip: Focus 4 3.7 Determiners | B2 | `focus4-u3-film-trip/` |
 
 Live site: https://irenbirch.github.io/english-lessons/

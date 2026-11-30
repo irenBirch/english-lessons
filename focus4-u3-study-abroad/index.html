@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Study Abroad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800;900&display=swap">
+<style>
+/* Concept: a student-hall noticeboard abroad. Cork background, pinned sticky notes and index cards; each task is a pinned card. Handwritten Caveat for headings, Nunito for reading. */
+:root{
+  --bg:#E8D8BE; --cork:#D9C3A0; --paper:#FFFDF7; --ink:#2B2118; --muted:#6E5F50; --rule:rgba(43,33,24,.14); --soft:#F4EBDD;
+  --yellow:#FFE36E; --pink:#FFB8C8; --blue:#A9D6FF; --green:#B9E8A8; --orange:#FFC48A;
+  --red:#D9472B; --teal:#1F8A7A; --navy:#24406E; --violet:#6A4FC9;
+  --ok:#1E8E57; --bad:#C9362B;
+  --f-h:"Caveat","Comic Sans MS",cursive; --f-b:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1D1813; --cork:#2A221A; --paper:#2B241D; --ink:#F3EADB; --muted:#BFAF9A; --rule:rgba(243,234,219,.14); --soft:#352C23;
+  --yellow:#6B5A12; --pink:#6B2D3C; --blue:#1F4466; --green:#2B5223; --orange:#6E4114;
+  --red:#FF7A5C; --teal:#45C7B3; --navy:#8FB4F0; --violet:#A994FF; --ok:#4CD38D; --bad:#FF6F61; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1D1813; --cork:#2A221A; --paper:#2B241D; --ink:#F3EADB; --muted:#BFAF9A; --rule:rgba(243,234,219,.14); --soft:#352C23;
+  --yellow:#6B5A12; --pink:#6B2D3C; --blue:#1F4466; --green:#2B5223; --orange:#6E4114;
+  --red:#FF7A5C; --teal:#45C7B3; --navy:#8FB4F0; --violet:#A994FF; --ok:#4CD38D; --bad:#FF6F61; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:14px 14px,22px 22px;background-position:0 0,7px 9px;color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.55;font-weight:600;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+h1,h2{font-family:var(--f-h);font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:36px 18px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:center}
+.label{display:inline-block;background:var(--paper);padding:4px 12px;border-radius:4px;font-weight:900;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 2px 0 var(--rule);transform:rotate(-2deg)}
+.hero h1{font-size:clamp(3.6rem,11vw,6.6rem);margin-top:10px}
+.hero h1 span{color:var(--red)}
+.hero .lede{margin-top:12px;max-width:52ch;background:var(--paper);padding:14px 16px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(-.6deg)}
+.board{position:relative;height:300px}
+.note{position:absolute;padding:12px 14px;width:150px;min-height:120px;font-family:var(--f-h);font-size:1.45rem;line-height:1.05;box-shadow:0 8px 16px rgba(0,0,0,.18);color:#2B2118}
+.note::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--red);transform:translateX(-50%);box-shadow:0 2px 2px rgba(0,0,0,.3)}
+.photo{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:0 8px 16px rgba(0,0,0,.2)}
+.photo svg{display:block;width:150px;height:110px}
+.photo span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:var(--f-h);font-size:1.15rem;color:#2B2118}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:2px dashed var(--rule)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:800;font-size:.86rem;padding:6px 11px;border-radius:6px;background:var(--paper);box-shadow:0 1px 0 var(--rule)}
+.nav a b{color:var(--red);margin-right:4px}
+
+/* cards */
+.part{margin-top:36px}
+.part>h2{font-size:clamp(2.4rem,6vw,3.4rem)}
+.part>p{color:var(--muted);font-weight:700}
+.card{position:relative;margin-top:22px;background:var(--paper);border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.12);padding:0;scroll-margin-top:64px}
+.card::before{content:"";position:absolute;top:-9px;left:28px;width:18px;height:18px;border-radius:50%;background:var(--c,var(--red));box-shadow:0 2px 2px rgba(0,0,0,.3)}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 20px 12px;border-bottom:2px dashed var(--rule)}
+.num{font-family:var(--f-h);font-size:2rem;line-height:1;min-width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--n,var(--yellow));color:#2B2118}
+.ch h3{font-size:1.2rem;font-weight:900}
+.ch p{color:var(--muted);font-size:.93rem;margin-top:2px}
+.tm{font-family:var(--f-h);font-size:1.4rem;color:var(--muted);white-space:nowrap}
+.cb{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--soft);border-radius:10px;padding:14px 16px;min-width:0}
+.ql{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:7px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;cursor:pointer;font-weight:900;padding:10px 20px;border-radius:8px;background:var(--ink);color:var(--paper)}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.hot{background:var(--red);color:#fff}
+.msg{font-weight:900}.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.ua{font-size:.94rem;border-left:4px solid var(--teal);padding-left:12px;color:var(--ink)}
+
+/* city cards */
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.city{border:0;text-align:left;cursor:pointer;border-radius:8px;padding:12px 14px;background:var(--cc);color:#2B2118;box-shadow:0 4px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.city:hover{transform:rotate(-1deg) translateY(-2px)}
+.city b{font-family:var(--f-h);font-size:1.7rem;line-height:1}
+.city small{font-weight:800;opacity:.85}
+.city[aria-pressed="true"]{outline:3px solid var(--ink)}
+.range{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.range input{flex:1 1 220px;accent-color:var(--red)}
+.range b{font-family:var(--f-h);font-size:2.2rem;min-width:2ch}
+
+/* rule table */
+.qt{width:100%;border-collapse:collapse;font-size:.95rem}
+.qt th,.qt td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.qt th{background:var(--soft);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.tw{overflow-x:auto}
+.rules3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rules3>div{background:var(--nc);color:#2B2118;border-radius:4px;padding:12px 14px;box-shadow:0 4px 10px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:6px}
+.rules3 b{font-family:var(--f-h);font-size:1.5rem;line-height:1}
+.rules3 i{font-style:normal;font-weight:800}
+
+/* article selects */
+.article{background:var(--soft);border-radius:10px;padding:16px 18px;line-height:2.15}
+.article h3{font-family:var(--f-h);font-size:1.9rem;font-weight:700;margin-bottom:4px}
+.sel{border:2px solid var(--rule);background:var(--paper);border-radius:7px;padding:2px 6px;font-weight:800;max-width:100%}
+.sel.ok{border-color:var(--ok);color:var(--ok)}.sel.no{border-color:var(--bad);color:var(--bad)}
+.sup{font-size:.72em;color:var(--muted);font-weight:900;vertical-align:super}
+
+/* mc */
+.mc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.mc>li{counter-increment:q;display:flex;flex-direction:column;gap:6px}
+.mc .s::before{content:counter(q) ". ";color:var(--muted);font-weight:900}
+.gap{display:inline-block;min-width:3.6em;border-bottom:2.5px dashed var(--teal);text-align:center;color:var(--teal);font-weight:900}
+.gap.ok{color:var(--ok);border-color:var(--ok);border-bottom-style:solid}.gap.no{color:var(--bad);border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--rule);background:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer;font-weight:800}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--paper))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--paper))}
+
+/* typed */
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:l}
+.lines li{counter-increment:l;line-height:2.25}
+.lines li::before{content:counter(l) ". ";color:var(--muted);font-weight:900}
+.chat{display:flex;flex-direction:column;gap:8px}
+.chat p{max-width:90%;padding:8px 14px;border-radius:14px;line-height:2.15}
+.chat p b{font-family:var(--f-h);font-size:1.3rem;margin-right:6px}
+.chat .a{align-self:flex-start;background:var(--blue);color:#13263F}
+.chat .b{align-self:flex-end;background:var(--pink);color:#3A1220}
+input.t{border:0;border-bottom:2.5px solid var(--muted);background:rgba(255,255,255,.75);border-radius:6px 6px 0 0;padding:0 8px;height:1.85em;width:7.5em;max-width:100%;font-weight:800;color:#2B2118}
+input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-bottom-color:var(--bad);color:var(--bad)}
+.fix{color:var(--ok);font-weight:900;font-size:.86em;margin-left:4px}
+.chat .fix{color:#0F6B3D}
+
+/* sort */
+.sortbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bin{border-radius:8px;padding:10px;min-height:120px;background:var(--bc);color:#2B2118;display:flex;flex-direction:column;gap:6px;border:0;text-align:left;cursor:pointer}
+.bin b{font-family:var(--f-h);font-size:1.5rem;line-height:1}
+.bin span{font-size:.86rem;font-weight:800;background:rgba(255,255,255,.7);border-radius:6px;padding:3px 7px}
+.bin span.ok{outline:2px solid var(--ok)}.bin span.no{outline:2px solid var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--rule);background:var(--paper);border-radius:99px;padding:4px 12px;font-weight:800;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* rank */
+.rank{display:flex;flex-direction:column;gap:7px}
+.rk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:8px;padding:7px 10px}
+.rk b{font-family:var(--f-h);font-size:1.5rem;width:30px;text-align:center;color:var(--red)}
+.rk .mv{display:flex;gap:4px}
+.rk .mv button{border:0;background:var(--paper);border-radius:6px;width:34px;height:34px;cursor:pointer;font-weight:900;box-shadow:0 0 0 1px var(--rule)}
+
+/* budget */
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.item{border:2px solid var(--rule);background:var(--paper);border-radius:8px;padding:8px 10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800;text-align:left}
+.item small{color:var(--muted);font-weight:900;white-space:nowrap}
+.item[aria-pressed="true"]{background:var(--green);border-color:var(--teal);color:#1E3313}
+.item[aria-pressed="true"] small{color:#1E3313}
+.total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total b{font-family:var(--f-h);font-size:2.6rem;line-height:1}
+.total b.over{color:var(--bad)}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.role{border-radius:6px;padding:14px;background:var(--rc);color:#2B2118;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.role b{font-family:var(--f-h);font-size:1.6rem;display:block;line-height:1}
+.secret{filter:blur(6px);transition:filter .2s;cursor:pointer;user-select:none}
+.secret.on{filter:none}
+
+/* deck */
+.deal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.qcard{border-radius:6px;background:var(--yellow);color:#2B2118;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 8px 16px rgba(0,0,0,.15);transform:rotate(-.8deg)}
+.qcard .q{font-family:var(--f-h);font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.05}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-family:var(--f-h);font-size:2.2rem;line-height:1}
+.truths{display:flex;flex-direction:column;gap:8px}
+.truths li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.truths input[type=text]{border:2px solid var(--rule);background:var(--soft);border-radius:8px;padding:8px 10px;min-width:0;width:100%;font-weight:700}
+.truths label{font-size:.84rem;font-weight:800;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.plan textarea,.namef{border:2px solid var(--rule);background:var(--soft);border-radius:10px;padding:10px 12px;width:100%;font-weight:700}
+.plan textarea{min-height:150px;resize:vertical}
+.namef{flex:1 1 200px;width:auto}
+.hw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--yellow);color:#2B2118;border-radius:4px;padding:14px 18px;margin-top:26px;font-weight:800;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(-.4deg)}
+.hw b{font-family:var(--f-h);font-size:1.6rem}
+footer{padding-block:40px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){.cities,.shop{grid-template-columns:repeat(2,minmax(0,1fr))}.sortbox{grid-template-columns:repeat(2,minmax(0,1fr))}.rules3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.board{height:250px;max-width:360px}.grid2,.deal,.roles{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:auto minmax(0,1fr)}.ch .tm{grid-column:2}}
+@media (max-width:420px){.ch,.cb{padding-left:14px;padding-right:14px}.shop{grid-template-columns:minmax(0,1fr)}.note{width:130px;font-size:1.25rem}.photo svg{width:120px;height:90px}}
+</style>
+
+</head>
+<body>
+<header class="wrap hero">
+  <div>
+    <span class="label">Focus 4 · Unit 3 · 3.5 + 3.6 · B2</span>
+    <h1>Study <span>Abroad</span></h1>
+    <p class="lede">Your first year at a university abroad: a messy room in halls, a new flatmate and a flat to organise. Practise <b>quantifiers</b> (a few, plenty of, none of…) and the language for <b>suggesting, objecting and compromising</b>. Lots of speaking!</p>
+  </div>
+  <div class="board" aria-hidden="true">
+    <div class="photo" style="left:4%;top:18px;transform:rotate(-6deg)"><svg viewBox="0 0 150 110"><rect width="150" height="110" fill="#A9D6FF"/><rect x="0" y="70" width="150" height="40" fill="#7FB069"/><rect x="40" y="34" width="70" height="44" fill="#C46A4A"/><path d="M34 36 L75 12 L116 36Z" fill="#6B3E2E"/><g fill="#FFE36E"><rect x="50" y="44" width="12" height="12"/><rect x="88" y="44" width="12" height="12"/></g><rect x="68" y="58" width="14" height="20" fill="#3A2A20"/></svg><span>my halls ♥</span></div>
+    <div class="note" style="right:6%;top:6px;background:#FFE36E;transform:rotate(5deg)">Week 1: buy a lamp, a few plants &amp; plenty of coffee!</div>
+    <div class="note" style="left:30%;top:150px;background:#FFB8C8;transform:rotate(-3deg)">Flatmate wanted! Must be tidy-ish 🙃</div>
+    <div class="note" style="right:2%;top:160px;background:#B9E8A8;transform:rotate(7deg);width:120px;min-height:90px">Rent: split 50/50?</div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Tasks"><div class="wrap">
+  <a href="#t1"><b>1</b>Warm-up</a><a href="#t2"><b>2</b>Quantifiers</a><a href="#t3"><b>3</b>Vlog</a><a href="#t4"><b>4</b>of or no of?</a><a href="#t5"><b>5</b>True for you</a><a href="#t6"><b>6</b>Two truths</a><a href="#t7"><b>7</b>Flat factors</a><a href="#t8"><b>8</b>Phrases</a><a href="#t9"><b>9</b>Dialogue</a><a href="#t10"><b>10</b>Furnish the flat</a><a href="#t11"><b>11</b>Homework</a>
+</div></nav>
+
+<main class="wrap">
+<section class="part"><h2>Part 1 · Quantifiers</h2><p>3.5 Grammar · a messy room in halls</p>
+
+<article class="card" id="t1" style="--c:var(--teal)">
+  <div class="ch"><span class="num" style="--n:var(--blue)">1</span><div><h3>Warm-up: where would you study?</h3><p>Choose a city and tell your partner why. Then rate your bedroom!</p></div><span class="tm">8 min</span></div>
+  <div class="cb">
+    <div class="cities" id="cities"></div>
+    <div class="box" id="cityQ">Tap a city to see a question.</div>
+    <div class="range"><span style="font-weight:900">How tidy is your bedroom? 1 = extremely tidy, 10 = total chaos</span><input type="range" min="1" max="10" value="5" id="tidy" aria-label="Tidiness score"><b id="tidyv">5</b></div>
+    <p class="box" id="tidyq">Describe your room to your partner: <i>There's a lot of… / There are a few… / There's no… / Most of my clothes are…</i></p>
+  </div>
+</article>
+
+<article class="card" id="t2" style="--c:var(--red)">
+  <div class="ch"><span class="num" style="--n:var(--orange)">2</span><div><h3>Grammar: quantifiers</h3><p>Words that tell us how much or how many.</p></div><span class="tm">8 min</span></div>
+  <div class="cb">
+    <div class="tw"><table class="qt"><thead><tr><th>Countable nouns</th><th>Uncountable nouns</th><th>Both</th></tr></thead>
+      <tbody><tr><td>every, each<br>many<br>a number of*, several<br>a few, (very) few<br>both, a couple of*<br>either, neither</td><td>much<br>a great deal of*<br>a little<br>(very) little</td><td>all, most, some<br>a lot of*, lots of*<br>loads of*, plenty of*<br>no, none of*</td></tr></tbody></table></div>
+    <div class="rules3">
+      <div style="--nc:var(--yellow)"><b>1 · без of</b><p>Перед іменником без артикля: загальне значення.</p><i>Most people like music. Few students are tidy.</i></div>
+      <div style="--nc:var(--pink)"><b>2 · з of</b><p>Перед the / my / these + іменник і перед займенниками.</p><i>Most of the people… All of you… Some of them…</i></div>
+      <div style="--nc:var(--green)"><b>3 · завжди з of</b><p>Слова із зірочкою (*) завжди вживаються з of.</p><i>a lot of clothes, plenty of time, a couple of bags</i></div>
+    </div>
+    <p class="ua"><b>a few / a little</b> = трохи, але достатньо (позитивно). <b>few / little</b> = мало, недостатньо (негативно). <b>no</b> + іменник, але <b>none of</b> + the / займенник: <i>no excuse, none of my friends</i>. Після <b>every / each</b> іменник в однині: <i>every room</i>. Можна <i>all the people</i> і <i>all of the people</i>, але не <i>every of</i>: кажемо <i>every one of</i>.</p>
+  </div>
+</article>
+
+<article class="card" id="t3" style="--c:var(--violet)">
+  <div class="ch"><span class="num" style="--n:var(--pink)">3</span><div><h3>Vlog: my first week in halls</h3><p>Read the vlog script and choose the correct quantifier.</p></div><span class="tm">7 min</span></div>
+  <div class="cb"><div class="article" id="vlog"></div><div class="foot"><button class="btn" type="button" data-chk="vlog">Check</button><span class="msg" id="vlog-m"></span></div>
+  <p class="box">Speak: What's the funniest or worst thing about Sasha's room? How is your room similar or different?</p></div>
+</article>
+
+<article class="card" id="t4" style="--c:var(--teal)">
+  <div class="ch"><span class="num" style="--n:var(--green)">4</span><div><h3>of or no of? Choose the correct option</h3><p>Look at rules 1–3 if you need help.</p></div><span class="tm">6 min</span></div>
+  <div class="cb"><ol class="mc" id="mc1"></ol><div class="foot"><button class="btn" type="button" data-chk="mc1">Check</button><span class="msg" id="mc1-m"></span></div></div>
+</article>
+
+<article class="card" id="t5" style="--c:var(--red)">
+  <div class="ch"><span class="num" style="--n:var(--yellow)">5</span><div><h3>Make it true for you</h3><p>Change the quantifier so the sentence is true for you. Then say it and explain to your partner. Did you choose the same words?</p></div><span class="tm">6 min</span></div>
+  <div class="cb"><ol class="lines" id="true5"></ol></div>
+</article>
+
+<article class="card" id="t6" style="--c:var(--violet)">
+  <div class="ch"><span class="num" style="--n:var(--blue)">6</span><div><h3>Speaking: two truths and a lie</h3><p>Write three sentences about yourself: two true, one false. Use a different quantifier in each. Your partner guesses which one is false.</p></div><span class="tm">6 min</span></div>
+  <div class="cb">
+    <div class="pool" id="qbox"></div>
+    <ul class="truths ql" style="list-style:none;padding:0" id="truths"></ul>
+    <div class="foot"><button class="btn alt" type="button" id="hideT">Hide my answers</button><button class="btn hot" type="button" id="revT">Reveal the lie</button><span class="msg" id="revM"></span></div>
+  </div>
+</article>
+</section>
+
+<section class="part"><h2>Part 2 · Organising a place to live</h2><p>3.6 Speaking · suggesting, objecting, compromising, agreeing</p>
+
+<article class="card" id="t7" style="--c:var(--teal)">
+  <div class="ch"><span class="num" style="--n:var(--orange)">7</span><div><h3>What matters most in a flat?</h3><p>Put the factors in order of importance when you look for a flat to share. Then agree on one order with your partner.</p></div><span class="tm">6 min</span></div>
+  <div class="cb"><div class="grid2"><div class="rank" id="rank"></div><div class="box"><b>Useful language</b><ul class="ql" style="list-style:square"><li>For me, … is the most important thing because…</li><li>I'd rather pay more rent and live closer to the university.</li><li>Privacy isn't a big deal for me. I don't mind sharing.</li><li>I'm not sure about that. What about security?</li></ul><p style="margin-top:10px">Halls of residence or your own flat? Which would you choose in your first year? Why?</p></div></div></div>
+</article>
+
+<article class="card" id="t8" style="--c:var(--red)">
+  <div class="ch"><span class="num" style="--n:var(--pink)">8</span><div><h3>Speaking focus: sort the phrases</h3><p>Choose a phrase, then tap the right box. Check, then use five of them in the next tasks.</p></div><span class="tm">6 min</span></div>
+  <div class="cb">
+    <div class="pool" id="phr"></div>
+    <div class="sortbox" id="bins"></div>
+    <div class="foot"><button class="btn" type="button" data-chk="sort">Check</button><span class="msg" id="sort-m"></span><button class="btn alt" type="button" id="sortReset">Start again</button></div>
+  </div>
+</article>
+
+<article class="card" id="t9" style="--c:var(--violet)">
+  <div class="ch"><span class="num" style="--n:var(--green)">9</span><div><h3>Halls or a flat?</h3><p>Mia and Dan have both been accepted into the same university. Complete their conversation with one word in each gap. Then read it aloud in pairs.</p></div><span class="tm">7 min</span></div>
+  <div class="cb"><div class="chat" id="chat"></div><div class="foot"><button class="btn" type="button" data-chk="chat">Check</button><span class="msg" id="chat-m"></span></div></div>
+</article>
+
+<article class="card" id="t10" style="--c:var(--teal)">
+  <div class="ch"><span class="num" style="--n:var(--yellow)">10</span><div><h3>Role-play: furnish the flat</h3><p>You and a friend are moving into an empty flat. You have <b>€1,200</b> together. Read your secret role card, then agree on what to buy, which colours to choose, who gets the bigger bedroom and who does the decorating. Try to get what you want, but be ready to compromise!</p></div><span class="tm">12 min</span></div>
+  <div class="cb">
+    <div class="roles">
+      <div class="role" style="--rc:var(--blue)"><b>Student A</b><p class="secret" tabindex="0" role="button" aria-label="Tap to show role card A">You love cooking and inviting friends for dinner. You think a good kitchen and a big table matter most. You work best in silence, so you really want the bigger bedroom for a desk.</p></div>
+      <div class="role" style="--rc:var(--pink)"><b>Student B</b><p class="secret" tabindex="0" role="button" aria-label="Tap to show role card B">You're a gamer and a film fan: a TV and a comfy sofa are a must for you. You hate painting and decorating. You'd pay a bit more rent for the bigger bedroom.</p></div>
+    </div>
+    <div class="shop" id="shop"></div>
+    <div class="total"><span style="font-weight:900">Total:</span><b id="tot">€0</b><span id="left" style="font-weight:800;color:var(--muted)">€1,200 left</span></div>
+    <div class="box"><b>Also agree on:</b> the colours of the walls and curtains · who gets the bigger bedroom · who does the decorating · how you split the rent and bills. <br><i>What do you think about…? · You must be joking! · Why don't we meet halfway? · If you agree to…, I'll… · OK, that's settled then.</i></div>
+  </div>
+</article>
+
+<article class="card" id="t11" style="--c:var(--red)">
+  <div class="ch"><span class="num" style="--n:var(--orange)">11</span><div><h3>Homework: message to your future flatmate</h3><p>Write a message (100–120 words) to the person you're going to share a flat with. Describe yourself and your habits, suggest how to organise the flat and the bills. Use at least <b>four quantifiers</b> and <b>three phrases</b> from Task 8. Then send it to your teacher.</p></div><span class="tm">home</span></div>
+  <div class="cb plan">
+    <textarea id="essay" aria-label="Your message" placeholder="Hi! I'm… I've got a couple of… Most of my things… What do you think about…?"></textarea>
+    <div class="row"><b id="wc">0 words</b><span style="color:var(--muted);font-weight:800">target: 100–120</span></div>
+    <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn hot" type="button" id="send">Send to teacher ✈</button></div>
+    <span class="msg" id="send-m" aria-live="polite"></span>
+  </div>
+</article>
+<div class="hw"><b>Homework</b> the message above · plus the workbook pages for 3.5 and 3.6 your teacher gives you</div>
+</section>
+</main>
+<footer class="wrap">Focus 4, Unit 3: 3.5 Grammar (quantifiers) and 3.6 Speaking (organising a place to live). Texts and tasks written for this lesson; answers are saved in this browser.</footer>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina',LESSON='Focus 4 · 3.5–3.6 Study Abroad';
+const $=id=>document.getElementById(id);
+const KEY='study-abroad-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function norm(s){return(' '+(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[?.!,]/g,' ')+' ').replace(/\s+/g,' ').trim()}
+const okv=(v,a)=>a.split('|').some(x=>norm(x)===norm(v));
+const CHK={};function mark(id,o,n){const m=$(id+'-m');m.className='msg '+(o===n?'ok':'no');m.textContent=o===n?'All correct!':o+' / '+n+' correct'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b&&CHK[b.dataset.chk]){const [o,n]=CHK[b.dataset.chk]();mark(b.dataset.chk,o,n)}});
+
+/* 1 cities */
+const CITIES=[["Edinburgh","Scotland","var(--blue)","Edinburgh has lots of old buildings and plenty of rain. Would you mind the weather? Why?"],["Toronto","Canada","var(--pink)","Winters in Toronto can be very cold. Would you rather study somewhere cold or somewhere hot?"],["Barcelona","Spain","var(--orange)","Would you like to learn a second language while studying abroad? Which one?"],["Seoul","South Korea","var(--green)","What would be the most difficult thing about living so far from home?"],["Melbourne","Australia","var(--yellow)","Many students work part-time while studying. Would you? What job would you choose?"],["Amsterdam","the Netherlands","var(--blue)","Most students in Amsterdam cycle everywhere. Would you? How do you get around now?"]];
+CITIES.forEach(([c,co,col,q])=>{const b=document.createElement('button');b.type='button';b.className='city';b.style.setProperty('--cc',col);b.setAttribute('aria-pressed','false');b.innerHTML=`<b>${c}</b><small>${co}</small>`;
+ b.addEventListener('click',()=>{document.querySelectorAll('.city').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('cityQ').innerHTML=`<b>${c}:</b> Why would you choose it? ${q}`});$('cities').appendChild(b)});
+$('tidy').addEventListener('input',e=>{const v=+e.target.value;$('tidyv').textContent=v;$('tidyq').innerHTML=(v<=3?'Wow, very tidy! ':v<=7?'Not bad! ':'Oh no, chaos! ')+'Describe your room to your partner: <i>There\'s a lot of… / There are a few… / There\'s no… / Most of my clothes are…</i>'});
+
+/* helpers */
+function optGroup(box,opts,key,onpick){const btns=shuffle(opts).map(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.dataset.v=o;b.setAttribute('aria-pressed','false');box.appendChild(b);return b});
+ const pick=b=>{btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')});b.setAttribute('aria-pressed','true');onpick(b.dataset.v)};
+ btns.forEach(b=>{b.addEventListener('click',()=>{pick(b);st[key]=b.dataset.v;save()});if(st[key]===b.dataset.v)pick(b)});return btns}
+function buildArticle(id,title,parts){const el=$(id);if(title){const h=document.createElement('h3');h.textContent=title;el.appendChild(h)}let k=0;const p=document.createElement('p');
+ parts.forEach(x=>{if(typeof x==='string'){p.append(x);return}const key=id+k;const sup=document.createElement('span');sup.className='sup';sup.textContent=(++k);
+  const s=document.createElement('select');s.className='sel';s.dataset.a=x[0];s.setAttribute('aria-label','gap '+k);s.innerHTML='<option value="">…</option>'+shuffle(x).map(o=>`<option>${o}</option>`).join('');
+  if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});p.append(sup,s)});el.appendChild(p);
+ CHK[id]=()=>{let o=0,n=0;el.querySelectorAll('select').forEach(s=>{n++;const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,n]}}
+function buildMC(id,items){const ol=$(id);const rows=items.map(([s,o],i)=>{const li=document.createElement('li');const p=s.split('___');li.innerHTML=`<span class="s">${p[0]}<span class="gap">?</span>${p[1]||''}</span><div class="opts"></div>`;let v=null;const g=li.querySelector('.gap');
+ const btns=optGroup(li.querySelector('.opts'),o,id+i,x=>{v=x;g.textContent=x;g.classList.remove('ok','no')});ol.appendChild(li);return {btns,g,a:o[0],get v(){return v}}});
+ CHK[id]=()=>{let ok=0;rows.forEach(r=>{const c=r.v===r.a;if(c)ok++;r.btns.forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===r.v)b.classList.add(c?'right':'wrong')});r.g.classList.toggle('ok',c);r.g.classList.toggle('no',!c)});return [ok,rows.length]}}
+function mkInput(ans,id){const w=document.createElement('span');const i=document.createElement('input');i.className='t';i.id=id;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.dataset.a=ans;i.setAttribute('aria-label','one word');
+ if(st[id])i.value=st[id];i.addEventListener('input',()=>{st[id]=i.value;save();i.classList.remove('ok','no')});const f=document.createElement('span');f.className='fix';f.hidden=true;f.textContent='→ '+ans.split('|')[0];w.append(i,f);return w}
+function checkInputs(root){let o=0,n=0;root.querySelectorAll('input.t').forEach(i=>{n++;const g=okv(i.value,i.dataset.a);if(g)o++;i.classList.toggle('ok',g);i.classList.toggle('no',!g);i.parentElement.querySelector('.fix').hidden=g});return [o,n]}
+
+/* 3 vlog */
+buildArticle('vlog','First week in halls · Sasha’s vlog',["Hi everyone, it's Sasha, and this is my room in halls in Edinburgh! As ",["most of","most","much"]," you know, I moved here last week. Honestly? My room looks like a bomb has exploded. There are ",["loads of","much","a great deal of"]," boxes on the floor, and I've only unpacked ",["a few","a little","few"]," of them. I haven't got ",["much","many","a number of"]," space, so ",["most of","most","all"]," my clothes are still in my suitcase. I bought ",["a couple of","a couple","a few of"]," lamps yesterday, but ",["neither","either","both"]," of them works, which is annoying. My flatmates are lovely, though. ",["Each","Every of","All"]," of them comes from a different country! There's ",["no","none","any"]," dishwasher in our kitchen, so we take turns to wash up ",["every","each of","all"]," evening. The good news? There are ",["plenty of","plenty","lot of"]," cafés near here, and ",["very few","very little","a little"]," students go to bed before midnight. I think I'm going to love it!"]);
+
+/* 4 mc */
+buildMC('mc1',[["___ students in my hall come from Asia.",["Most","Most of","Most the"]],["___ my flatmates is from Ukraine.",["None of","No","None"]],["I've got ___ friends here yet, so I feel a bit lonely.",["very few","very little","a few of"]],["We spent ___ money on furniture that we can't afford pizza now!",["so much","so many","so few"]],["___ room in the building has its own bathroom.",["Every","All","Every of"]],["I need ___ time to unpack. Can you wait ten minutes?",["a little","a few","little of"]],["___ them want to share a flat next year.",["Several of","Several","Much of"]],["There were ___ people at the party, so it was really loud.",["loads of","loads","a great deal of"]]]);
+
+/* 5 true for you */
+(()=>{const S=[["A couple of","my friends are really tidy."],["Most","teenagers I know want to study abroad."],["Several","people in my class have their own room."],["Very few","of my neighbours have pets."],["Every","room in my home has Wi-Fi."],["None of","my friends lives alone."],["All","the walls in my room are white."],["A lot of","my clothes are on the floor right now."]];
+ const Q=["All","Most","Most of","A lot of","Plenty of","Some","Some of","Several","Several of","A couple of","A few","A few of","Very few","Every","None of","No"];const ol=$('true5');
+ S.forEach(([q,rest],i)=>{const li=document.createElement('li');const s=document.createElement('select');s.className='sel';s.setAttribute('aria-label','quantifier');s.innerHTML=Q.map(x=>`<option${x===q?' selected':''}>${x}</option>`).join('');const key='t5'+i;if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save()});li.append(s,' ',rest);ol.appendChild(li)})})();
+const QB=["all","a couple of","every","a little","loads of","lots of","most","none of","plenty of","several","very few","no"];
+QB.forEach(w=>{const s=document.createElement('span');s.className='chip';s.style.cursor='default';s.textContent=w;$('qbox').appendChild(s)});
+(()=>{const ul=$('truths');const ins=[];for(let i=0;i<3;i++){const li=document.createElement('li');li.innerHTML=`<input type="text" id="tr${i}" aria-label="Sentence ${i+1}" placeholder="${['All of my music is on my phone.','I have very few…','None of my…'][i]}"><label><input type="radio" name="lie" value="${i}"> the lie</label>`;ul.appendChild(li);const inp=li.querySelector('input');if(st['tr'+i])inp.value=st['tr'+i];inp.addEventListener('input',()=>{st['tr'+i]=inp.value;save()});ins.push(li)}
+ $('hideT').addEventListener('click',e=>{const h=ul.classList.toggle('hid');ul.querySelectorAll('label').forEach(l=>l.style.visibility=h?'hidden':'');e.currentTarget.textContent=h?'Show my answers':'Hide my answers'});
+ $('revT').addEventListener('click',()=>{const r=ul.querySelector('input[name=lie]:checked');ul.querySelectorAll('li').forEach(li=>li.style.outline='');if(!r){$('revM').textContent='Mark which sentence is the lie first.';return}ins[+r.value].style.outline='3px solid var(--bad)';$('revM').textContent='Sentence '+(+r.value+1)+' was the lie!'})})();
+
+/* 7 rank */
+(()=>{const items=st.rank||["location","rent","size","privacy","security","decoration / furniture","Wi-Fi","the other flatmates"];const box=$('rank');
+ const draw=()=>{box.innerHTML='';items.forEach((it,i)=>{const r=document.createElement('div');r.className='rk';r.innerHTML=`<b>${i+1}</b><span>${it}</span><span class="mv"><button type="button" aria-label="Move ${it} up">↑</button><button type="button" aria-label="Move ${it} down">↓</button></span>`;
+  const [u,d]=r.querySelectorAll('button');u.addEventListener('click',()=>{if(i>0){[items[i-1],items[i]]=[items[i],items[i-1]];st.rank=items;save();draw()}});d.addEventListener('click',()=>{if(i<items.length-1){[items[i+1],items[i]]=[items[i],items[i+1]];st.rank=items;save();draw()}});box.appendChild(r)})};draw()})();
+
+/* 8 sort */
+(()=>{const BINS=[["Suggesting","var(--blue)"],["Objecting","var(--pink)"],["Compromising","var(--orange)"],["Agreeing","var(--green)"]];
+ const P=[["What do you think about sharing?","Suggesting"],["Maybe we ought to just look online.","Suggesting"],["What would you say if we asked Jay?","Suggesting"],["Given the choice, I'd rather…, and you?","Suggesting"],["No way! You must be joking!","Objecting"],["Fair? I think it's completely unfair.","Objecting"],["Well yeah, but wouldn't it be better to…?","Objecting"],["I'm not convinced that's a good idea.","Objecting"],["We could split the cost.","Compromising"],["Why don't we meet halfway?","Compromising"],["If you agree to pay more, I'll take the smaller room.","Compromising"],["OK, that seems like a fair compromise.","Compromising"],["You're absolutely right.","Agreeing"],["Totally.","Agreeing"],["I fully agree.","Agreeing"],["OK, that's settled then.","Agreeing"]];
+ let sel=null;const place={};const pool=$('phr'),bins=$('bins');const chips={};
+ const binEls=BINS.map(([n,c])=>{const b=document.createElement('button');b.type='button';b.className='bin';b.style.setProperty('--bc',c);b.innerHTML=`<b>${n}</b>`;b.dataset.n=n;b.addEventListener('click',()=>{if(sel===null)return;place[sel]=n;draw();sel=null});bins.appendChild(b);return b});
+ shuffle(P.map((p,i)=>i)).forEach(i=>{const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=P[i][0];c.setAttribute('aria-pressed','false');c.addEventListener('click',()=>{sel=i;Object.values(chips).forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true')});chips[i]=c;pool.appendChild(c)});
+ function draw(){binEls.forEach(b=>{b.querySelectorAll('span').forEach(s=>s.remove())});Object.entries(place).forEach(([i,n])=>{chips[i].hidden=true;const s=document.createElement('span');s.textContent=P[i][0];s.dataset.i=i;s.title='Tap to move back';
+  s.addEventListener('click',e=>{e.stopPropagation();delete place[i];chips[i].hidden=false;chips[i].setAttribute('aria-pressed','false');draw()});binEls.find(b=>b.dataset.n===n).appendChild(s)})}
+ $('sortReset').addEventListener('click',()=>{Object.keys(place).forEach(k=>{delete place[k];chips[k].hidden=false;chips[k].setAttribute('aria-pressed','false')});draw();$('sort-m').textContent=''});
+ CHK.sort=()=>{let o=0;bins.querySelectorAll('span').forEach(s=>{const g=P[s.dataset.i][1]===s.parentElement.dataset.n;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,P.length]}})();
+
+/* 9 chat */
+(()=>{const C=[["a","Mia","I can't believe we've both been accepted into the same university! What do you think about ",["living"]," in halls of residence?"],
+ ["b","Dan","To be honest, I'm not ",["sure|convinced"],". My cousin says the halls are noisy. Maybe we ought ",["to"]," look for a flat of our own."],
+ ["a","Mia","Well yeah, but wouldn't it ",["be"]," better to live with lots of other students? We'd make friends faster."],
+ ["b","Dan","I know what you ",["mean"],", but I'm worried we won't be able to afford it. Halls are expensive here."],
+ ["a","Mia","OK. Why ",["don't"]," we meet halfway? We could share a flat with two other people and ",["split"]," the rent."],
+ ["b","Dan","I suppose that could ",["work"],". Given the choice, I'd ",["rather"]," live close to the campus, and you?"],
+ ["a","Mia","Totally. I don't even mind a small room, as ",["long"]," as it's near the university."],
+ ["b","Dan","That seems like a fair ",["compromise"],"! So, let's look online tonight."],
+ ["a","Mia","Great. OK, that's ",["settled"]," then!"]];
+ const el=$('chat');let k=0;C.forEach(([s,who,...parts])=>{const p=document.createElement('p');p.className=s;p.innerHTML=`<b>${who}:</b>`;parts.forEach(x=>{if(typeof x==='string')p.append(x);else p.append(mkInput(x[0],'ch'+(k++)))});el.appendChild(p)});CHK.chat=()=>checkInputs(el)})();
+
+/* 10 budget */
+(()=>{const IT=[["sofa",320],["bed (2nd room)",260],["desk",110],["big kitchen table",180],["washing machine",340],["TV",380],["microwave",70],["coffee machine",120],["rug",60],["curtains",55],["2 lamps",45],["bookshelf",85],["plants",30],["games console",420],["paint & brushes",65],["armchair",150]];
+ const box=$('shop');let picked=st.shop||[];const upd=()=>{const t=IT.filter((x,i)=>picked.includes(i)).reduce((s,x)=>s+x[1],0);const b=$('tot');b.textContent='€'+t.toLocaleString('en');b.classList.toggle('over',t>1200);$('left').textContent=t>1200?'€'+(t-1200)+' over budget!':'€'+(1200-t).toLocaleString('en')+' left'};
+ IT.forEach(([n,p],i)=>{const b=document.createElement('button');b.type='button';b.className='item';b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');b.innerHTML=`<span>${n}</span><small>€${p}</small>`;
+  b.addEventListener('click',()=>{picked=picked.includes(i)?picked.filter(x=>x!==i):[...picked,i];b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');st.shop=picked;save();upd()});box.appendChild(b)});upd();
+ document.querySelectorAll('.secret').forEach(s=>{const t=()=>s.classList.toggle('on');s.addEventListener('click',t);s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})})();
+
+/* 11 send */
+(()=>{const ta=$('essay');if(st.essay)ta.value=st.essay;const wc=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;const el=$('wc');el.textContent=n+' words';el.style.color=n>=100&&n<=120?'var(--ok)':''};ta.addEventListener('input',()=>{st.essay=ta.value;save();wc()});wc();
+ if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+ $('send').addEventListener('click',()=>{const name=$('who').value.trim(),m=$('send-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';$('who').focus();return}
+  const text=ta.value.trim();if(!text){m.className='msg no';m.textContent='Your message is empty.';return}
+  const n=text.split(/\s+/).length;const msg=`🏠 ${LESSON}: message to a flatmate\n👤 ${name}\n🔢 ${n} words\n\n${text}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
+  $('send').disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your message.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Film Location Trip</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Concept: a cinema night that turns into a road trip. Dark auditorium, gold marquee type, tasks as "scenes" with a clapperboard number; the location cards are illustrated postcards. */
+:root{
+  --bg:#F6F1E7; --paper:#FFFFFF; --ink:#1B1A22; --muted:#625F6E; --rule:rgba(27,26,34,.12); --soft:#EEE8DA;
+  --stage:#17151F; --gold:#E9B949; --red:#C8323C; --teal:#1E8C84; --sky:#3C7FD9; --green:#4E9A3A; --violet:#7356D6;
+  --ok:#1E8E57; --bad:#C9362B;
+  --f-d:"Bebas Neue",Impact,"Arial Narrow",sans-serif; --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#100F15; --paper:#1A1922; --ink:#F2EFE8; --muted:#ABA7B8; --rule:rgba(242,239,232,.12); --soft:#24222E;
+  --stage:#0A090E; --gold:#F2C75C; --red:#FF6670; --teal:#3CC4B8; --sky:#73A8F5; --green:#7CCB63; --violet:#A38EFF; --ok:#4CD38D; --bad:#FF6F61; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#100F15; --paper:#1A1922; --ink:#F2EFE8; --muted:#ABA7B8; --rule:rgba(242,239,232,.12); --soft:#24222E;
+  --stage:#0A090E; --gold:#F2C75C; --red:#FF6670; --teal:#3CC4B8; --sky:#73A8F5; --green:#7CCB63; --violet:#A38EFF; --ok:#4CD38D; --bad:#FF6F61; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.55;font-weight:600;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--stage);z-index:60}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-d);font-weight:400;margin:0;line-height:.95;letter-spacing:.02em}
+h3{margin:0;font-weight:800;line-height:1.15}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--stage);color:#F2EFE8;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(233,185,73,.35),transparent 60%)}
+.hero .wrap{position:relative;padding-block:38px 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px;align-items:center}
+.k{font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(4rem,12vw,8rem);margin-top:8px}
+.hero h1 span{color:var(--gold)}
+.hero .lede{margin-top:12px;color:#CFCAD9;max-width:52ch}
+.bulbs{display:flex;gap:10px;margin-top:18px}
+.bulbs i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media (prefers-reduced-motion:no-preference){.bulbs i{animation:bl 1.6s infinite}.bulbs i:nth-child(2n){animation-delay:.8s}@keyframes bl{50%{opacity:.3}}}
+.reel{width:100%;max-width:360px;justify-self:center;height:auto}
+.strip{height:22px;background:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 22px) 0 4px/22px 8px repeat-x,#000;border-block:4px solid #000}
+.strip{background:#000;position:relative}
+.strip::after{content:"";position:absolute;left:0;right:0;top:7px;height:8px;background:repeating-linear-gradient(90deg,#F6F1E7 0 10px,transparent 10px 22px)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:800;font-size:.86rem;padding:6px 11px;border-radius:8px;background:var(--soft)}
+.nav a b{font-family:var(--f-d);font-weight:400;font-size:1.1rem;color:var(--red);margin-right:4px}
+
+/* scenes */
+.scene{margin-top:26px;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px var(--rule);overflow:hidden;scroll-margin-top:62px}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.clap{position:relative;width:58px;height:46px;background:var(--stage);border-radius:4px;color:var(--gold);font-family:var(--f-d);font-size:1.6rem;display:grid;place-items:end center;padding-bottom:2px}
+.clap::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(-45deg,#F2EFE8 0 7px,var(--stage) 7px 14px);border-radius:4px 4px 0 0}
+.sh h3{font-size:1.2rem}
+.sh p{color:var(--muted);font-size:.93rem;margin-top:2px}
+.tm{font-family:var(--f-d);font-size:1.3rem;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.sb{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--soft);border-radius:12px;padding:14px 16px;min-width:0}
+.ql{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:7px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;cursor:pointer;font-weight:800;padding:10px 20px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.hot{background:var(--red);color:#fff}
+.msg{font-weight:800}.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.ua{font-size:.94rem;border-left:4px solid var(--gold);padding-left:12px}
+
+/* postcards */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc{border-radius:12px;background:var(--paper);box-shadow:0 0 0 2px var(--rule);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pc .art{aspect-ratio:16/10;max-width:100%;display:block}
+.pc .art svg{width:100%;height:100%;display:block}
+.pc .tx{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.pc .tx b{font-family:var(--f-d);font-weight:400;font-size:1.35rem;letter-spacing:.03em;line-height:1}
+.pc .tx p{font-size:.88rem;color:var(--muted)}
+.pc.ok{box-shadow:0 0 0 3px var(--ok)}.pc.no{box-shadow:0 0 0 3px var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--rule);background:var(--soft);border-radius:9px;padding:4px 11px;cursor:pointer;font-weight:700;font-size:.92rem}
+.opt[aria-pressed="true"]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--paper))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--paper))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--paper))}
+
+/* rule */
+.lf{width:100%;border-collapse:collapse;font-size:.93rem}
+.lf th,.lf td{border-bottom:1px solid var(--rule);padding:8px 8px;text-align:left;vertical-align:top}
+.lf th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lf td:first-child{font-weight:800}
+.lf small{display:block;color:var(--muted);font-weight:700}
+.tw{overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cols>div{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 11%,var(--paper));border-top:4px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.cols h4{margin:0;font-family:var(--f-d);font-weight:400;font-size:1.4rem;letter-spacing:.03em;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.cols i{font-style:normal;font-weight:800}
+
+/* article */
+.article{background:var(--soft);border-radius:14px;padding:16px 18px;line-height:2.15}
+.article h3{font-family:var(--f-d);font-weight:400;font-size:2rem;letter-spacing:.02em;margin-bottom:2px}
+.article .stars{color:var(--gold);letter-spacing:2px}
+.sel{border:2px solid var(--rule);background:var(--paper);border-radius:8px;padding:2px 6px;font-weight:800;max-width:100%}
+.sel.ok{border-color:var(--ok);color:var(--ok)}.sel.no{border-color:var(--bad);color:var(--bad)}
+.sup{font-size:.72em;color:var(--muted);font-weight:800;vertical-align:super}
+
+/* typed */
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:l}
+.lines li{counter-increment:l;line-height:2.25}
+.lines li::before{content:counter(l) ". ";color:var(--muted);font-weight:800}
+.lines .orig{display:block;color:var(--muted);line-height:1.5;font-size:.95rem}
+.lines .kw{font-family:var(--f-d);font-size:1.15rem;letter-spacing:.06em;background:var(--gold);color:#1B1A22;border-radius:4px;padding:0 6px;margin-left:6px}
+input.t{border:0;border-bottom:2.5px solid var(--muted);background:var(--soft);border-radius:8px 8px 0 0;padding:0 8px;height:1.9em;width:8em;max-width:100%;font-weight:800}
+input.t.w{width:14em}
+input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-bottom-color:var(--bad);color:var(--bad)}
+.fix{color:var(--ok);font-weight:800;font-size:.86em;margin-left:4px}
+.wbox{display:flex;flex-wrap:wrap;gap:6px}
+.wbox span{border:2px dashed var(--rule);border-radius:8px;padding:3px 10px;font-weight:800}
+
+/* pairs */
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pair{border-radius:12px;background:var(--soft);padding:12px;display:flex;flex-direction:column;gap:8px}
+.pair b{font-family:var(--f-d);font-weight:400;font-size:1.3rem}
+.pair .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.92rem}
+.pair select{border:2px solid var(--rule);background:var(--paper);border-radius:8px;padding:3px 6px;font-weight:800}
+.pair select.ok{border-color:var(--ok)}.pair select.no{border-color:var(--bad)}
+.pair .mean{font-size:.86rem;color:var(--muted)}
+
+/* trip planner */
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.loc{border:2px solid var(--rule);background:var(--paper);border-radius:12px;padding:10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px}
+.loc b{font-weight:800}
+.loc small{color:var(--muted);font-weight:700}
+.loc[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--paper))}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--stage);color:#F2EFE8;border-radius:12px;padding:14px 18px;align-items:center}
+.ticket b{font-family:var(--f-d);font-weight:400;font-size:1.5rem;letter-spacing:.04em;color:var(--gold)}
+.deal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.qcard{border-radius:16px;background:var(--stage);color:#F2EFE8;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.qcard .kk{font-family:var(--f-d);letter-spacing:.12em;color:var(--gold)}
+.qcard .q{font-size:clamp(1.3rem,3.2vw,1.8rem);font-weight:800;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-family:var(--f-d);font-size:2.4rem;line-height:1}
+.write textarea{border:2px solid var(--rule);background:var(--soft);border-radius:12px;padding:10px 12px;width:100%;min-height:160px;resize:vertical;font-weight:600}
+.namef{border:2px solid var(--rule);background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:800;flex:1 1 200px;min-width:0}
+.hw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--gold);color:#1B1A22;border-radius:14px;padding:14px 18px;margin-top:24px;font-weight:800}
+.hw b{font-family:var(--f-d);font-weight:400;font-size:1.4rem;letter-spacing:.06em}
+footer{padding-block:40px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){.posts,.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel{max-width:240px}.grid2,.deal{grid-template-columns:minmax(0,1fr)}.sh{grid-template-columns:auto minmax(0,1fr)}.sh .tm{grid-column:2}}
+@media (max-width:440px){.sh,.sb{padding-left:14px;padding-right:14px}.posts,.pairs{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="k">Focus 4 · Unit 3 · 3.7 Use of English · B2</div>
+      <h1>Film <span>Location</span> Trip</h1>
+      <p class="lede">Real places from famous films: a hobbit village, a Greek island, a Scottish bridge and more. Learn to use <b>both, each, every, all, whole</b> and <b>another, other, others, each other</b>, then plan your own film-location road trip.</p>
+      <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <svg class="reel" viewBox="0 0 300 220" role="img" aria-label="An illustrated film reel next to a map pin and a ticket">
+      <circle cx="110" cy="110" r="90" fill="#2A2733"/><circle cx="110" cy="110" r="84" fill="none" stroke="#E9B949" stroke-width="3"/>
+      <g fill="#17151F"><circle cx="110" cy="58" r="22"/><circle cx="110" cy="162" r="22"/><circle cx="58" cy="110" r="22"/><circle cx="162" cy="110" r="22"/></g>
+      <circle cx="110" cy="110" r="12" fill="#E9B949"/>
+      <path d="M180 170 Q230 140 270 180" fill="none" stroke="#E9B949" stroke-width="10"/>
+      <g transform="translate(220 20)"><path d="M30 0 C 48 0 60 13 60 30 C 60 52 30 80 30 80 C 30 80 0 52 0 30 C 0 13 12 0 30 0Z" fill="#C8323C"/><circle cx="30" cy="30" r="11" fill="#F6F1E7"/></g>
+      <g transform="translate(176 120) rotate(-10)"><rect width="104" height="46" rx="6" fill="#E9B949"/><path d="M78 0 V46" stroke="#17151F" stroke-width="2" stroke-dasharray="4 4"/><text x="10" y="29" font-family="Bebas Neue,Impact,sans-serif" font-size="20" fill="#17151F">ADMIT ONE</text></g>
+    </svg>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+</header>
+
+<nav class="nav" aria-label="Scenes"><div class="wrap">
+  <a href="#s1"><b>1</b>Guess the film</a><a href="#s2"><b>2</b>Grammar</a><a href="#s3"><b>3</b>Review</a><a href="#s4"><b>4</b>Ask &amp; answer</a><a href="#s5"><b>5</b>Another / other</a><a href="#s6"><b>6</b>Key words</a><a href="#s7"><b>7</b>Speaking cards</a><a href="#s8"><b>8</b>Road trip</a><a href="#s9"><b>9</b>Homework</a>
+</div></nav>
+
+<main class="wrap">
+<section class="scene" id="s1">
+  <div class="sh"><span class="clap">1</span><div><h3>Warm-up: which film was shot here?</h3><p>Read the postcards and choose the film. Then discuss the questions.</p></div><span class="tm">8 MIN</span></div>
+  <div class="sb"><div class="posts" id="posts"></div><div class="foot"><button class="btn" type="button" data-chk="posts">Check</button><span class="msg" id="posts-m"></span></div>
+  <div class="box"><ol class="ql"><li>Which of these places would you most like to visit? Why?</li><li>Have you ever been to a place where a film or series was shot?</li><li>Why do you think people travel to film locations?</li><li>Can tourism be bad for these places? How?</li></ol></div></div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="sh"><span class="clap">2</span><div><h3>Grammar: determiners</h3><p>both, each, every, all, whole · another, other, others, each other</p></div><span class="tm">10 MIN</span></div>
+  <div class="sb">
+    <div class="tw"><table class="lf"><thead><tr><th></th><th>+ noun</th><th>+ of + the / my… + noun</th><th>+ pronoun</th></tr></thead><tbody>
+      <tr><td>both<small>2 речі / людини</small></td><td>both places</td><td>both of the places</td><td>both of them</td></tr>
+      <tr><td>each<small>2 і більше, по одному</small></td><td>each hole</td><td>each (one) of the holes</td><td>each (one) of them</td></tr>
+      <tr><td>every<small>3 і більше</small></td><td>every film</td><td>every one of the films</td><td>every one of them</td></tr>
+      <tr><td>all<small>3 і більше, разом</small></td><td>all the tourists</td><td>all (of) the tourists</td><td>all of them</td></tr>
+    </tbody></table></div>
+    <div class="cols">
+      <div style="--c:var(--teal)"><h4>each · every · all</h4><p><b>each</b>: кожен окремо (2+). <b>every</b>: усі без винятку (3+), часто з almost, nearly, practically. <b>all</b>: усі разом. Після each / every іменник в однині.</p><i>Each room is different. I've seen practically every film. All the tourists took photos.</i></div>
+      <div style="--c:var(--sky)"><h4>all · whole</h4><p><b>all (of) the</b> + іменник або <b>the whole</b> + іменник в однині: увесь, цілий. З множиною <b>whole</b> не вживаємо.</p><i>all the time = the whole time · all the family = the whole family · all the tourists, NOT the whole tourists</i></div>
+      <div style="--c:var(--red)"><h4>another · other · others</h4><p><b>another</b> + однина: ще один / інший. <b>other</b> + множина: інші. <b>the other(s)</b>: другий з двох / решта. <b>each other / one another</b>: одне одного.</p><i>another cookie · other drinks · I'll take the other one. Where are the others? We took photos of each other.</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="sh"><span class="clap">3</span><div><h3>Review: my Harry Potter trip</h3><p>Read the travel review and choose the correct option.</p></div><span class="tm">7 MIN</span></div>
+  <div class="sb"><div class="article" id="rev"></div><div class="foot"><button class="btn" type="button" data-chk="rev">Check</button><span class="msg" id="rev-m"></span></div></div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="sh"><span class="clap">4</span><div><h3>Ask &amp; answer</h3><p>Complete the questions with the words in the box. Then ask and answer them with your partner.</p></div><span class="tm">8 MIN</span></div>
+  <div class="sb"><div class="wbox"><span>all (×2)</span><span>both</span><span>each (×2)</span><span>every</span><span>whole</span><span>another</span></div><ol class="lines" id="aa"></ol><div class="foot"><button class="btn" type="button" data-chk="aa">Check</button><span class="msg" id="aa-m"></span></div></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="sh"><span class="clap">5</span><div><h3>another, the other, others?</h3><p>Match each sentence to its meaning.</p></div><span class="tm">5 MIN</span></div>
+  <div class="sb"><div class="pairs" id="pairs"></div><div class="foot"><button class="btn" type="button" data-chk="pairs">Check</button><span class="msg" id="pairs-m"></span></div></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="sh"><span class="clap">6</span><div><h3>Use of English: key word transformations</h3><p>Complete the second sentence so that it has a similar meaning to the first. Use between two and five words, including the word in bold. Are the sentences true for you?</p></div><span class="tm">10 MIN</span></div>
+  <div class="sb"><ol class="lines" id="kw"></ol><div class="foot"><button class="btn" type="button" data-chk="kw">Check</button><span class="msg" id="kw-m"></span></div></div>
+</section>
+
+<section class="scene" id="s7">
+  <div class="sh"><span class="clap">7</span><div><h3>Speaking: film talk</h3><p>Pull a card and answer for 40 seconds. Use the word in capitals!</p></div><span class="tm">7 MIN</span></div>
+  <div class="sb"><div class="deal"><div class="qcard"><span class="kk">SCENE CARD</span><p class="q" id="fq">Press “New card”.</p><div class="row"><button class="btn hot" type="button" id="fn">New card</button><span class="timer" id="ft">0:40</span><button class="btn alt" type="button" id="fs">Start timer</button></div></div>
+  <div class="box"><b>Would you rather…?</b><ol class="ql"><li>…watch a whole series in one day or one episode every day?</li><li>…visit every Harry Potter location or all the Star Wars locations?</li><li>…see another sequel of your favourite film or a completely new story?</li><li>…go to a film location with your family or with friends who love each other's films?</li></ol></div></div></div>
+</section>
+
+<section class="scene" id="s8">
+  <div class="sh"><span class="clap">8</span><div><h3>Speaking: plan the ultimate road trip</h3><p>Work in pairs. You have <b>10 days</b> and you can visit <b>four</b> film locations. Agree on your list, then present your plan to the teacher using at least five determiners.</p></div><span class="tm">12 MIN</span></div>
+  <div class="sb">
+    <div class="plan" id="plan"></div>
+    <div class="ticket"><div><b id="tk">Your trip: 0 / 4 locations</b><p id="tkl" style="color:#CFCAD9;font-weight:700">Choose four places.</p></div><span style="font-family:var(--f-d);font-size:2.2rem;color:var(--gold)" id="days">0 days</span></div>
+    <div class="box"><b>Presentation frame</b><ul class="ql" style="list-style:square"><li><b>Both</b> of us really want to see…</li><li>We'll spend <b>the whole</b> day at…</li><li><b>Every</b> evening we'll watch the film that was shot there.</li><li><b>Each</b> location is special because…</li><li><b>Another</b> place we'd love to visit is…, but…</li><li><b>The other</b> places on the list were too far / too expensive.</li><li><b>All</b> the photos we take will be…</li></ul></div>
+  </div>
+</section>
+
+<section class="scene" id="s9">
+  <div class="sh"><span class="clap">9</span><div><h3>Homework: a film-location review</h3><p>Imagine you visited one of the locations from today's lesson. Write a short review (120–150 words): where it is, what you saw and did, what you thought of it. Use at least <b>six</b> words from the grammar box. Send it to your teacher.</p></div><span class="tm">HOME</span></div>
+  <div class="sb write">
+    <textarea id="essay" aria-label="Your review" placeholder="My fantastic trip to… Every film fan should… We spent the whole day… Both of my…"></textarea>
+    <div class="row"><b id="wc">0 words</b><span style="color:var(--muted);font-weight:800">target: 120–150</span></div>
+    <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn hot" type="button" id="send">Send to teacher ✈</button></div>
+    <span class="msg" id="send-m" aria-live="polite"></span>
+  </div>
+</section>
+<div class="hw"><b>HOMEWORK</b> the review above · plus the workbook page for 3.7 your teacher gives you</div>
+</main>
+<footer class="wrap">Focus 4, Unit 3: 3.7 Use of English (determiners). Texts, tasks and illustrations made for this lesson; film titles belong to their owners. Answers are saved in this browser.</footer>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina',LESSON='Focus 4 · 3.7 Film Location Trip';
+const $=id=>document.getElementById(id);
+const KEY='film-trip-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function norm(s){return(' '+(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[?.!,]/g,' ')+' ').replace(/haven't/g,'have not').replace(/didn't/g,'did not').replace(/i've/g,'i have').replace(/'d/g,' would').replace(/\s+/g,' ').trim()}
+const okv=(v,a)=>a.split('|').some(x=>norm(x)===norm(v));
+const CHK={};function mark(id,o,n){const m=$(id+'-m');m.className='msg '+(o===n?'ok':'no');m.textContent=o===n?'All correct!':o+' / '+n+' correct'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b&&CHK[b.dataset.chk]){const [o,n]=CHK[b.dataset.chk]();mark(b.dataset.chk,o,n)}});
+function optGroup(box,opts,key,onpick){const btns=shuffle(opts).map(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.dataset.v=o;b.setAttribute('aria-pressed','false');box.appendChild(b);return b});
+ const pick=b=>{btns.forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('right','wrong')});b.setAttribute('aria-pressed','true');onpick(b.dataset.v)};
+ btns.forEach(b=>{b.addEventListener('click',()=>{pick(b);st[key]=b.dataset.v;save()});if(st[key]===b.dataset.v)pick(b)});return btns}
+
+/* 1 postcards */
+const ART={
+ hobbit:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#BFE3F7"/><path d="M0 60 Q40 30 80 55 T160 50 V100 H0Z" fill="#6DBA4F"/><path d="M0 75 Q50 55 100 72 T160 70 V100 H0Z" fill="#4E9A3A"/><circle cx="62" cy="72" r="10" fill="#D93A3A"/><circle cx="62" cy="72" r="2" fill="#E9B949"/><circle cx="108" cy="78" r="8" fill="#3C7FD9"/><path d="M118 40 v18" stroke="#6B4E3D" stroke-width="3"/><circle cx="118" cy="36" r="10" fill="#3F8A2F"/></svg>`,
+ greek:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#9FD3F5"/><rect y="62" width="160" height="38" fill="#2E6FB8"/><path d="M50 62 L80 22 L110 62Z" fill="#B89F7A"/><rect x="72" y="12" width="16" height="14" fill="#fff"/><path d="M70 12 Q80 2 90 12Z" fill="#3C7FD9"/><path d="M80 26 L80 60" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/></svg>`,
+ bridge:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#C9D9E6"/><path d="M0 70 Q40 40 80 60 T160 55 V100 H0Z" fill="#5E8A4A"/><path d="M0 50 H160" stroke="#8C6E57" stroke-width="8"/><g fill="none" stroke="#8C6E57" stroke-width="5">${Array.from({length:7},(_,i)=>`<path d="M${i*24} 100 V64 Q${i*24+12} 52 ${i*24+24} 64 V100"/>`).join('')}</g><rect x="60" y="38" width="40" height="10" fill="#C8323C"/><rect x="100" y="40" width="22" height="8" fill="#C8323C"/><circle cx="58" cy="30" r="6" fill="#fff" opacity=".8"/><circle cx="50" cy="22" r="8" fill="#fff" opacity=".7"/></svg>`,
+ island:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#AFC3D1"/><rect y="64" width="160" height="36" fill="#3E6A8A"/><path d="M40 70 L78 14 L92 30 L120 70Z" fill="#5C6B5A"/><g fill="#C9C2B4"><rect x="70" y="40" width="6" height="5"/><rect x="80" y="46" width="6" height="5"/><rect x="74" y="52" width="6" height="5"/></g><path d="M20 86 q10 -4 20 0 t20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>`,
+ petra:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E7A774"/><path d="M0 0 H40 V100 H0Z M120 0 H160 V100 H120Z" fill="#B9653F"/><rect x="52" y="22" width="56" height="78" fill="#D98A5C"/><path d="M48 40 H112 L80 22Z" fill="#C97A4E"/><g fill="#B9653F"><rect x="58" y="48" width="6" height="40"/><rect x="72" y="48" width="6" height="40"/><rect x="86" y="48" width="6" height="40"/><rect x="98" y="48" width="6" height="40"/></g><rect x="76" y="70" width="12" height="30" fill="#5A2E1A"/></svg>`,
+ glacier:`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#D9E6EF"/><path d="M0 50 L30 20 L60 46 L90 16 L130 44 L160 26 V100 H0Z" fill="#6E7F8C"/><path d="M0 70 Q40 50 80 66 T160 62 V100 H0Z" fill="#EAF6FF"/><path d="M20 80 L50 72 M70 84 L110 74 M120 86 L150 78" stroke="#9CC9E6" stroke-width="3"/><circle cx="96" cy="70" r="3" fill="#C8323C"/></svg>`};
+const POSTS=[["hobbit","Matamata, New Zealand","A green hill village with 44 round, colourful doors.",["The Hobbit","Shrek","Frozen"]],["greek","Skopelos, Greece","A tiny church on top of a rock, with steps all the way up from the sea.",["Mamma Mia!","Titanic","Moana"]],["bridge","Glenfinnan Viaduct, Scotland","A long curved railway bridge where a red steam train crosses the valley.",["Harry Potter","James Bond","Paddington"]],["island","Skellig Michael, Ireland","A steep rocky island with old stone huts from the 6th century.",["Star Wars","Pirates of the Caribbean","Avatar"]],["petra","Petra, Jordan","A huge temple cut into pink rock at the end of a narrow canyon.",["Indiana Jones and the Last Crusade","The Lion King","Aladdin"]],["glacier","Svínafellsjökull, Iceland","A blue-and-white glacier used for scenes on an icy, faraway planet.",["Interstellar","Dune","The Martian"]]];
+(()=>{const g=$('posts');const rows=POSTS.map(([a,place,txt,opts],i)=>{const c=document.createElement('div');c.className='pc';c.innerHTML=`<div class="art" aria-hidden="true">${ART[a]}</div><div class="tx"><b>${place}</b><p>${txt}</p><div class="opts"></div></div>`;let v=null;
+ const btns=optGroup(c.querySelector('.opts'),opts,'p'+i,x=>{v=x;c.classList.remove('ok','no')});g.appendChild(c);return {c,btns,a:opts[0],get v(){return v}}});
+ CHK.posts=()=>{let o=0;rows.forEach(r=>{const ok=r.v===r.a;if(ok)o++;r.c.classList.toggle('ok',ok);r.c.classList.toggle('no',!ok);r.btns.forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===r.v)b.classList.add(ok?'right':'wrong')})});return [o,rows.length]}})();
+
+/* 3 review */
+(()=>{const el=$('rev');const parts=["If you love Harry Potter, you'll love Scotland! I went there with my parents and my sister last summer. ",["The whole","All","Every"]," family are big fans, and we've watched ",["every","each of","whole"]," film at least three times. On the first day we drove to Glenfinnan to see the famous viaduct. ",["All","Whole","Each"]," the tourists were waiting for the steam train with their cameras ready, and when it finally appeared, ",["everyone","every","each"]," started cheering. We stayed there ",["the whole","all","every"]," morning. The next day we visited two castles. ",["Both","Either","Every"]," of them were amazing, but I preferred the smaller one. ",["Each","Both","All"]," room had a different story to tell. My sister and I kept taking photos of ",["each other","another","the other"],". At lunch I was so hungry that I ordered ",["another","other","others"]," sandwich, and then Dad wanted to try ",["other","another","the others"]," Scottish dishes too. On the last day we wanted to see more places, but ",["the others","the other","other"]," in my family were too tired!"];
+ const h=document.createElement('h3');h.innerHTML='My magical trip to Scotland <span class="stars">★★★★★</span>';el.appendChild(h);const p=document.createElement('p');let k=0;
+ parts.forEach(x=>{if(typeof x==='string'){p.append(x);return}const key='rev'+k;const sup=document.createElement('span');sup.className='sup';sup.textContent=(++k);const s=document.createElement('select');s.className='sel';s.dataset.a=x[0];s.setAttribute('aria-label','gap '+k);
+  s.innerHTML='<option value="">…</option>'+shuffle(x).map(o=>`<option>${o}</option>`).join('');if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});p.append(sup,s)});el.appendChild(p);
+ CHK.rev=()=>{let o=0,n=0;el.querySelectorAll('select').forEach(s=>{n++;const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,n]}})();
+
+/* typed helpers */
+function mkInput(ans,id,wide){const w=document.createElement('span');const i=document.createElement('input');i.className='t'+(wide?' w':'');i.id=id;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.dataset.a=ans;i.setAttribute('aria-label','answer');
+ if(st[id])i.value=st[id];i.addEventListener('input',()=>{st[id]=i.value;save();i.classList.remove('ok','no')});const f=document.createElement('span');f.className='fix';f.hidden=true;f.textContent='→ '+ans.split('|')[0];w.append(i,f);return w}
+function checkInputs(root){let o=0,n=0;root.querySelectorAll('input.t').forEach(i=>{n++;const g=okv(i.value,i.dataset.a);if(g)o++;i.classList.toggle('ok',g);i.classList.toggle('no',!g);i.parentElement.querySelector('.fix').hidden=g});return [o,n]}
+function buildLines(id,items,wide){const ol=$(id);let k=0;items.forEach(it=>{const li=document.createElement('li');if(it.o){const s=document.createElement('span');s.className='orig';s.innerHTML=it.o;li.appendChild(s)}
+ it.p.forEach(p=>{if(typeof p==='string'){const s=document.createElement('span');s.innerHTML=p;li.append(s)}else li.append(mkInput(p[0],id+(k++),wide))});ol.appendChild(li)});CHK[id]=()=>checkInputs(ol)}
+buildLines('aa',[{p:['Have you seen ',['all|each|every one'],' of the Harry Potter films?']},{p:['Do ',['both'],' your parents like the same kind of films?']},{p:['Do you and your friends recommend films to ',['each'],' other?']},{p:['Have you ever watched a ',['whole'],' series in one weekend?']},{p:['Do you go to the cinema ',['every'],' month?']},{p:['Did ',['all|each'],' the students in your class like the last film you watched together?']},{p:['Would you like to see ',['another'],' film in your favourite series?']},{p:['Does ',['each|every'],' member of your family have a favourite film?']}]);
+document.querySelectorAll('#aa input.t').forEach((i,n)=>{i.dataset.a=['all','both','each','whole','every','all','another','each|every'][n]});
+
+/* 5 pairs */
+(()=>{const PR=[["A",[["1  Could I have another slice of pizza?","b"],["2  Could I have the other slice of pizza?","a"]],["a  There's only one slice left.","b  I'd like one more slice."]],["B",[["1  Here's one ticket. Where's the other?","a"],["2  Here's one ticket. Where are the others?","b"]],["a  There were two tickets.","b  There were more than two tickets."]],["C",[["1  The actors in this film didn't like each other.","b"],["2  The actors in this film didn't like other films.","a"]],["a  They didn't like different films.","b  They didn't like one another."]]];
+ const box=$('pairs');const sels=[];PR.forEach(([L,lines,means],pi)=>{const d=document.createElement('div');d.className='pair';d.innerHTML=`<b>${L}</b>`;
+  lines.forEach(([t,a],li)=>{const r=document.createElement('div');r.className='ln';const key='pr'+pi+li;r.innerHTML=`<span>${t}</span><select aria-label="meaning"><option value="">…</option><option>a</option><option>b</option></select>`;const s=r.querySelector('select');s.dataset.a=a;if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});sels.push(s);d.appendChild(r)});
+  means.forEach(m=>{const p=document.createElement('p');p.className='mean';p.textContent=m;d.appendChild(p)});box.appendChild(d)});
+ CHK.pairs=()=>{let o=0;sels.forEach(s=>{const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,sels.length]}})();
+
+/* 6 key word */
+buildLines('kw',[
+ {o:'I\'ve seen nearly all of the Star Wars films. <span class="kw">EVERY</span>',p:['I\'ve seen nearly ',['every Star Wars film|every one of the Star Wars films|every single Star Wars film'],'.']},
+ {o:'I watched the first Harry Potter film, but I haven\'t seen any of the rest. <span class="kw">OTHER</span>',p:['I watched the first Harry Potter film, but I haven\'t seen ',['the other films|any of the other films|any other films|the others|any of the others'],'.']},
+ {o:'Each of my friends has a different favourite film. <span class="kw">EVERY</span>',p:['',['every one of my friends|every friend of mine'],' has a different favourite film.']},
+ {o:'I saw the film twice and I enjoyed it the first time and the second time. <span class="kw">BOTH</span>',p:['I saw the film twice and I enjoyed it ',['both times|both of the times'],'.']},
+ {o:'I\'ve never found a film that all the family enjoys. <span class="kw">WHOLE</span>',p:['I\'ve never found a film that ',['the whole family enjoys|the whole family likes'],'.']},
+ {o:'I\'d like to see this film in a different cinema, a bigger one. <span class="kw">ANOTHER</span>',p:['I\'d like to see this film ',['in another cinema|at another cinema'],', a bigger one.']},
+ {o:'My cousin and I send films to one another every week. <span class="kw">EACH</span>',p:['My cousin and I send films to ',['each other'],' every week.']}],true);
+
+/* 7 cards */
+function timerUI(tid,sid,secs){let left=secs,iv=null;const t=$(tid),b=$(sid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+(()=>{const Q=["Describe a film that EVERY teenager should see.","Talk about a series you watched the WHOLE of in a very short time.","Describe two actors you like. What do BOTH of them have in common?","Which film would you like to see ANOTHER part of? Why?","Talk about a film where the characters help EACH OTHER.","Describe your family's taste in films. Does EACH person like something different?","Is there a film ALL your friends love but you don't? Why?","Talk about a film location you'd visit EVERY year if you could.","Describe a film you watched with OTHER people that made everyone laugh.","Which book should become ANOTHER film or series? Why?"];
+ let d=shuffle(Q),i=0;const reset=timerUI('ft','fs',40);$('fn').addEventListener('click',()=>{if(i>=d.length){d=shuffle(Q);i=0}$('fq').textContent=d[i++];reset()})})();
+
+/* 8 trip */
+(()=>{const L=[["Hobbiton","New Zealand · The Hobbit",3],["Skopelos","Greece · Mamma Mia!",2],["Glenfinnan","Scotland · Harry Potter",1],["Skellig Michael","Ireland · Star Wars",2],["Petra","Jordan · Indiana Jones",2],["Iceland glaciers","Iceland · Interstellar",2],["Alnwick Castle","England · Harry Potter",1],["New York","USA · Spider-Man, Home Alone 2",3],["Paris","France · Ratatouille",2],["Kyoto","Japan · Memoirs of a Geisha",3],["Dubrovnik","Croatia · Star Wars: The Last Jedi",2],["Monument Valley","USA · Back to the Future III",2]];
+ const box=$('plan');let picked=st.trip||[];const upd=()=>{const ch=L.filter((x,i)=>picked.includes(i));const d=ch.reduce((s,x)=>s+x[2],0);$('tk').textContent=`Your trip: ${ch.length} / 4 locations`;$('tkl').textContent=ch.length?ch.map(x=>x[0]).join(' → '):'Choose four places.';
+  const el=$('days');el.textContent=d+' days';el.style.color=d>10?'var(--red)':'var(--gold)';if(d>10)$('tkl').textContent+=' · Too long! Your trip is only 10 days.'};
+ L.forEach(([n,s,d],i)=>{const b=document.createElement('button');b.type='button';b.className='loc';b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');b.innerHTML=`<b>${n}</b><small>${s}</small><small>${d} day${d>1?'s':''}</small>`;
+  b.addEventListener('click',()=>{if(picked.includes(i))picked=picked.filter(x=>x!==i);else{if(picked.length>=4)return;picked.push(i)}b.setAttribute('aria-pressed',picked.includes(i)?'true':'false');st.trip=picked;save();upd()});box.appendChild(b)});upd()})();
+
+/* 9 send */
+(()=>{const ta=$('essay');if(st.essay)ta.value=st.essay;const wc=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;const el=$('wc');el.textContent=n+' words';el.style.color=n>=120&&n<=150?'var(--ok)':''};ta.addEventListener('input',()=>{st.essay=ta.value;save();wc()});wc();
+ if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+ $('send').addEventListener('click',()=>{const name=$('who').value.trim(),m=$('send-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';$('who').focus();return}
+  const text=ta.value.trim();if(!text){m.className='msg no';m.textContent='Your review is empty.';return}
+  const msg=`🎬 ${LESSON}: film-location review\n👤 ${name}\n🔢 ${text.split(/\s+/).length} words\n\n${text}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
+  $('send').disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your review.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+</script>
+
+</body>
+</html>
