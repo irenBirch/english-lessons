@@ -20,5 +20,6 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Study Abroad: Focus 4 3.5 Quantifiers + 3.6 Speaking | B2 | `focus4-u3-study-abroad/` |
 | Film Location Trip: Focus 4 3.7 Determiners | B2 | `focus4-u3-film-trip/` |
 | Level Up!: Focus 2 Units 1–6.5 revision game + Telegram | A2+ | `focus2-level-up/` |
+| Focus 3 Unit Test 7 (timer, anti-cheat, Telegram) | B1+ | `focus3-unit7-test/` |
 
 Live site: https://irenbirch.github.io/english-lessons/
