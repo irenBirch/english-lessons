@@ -103,6 +103,9 @@ button,input{font:inherit;color:inherit}
 .fb{font-weight:900}.fb.ok{color:#1E8E57}.fb.no{color:#C8102E}
 .hint{background:#FFF0C7;border-radius:12px;padding:10px 14px;font-weight:700;font-size:.95rem}
 .help{color:#6B5A4E;font-size:.92rem;font-weight:700}
+.fu{background:#fff;border-radius:14px;padding:12px 16px;border-left:5px solid var(--green)}
+.fu ul{margin:6px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:1.05rem}
+.fu li::marker{content:'❄ ';color:var(--red)}
 .timer{font-family:var(--f-d);font-size:2.4rem;color:var(--red);line-height:1}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .close{position:absolute;top:10px;right:12px;z-index:2;border:0;background:var(--cream);color:#2B1A12;width:38px;height:38px;border-radius:50%;font-weight:900;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
@@ -124,7 +127,7 @@ footer{padding-block:20px 40px;color:var(--muted);font-size:.85rem;text-align:ce
     <g><circle cx="80" cy="27" r="9" fill="#C8102E"/><circle cx="170" cy="40" r="9" fill="#E6B84A"/><circle cx="260" cy="43" r="9" fill="#FFFFFF"/><circle cx="350" cy="32" r="9" fill="#C8102E"/><circle cx="450" cy="15" r="9" fill="#E6B84A"/><circle cx="550" cy="28" r="9" fill="#FFFFFF"/><circle cx="640" cy="38" r="9" fill="#C8102E"/><circle cx="730" cy="36" r="9" fill="#E6B84A"/><circle cx="820" cy="22" r="9" fill="#FFFFFF"/></g></svg>
   <div class="k">English · A2 · December</div>
   <h1>Advent Calendar</h1>
-  <p class="lede">25 presents, 25 surprises! Open one present every day (or one after another in class). Inside: questions, riddles, quizzes and fun winter tasks.</p>
+  <p class="lede">25 presents, 25 surprises! Open one present every day (or one after another in class). Inside: speaking questions about winter, Christmas and New Year. Answer the question, then the What? and Why? questions. Talk as much as you can!</p>
   <div class="tools">
     <label class="toggle"><input type="checkbox" id="daily"> One present per day (real advent mode)</label>
     <span class="count" id="count">0 / 25 opened</span>
@@ -146,31 +149,31 @@ const norm=s=>(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[.!?,]/g,'')
 
 /* 25 tasks: type, title, content */
 const T=[
- {ic:'⛷️',type:'Speaking',q:'What is your favourite winter activity? Why do you like it?',help:'My favourite winter activity is… because…',timer:45},
- {ic:'🎅',type:'Quiz',q:'Santa comes into the house down the ___.',mc:['chimney','window','garage'],a:'chimney'},
- {ic:'🧤',type:'Word scramble',q:'Unscramble the winter word: <b>T N T E M I S</b>',hint:'You wear them on your hands. They have one place for the thumb.',ans:['mittens'],a:'mittens'},
- {ic:'❄️',type:'Emoji game',q:'Say the words in English!',big:'⛄ ❄️ 🧣 🛷 🔥',reveal:'snowman · snowflake · scarf · sledge · fire'},
- {ic:'🎆',type:'Speaking',q:'Describe your perfect New Year’s Eve in three sentences.',help:'I would like to… / There would be… / At midnight we…',timer:60},
- {ic:'🧦',type:'Quiz',q:'In the UK and the USA, children hang a ___ by the fireplace for presents.',mc:['stocking','shoe','hat'],a:'stocking'},
- {ic:'🌨️',type:'Riddle',q:'What falls in winter but never gets hurt?',hint:'It is white and cold.',ans:['snow','the snow'],a:'snow'},
- {ic:'⏱️',type:'Speed challenge',q:'Name <b>five</b> winter clothes in 20 seconds. Ready… go!',help:'coat, hat, scarf, gloves, boots, jumper…',timer:20},
- {ic:'⛄',type:'Grammar',q:'Last winter we ___ a big snowman in the park.',mc:['built','build','are building'],a:'built'},
- {ic:'🤔',type:'Would you rather…?',q:'Would you rather <b>build a snowman</b> or <b>have a snowball fight</b>? Why?',help:'I’d rather… because…',timer:30},
- {ic:'🛷',type:'Word scramble',q:'Unscramble: <b>G H I E L S</b>',hint:'Santa travels in it. Reindeer pull it.',ans:['sleigh'],a:'sleigh'},
- {ic:'🧝',type:'Fill the gap',q:'Santa’s little helpers who make toys are called ___.',hint:'One is an elf, two are…',ans:['elves'],a:'elves'},
- {ic:'🥣',type:'Quiz',q:'Which dish is traditional on Christmas Eve in Ukraine?',mc:['kutia','pizza','sushi'],a:'kutia'},
- {ic:'🎁',type:'Speaking',q:'Make a wish list! Tell your teacher three presents you would like and why.',help:'I’d like a… because… / I really want…',timer:45},
- {ic:'🦌',type:'Quiz',q:'Which of Santa’s reindeer has a red nose?',mc:['Rudolph','Dasher','Comet'],a:'Rudolph'},
- {ic:'🎶',type:'Song time',q:'Sing a Christmas song in English with your teacher! Which one do you know?',help:'Jingle Bells · We Wish You a Merry Christmas · Let It Snow'},
- {ic:'👵',type:'Grammar',q:'I ___ going to visit my grandma for New Year.',mc:['am','is','are'],a:'am'},
- {ic:'🔍',type:'Odd one out',q:'Which word is different? Explain why.',mc:['sun','snowflake','ice','frost'],a:'sun',why:'The others are cold. The sun is hot!'},
- {ic:'🏡',type:'Speaking',q:'Tell your teacher about your family’s winter traditions.',help:'Every year we… / On New Year’s Eve my family… / We always eat…',timer:60},
- {ic:'🥕',type:'Riddle',q:'I have a carrot nose and two eyes made of coal. When the sun comes out, I disappear. Who am I?',hint:'You build me in the garden.',ans:['snowman','a snowman','i am a snowman'],a:'a snowman'},
- {ic:'🎤',type:'Quiz',q:'In Ukraine, children go from house to house at Christmas and sing ___.',mc:['carols','raps','lullabies'],a:'carols'},
- {ic:'🎨',type:'Draw & guess',q:'Draw a winter word in one minute. Your partner (or teacher) guesses it in English!',help:'Ideas: a snowman, a penguin, a Christmas tree, skis, a candle, a gift',timer:60},
- {ic:'⛸️',type:'Grammar',q:'Complete: Next year I ___ (learn) to skate.',ans:['will learn',"i'll learn",'am going to learn',"i'm going to learn"],a:'will learn / am going to learn',hint:'Future: will + verb or am going to + verb.'},
- {ic:'🌟',type:'Speaking',q:'What is your New Year’s resolution? What are you going to do next year?',help:'Next year I’m going to… / I’m not going to…',timer:45},
- {ic:'💌',type:'Christmas card',q:'Write a Christmas card in English to someone you love!',card:true}
+ {ic:'⛷️',type:'Speaking',q:'What is your favourite winter activity?',f:['Why do you like it?','Who do you do it with?','What do you need for it?'],help:'My favourite winter activity is… because… I usually do it with…',timer:60},
+ {ic:'🎄',type:'Speaking',q:'What does your Christmas tree look like?',f:['What colours are the decorations?','Who decorates it in your family?','Why do people put up a tree at Christmas, do you think?'],help:'Our tree is… It has… My mum and I…',timer:60},
+ {ic:'🧤',type:'Riddle + talk',q:'Guess the word: you wear them on your hands, and they have one place for the thumb.',reveal:'mittens',f:['What clothes do you wear in winter?','What is your favourite winter clothes? Why?','Do you prefer gloves or mittens? Why?'],help:'In winter I wear… I like my… because it’s warm / cool / cosy.',timer:60},
+ {ic:'❄️',type:'Emoji story',q:'Look at the emojis and tell a short winter story!',big:'⛄ ❄️ 🧣 🛷 🔥',f:['What happened first?','Who was in your story?','Why was it a good (or bad) day?'],help:'One cold day… Then… In the end…',timer:90},
+ {ic:'🎆',type:'Speaking',q:'What is your perfect New Year’s Eve?',f:['Where are you?','Who is with you?','What do you do at midnight? Why?'],help:'I would like to be in… with… At midnight we…',timer:60},
+ {ic:'🧦',type:'Speaking',q:'In the UK, children hang stockings for presents. What traditions do you have before Christmas or New Year?',f:['What do you do?','Which tradition do you like most? Why?','What tradition would you like to try from another country? Why?'],help:'In my family we always… I like… because…',timer:60},
+ {ic:'🌨️',type:'Speaking',q:'What do you like and what don’t you like about winter?',f:['Why?','What is the best thing about snow?','What is the worst thing about winter weather?'],help:'I love… because… I don’t like… because…',timer:60},
+ {ic:'⏱️',type:'Speed challenge',q:'Name five winter clothes in 20 seconds. Then answer the questions!',f:['Which of these things are you wearing now?','What do you wear when it’s very, very cold?','Why do you need a hat in winter?'],help:'coat, hat, scarf, gloves, boots, jumper…',timer:20},
+ {ic:'⛄',type:'Speaking',q:'Have you ever built a snowman?',f:['What did it look like?','Who helped you?','What did you use for the eyes and nose?'],help:'Yes, last winter I built… It had… / No, I haven’t, but I would like to…',timer:60},
+ {ic:'🤔',type:'Would you rather…?',q:'Would you rather build a snowman or have a snowball fight?',f:['Why?','What other winter game do you like?','What would you rather do: stay at home on a snowy day or go outside? Why?'],help:'I’d rather… because…',timer:60},
+ {ic:'🛷',type:'Speaking',q:'What would you do on a perfect snowy day?',f:['Where would you go?','What would you eat or drink?','Why would it be perfect?'],help:'I would… Then I would… It would be perfect because…',timer:60},
+ {ic:'🧝',type:'Imagine',q:'Imagine you are one of Santa’s elves. What is your job?',f:['What toys do you make?','What is the best thing about your job? Why?','What is the most difficult thing?'],help:'I am an elf. My job is to… I make… It’s fun because…',timer:60},
+ {ic:'🥣',type:'Speaking',q:'What food do you eat at Christmas or New Year in your family?',f:['What is your favourite dish? Why?','Who cooks it?','What food don’t you like? Why?'],help:'We always eat… My favourite is… because… My grandma makes…',timer:60},
+ {ic:'🎁',type:'Speaking',q:'What presents would you like this year?',f:['Why do you want them?','What present would you like to give to someone else? Who to?','What was the best present you ever got?'],help:'I’d like… because… I want to give… to… because…',timer:60},
+ {ic:'🦌',type:'Imagine',q:'Santa has a problem: one reindeer is ill! What animal could pull his sleigh instead?',f:['Why that animal?','What problems could it have?','What would you call it?'],help:'I think a… could help because it’s strong / fast… But…',timer:60},
+ {ic:'🎶',type:'Song time',q:'What Christmas or New Year song do you like?',f:['Why do you like it?','When do you listen to it?','Can you sing a little bit of it?'],help:'I like… because it’s happy / beautiful… Jingle Bells · We Wish You a Merry Christmas · Let It Snow',timer:60},
+ {ic:'👵',type:'Speaking',q:'Who are you going to visit during the winter holidays?',f:['What are you going to do together?','Why do you like visiting them?','What is the best thing about the holidays?'],help:'I’m going to visit… We are going to… I like it because…',timer:60},
+ {ic:'🔍',type:'Odd one out',q:'Which word is different: sun, snowflake, ice, frost?',reveal:'sun: the others are cold, the sun is hot!',f:['Why did you choose it?','What is your favourite season? Why?','What do you do on sunny winter days?'],help:'I think … is different because… My favourite season is… because…',timer:45},
+ {ic:'🏡',type:'Speaking',q:'What do you usually do on New Year’s Day?',f:['Do you stay up late on New Year’s Eve? Why or why not?','What do you do the next morning?','What is different about this day?'],help:'On New Year’s Day I usually… We… because…',timer:60},
+ {ic:'🥕',type:'Riddle + talk',q:'I have a carrot nose and two eyes made of coal. When the sun comes out, I disappear. Who am I?',reveal:'a snowman',f:['Why does a snowman disappear?','What would you ask a snowman if he could talk?','What would a snowman say about summer?'],help:'He disappears because… I would ask him…',timer:60},
+ {ic:'🎤',type:'Speaking',q:'In Ukraine, children go from house to house and sing carols. What do you know about this tradition?',f:['Have you ever sung carols? Where?','What do people give carol singers?','Why do you think this tradition is important?'],help:'I have / haven’t… People give… I think it’s important because…',timer:60},
+ {ic:'🎨',type:'Draw & describe',q:'Draw a winter picture in one minute. Then describe it to your partner!',f:['What is in your picture?','Where is it?','Why did you choose to draw it?'],help:'In my picture there is / there are… On the left… In the middle…',timer:60},
+ {ic:'⛸️',type:'Speaking',q:'What new winter sport would you like to try?',f:['Why?','Where can you do it?','What do you need for it?'],help:'I’d like to try skiing / skating / snowboarding because… I need…',timer:60},
+ {ic:'🌟',type:'Speaking',q:'What is your New Year’s resolution?',f:['Why is it important for you?','What are you going to do to make it happen?','What resolution would you give to your teacher? Why?'],help:'Next year I’m going to… because… I’m not going to…',timer:60},
+ {ic:'💌',type:'Christmas card',q:'Write a Christmas card in English to someone you love, then read it aloud!',f:['Who is it for?','Why did you choose this person?','What do you wish them for the new year?'],card:true}
 ];
 const PAPERS=['p-stripes','p-dots','p-golddots','p-plaid','p-gplaid','p-white','p-gold','p-gstripes','p-zig','p-stars','p-snow','p-cream'];
 const RIBS={'p-stripes':'r-gold','p-dots':'r-red','p-golddots':'r-gold','p-plaid':'r-white','p-gplaid':'r-red','p-white':'r-green','p-gold':'r-red','p-gstripes':'r-gold','p-zig':'r-green','p-stars':'r-red','p-snow':'r-gold','p-cream':'r-red'};
@@ -198,12 +201,13 @@ function openDay(n,btn){if(locked(n)){btn.animate([{transform:btn.style.transfor
 function showTask(n){const t=T[n-1];const p=PAPERS[(n*7)%PAPERS.length],r=RIBS[p];const c=$('card');c.className='card '+p+' '+r;
  let h=`<div class="top" style="background:var(--paper)"><span class="hr"></span><span class="day" id="mTitle">Day ${n}</span></div><button class="close" type="button" id="mClose" aria-label="Close">✕</button><div class="in"><span class="type">${t.ic} ${t.type}</span><h2>${t.q}</h2>`;
  if(t.big)h+=`<div class="big">${t.big}</div>`;
+ if(t.f)h+=`<div class="fu"><b>Then answer:</b><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  if(t.mc)h+=`<div class="opts" id="mopts">${shuffle(t.mc).map(o=>`<button class="opt" type="button">${o}</button>`).join('')}</div><span class="fb" id="mfb" aria-live="polite"></span>`;
  if(t.ans)h+=`<div class="ans"><input id="mans" placeholder="Your answer" autocomplete="off" aria-label="Your answer"><button class="btn g" type="button" id="mchk">Check</button></div><span class="fb" id="mfb" aria-live="polite"></span>`;
  if(t.hint)h+=`<button class="btn ghost" type="button" id="mhint" style="align-self:flex-start">💡 Hint</button><p class="hint" id="mhintT" hidden>${t.hint}</p>`;
  if(t.help)h+=`<p class="help">💬 ${t.help}</p>`;
  if(t.timer)h+=`<div class="row"><span class="timer" id="mt">${fmt(t.timer)}</span><button class="btn" type="button" id="mts">Start timer</button></div>`;
- if(t.reveal)h+=`<button class="btn g" type="button" id="mrev" style="align-self:flex-start">Show the answers</button><p class="hint" id="mrevT" hidden>${t.reveal}</p>`;
+ if(t.reveal)h+=`<button class="btn g" type="button" id="mrev" style="align-self:flex-start">Show the answer</button><p class="hint" id="mrevT" hidden>${t.reveal}</p>`;
  if(t.card)h+=`<div class="cardwrite"><p class="help" style="margin-bottom:6px">Example: <i>Dear Mum, Merry Christmas and Happy New Year! I love you very much. Love, Sofia</i></p><textarea id="mcard" aria-label="Your Christmas card" placeholder="Dear…, Merry Christmas…">${st.card||''}</textarea></div><div class="xcard" id="xcard">${esc(st.card)||'Merry Christmas!'}</div>`;
  h+=`<div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="mDone">Close the present</button></div></div>`;
  c.innerHTML=h;$('modal').hidden=false;document.body.style.overflow='hidden';
