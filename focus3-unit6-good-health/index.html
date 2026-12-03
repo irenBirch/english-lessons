@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Good Health · Focus 3 Unit 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EC;--card:#FFFFFF;--ink:#17202B;--mute:#5B6573;--line:#DCD6CB;--red:#D63A3A;--red2:#FBE3E1;--teal:#0E7F81;--teal2:#DDF1EF;--gold:#B87A0B;--ok:#1E8A4C;--ok2:#DFF3E6;--no:#C2362F;--no2:#FBE1DE;--chip:#EFEAE1;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -14px rgba(23,32,43,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161C;--card:#18202A;--ink:#EEF1F4;--mute:#9AA6B3;--line:#2B3644;--red:#FF6B61;--red2:#3A1F21;--teal:#4FC7C4;--teal2:#14302F;--gold:#E6B64C;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#222C38;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--paper:#11161C;--card:#18202A;--ink:#EEF1F4;--mute:#9AA6B3;--line:#2B3644;--red:#FF6B61;--red2:#3A1F21;--teal:#4FC7C4;--teal2:#14302F;--gold:#E6B64C;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#222C38;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--paper))}
+.hero .wrap{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center;padding-top:34px;padding-bottom:30px}
+.tagline{display:inline-flex;gap:8px;align-items:center;font:600 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.tagline i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.6)}30%{transform:scale(1)}45%{transform:scale(1.35)}}
+.hero h1{font-size:clamp(44px,8vw,86px);font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
+.hero h1 span{color:var(--red)}
+.hero p.lead{max-width:560px;color:var(--mute);margin:0 0 14px;font-size:18px}
+.ecg{width:100%;height:60px;margin:6px 0 4px}
+.ecg path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3.2s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}.tagline i{animation:none}}
+.cover{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(2deg);border:4px solid var(--card)}
+.quote{font-style:italic;color:var(--mute);font-size:14px;border-left:3px solid var(--red);padding-left:10px;max-width:520px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font:600 12px "JetBrains Mono",monospace;background:var(--chip);padding:5px 9px;border-radius:999px}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.tabs .score{margin-left:auto;flex:none;font:600 13px "JetBrains Mono",monospace;color:var(--teal);padding-left:10px}
+
+main{padding:24px 0 60px}
+.part-h{display:flex;align-items:baseline;gap:14px;margin:8px 0 18px;flex-wrap:wrap}
+.part-h h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em}
+.part-h p{color:var(--mute);margin:0}
+
+/* task card */
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(90deg,var(--red2),transparent 60%)}
+.task.speak>header{background:linear-gradient(90deg,var(--teal2),transparent 60%)}
+.task.new>header{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 18%,transparent),transparent 60%)}
+.no-badge{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.src{font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--red);color:#fff}
+.task.speak .src{background:var(--teal)}
+.task.new .src{background:var(--gold)}
+.task h3{font-size:21px;font-weight:700;flex:1 1 220px}
+.task .pts{font:600 12px "JetBrains Mono",monospace;color:var(--teal)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.hintbtn{border:1px dashed var(--gold);background:none;color:var(--gold);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;margin:0 0 10px}
+.hint{background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bank span{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+.bank span.used{opacity:.35;text-decoration:line-through}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:8px 0 8px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--chip);font:600 13px/26px "JetBrains Mono",monospace;text-align:center}
+ol.items.from2>li{counter-increment:it}
+ol.items>li.ex{color:var(--mute)}
+ol.items.nonum>li{padding-left:0}ol.items.nonum>li::before{display:none}
+ol.items>li.ex::before{content:"e.g."; font-size:10px}
+input.g,select.g{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;min-width:70px;max-width:100%}
+select.g{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-bottom:2px solid var(--mute)}
+input.g:focus,select.g:focus{outline:2px solid var(--teal);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:600 12px "JetBrains Mono",monospace;color:var(--ok);margin-left:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:600 14px "JetBrains Mono",monospace}
+.res.good{color:var(--ok)}
+/* mc */
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--paper);padding:6px 12px;border-radius:999px;font-weight:600;font-size:15px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.ab .opt{border-radius:10px}
+/* layout with image */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.split.wide{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.fig{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;position:relative}
+.fig::after{content:"⤢ zoom";position:absolute;right:8px;bottom:8px;font:600 11px "JetBrains Mono",monospace;background:rgba(23,32,43,.75);color:#fff;padding:3px 7px;border-radius:6px}
+.sticky{position:sticky;top:70px}
+figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,14,20,.86)}
+dialog.lb img{max-width:96vw;max-height:88vh;border-radius:10px;background:#fff}
+dialog.lb button{position:fixed;top:14px;right:16px;background:#fff;color:#111;border:0;border-radius:999px;width:42px;height:42px;font-size:22px}
+
+/* glossary chips */
+.gloss{display:flex;flex-wrap:wrap;gap:6px}
+.gl{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 10px;text-align:left;min-width:96px}
+.gl b{display:block;font-size:15px}
+.gl small{display:block;color:var(--teal);font-size:13px;min-height:18px}
+.gl small.hide{color:var(--mute);opacity:.5}
+/* speaking */
+.card-big{border:2px solid var(--teal);border-radius:16px;padding:22px 20px;text-align:center;background:var(--teal2);font-size:clamp(20px,3.2vw,28px);font-weight:700;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:500;color:var(--mute)}
+.timer{font:600 26px "JetBrains Mono",monospace;color:var(--teal);min-width:80px}
+.timer.end{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.ql{margin:10px 0 0;padding-left:20px}
+.ql li{margin:2px 0}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.slot small{display:block;font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute);letter-spacing:.06em}
+.slot b{font-size:18px}
+/* excuses */
+.exc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.exc figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--paper)}
+.exc figure img{border-radius:8px;cursor:zoom-in}
+.exc figure figcaption{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin-top:8px;flex-wrap:wrap}
+.excuses{margin:0;padding-left:0;list-style:none;counter-reset:e}
+.excuses li{counter-increment:e;display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.excuses li::before{content:counter(e);font:600 13px "JetBrains Mono",monospace;color:var(--red)}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:none;font-size:18px;padding:0 1px;color:var(--line);line-height:1}
+.stars button.on{color:var(--gold)}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+/* triage */
+.patients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);position:relative}
+.pt .tag{font:600 11px "JetBrains Mono",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.pt p{margin:4px 0 8px;font-size:15px}
+.pt.solved{border-color:var(--ok)}
+.pt.solved::after{content:"✓ treated";position:absolute;top:10px;right:12px;font:600 11px "JetBrains Mono",monospace;color:var(--ok)}
+/* table */
+table.uk{width:100%;border-collapse:collapse;font-size:15px}
+table.uk th,table.uk td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.uk th{font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--mute)}
+table.uk td:first-child{font-weight:700;white-space:nowrap}
+.tw{overflow-x:auto}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.flip{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px;min-height:108px;text-align:left;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.flip b{font-size:17px}
+.flip .em{font-size:26px}
+.flip span.m{color:var(--teal);font-size:14px}
+.flip span.m.hide{display:none}
+/* homework */
+.hw textarea{width:100%;min-height:240px;font:16px/1.6 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+.hw input[type=text]{font:16px "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.letterhead{font:600 13px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:6px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);font-size:14px}
+.ck b{font-family:"JetBrains Mono",monospace}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:12px;min-height:16px}
+.msg{margin-top:10px;font-size:15px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--red)!important;color:var(--red)!important}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:1fr}
+ .cover{max-width:160px;transform:rotate(2deg)}
+ .split,.split.wide{grid-template-columns:1fr}
+ .sticky{position:static}
+ .exc,.patients,.checks{grid-template-columns:1fr}
+ .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols3{grid-template-columns:1fr}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:10px 14px}
+}
+</style>
+
+</head>
+<body>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="tagline"><i></i>Focus 3 · Unit 6 · 6.1 Vocabulary</div>
+   <h1>Good <span>health</span></h1>
+   <svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H120 L132 34 L140 26 L148 34 L170 34 L178 6 L188 56 L196 34 L230 34 L244 22 L258 34 H360 L372 34 L380 26 L388 34 L410 34 L418 6 L428 56 L436 34 L470 34 L484 22 L498 34 H600"/></svg>
+   <p class="lead">Parts of the body · injuries · body idioms. Today you'll label, diagnose, make excuses and laugh your head off.</p>
+   <p class="quote">“The only way to keep your health is to eat what you don't want, drink what you don't like, and do what you'd rather not.” — Mark Twain</p>
+   <div class="meta"><span>SB p.74–75</span><span>WB p.74–75</span><span>Word Store 6A–C</span><span>★ new tasks</span></div>
+  </div>
+  <div class="cover"><img src="u6/u6-cover.jpg" alt="Focus 3 Unit 6 opener: Good health"></div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts">
+ <div class="wrap" role="tablist">
+  <button role="tab" data-tab="1" aria-selected="true">🦴 1 · Body</button>
+  <button role="tab" data-tab="2" aria-selected="false">🩹 2 · Injuries</button>
+  <button role="tab" data-tab="3" aria-selected="false">🧠 3 · Idioms</button>
+  <button role="tab" data-tab="4" aria-selected="false">✉️ Homework</button>
+  <span class="score" id="score">✚ 0 / 0</span>
+ </div>
+</nav>
+
+<main class="wrap">
+ <!-- PART 1 -->
+ <section data-part="1">
+  <div class="part-h"><h2>Parts of the body</h2><p>From your eyebrows to your big toe.</p></div>
+
+  <article class="task speak" id="t-warm">
+   <header><span class="no-badge">01</span><span class="src">SB 74 · ex 1–2</span><h3>Show what you know: 60 seconds</h3></header>
+   <div class="body">
+    <p class="ins">Write as many parts of the body as you can in <b>60 seconds</b> (one word per line or separated by commas). Then compare with a partner: who knows more?</p>
+    <div class="btns" style="margin:0 0 10px"><button class="btn teal" id="w-start">Start 60 s</button><span class="timer" id="w-t">1:00</span><span class="res" id="w-n">0 words</span></div>
+    <textarea id="w-ta" style="width:100%;min-height:110px;font:16px 'JetBrains Mono',monospace;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px" placeholder="head, nose, knee…" aria-label="Body parts list"></textarea>
+    <div class="phr" id="w-found"></div>
+   </div>
+  </article>
+
+  <article class="task" id="wb1"></article>
+  <article class="task" id="ws6a"></article>
+
+  <article class="task new">
+   <header><span class="no-badge">04</span><span class="src">★ Mini-dictionary</span><h3>Tap a word to see it in Ukrainian</h3></header>
+   <div class="body"><p class="ins">First try to say the translation yourself, then tap to check.</p><div class="gloss" id="gloss"></div></div>
+  </article>
+
+  <article class="task new" id="riddles"></article>
+  <article class="task" id="wb2"></article>
+  <article class="task" id="wb3"></article>
+
+  <article class="task speak" id="t-abil">
+   <header><span class="no-badge">08</span><span class="src">SB 75 · ex 5</span><h3>Test your partner's physical abilities!</h3></header>
+   <div class="body">
+    <p class="ins">Press the button and read the challenge to your partner: <b>“Can you touch your … with your …?”</b> Your partner tries it and answers: <i>Yes, I can! / No, I can't – it's impossible!</i> Count your points.</p>
+    <div class="card-big" id="ab-q">Can you touch your left ankle with your chin?<small>Press “Next challenge”</small></div>
+    <div class="btns"><button class="btn teal" id="ab-n">Next challenge</button><button class="btn ghost" id="ab-y">✔ Did it (+1)</button><button class="btn ghost" id="ab-x">✘ Impossible</button><span class="res" id="ab-s">Score: 0 / 0</span></div>
+    <div class="phr"><span>Can you touch your … with your …?</span><span>It's easy!</span><span>Ouch! My back!</span><span>I'm not flexible enough.</span><span>Your turn!</span></div>
+   </div>
+  </article>
+ </section>
+
+ <!-- PART 2 -->
+ <section data-part="2" hidden>
+  <div class="part-h"><h2>Injuries</h2><p>Broken, sprained, dislocated… and some very creative excuses.</p></div>
+
+  <article class="task" id="t-exc">
+   <header><span class="no-badge">09</span><span class="src">SB 74 · ex 3</span><h3>Dear Sir… Excuses for missing school</h3><span class="pts" id="exc-p"></span></header>
+   <div class="body">
+    <p class="ins">These are all <b>genuine</b> excuses that students have given for missing school. Read them and look at the cartoon. <b>1</b> Which excuses does the picture illustrate? <b>2</b> Which is the most believable? <b>3</b> Which is the least believable?</p>
+    <div class="split wide">
+     <div>
+      <div class="fig" data-zoom="u6/u6-cartoon.jpg"><img src="u6/u6-cartoon.jpg" alt="Cartoon: a teacher imagining four excuses A–D"></div>
+      <div class="exc" id="exc-pics"></div>
+      <div class="btns"><button class="btn" id="exc-c">Check</button><button class="btn ghost" id="exc-k">Show answers</button><span class="res" id="exc-r"></span></div>
+     </div>
+     <div>
+      <p class="ins" style="margin-bottom:4px"><b>Rate each excuse:</b> ★ = nobody would believe it, ★★★★★ = totally believable.</p>
+      <ol class="excuses" id="exc-list"></ol>
+      <div class="verdict" id="exc-v">Rate a few excuses to see your most and least believable.</div>
+     </div>
+    </div>
+    <div class="phr"><span>I think number … is the most believable because…</span><span>Nobody would believe…</span><span>It could happen to anyone.</span><span>That's ridiculous!</span><span>I'd believe it if…</span></div>
+   </div>
+  </article>
+
+  <article class="task new">
+   <header><span class="no-badge">10</span><span class="src">★ Пояснення</span><h3>Перелом чи розтягнення? Яке дієслово вибрати</h3></header>
+   <div class="body">
+    <div class="tw"><table class="uk">
+     <tr><th>Дієслово</th><th>Значення</th><th>З якими словами</th></tr>
+     <tr><td>break (broke, broken)</td><td>зламати</td><td>a leg, an arm, a wrist, a toe, your nose</td></tr>
+     <tr><td>sprain</td><td>розтягнути (зв'язки)</td><td>an ankle, a wrist, a knee, a foot</td></tr>
+     <tr><td>dislocate</td><td>вивихнути (суглоб «вискочив»)</td><td>a shoulder, a hip, a knee, a thumb</td></tr>
+     <tr><td>burn (burnt / burned)</td><td>обпекти</td><td>your fingers, your hand, your hair, your tongue</td></tr>
+     <tr><td>cut</td><td>порізати</td><td>your finger, your hand — <i>have a cut on your finger</i></td></tr>
+     <tr><td>be bitten by</td><td>бути вкушеним</td><td>a dog, a snake, a rat, an insect</td></tr>
+     <tr><td>have a …</td><td>мати синець / «фінгал» / біль</td><td>a bruise, a black eye, a sore finger / throat</td></tr>
+    </table></div>
+    <p class="hint" style="margin-top:12px">💡 <b>Граматика-бонус:</b> <i>I've broken my leg</i> (Present Perfect) — результат видно зараз, нога в гіпсі. <i>I broke my leg last year</i> (Past Simple) — є конкретний час у минулому. Питання про досвід: <i>Have you ever broken…?</i></p>
+   </div>
+  </article>
+
+  <article class="task" id="ws6b"></article>
+  <article class="task" id="sb7"></article>
+
+  <article class="task speak" id="t-fsw">
+   <header><span class="no-badge">13</span><span class="src">SB 75 · ex 7 · speaking</span><h3>Find someone who… (walk around the class)</h3></header>
+   <div class="body">
+    <p class="ins">Ask your classmates <b>“Have you ever…?”</b>. When someone says <i>Yes, I have</i>, write their name and ask <b>two follow-up questions</b> in the Past Simple.</p>
+    <div id="fsw"></div>
+    <ul class="ql"><li>When did it happen? / How old were you?</li><li>How did it happen? What were you doing?</li><li>Did it hurt? Did you go to hospital?</li></ul>
+   </div>
+  </article>
+
+  <article class="task" id="wb4"></article>
+  <article class="task" id="wb5"></article>
+  <article class="task new" id="triage"></article>
+
+  <article class="task speak" id="t-story">
+   <header><span class="no-badge">17</span><span class="src">SB 75 · ex 8</span><h3>True or invented? Tell an injury story</h3></header>
+   <div class="body">
+    <p class="ins">Tell your partner about a time you (or someone you know) had a minor injury. Or spin the cards and <b>invent</b> one! Your partner asks <b>3 questions</b> and then guesses: <b>true or invented?</b></p>
+    <div class="cols3" id="st-cards">
+     <div class="slot"><small>Injury</small><b id="st-a">—</b></div>
+     <div class="slot"><small>Where</small><b id="st-b">—</b></div>
+     <div class="slot"><small>Doing what</small><b id="st-c">—</b></div>
+    </div>
+    <div class="btns"><button class="btn teal" id="st-n">🎲 Spin a story</button><button class="btn ghost" id="st-s">Start timer</button><span class="timer" id="st-t">1:30</span></div>
+    <div class="phr"><span>I'll tell you about the time I…</span><span>I was about nine or ten.</span><span>We were…</span><span>Suddenly…</span><span>It really hurt!</span><span>Luckily / Unfortunately…</span><span>In the end…</span></div>
+   </div>
+  </article>
+
+  <article class="task speak" id="t-doc">
+   <header><span class="no-badge">18</span><span class="src">★ Role-play</span><h3>Doctor, doctor! At A&E</h3></header>
+   <div class="body">
+    <p class="ins">Student A is the <b>patient</b> (read the card, don't show it!). Student B is the <b>doctor</b>: ask questions and make a diagnosis. Then swap.</p>
+    <div class="split">
+     <div class="card-big" id="doc-q" style="text-align:left">Press “New patient”<small>The patient card will appear here.</small></div>
+     <div>
+      <p class="ins" style="margin:0"><b>Doctor's questions</b></p>
+      <ul class="ql"><li>What seems to be the problem?</li><li>When / How did it happen?</li><li>Does it hurt when I touch it here?</li><li>Can you move your …?</li></ul>
+      <p class="ins" style="margin:10px 0 0"><b>Diagnosis &amp; advice</b></p>
+      <ul class="ql"><li>I'm afraid you've broken / sprained / dislocated your …</li><li>You need an X-ray / a bandage / stitches.</li><li>Put some ice on it and rest for a few days.</li><li>Take some painkillers and come back if…</li></ul>
+     </div>
+    </div>
+    <div class="btns"><button class="btn teal" id="doc-n">New patient</button><button class="btn ghost" id="doc-s">Start timer</button><span class="timer" id="doc-t">2:00</span></div>
+   </div>
+  </article>
+ </section>
+
+ <!-- PART 3 -->
+ <section data-part="3" hidden>
+  <div class="part-h"><h2>Body idioms</h2><p>Are you pulling my leg?</p></div>
+  <article class="task" id="sb9"></article>
+  <article class="task" id="ws6c"></article>
+  <article class="task" id="wb6"></article>
+  <article class="task new" id="sit"></article>
+
+  <article class="task new">
+   <header><span class="no-badge">23</span><span class="src">★ Bonus idioms</span><h3>Six more body idioms</h3></header>
+   <div class="body"><p class="ins">Guess the meaning, then tap the card to check the Ukrainian.</p><div class="flips" id="flips"></div></div>
+  </article>
+  <article class="task new" id="bonus"></article>
+
+  <article class="task speak" id="t-dia">
+   <header><span class="no-badge">25</span><span class="src">SB 75 · ex 11</span><h3>Write &amp; act out an idiom dialogue</h3></header>
+   <div class="body">
+    <p class="ins">Get an idiom and a situation. In pairs, write a short dialogue (4–8 lines) that includes the idiom, then act it out. The class votes for the best one!</p>
+    <div class="cols3">
+     <div class="slot"><small>Idiom</small><b id="di-a">—</b></div>
+     <div class="slot"><small>Situation</small><b id="di-b">—</b></div>
+     <div class="slot"><small>Characters</small><b id="di-c">—</b></div>
+    </div>
+    <div class="btns"><button class="btn teal" id="di-n">🎲 New card</button><button class="btn ghost" id="di-s">Start timer</button><span class="timer" id="di-t">4:00</span></div>
+    <div class="hint" style="margin-top:12px"><b>Example:</b><br>A: I heard this fantastic joke yesterday.<br>B: Really?<br>A: Yes, it's so funny I just laughed my head off. It's about a man who…</div>
+   </div>
+  </article>
+
+  <article class="task" id="wb7"></article>
+ </section>
+
+ <!-- HOMEWORK -->
+ <section data-part="4" hidden>
+  <div class="part-h"><h2>Homework</h2><p>The most creative excuse ever written.</p></div>
+  <article class="task new hw">
+   <header><span class="no-badge">HW</span><span class="src">★ Writing</span><h3>“Dear Sir…” — write a note to your teacher</h3></header>
+   <div class="body">
+    <p class="ins">You missed school last week. Write a note (<b>80–120 words</b>) explaining why. It can be true, crazy or totally impossible! Your note must include:</p>
+    <div class="checks" id="hw-c"></div>
+    <p class="hint">💡 Почни з <i>Dear Sir / Dear Madam,</i> і закінчи <i>Yours sincerely / Best wishes,</i> + ім'я. Розкажи, що сталося (Past Simple), і який результат зараз (Present Perfect: <i>I've broken…, I still can't…</i>).</p>
+    <div class="letterhead">Note to my teacher</div>
+    <textarea id="hw-ta" placeholder="Dear Sir,&#10;I'm sorry I wasn't at school last week. On Monday morning I…" aria-label="Your note"></textarea>
+    <div class="btns" style="justify-content:space-between"><span class="res" id="hw-wc">0 words</span></div>
+    <label style="display:block;margin-top:10px;font-weight:600">Your name <input type="text" id="hw-name" placeholder="Name Surname" autocomplete="name"></label>
+    <div class="btns"><button class="btn teal" id="hw-send">📨 Send to teacher</button><button class="btn ghost" id="reset-all">Reset whole lesson</button></div>
+    <div class="msg" id="hw-m" role="status"></div>
+    <p class="ins" style="margin-top:12px;font-size:14px">Your scores from the lesson tasks are sent together with your note.</p>
+   </div>
+  </article>
+ </section>
+</main>
+
+<footer><div class="wrap">Focus 3 · Unit 6 Good health · 6.1 Vocabulary. Textbook pictures: Focus 3 (Pearson), used for classroom practice.</div></footer>
+
+<dialog class="lb" id="lb"><button type="button" id="lb-x" aria-label="Close">×</button><img id="lb-img" alt=""></dialog>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc', CHAT_ID='1197920759', TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='f3u6-good-health';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.v=st.v||{};st.sc=st.sc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>(s||'').toLowerCase().replace(/[’`‘]/g,"'").replace(/[.!?,]+$/,'').replace(/\s+/g,' ').trim();
+
+/* ---------- task definitions ---------- */
+const TASKS={
+wb1:{n:'02',src:'WB 74 · ex 1',title:'Label the body parts in the photos',kind:'gap',img:'u6/u6-wb-photos.jpg',imgAlt:'Workbook photos 1–11 of body parts',nonum:true,
+ ins:'Look at the photos and write the correct word for each number.',
+ bank:['big toe','bottom','chest','eyebrow','fingernail','forehead','knee','lips','neck','shoulder','tongue'],
+ items:[['Photo 1: ___',['eyebrow']],['Photo 2: ___',['neck']],['Photo 3: ___',['fingernail|nail']],['Photo 4: ___',['tongue']],['Photo 5: ___',['chest']],['Photo 6: ___',['bottom']],['Photo 7: ___',['forehead']],['Photo 8: ___',['lips|lip']],['Photo 9: ___',['shoulder']],['Photo 10: ___',['knee|knees']]],
+ ex:'Photo 11: big toe'},
+ws6a:{n:'03',src:'Word Store 6A',title:'Label the footballer',kind:'gap',img:'u6/u6-body.jpg',imgAlt:'Word Store 6A: footballer with numbered body parts',nonum:true,
+ ins:'Label the picture with the words in the box. Use a dictionary if necessary. Then check and repeat the words aloud.',
+ bank:['ankle','cheek','chin','elbow','rib','spine','thigh','thumb','waist','wrist'],usedFirst:true,
+ ex:'Number 1: ankle',
+ items:[['Number 2: ___',['cheek']],['Number 3: ___',['chin']],['Number 4: ___',['elbow']],['Number 5: ___',['spine|rib']],['Number 6: ___',['waist']],['Number 7: ___',['thigh']],['Number 8: ___',['thumb']],['Number 9: ___',['rib|spine']],['Number 10: ___',['wrist']]]},
+riddles:{n:'05',src:'★ New',title:'Body riddles: what am I?',kind:'gap',
+ ins:'Read the riddle and write the body part.',
+ items:[['You have ten of them on your hands and some people paint them. ___',['fingernails|fingernail|nails|nail']],['I join your hand to your arm. You wear a watch on me. ___',['wrist']],['I join your foot to your leg. People often sprain me. ___',['ankle']],['You bend me in the middle of your arm. ___',['elbow']],['Your belt goes around me. ___',['waist']],['I\'m the long line of bones down the middle of your back. ___',['spine']],['You use me to taste food, and you can burn me with hot soup. ___',['tongue']],['I\'m between your eyebrows and your hair. ___',['forehead']],['I\'m the top part of your leg, above the knee. ___',['thigh|thighs']],['There are 24 of us. We protect your heart and lungs. ___',['ribs|rib']],['You sit on me! ___',['bottom']],['I\'m the short, thick finger. You need me to text quickly. ___',['thumb']]]},
+wb2:{n:'06',src:'WB 74 · ex 2',title:'Adverts: choose the correct words',kind:'mc',
+ ins:'Read the adverts and choose the correct word.',
+ items:[['Aching muscles in your ___? Relaxing leg massages only €10 for 30 minutes.',['thumbs','thighs'],1],['Add some more colour to your ___ with our new Fresh-Rose face powder.',['cheeks','chin'],0],['Want a thinner ___? Try our new diet today!',['wrist','waist'],1],['Weak ___ can make walking hard. Revolutionary Walk Tall Supports will help you take the next step.',['ankles','elbows'],0],['A soft mattress can be bad for your ___. Try HardMat for a good sleep and a good back.',['rib','spine'],1]]},
+wb3:{n:'07',src:'WB 74 · ex 3',title:'Complete with the unused words from Exercise 6',kind:'gap',
+ ins:'Complete the sentences with the correct form of the words that were NOT the answers in the adverts.',
+ bank:['thumb','chin','wrist','elbow','rib'],usedFirst:false,
+ ex:'Please, don\'t make me laugh. I hurt my ribs playing basketball and laughing is painful.',
+ items:[['How can you write text messages so quickly? You must have super-powered ___ .',['thumbs']],['Don\'t put your ___ on the dinner table, Graham. It\'s bad manners.',['elbows']],['This watch is too big for my skinny ___ . Maybe I can replace the strap with a shorter one?',['wrist']],['I fell asleep on the tram and hit my ___ on the seat in front of me. Stupid me, eh?',['chin']]]},
+ws6b:{n:'11',src:'Word Store 6B',title:'Injuries: complete the collocations',kind:'gap',
+ ins:'Complete with the body parts / words in red from the excuses in Exercise 9.',exIn:true,
+ ex:'be bitten by a dog / a rat / a snake / an insect',
+ items:[['break your leg / thumb / ___ / toe',['arm']],['burn your fingers / hair / tongue / ___',['hand']],['dislocate your ___ / hip / thumb / knee',['shoulder']],['have a black eye / a bruise / a sore ___ / a cut',['finger']],['sprain your foot / ___ / wrist / knee',['ankle']]]},
+sb7:{n:'12',src:'SB 75 · ex 7',title:'Have you ever…? Choose the correct option',kind:'mc',
+ ins:'Choose the option that makes sense. Then ask and answer the questions with a partner (see the next task).',
+ items:[['Have you ever been bitten by ___ ?',['a dog','a plant'],0],['Have you ever broken your ___ ?',['hair','thumb'],1],['Have you ever burnt your ___ ?',['tongue','spine'],0],['Have you ever dislocated your ___ ?',['shoulder','forehead'],0],['Have you ever had a black ___ ?',['eye','neck'],0],['Have you ever sprained your ___ ?',['fingernail','ankle'],1]]},
+wb4:{n:'14',src:'WB 74 · ex 4',title:'Mini-dialogues: the correct form of the verbs',kind:'gap',
+ ins:'Complete the mini-dialogues with the correct forms of the verbs in the box. There are two extra verbs.',
+ bank:['bite','break','break','burn','dislocate','get','have','pull','sprain'],
+ ex:'A: Did you notice that Jack has a black eye? B: How did that happen? He\'s taken up boxing.',
+ items:[['A: Ouch! I\'ve ___ my tongue. B: Well, I warned you the soup was hot.',['burnt|burned']],['A: Troy\'s had a skiing accident. But it\'s quite funny actually. B: Yes, so I\'ve heard. He fell off the ski lift and ___ his shoulder.',['dislocated']],['A: Have you ever ___ an arm or a leg? B: I have actually. I ___ my arm when I fell out of a tree. I was seven at the time.',['broken','broke']],['A: Are you playing football with us tomorrow? B: No, I can\'t. I\'ve ___ my knee and can hardly walk.',['sprained']],['A: What are those two small red dots on your ankle? B: What? Where? Oh, no. I think I\'ve been ___ by a snake.',['bitten']]]},
+wb5:{n:'15',src:'WB 75 · ex 5',title:'Verbs + nouns: complete the sentences',kind:'gap',
+ ins:'Use one verb from box A and one noun from box B in each sentence. Use the correct form. Some verbs are used more than once.',
+ bank:['A: bite','break','burn','dislocate','have','sprain','B: ankle','bruise','dog','finger','hair','hip','insect','toe','wrist'],
+ ex:'Adam dislocated his thumb while he was playing basketball.',
+ items:[['I can\'t stop scratching my leg. I think I\'ve been ___ by a(n) ___ of some kind. A mosquito, probably.',['bitten','insect']],['Granddad fell over and ___ his ___ . He said it wasn\'t that painful at the time but it really hurt when the doctors put it back into the right position.',['dislocated','hip']],['A: Hey, Aidan. You ___ a huge ___ on your leg. How did you get that? B: I was playing with my little brother and he kicked me.',['have|have got|\'ve got|got','bruise']],['Judy was ___ by a large ___ when she was a kid, so she\'s scared of them now.',['bitten','dog']],['I ___ my ___ when I suddenly started running for the bus. I can hardly walk now.',['sprained','ankle']],['A: How did you manage to ___ your ___ , Marta? B: I was cooking on the barbecue and when I bent over the grill… Next time I\'ll put it in a ponytail!',['burn','hair']],['I\'m having trouble holding my pen because I ___ a cut on my ___ . I cut myself when I was chopping onions.',['have|have got|\'ve got|got','finger']],['Ian ___ his ___ when he kicked a basketball while wearing sandals. He had no idea those balls are so heavy!',['broke','toe']],['When I fell off my bike, I put my hand down to protect myself. Unfortunately, my hand bent backwards and I ___ my ___ .',['sprained|broke','wrist']]]},
+triage:{n:'16',src:'★ Reading',title:'A&E triage: diagnose the patients',kind:'triage',
+ ins:'You are a doctor in the A&E (accident and emergency) department. Read the notes and choose the correct diagnosis.',
+ items:[['Max, 15','Fell off his skateboard and landed on his hand. His wrist is swollen and painful, but he can move his fingers. X-ray: no broken bones.',['a broken wrist','a sprained wrist','a dislocated shoulder'],1],
+ ['Olivia, 16','Fell badly during a basketball match. Her shoulder has come out of its normal position and she can\'t move her arm at all.',['a dislocated shoulder','a black eye','a sprained ankle'],0],
+ ['Tom, 14','Took a pizza out of the oven without gloves. Two of his fingers are red and very painful.',['a cut finger','burnt fingers','an insect bite'],1],
+ ['Sofia, 13','Walked through a park in shorts on a hot evening. Now she has small, red, itchy spots on her legs.',['insect bites','a bruise','a dog bite'],0],
+ ['Danylo, 17','Got hit in the face with a volleyball. The skin around his eye is dark blue and purple.',['a sore finger','a black eye','a broken nose'],1],
+ ['Emma, 15','Kicked the door when she was angry. X-ray: the bone in her big toe is in two pieces.',['a sprained foot','a broken toe','a dislocated knee'],1],
+ ['Leo, 16','Was chopping onions and the knife slipped. There\'s blood on his finger.',['a cut on his finger','a burnt hand','a bitten finger'],0],
+ ['Mia, 14','Fell off her bike yesterday. Today there\'s a big purple mark on her thigh, but nothing is broken.',['a bruise','a dislocated hip','a sprained wrist'],0]]},
+sb9:{n:'19',src:'SB 75 · ex 9',title:'Complete the idioms with the correct body part',kind:'gap',
+ ins:'Complete the typical English idioms with the correct body part.',
+ bank:['eyes','hand','head','heart','leg','tongue'],
+ items:[['I\'m pulling your ___ .',['leg']],['She broke his ___ .',['heart']],['I laughed my ___ off.',['head']],['Can you give me a ___ ?',['hand']],['I couldn\'t believe my ___ .',['eyes']],['It\'s on the tip of my ___ .',['tongue']]]},
+ws6c:{n:'20',src:'Word Store 6C',title:'Body idioms: match the idiom to its meaning',kind:'sel',
+ ins:'Choose the idiom from Exercise 19 that means the same.',
+ opts:['I laughed my head off.','It\'s on the tip of my tongue.','Can you give me a hand?','I\'m pulling your leg.','She broke his heart.','I couldn\'t believe my eyes.'],
+ ex:'I laughed my head off. = I laughed very loudly.',
+ items:[['= I know it but can\'t remember it now.','It\'s on the tip of my tongue.'],['= Can you help me?','Can you give me a hand?'],['= I\'m joking.','I\'m pulling your leg.'],['= She really upset him.','She broke his heart.'],['= I was extremely surprised.','I couldn\'t believe my eyes.']]},
+wb6:{n:'21',src:'WB 75 · ex 6',title:'Choose the best word to complete the idioms',kind:'mc',
+ ins:'Choose the best word.',
+ items:[['I\'ve sprained my wrist and I can\'t lift anything heavy. Could you give me a ___ with my luggage?',['hand','heart','head'],0],['When she showed us the bruise we couldn\'t believe our ___ . It covered her whole thigh!',['hearts','legs','eyes'],2],['When Frieda\'s cat died, it broke her ___ . She was very upset.',['leg','heart','head'],1],['What\'s it called again? You know… er… thingy. Oh… come on! It\'s on the tip of my ___ .',['bottom','tongue','thumb'],1],['It\'s your birthday? Really? But I didn\'t get you anything… Ha, ha, ha… I\'m only pulling your ___ . Here\'s your gift.',['arm','tongue','leg'],2],['When I saw Jason dressed as Nurse Florence Nightingale, I laughed my ___ off.',['bottom','tongue','head'],2]]},
+sit:{n:'22',src:'★ New',title:'What would you say?',kind:'mc',ab:true,
+ ins:'Read the situation and choose the best reaction.',
+ items:[['Your friend says she saw a dog driving a car this morning. She\'s smiling.',['You\'re pulling my leg!','It\'s on the tip of my tongue.','Can you give me a hand?'],0],['You know the name of the actor in the film, but you just can\'t remember it.',['I laughed my head off.','It\'s on the tip of my tongue!','She broke his heart.'],1],['Your neighbour is carrying three heavy boxes up the stairs.',['I couldn\'t believe my eyes.','I\'m pulling your leg.','Can I give you a hand?'],2],['You tell your friend about a comedy you watched last night.',['It was so funny – I laughed my head off!','It broke my heart.','Give me a hand!'],0],['You won a trip to Japan in a competition you forgot you\'d entered.',['I couldn\'t believe my eyes!','I was pulling his leg.','It\'s on the tip of my tongue.'],0],['Your favourite character dies at the end of the book.',['It made me laugh my head off.','It broke my heart.','It gave me a hand.'],1]]},
+bonus:{n:'24',src:'★ New',title:'Bonus idioms: complete the sentences',kind:'gap',
+ ins:'Complete the sentences with the body parts from the bonus idioms.',
+ bank:['ears','eye','feet','leg','leg','tooth'],
+ items:[['Good luck in the show tonight — break a ___ !',['leg']],['Can you keep an ___ on my bag while I buy a coffee?',['eye']],['Tell me everything about the party — I\'m all ___ !',['ears']],['I love these trainers but they cost an arm and a ___ .',['leg']],['He wanted to ask her out, but at the last minute he got cold ___ .',['feet']],['My little sister has a sweet ___ — she eats chocolate every day.',['tooth']]]},
+wb7:{n:'26',src:'WB 75 · ex 7',title:'Show what you\'ve learnt: choose A, B or C',kind:'mc',ab:true,
+ ins:'Choose the correct answer.',
+ items:[['I hope I never ___ my arm. It must be so painful.',['rest','pull','break'],2],['Do people always kiss you on the ___ in France when they say \'hello\'?',['wrists','cheeks','elbows'],1],['I stupidly hit myself in the face with my guitar and now I have a ___ eye.',['blue','brown','black'],2],['I\'ve never seen anything so funny! I couldn\'t believe my ___ .',['eyes','mouth','ears'],0],['Lucy has a ___ on her finger. She was picking up some broken glass in the park.',['scratch','cut','chop'],1],['Jack ___ his hand. He forgot to put the glove on when taking the pizza out of the oven.',['burnt','sprained','dislocated'],0],['Why are you never bitten ___ insects?',['from','by','on'],1],['What is the actress in The Hunger Games called? It\'s on the tip of my ___ . Jennifer something.',['teeth','tongue','lips'],1],['I\'ve hurt my ___ and can\'t even lift this kettle. Could you please make me a cup of tea?',['ankle','waist','wrist'],2],['Tracy always complains that her ___ hurts when she stands up for more than an hour. I think she should go for some physiotherapy on her back.',['hip','spine','toe'],1]]}
+};
+
+/* ---------- engine ---------- */
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function totals(){let s=0,m=0;Object.values(st.sc).forEach(x=>{s+=x.s;m+=x.m});const max=Object.entries(TASKS).reduce((a,[k,t])=>a+(t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length),0)+4;$('score').textContent=`✚ ${s} / ${max}`}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${t.src}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function figure(t){return `<div class="sticky"><div class="fig" data-zoom="${t.img}"><img src="${t.img}" alt="${esc(t.imgAlt)}" loading="lazy"></div></div>`}
+function bankHTML(t){return t.bank?`<div class="bank">${t.bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+
+function buildGap(id,t){
+ const el=$(id);const vals=st.v[id]||[];let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-k="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,6),18)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}" value="${esc(vals[k]||'')}">`;k++}});return `<li>${h}</li>`}).join('');
+ const exli=t.ex?`<li class="ex">${esc(t.ex)}</li>`:'';const cls='items'+(t.nonum?' nonum':'');const list=t.exIn?`<ol class="${cls}">${exli}${lis}</ol>`:`${t.ex?`<ol class="${cls}">${exli}</ol>`:''}<ol class="${cls}">${lis}</ol>`;
+ const ctr=`<div class="btns"><button class="btn" data-c>Check</button><button class="btn ghost" data-k>Show answers</button><button class="btn ghost" data-r>Reset</button><span class="res" data-res></span></div>`;
+ const inner=`<p class="ins">${esc(t.ins)}</p>${bankHTML(t)}${list}${ctr}`;
+ el.innerHTML=header(t)+`<div class="body">${t.img?`<div class="split">${figure(t)}<div>${inner}</div></div>`:inner}</div>`;
+ const ins=[...el.querySelectorAll('input.g')];
+ ins.forEach(i=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[+i.dataset.k]=i.value;st.v[id]=v;save()});i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const n=ins[ins.indexOf(i)+1];n?n.focus():el.querySelector('[data-c]').click()}})});
+ const check=()=>{let s=0;ins.forEach(i=>{const ok=i.dataset.a.split('|').some(a=>norm(a)===norm(i.value));i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});el.querySelector('[data-res]').textContent=`${s} / ${ins.length}`;el.querySelector('[data-res]').classList.toggle('good',s===ins.length);el.querySelector('[data-pts]').textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-c]').addEventListener('click',check);
+ el.querySelector('[data-k]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach(i=>{const ok=i.dataset.a.split('|').some(a=>norm(a)===norm(i.value));if(!ok){const s=document.createElement('span');s.className='key';s.textContent='→ '+i.dataset.a.split('|')[0];i.after(s)}})});
+ el.querySelector('[data-r]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();el.querySelector('[data-res]').textContent='';el.querySelector('[data-pts]').textContent=''});
+ if(st.sc[id])check();
+}
+
+function buildMC(id,t){
+ const el=$(id);const saved=st.v[id]||{};
+ const lis=t.items.map(([q,o,c],n)=>{const parts=q.split('___');const qh=parts.length>1?esc(parts[0])+'<b style="color:var(--red)">_____</b>'+esc(parts.slice(1).join('___')):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'ABC'[j]+'&nbsp; ':''}${esc(x)}</button>`).join('')}</div></li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${lis}</ol><div class="btns"><button class="btn ghost" data-r>Reset</button><span class="res" data-res></span></div></div>`;
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;el.querySelector('[data-res]').textContent=done?`${s} / ${t.items.length} correct first time`:'';el.querySelector('[data-res]').classList.toggle('good',s===t.items.length);el.querySelector('[data-pts]').textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>{box.children[j].classList.add('no')});if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true)}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c){r.ok=true}else{r.tried.push(j)}saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-r]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});upd();totals()});
+ upd();
+}
+
+function buildSel(id,t){
+ const el=$(id);const vals=st.v[id]||[];
+ const optH=['<option value="">— choose —</option>'].concat(t.opts.map(o=>`<option>${esc(o)}</option>`)).join('');
+ const lis=t.items.map(([q,a],n)=>`<li><select class="g" data-n="${n}" aria-label="item ${n+2}">${optH}</select> <span>${esc(q)}</span></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items"><li class="ex">${esc(t.ex)}</li>${lis}</ol><div class="btns"><button class="btn" data-c>Check</button><button class="btn ghost" data-r>Reset</button><span class="res" data-res></span></div></div>`;
+ const sels=[...el.querySelectorAll('select')];
+ sels.forEach((s,n)=>{if(vals[n])s.value=vals[n];s.addEventListener('change',()=>{s.classList.remove('ok','no');const v=st.v[id]||[];v[n]=s.value;st.v[id]=v;save()})});
+ const check=()=>{let sc=0;sels.forEach((s,n)=>{const ok=s.value===t.items[n][1];s.classList.toggle('ok',ok);s.classList.toggle('no',!ok&&s.value!=='');if(ok)sc++});el.querySelector('[data-res]').textContent=`${sc} / ${sels.length}`;el.querySelector('[data-pts]').textContent=`${sc}/${sels.length}`;setScore(id,sc,sels.length)};
+ el.querySelector('[data-c]').addEventListener('click',check);
+ el.querySelector('[data-r]').addEventListener('click',()=>{sels.forEach(s=>{s.value='';s.classList.remove('ok','no')});st.v[id]=[];delete st.sc[id];save();totals();el.querySelector('[data-res]').textContent='';el.querySelector('[data-pts]').textContent=''});
+ if(st.sc[id])check();
+}
+
+function buildTriage(id,t){
+ const el=$(id);const saved=st.v[id]||{};
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><div class="patients">${t.items.map(([who,txt,o],n)=>`<div class="pt" data-n="${n}"><span class="tag">Patient ${n+1} · ${esc(who)}</span><p>${esc(txt)}</p><div class="opts" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div><div class="btns"><button class="btn ghost" data-r>Reset</button><span class="res" data-res></span></div><p class="hint" style="margin-top:12px">🗣 <b>Speaking follow-up:</b> choose one patient and give advice: <i>“Max, you've sprained your wrist. You should…”</i></p></div>`;
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;el.querySelector('[data-res]').textContent=done?`${s} / ${t.items.length} correct first time`:'';el.querySelector('[data-pts]').textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][3];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);box.closest('.pt').classList.add('solved')}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][3];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-r]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.pt').forEach(p=>p.classList.remove('solved'));upd();totals()});
+ upd();
+}
+Object.entries(TASKS).forEach(([id,t])=>({gap:buildGap,mc:buildMC,sel:buildSel,triage:buildTriage})[t.kind](id,t));
+
+/* ---------- tabs ---------- */
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab||'1');
+
+/* ---------- lightbox ---------- */
+const lb=$('lb');document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]');if(!f)return;$('lb-img').src=f.dataset.zoom;if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+$('lb-x').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+/* ---------- timers ---------- */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+
+/* ---------- warm-up 60s ---------- */
+(()=>{const W='head hair face eye eyes ear ears nose mouth tooth teeth lip lips tongue cheek chin forehead eyebrow eyelash eyelid jaw neck throat shoulder arm elbow wrist hand palm finger thumb fingernail nail chest breast stomach belly tummy back spine rib waist hip bottom leg thigh knee calf shin ankle foot feet heel toe skin bone heart lung lungs brain liver kidney muscle blood forearm armpit navel skull big toe little finger'.split(' ');
+ const set=new Set(W.map(w=>w.replace(/s$/,'')));set.add('feet');set.add('teeth');set.add('big toe');
+ const ta=$('w-ta');if(st.warm)ta.value=st.warm;
+ const count=()=>{const ws=[...new Set(ta.value.toLowerCase().split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean))];const good=ws.filter(w=>set.has(w)||set.has(w.replace(/s$/,'')));$('w-n').textContent=`${good.length} body parts`;$('w-found').innerHTML=good.map(w=>`<span>✓ ${esc(w)}</span>`).join('');st.warm=ta.value;save()};
+ ta.addEventListener('input',count);count();
+ let iv=null,left=60;const b=$('w-start'),t=$('w-t');
+ b.addEventListener('click',()=>{if(iv){clearInterval(iv);iv=null;b.textContent='Start 60 s';return}left=60;t.classList.remove('end');ta.disabled=false;ta.focus();b.textContent='Stop';t.textContent='1:00';iv=setInterval(()=>{left--;t.textContent='0:'+String(Math.max(left,0)).padStart(2,'0');if(left<=0){clearInterval(iv);iv=null;t.textContent="Time's up!";t.classList.add('end');b.textContent='Again';count()}},1000)});
+})();
+
+/* ---------- glossary ---------- */
+(()=>{const G=[['ankle','щиколотка'],['cheek','щока'],['chin','підборіддя'],['elbow','лікоть'],['rib','ребро'],['spine','хребет'],['thigh','стегно'],['thumb','великий палець руки'],['waist','талія'],['wrist','зап\'ясток'],['eyebrow','брова'],['forehead','лоб'],['fingernail','ніготь'],['lips','губи'],['tongue','язик'],['neck','шия'],['chest','грудна клітка'],['shoulder','плече'],['bottom','сідниці'],['hip','стегно (збоку), кульшовий суглоб'],['knee','коліно'],['big toe','великий палець ноги']];
+ $('gloss').innerHTML=G.map(([e,u])=>`<button type="button" class="gl" data-u="${u}"><b>${e}</b><small class="hide">tap ›</small></button>`).join('');
+ $('gloss').addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;const sm=b.querySelector('small');const h=sm.classList.toggle('hide');sm.textContent=h?'tap ›':b.dataset.u});
+})();
+
+/* ---------- abilities ---------- */
+(()=>{const T=['left ankle','right ankle','left knee','right knee','left elbow','right elbow','big toe','left thumb','right wrist','left shoulder','right cheek','forehead','left thigh','waist','chin','left ear','back'];
+ const W=['chin','nose','left elbow','right elbow','left thumb','right shoulder','left knee','right knee','tongue','big toe','forehead','left wrist','right hand','left foot'];
+ const F=['Can you touch your left ankle with your chin?','Can you touch your right cheek with your left shoulder?','Can you touch your nose with your tongue?','Can you lick your elbow?','Can you put your big toe in your mouth?','Can you touch your toes without bending your knees?','Can you bend your thumb back to touch your wrist?','Can you stand on one leg with your eyes closed for 10 seconds?','Can you wiggle your ears without touching them?','Can you raise one eyebrow?'];
+ let y=0,tot=0;const q=$('ab-q');const out=()=>$('ab-s').textContent=`Score: ${y} / ${tot}`;
+ $('ab-n').addEventListener('click',()=>{let s;if(Math.random()<.35)s=F[Math.floor(Math.random()*F.length)];else{let a,b;do{a=T[Math.floor(Math.random()*T.length)];b=W[Math.floor(Math.random()*W.length)]}while(a.split(' ').pop()===b.split(' ').pop()||(/left/.test(a)&&/left/.test(b)&&a.split(' ')[1]===b.split(' ')[1]));s=`Can you touch your ${a} with your ${b}?`}q.innerHTML=`${esc(s)}<small>Try it! 3… 2… 1…</small>`});
+ $('ab-y').addEventListener('click',()=>{y++;tot++;out()});$('ab-x').addEventListener('click',()=>{tot++;out()});
+})();
+
+/* ---------- excuses ---------- */
+(()=>{const E=['I slipped on a coin and sprained my ankle.','My parrot has flu and I need to take care of it.','I fell out of bed and dislocated my shoulder.','My toe got stuck in the bath tap and it\'s broken (the toe, not the tap).','My nose is blocked and I can\'t breathe.','I burnt my hand on the toaster.','I poked myself in the eye while combing my hair and I\'ve got bruises and a black eye.','I broke my arm trying to catch a falling sandwich.','I got dizzy from reading too much.','I\'ve got a sore finger.','I\'ve been bitten by an insect.','I was there all the time – you just didn\'t notice me.'];
+ const KEYS={A:2,B:8,C:3,D:11};
+ const ratings=st.rate||{};
+ $('exc-list').innerHTML=E.map((e,i)=>`<li><span>${esc(e)}</span><span class="stars" data-i="${i}">${[1,2,3,4,5].map(k=>`<button type="button" data-k="${k}" aria-label="${k} stars">★</button>`).join('')}</span></li>`).join('');
+ const paintStars=()=>{document.querySelectorAll('#exc-list .stars').forEach(s=>{const r=ratings[s.dataset.i]||0;[...s.children].forEach(b=>b.classList.toggle('on',+b.dataset.k<=r))});const ent=Object.entries(ratings);if(ent.length<2){$('exc-v').textContent='Rate a few excuses to see your most and least believable.';return}ent.sort((a,b)=>b[1]-a[1]);const best=ent.filter(x=>x[1]===ent[0][1]).map(x=>+x[0]+1),worst=ent.filter(x=>x[1]===ent[ent.length-1][1]).map(x=>+x[0]+1);$('exc-v').innerHTML=`👍 <b>Most believable:</b> number ${best.join(', ')}<br>👎 <b>Least believable:</b> number ${worst.join(', ')}<br><small>Now explain your choice to your partner. Do you agree?</small>`};
+ $('exc-list').addEventListener('click',e=>{const b=e.target.closest('.stars button');if(!b)return;const i=b.parentElement.dataset.i;ratings[i]=+b.dataset.k;st.rate=ratings;save();paintStars()});paintStars();
+ const opt='<option value="">—</option>'+E.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+ const sv=st.v.exc||{};
+ $('exc-pics').innerHTML=['A','B','C','D'].map(L=>`<figure><img src="u6/u6-ex-${L.toLowerCase()}.jpg" alt="Picture ${L}" data-zoom="u6/u6-ex-${L.toLowerCase()}.jpg" loading="lazy"><figcaption><b>${L}</b> → excuse <select class="g" data-l="${L}" aria-label="Excuse for picture ${L}">${opt}</select></figcaption></figure>`).join('');
+ const sels=[...document.querySelectorAll('#exc-pics select')];
+ sels.forEach(s=>{if(sv[s.dataset.l])s.value=sv[s.dataset.l];s.addEventListener('change',()=>{s.classList.remove('ok','no');sv[s.dataset.l]=s.value;st.v.exc=sv;save()})});
+ const check=()=>{let sc=0;sels.forEach(s=>{const ok=+s.value===KEYS[s.dataset.l];s.classList.toggle('ok',ok);s.classList.toggle('no',!ok&&s.value!=='');if(ok)sc++});$('exc-r').textContent=`${sc} / 4`;$('exc-p').textContent=`${sc}/4`;setScore('exc',sc,4)};
+ $('exc-c').addEventListener('click',check);
+ $('exc-k').addEventListener('click',()=>{sels.forEach(s=>{s.value=KEYS[s.dataset.l];sv[s.dataset.l]=s.value});st.v.exc=sv;save();$('exc-r').textContent='A 2 · B 8 · C 3 · D 11'});
+ if(st.sc.exc)check();
+})();
+
+/* ---------- find someone who ---------- */
+(()=>{const Q=['been bitten by a dog','broken a bone','burnt your tongue','dislocated a finger or shoulder','had a black eye','sprained your ankle','had stitches','fallen off a bike'];const v=st.fsw||{};
+ $('fsw').innerHTML=`<div class="tw"><table class="uk"><tr><th>Have you ever…</th><th>Name</th><th>Notes (when? how?)</th></tr>${Q.map((q,i)=>`<tr><td style="white-space:normal">…${q}?</td><td><input class="g" data-i="${i}" data-f="n" style="width:9ch" aria-label="Name for: ${q}" value="${esc((v[i]||{}).n||'')}"></td><td><input class="g" data-i="${i}" data-f="x" style="width:100%;min-width:120px" aria-label="Notes for: ${q}" value="${esc((v[i]||{}).x||'')}"></td></tr>`).join('')}</table></div>`;
+ $('fsw').addEventListener('input',e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;v[i]=v[i]||{};v[i][f]=e.target.value;st.fsw=v;save()});
+})();
+
+/* ---------- story spinner ---------- */
+(()=>{const A=['broke your arm','sprained your ankle','got a black eye','burnt your fingers','was bitten by a dog','dislocated your shoulder','got a huge bruise','cut your finger','broke your toe','was bitten by an insect'];
+ const B=['at the beach','on a school trip','at a birthday party','in the kitchen','at the ice rink','in the park','on holiday abroad','in the gym','at your grandparents\' house','in the forest'];
+ const C=['playing football','trying to take a selfie','dancing','climbing a tree','cooking pancakes','riding a scooter','running for the bus','playing with a pet','skiing','carrying a huge cake'];
+ const r=a=>a[Math.floor(Math.random()*a.length)];const reset=timerUI('st-t','st-s',90);
+ $('st-n').addEventListener('click',()=>{$('st-a').textContent='You '+r(A);$('st-b').textContent=r(B);$('st-c').textContent='while '+r(C);reset()});
+})();
+
+/* ---------- doctor role-play ---------- */
+(()=>{const P=['You were playing basketball and fell on your hand. Your wrist is swollen and it hurts when you move it. (sprained wrist)','You fell off a horse. Your shoulder looks strange and you can\'t lift your arm. (dislocated shoulder)','You walked into a door in the dark. Your eye is purple and you can hardly open it. (black eye)','A neighbour\'s dog bit you on the leg while you were jogging. (dog bite)','You kicked a heavy ball wearing sandals. Your big toe is blue and very painful. (broken toe)','You touched a hot pan while cooking. Your fingers are red and painful. (burnt fingers)','You were camping and now you have twenty itchy red spots on your arms. (insect bites)','You slipped on ice and landed on your bottom. Now your back really hurts. (bruised spine/back)','You tried to open a tin with a knife. There\'s a deep cut on your thumb. (cut thumb — stitches?)','You fell asleep on the beach for four hours. Your face and shoulders are bright red. (sunburn)'];
+ let d=shuffle(P),i=0;const reset=timerUI('doc-t','doc-s',120);
+ $('doc-n').addEventListener('click',()=>{if(i>=d.length){d=shuffle(P);i=0}const p=d[i++];const m=p.match(/^(.*)\((.*)\)$/);$('doc-q').innerHTML=`🧑‍🦽 ${esc(m[1].trim())}<small>Diagnosis for the patient's eyes only: ${esc(m[2])}</small>`;reset()});
+})();
+
+/* ---------- flip idioms ---------- */
+(()=>{const F=[['💸','cost an arm and a leg','коштувати шалених грошей'],['👀','keep an eye on sth','наглядати за чимось'],['🎭','Break a leg!','Ні пуху ні пера! Удачі!'],['👂','be all ears','уважно слухати'],['🥶','get cold feet','злякатися в останній момент'],['🍫','have a sweet tooth','бути ласуном']];
+ $('flips').innerHTML=F.map(([e,i,m])=>`<button type="button" class="flip"><span class="em">${e}</span><b>${esc(i)}</b><span class="m hide">${esc(m)}</span></button>`).join('');
+ $('flips').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.querySelector('.m').classList.toggle('hide')});
+})();
+
+/* ---------- idiom dialogue ---------- */
+(()=>{const I=['I\'m pulling your leg.','She broke his heart.','I laughed my head off.','Can you give me a hand?','I couldn\'t believe my eyes.','It\'s on the tip of my tongue.','It cost an arm and a leg.','Break a leg!','I\'m all ears.','He got cold feet.'];
+ const S=['at a school concert','in a shop','at the doctor\'s','on the first day of school','at a family dinner','on a phone call','at a football match','in the school canteen','at the airport','at a birthday party'];
+ const C=['two best friends','a teacher and a student','a mum and a teenager','a doctor and a patient','a shop assistant and a customer','two neighbours','a coach and a player','a grandparent and a grandchild'];
+ const r=a=>a[Math.floor(Math.random()*a.length)];const reset=timerUI('di-t','di-s',240);
+ $('di-n').addEventListener('click',()=>{$('di-a').textContent=r(I);$('di-b').textContent=r(S);$('di-c').textContent=r(C);reset()});
+})();
+
+/* ---------- homework ---------- */
+(()=>{const ta=$('hw-ta'),nm=$('hw-name');if(st.hw)ta.value=st.hw;if(st.who)nm.value=st.who;
+ const INJ=/\b(broke|broken|break|sprain(ed)?|dislocat(e|ed)|burnt|burned|burn|bitten|bit|bruises?|black eye|cut|sore)\b/g;
+ const PARTS='ankle cheek chin elbow rib spine thigh thumb waist wrist eyebrow forehead fingernail lip tongue neck chest shoulder bottom hip knee toe finger arm leg hand foot feet eye nose back hair'.split(' ');
+ const IDI=[/pull(ing|ed)? (your|my|his|her|our|their) legs?/,/broke (my|his|her|your|our|their) hearts?|break (my|his|her|your) heart/,/laugh(ed|ing)? (my|his|her|your|our|their) heads? off/,/give (me|him|her|you|us|them) a hand/,/couldn'?t believe (my|his|her|your|our|their) eyes/,/tip of (my|his|her|your) tongue/,/arm and a leg/,/keep an eye on/,/all ears/,/cold feet/,/sweet tooth/,/break a leg/];
+ const C=[['ck1','3+ injuries','e.g. sprained my ankle, a black eye'],['ck2','4+ different body parts','from today\'s lesson'],['ck3','1+ body idiom','e.g. I couldn\'t believe my eyes'],['ck4','80–120 words','not too short, not too long']];
+ $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b> · ${s}<span class="found"></span></div>`).join('');
+ const chk=()=>{const t=ta.value.toLowerCase().replace(/[’`]/g,"'");const inj=[...new Set(t.match(INJ)||[])];const parts=PARTS.filter(p=>new RegExp('\\b'+p+'s?\\b').test(t));const idi=IDI.filter(r=>r.test(t)).length;const wc=(ta.value.trim().match(/\S+/g)||[]).length;
+  const set=(id,ok,f)=>{$(id).classList.toggle('done',ok);$(id).querySelector('.found').textContent=f};
+  set('ck1',inj.length>=3,inj.join(', '));set('ck2',parts.length>=4,parts.join(', '));set('ck3',idi>=1,idi?idi+' found':'');set('ck4',wc>=80&&wc<=120,wc+' words');
+  $('hw-wc').textContent=wc+' words';st.hw=ta.value;save();return{inj,parts,idi,wc}};
+ ta.addEventListener('input',chk);nm.addEventListener('input',()=>{st.who=nm.value;save()});chk();
+ $('hw-send').addEventListener('click',()=>{const name=nm.value.trim(),m=$('hw-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(!ta.value.trim()){m.className='msg no';m.textContent='Your note is empty.';ta.focus();return}
+  const r=chk();const names={wb1:'WB ex1 photos',ws6a:'WS 6A',riddles:'Riddles',wb2:'WB ex2',wb3:'WB ex3',exc:'SB ex3 cartoon',ws6b:'WS 6B',sb7:'SB ex7',wb4:'WB ex4',wb5:'WB ex5',triage:'A&E triage',sb9:'SB ex9',ws6c:'WS 6C',wb6:'WB ex6',sit:'What would you say',bonus:'Bonus idioms',wb7:'WB ex7'};
+  const sc=Object.keys(names).filter(k=>st.sc[k]).map(k=>`• ${names[k]}: ${st.sc[k].s}/${st.sc[k].m}`).join('\n')||'(no tasks checked)';
+  const msg=`🩹 Focus 3 Unit 6 · Good health — HOMEWORK\n👤 ${name}\n🔢 ${r.wc} words · injuries: ${r.inj.length} · body parts: ${r.parts.length} · idioms: ${r.idi}\n\n${ta.value.trim()}\n\n📊 Lesson scores:\n${sc}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
+  const b=$('hw-send');b.disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your note.'}).catch(fallback).finally(()=>{b.disabled=false})});
+ let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+})();
+totals();
+</script>
+
+</body>
+</html>
