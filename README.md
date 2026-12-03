@@ -23,5 +23,6 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Focus 3 Unit Test 7 (timer, anti-cheat, Telegram) | B1+ | `focus3-unit7-test/` |
 | Focus 3 Unit Test 5 (listening, reading, anti-cheat, Telegram) | B1+ | `focus3-unit5-test/` |
 | The Girl on Fire: The Hunger Games (conditionals) | B2 | `hunger-games-b2/` |
+| Advent Calendar: Christmas & winter (25 tasks) | A2 | `advent-calendar-a2/` |
 
 Live site: https://irenbirch.github.io/english-lessons/

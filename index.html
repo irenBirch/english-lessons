@@ -76,6 +76,7 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 const LEVELS=[{id:'A2',t:'A1–A2',sub:'Elementary',c:'var(--a2)'},{id:'B1',t:'B1–B1+',sub:'Intermediate',c:'var(--b1)'},{id:'B2',t:'B2',sub:'Upper-intermediate',c:'var(--b2)'},{id:'ALL',t:'All levels',sub:'Для всіх рівнів',c:'var(--all)'}];
 const L=[
  {href:'halloween-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Escape the Haunted House',h:'Halloween quest · A2',p:'Квест з 5 кімнат, Pumpkin Quiz у стилі Kahoot, кнопка Start again.',tags:['Halloween','Quest'],g:'linear-gradient(120deg,#3B1E54,#F77F00)'},
+ {href:'advent-calendar-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Advent Calendar',h:'Christmas & New Year · A2',p:'25 запакованих подаруночків: питання, загадки, вікторини й зимові завдання на кожен день грудня.',tags:['Christmas','25 tasks'],g:'linear-gradient(120deg,#C8102E,#1E6B3A 55%,#E6B84A)'},
  {href:'trial-lesson-focus1-a2/',lvl:'A2',path:['A2','Focus 1','Lessons'],t:'Trial lesson',h:'Focus 1 · placement + grammar',p:'Пробний урок на годину: тест на рівень і граматика українською з time expressions.',tags:['60 хв','Placement'],g:'linear-gradient(120deg,#2E9E6B,#9BD27A)'},
  {href:'present-perfect-focus1-a2/',lvl:'A2',path:['A2','Focus 1','Lessons'],t:'Just, already, yet',h:'Focus 1 · Present Perfect + phrases',p:'Present Perfect з just, already, yet, ever, never; чат з фразами; відповіді в Telegram.',tags:['5 завдань','Telegram'],g:'linear-gradient(120deg,#2AABEE,#2F80ED 50%,#FF5C8A)'},
  {href:'focus2-review-u1-6/',lvl:'A2',path:['A2','Focus 2','Revision'],t:'Revision Road Trip',h:'Focus 2 · Units 1–8',p:'Повторення граматики й лексики всього підручника: карта-подорож, завдання з картинками, зірочки.',tags:['8 юнітів','Auto-check'],g:'linear-gradient(120deg,#FF6B6B,#FF9F1C 35%,#22B07D 65%,#3D8BFD)'},
@@ -95,7 +96,7 @@ const L=[
  {href:'focus4-u3-film-trip/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'Film Location Trip',h:'Focus 4 · 3.7 Determiners',p:'Місця зйомок, Hunger Games і Marvel trivia, key word transformations, сценарій Reels.',tags:['Use of English','Telegram'],g:'linear-gradient(120deg,#17151F,#C8323C 55%,#E9B949)'},
  {href:'grammar-flashcards/',lvl:'ALL',path:['ALL','Grammar'],t:'Grammar Flashcards',h:'Tenses · Passive · Reported · Conditionals',p:'24 флешкарти: усі часи, пасив, непряма мова, умовні речення зі світлофором.',tags:['24 картки','Grammar'],g:'linear-gradient(120deg,#0E9F8E,#5B5BF0 45%,#E8392F 75%,#F4C20D)'}
 ];
-const ICON={'Themes & holidays':'🎃','Films':'🎬','Sport':'⛸️','Focus 1':'📗','Focus 2':'📘','Focus 3':'📙','Focus 4':'📕','Tests':'📝','Grammar':'🧠','Revision':'🔁','Lessons':'📚'};
+const ICON={'Themes & holidays':'🎄','Films':'🎬','Sport':'⛸️','Focus 1':'📗','Focus 2':'📘','Focus 3':'📙','Focus 4':'📕','Tests':'📝','Grammar':'🧠','Revision':'🔁','Lessons':'📚'};
 const ORDER=['Themes & holidays','Films','Sport','Grammar','Focus 1','Focus 2','Focus 3','Focus 4','Lessons','Revision','Tests'];
 const ordKey=n=>{const i=ORDER.indexOf(n);if(i>=0)return String(i).padStart(3,'0');const m=n.match(/Unit (\d+)/);return m?'009.'+String(m[1]).padStart(3,'0'):'900'+n};
 const app=document.getElementById('app');
