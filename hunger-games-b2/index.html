@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>The Girl on Fire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: Panem. Charcoal and coal-dust background, ember sparks rising, Capitol gold for headings. The lesson is a tour of Panem: each stage is a "district" plaque on the map; reading is four torn archive pages to put in order; videos play on a Capitol broadcast screen; the arena is a choose-your-path game. Single dark theme on purpose. */
+:root{
+  --bg:#0E0D0C; --coal:#171513; --panel:#1E1B18; --panel2:#29241F; --line:rgba(232,200,140,.16);
+  --ink:#EFE6D6; --muted:#B5A88F; --gold:#D9A441; --gold2:#F2CC7A; --ember:#FF6A1A; --fire:#FFB03B; --blood:#B3261E; --forest:#3F6B3A; --capitol:#C0A6E8;
+  --ok:#6FD48F; --bad:#FF6B5E;
+  --f-d:"Cinzel",Georgia,serif; --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,rgba(255,106,26,.12),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--f-b);font-size:17.5px;line-height:1.6;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.08;letter-spacing:.02em;text-wrap:balance}
+p{margin:0}
+a{color:var(--gold2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-block:120px 54px;width:100%}
+.kick{font-weight:800;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fire)}
+.hero h1{font-size:clamp(3rem,10vw,7.4rem);font-weight:900;margin-top:10px;background:linear-gradient(180deg,#FFE7B0 0%,var(--gold) 45%,#8A5A16 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(255,106,26,.35))}
+.hero .lede{margin-top:14px;max-width:58ch;color:#E5D7BE;font-size:1.05rem}
+.hero .quote{margin-top:18px;font-family:var(--f-d);color:var(--gold2);letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:700;font-size:.82rem;background:rgba(0,0,0,.35)}
+.chip.hot{background:var(--ember);color:#1A0A00;border-color:var(--ember)}
+@media (prefers-reduced-motion:no-preference){.flick{animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{to{opacity:.75;transform:translateY(-4px) scaleY(1.04)}}}
+
+/* nav: district plaques */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(14,13,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:800;font-size:.82rem;padding:6px 11px;border-radius:6px;border:1px solid transparent}
+.nav a b{font-family:var(--f-d);color:var(--gold);margin-right:5px}
+.nav a:hover{border-color:var(--line);color:var(--ink)}
+
+/* sections */
+section.d{padding-block:70px 6px;scroll-margin-top:60px}
+.dh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:24px}
+.plaque{width:72px;height:72px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:8px;font-family:var(--f-d);color:var(--gold);background:linear-gradient(160deg,#2A241C,#14110E);box-shadow:inset 0 0 0 4px #14110E,inset 0 0 0 5px rgba(217,164,65,.4);text-align:center;line-height:1}
+.plaque small{display:block;font-size:.55rem;letter-spacing:.14em;margin-bottom:3px}
+.plaque b{font-size:1.6rem}
+.dh h2{font-size:clamp(1.9rem,5vw,3rem);color:var(--gold2)}
+.dh p{color:var(--muted);margin-top:6px;max-width:70ch}
+.time{font-family:var(--f-d);color:var(--fire);white-space:nowrap;letter-spacing:.06em}
+.card{background:linear-gradient(180deg,var(--panel),var(--coal));border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lbl{font-family:var(--f-d);font-size:.95rem;letter-spacing:.08em;color:var(--gold)}
+.ql{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--gold);cursor:pointer;font-weight:800;padding:10px 20px;border-radius:8px;background:linear-gradient(180deg,#E8B85A,#A8741F);color:#1A0E00;box-shadow:0 4px 14px rgba(217,164,65,.2)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.fire{background:linear-gradient(180deg,#FF8A3D,#C2410C);border-color:#FF8A3D;color:#fff}
+.msg{font-weight:800}.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.ua{font-size:.94rem;color:var(--muted);border-left:3px solid var(--ember);padding-left:12px}
+
+/* reaping */
+.reap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.bowl{position:relative;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#3A322A,#120F0C 75%);border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;overflow:hidden}
+.bowl svg{width:180px;height:auto}
+.slip{font-family:var(--f-d);font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;min-height:1.3em}
+.slip.go{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.names{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:10px;padding:10px 12px;width:100%;min-height:110px;resize:vertical}
+.qcard{border-radius:14px;background:linear-gradient(160deg,#3A2416,#1A100A);border:1px solid rgba(255,106,26,.35);padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-height:190px}
+.qcard .q{font-family:var(--f-d);font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.2;color:#FFE7C4}
+.timer{font-family:var(--f-d);font-size:2rem;color:var(--fire);line-height:1}
+
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vw{perspective:900px;border:0;background:none;padding:0;cursor:pointer;min-height:120px;text-align:left}
+.vw .in{position:relative;width:100%;height:100%;min-height:120px;transition:transform .5s;transform-style:preserve-3d}
+.vw.on .in{transform:rotateY(180deg)}
+.vw .f,.vw .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:4px;border:1px solid var(--line)}
+.vw .f{background:linear-gradient(160deg,#2A241C,#16130F)}
+.vw .f b{font-family:var(--f-d);font-size:1.1rem;color:var(--gold2)}
+.vw .f small{color:var(--muted);font-size:.78rem}
+.vw .bk{transform:rotateY(180deg);background:linear-gradient(160deg,#3A1F12,#1A0E08);font-size:.88rem}
+.vw .bk i{font-style:normal;color:var(--fire);font-weight:700}
+.quizlet{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#4255FF,#6E7CFF);color:#fff;border-radius:14px;padding:14px 18px}
+.quizlet b{font-size:1.1rem}
+.quizlet a{color:#fff;font-weight:800;background:rgba(255,255,255,.18);padding:8px 14px;border-radius:8px;text-decoration:none}
+.sel{border:1px solid var(--line);background:#120F0C;border-radius:8px;padding:4px 8px;font-weight:700;color:var(--ink);max-width:100%}
+.sel.ok{border-color:var(--ok);color:var(--ok)}.sel.no{border-color:var(--bad);color:var(--bad)}
+.match{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.match li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.25)}
+.news{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.news .top{background:linear-gradient(90deg,#4A2E7A,#7A4FB5);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--f-d);letter-spacing:.12em;color:#F3E8FF}
+.news .top i{width:10px;height:10px;border-radius:50%;background:#FF3B3B;display:inline-block;margin-right:6px}
+.news .tx{padding:16px 18px;line-height:2.2;background:#15121A}
+
+/* reading */
+.pages{display:flex;flex-direction:column;gap:12px}
+.pg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:#E9DDC4;color:#2A2016;border-radius:4px;padding:16px 16px 18px;box-shadow:0 8px 20px rgba(0,0,0,.4);position:relative;clip-path:polygon(0 3%,4% 0,12% 2%,22% 0,35% 2%,48% 0,60% 2%,72% 0,84% 2%,94% 0,100% 2%,100% 97%,95% 100%,84% 98%,70% 100%,56% 98%,42% 100%,28% 98%,14% 100%,4% 98%,0 100%)}
+.pg .let{font-family:var(--f-d);font-size:2rem;color:#7A1F14;line-height:1}
+.pg .ic{width:54px;height:54px;flex:0 0 auto}
+.pg p{font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.6}
+.pg .film{display:block;font-family:var(--f-d);font-size:.85rem;color:#7A1F14;margin-top:6px;letter-spacing:.06em}
+.pg .mv{display:flex;flex-direction:column;gap:6px}
+.pg .mv button{border:1px solid rgba(42,32,22,.3);background:rgba(255,255,255,.5);color:#2A2016;border-radius:6px;width:38px;height:38px;cursor:pointer;font-weight:900}
+.pg.ok{box-shadow:0 0 0 3px var(--ok),0 8px 20px rgba(0,0,0,.4)}.pg.no{box-shadow:0 0 0 3px var(--bad),0 8px 20px rgba(0,0,0,.4)}
+.pgwrap{display:flex;gap:10px;align-items:stretch}
+.pgnum{font-family:var(--f-d);color:var(--gold);font-size:1.4rem;width:28px;text-align:center;padding-top:14px}
+
+/* video */
+.tv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.screen{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:14px;overflow:hidden;background:#000;border:2px solid #3A2F22;box-shadow:0 0 0 6px #120F0C,0 20px 40px rgba(0,0,0,.6)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facade{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff;width:100%;background:radial-gradient(circle at 50% 60%,var(--c1),#050404 75%);text-decoration:none}
+.facade .pl{width:84px;height:84px;border-radius:50%;background:var(--ember);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,106,26,.25),0 0 40px rgba(255,106,26,.5)}
+.facade .tt{position:absolute;left:18px;right:18px;bottom:16px;text-align:left;font-family:var(--f-d);font-size:clamp(1.1rem,3vw,1.6rem)}
+.facade .src{position:absolute;left:18px;top:14px;font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist button{width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
+.plist button b{grid-row:span 2;font-family:var(--f-d);font-size:1.4rem;color:var(--gold);align-self:center}
+.plist button span{font-weight:800}
+.plist button small{color:var(--muted)}
+.plist button[aria-current="true"]{border-color:var(--ember);background:linear-gradient(90deg,rgba(255,106,26,.16),var(--panel))}
+.vt{display:flex;flex-direction:column;gap:10px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.25);cursor:pointer;font-size:.92rem}
+.checks input{accent-color:var(--ember);width:17px;height:17px}
+.mood{display:flex;flex-wrap:wrap;gap:6px}
+.mood button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:700;font-size:.88rem}
+.mood button[aria-pressed="true"]{background:var(--ember);color:#1A0A00;border-color:var(--ember)}
+.vt textarea,.write textarea{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:10px;padding:10px 12px;width:100%;resize:vertical;min-height:70px}
+
+/* grammar */
+.cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cond>div{border-radius:12px;padding:14px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-top:4px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.cond h3{font-size:1.05rem;color:var(--c)}
+.cond .f{font-weight:800;background:rgba(255,255,255,.06);border-radius:6px;padding:4px 8px;font-size:.88rem}
+.cond em{font-style:normal;color:#FFE7C4}
+.cond small{color:var(--muted)}
+.mc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.mc>li{counter-increment:q;display:flex;flex-direction:column;gap:6px}
+.mc .s::before{content:counter(q) ". ";color:var(--muted);font-weight:800}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2px dashed var(--fire);text-align:center;color:var(--fire);font-weight:800}
+.gap.ok{color:var(--ok);border-color:var(--ok);border-bottom-style:solid}.gap.no{color:var(--bad);border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:8px;padding:4px 12px;cursor:pointer;font-weight:700}
+.opt[aria-pressed="true"]{border-color:var(--fire);background:rgba(255,106,26,.16)}
+.opt.right{border-color:var(--ok);background:rgba(111,212,143,.15)}.opt.wrong{border-color:var(--bad);background:rgba(255,107,94,.15)}
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:l}
+.lines li{counter-increment:l;line-height:2.25}
+.lines li::before{content:counter(l) ". ";color:var(--muted);font-weight:800}
+.lines .orig{display:block;color:var(--muted);line-height:1.5;font-size:.95rem}
+input.t{border:0;border-bottom:2px solid var(--muted);background:rgba(255,255,255,.06);border-radius:6px 6px 0 0;padding:0 8px;height:1.9em;width:11em;max-width:100%;font-weight:700}
+input.t.s{width:6em}
+input.t.w{width:15em}
+input.t.ok{border-bottom-color:var(--ok);color:var(--ok)}input.t.no{border-bottom-color:var(--bad);color:var(--bad)}
+.hn{color:var(--muted);font-size:.9em}
+.fix{color:var(--ok);font-weight:800;font-size:.86em;margin-left:4px}
+
+/* arena */
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.amap{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0F140E}
+.amap svg{display:block;width:100%;height:auto}
+.astep{display:flex;flex-direction:column;gap:12px}
+.astep .sc{font-family:Georgia,serif;font-size:1.05rem;line-height:1.6}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices button{border:1px solid var(--line);background:rgba(0,0,0,.35);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;font-weight:700}
+.choices button:hover{border-color:var(--fire)}
+.outcome{border-left:3px solid var(--fire);padding:8px 12px;background:rgba(255,106,26,.08);border-radius:0 10px 10px 0}
+.hp{display:flex;gap:4px}
+.hp i{width:22px;height:8px;border-radius:2px;background:var(--forest)}
+.hp i.off{background:#333}
+.log{font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+
+/* homework */
+.cnt{font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08)}
+.cnt.done{background:var(--ok);color:#06210F}
+.namef{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:10px;padding:9px 12px;font-weight:700;flex:1 1 200px;min-width:0}
+footer{padding-block:60px 44px;color:var(--muted);font-size:.84rem}
+
+@media (max-width:980px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.cond{grid-template-columns:repeat(2,minmax(0,1fr))}.tv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.grid2,.reap,.arena{grid-template-columns:minmax(0,1fr)}.dh{grid-template-columns:auto minmax(0,1fr)}.dh .time{grid-column:2}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.checks{grid-template-columns:minmax(0,1fr)}.plaque{width:60px;height:60px}}
+@media (max-width:440px){.cond{grid-template-columns:minmax(0,1fr)}.pg{grid-template-columns:minmax(0,1fr) auto}.pg .ic{display:none}}
+</style>
+
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="page">
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dark forest at night with a burning orange sky, a girl's silhouette holding a bow on a rock, and sparks rising">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0908"/><stop offset=".55" stop-color="#3A1608"/><stop offset=".8" stop-color="#9A3410"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#FFB03B" stop-opacity=".7"/><stop offset="1" stop-color="#FFB03B" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="760" fill="url(#sky)"/>
+    <ellipse cx="600" cy="760" rx="700" ry="260" fill="url(#glow)"/>
+    <circle cx="930" cy="150" r="46" fill="#F3E3C0" opacity=".85"/>
+    <path d="M0 560 L40 470 L70 540 L110 430 L150 540 L190 455 L230 545 L270 440 L320 550 L360 470 L400 545 L450 420 L500 550 L540 470 L590 545 L640 445 L690 550 L740 465 L790 545 L840 430 L890 545 L940 460 L990 550 L1040 450 L1090 545 L1140 470 L1200 540 V760 H0Z" fill="#1F0F08"/>
+    <g class="flick" fill="#FF7A1A" opacity=".55"><path d="M180 560 q20 -60 40 -10 q10 -40 30 0 q-20 30 -70 10z"/><path d="M820 565 q24 -70 48 -12 q12 -44 34 0 q-24 34 -82 12z"/><path d="M1020 570 q16 -50 32 -8 q8 -30 22 0 q-16 24 -54 8z"/></g>
+    <path d="M0 640 L60 520 L100 610 L150 500 L200 620 L260 510 L310 630 L360 520 L420 640 L470 530 L520 640 L580 515 L640 640 L700 520 L760 640 L820 505 L880 640 L940 525 L1000 640 L1060 515 L1120 640 L1200 520 V760 H0Z" fill="#0E0705"/>
+    <path d="M760 760 L790 600 Q860 560 960 590 L1010 760Z" fill="#090504"/>
+    <g fill="#050302">
+      <circle cx="880" cy="482" r="13"/>
+      <path d="M870 495 L892 495 L900 560 L896 600 L884 600 L881 565 L876 600 L864 600 L862 560Z"/>
+      <path d="M892 505 L930 528 L926 534 L890 515Z"/>
+      <path d="M871 505 L846 540 L852 544 L876 514Z"/>
+      <path d="M930 470 Q946 530 930 590" fill="none" stroke="#050302" stroke-width="4"/>
+      <path d="M930 470 L930 590" stroke="#050302" stroke-width="1.2"/>
+      <path d="M884 470 q8 -16 22 -6 l14 26" fill="none" stroke="#050302" stroke-width="5"/>
+    </g>
+    <path d="M930 530 L1010 520" stroke="#FFB03B" stroke-width="2"/><path d="M1010 520 l-10 -5 l2 5 l-2 5z" fill="#FFB03B"/>
+  </svg>
+  <div class="wrap">
+    <div class="kick">Panem · B2 · 90 minutes</div>
+    <h1>The Girl on Fire</h1>
+    <p class="lede">From the reaping in District 12 to the fall of the Capitol: the whole story of Katniss Everdeen in four films. Reading, trailers, new words, conditionals and a survival arena where every choice has consequences.</p>
+    <p class="quote">“May the odds be ever in your favour.”</p>
+    <div class="chips"><span class="chip hot">B2</span><span class="chip">4 films</span><span class="chip">Conditionals</span><span class="chip">Quizlet</span><span class="chip">Arena game</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Lesson map"><div class="wrap">
+  <a href="#d1"><b>I</b>The Reaping</a><a href="#d2"><b>II</b>Words of Panem</a><a href="#d3"><b>III</b>The Archive</a><a href="#d4"><b>IV</b>Capitol TV</a><a href="#d5"><b>V</b>What if…?</a><a href="#d6"><b>VI</b>The Arena</a><a href="#d7"><b>VII</b>Talk show</a><a href="#d8"><b>VIII</b>Homework</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="d" id="d1">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>I</b></span></div><div><h2>The Reaping</h2><p>Warm-up. Type the names of the people in the class, then hold the reaping: the bowl chooses who answers each question. Nobody can hide!</p></div><span class="time">10 MIN</span></div>
+  <div class="reap">
+    <div class="bowl">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="40" rx="80" ry="18" fill="none" stroke="#D9A441" stroke-width="3" opacity=".7"/><path d="M20 40 Q20 120 100 124 Q180 120 180 40" fill="rgba(217,164,65,.08)" stroke="#D9A441" stroke-width="3"/><g fill="#EFE6D6"><rect x="60" y="56" width="26" height="14" rx="2" transform="rotate(-12 73 63)"/><rect x="92" y="62" width="26" height="14" rx="2" transform="rotate(8 105 69)"/><rect x="118" y="52" width="26" height="14" rx="2" transform="rotate(-4 131 59)"/><rect x="76" y="80" width="26" height="14" rx="2" transform="rotate(14 89 87)"/><rect x="104" y="86" width="26" height="14" rx="2" transform="rotate(-10 117 93)"/></g></svg>
+      <p class="slip" id="slip" aria-live="polite">Who will it be?</p>
+      <textarea class="names" id="names" aria-label="Names of students, one per line" placeholder="One name per line&#10;Sofia&#10;Max&#10;Teacher"></textarea>
+      <button class="btn fire" type="button" id="draw">Draw a name</button>
+    </div>
+    <div class="stack">
+      <div class="qcard"><span class="lbl" style="color:var(--fire)">THE QUESTION</span><p class="q" id="rq">Draw a name first.</p><div class="row"><span class="timer" id="rt">0:45</span><button class="btn alt" type="button" id="rs">Start timer</button></div></div>
+      <div class="card stack"><span class="lbl">Before we start</span><ol class="ql"><li>Have you read the books or seen the films? Which part is your favourite?</li><li>What do you know about Katniss Everdeen? Describe her in three words.</li><li>Why do you think this story is still so popular with teenagers?</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="d" id="d2">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>II</b></span></div><div><h2>Words of Panem</h2><p>Twenty words you need to talk about the story. Tap a card to see the meaning. Then practise them on Quizlet and do the two tasks.</p></div><span class="time">12 MIN</span></div>
+  <div class="vgrid" id="vgrid"></div>
+  <div class="quizlet" style="margin-top:16px"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#fff"/><text x="17" y="23" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#4255FF">Q</text></svg><div style="flex:1;min-width:200px"><b>Quizlet: Words of Panem</b><p style="opacity:.9;font-size:.92rem">Flashcards, Learn, Match and Test with all 20 words.</p></div><a id="qlink" href="#" target="_blank" rel="noopener">Open in Quizlet →</a></div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card stack"><span class="lbl">Task 1 · Capitol dictionary</span><p class="ua" style="margin:0">Match the words with their definitions.</p><ul class="match" id="m1"></ul><div class="row"><button class="btn" type="button" data-chk="m1">Check</button><span class="msg" id="m1-m"></span></div></div>
+    <div class="card stack"><span class="lbl">Task 2 · Panem News</span><p class="ua" style="margin:0">Complete the Capitol news report with words from the cards.</p><div class="news"><div class="top"><span><i></i>CAPITOL NEWS · LIVE</span><span>District 12</span></div><div class="tx" id="news"></div></div><div class="row"><button class="btn" type="button" data-chk="news">Check</button><span class="msg" id="news-m"></span></div></div>
+  </div>
+</section>
+
+<section class="d" id="d3">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>III</b></span></div><div><h2>The Archive</h2><p>The Capitol has torn the history of the rebellion into pieces! Here are four pages, one for each film. Put them in the right order, then answer the questions.</p></div><span class="time">15 MIN</span></div>
+  <div class="pages" id="pages"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" type="button" data-chk="order">Check the order</button><span class="msg" id="order-m"></span></div>
+  <div class="card stack" style="margin-top:18px"><span class="lbl">In which part (A–D)…</span><ul class="match" id="rq2"></ul><div class="row"><button class="btn" type="button" data-chk="rq2">Check</button><span class="msg" id="rq2-m"></span></div></div>
+  <div class="card stack" style="margin-top:18px"><span class="lbl">Discuss</span><ol class="ql"><li>Which moment in the story was the turning point for Katniss? Why?</li><li>Was Katniss right to shoot President Coin? What would you have done?</li><li>Peeta or Gale: who was better for Katniss? Explain.</li><li>Which parts of Panem remind you of our world today?</li></ol></div>
+</section>
+
+<section class="d" id="d4">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>IV</b></span></div><div><h2>Capitol TV</h2><p>Four trailers, four different missions. Choose a trailer: it plays on the screen and its mission appears next to it.</p></div><span class="time">15 MIN</span></div>
+  <div class="tv">
+    <div class="stack"><div class="screen" id="screen"></div><p class="ua" id="vlink" style="margin:0"></p></div>
+    <div class="stack"><ul class="plist" id="plist"></ul><div class="card vt" id="vtask"></div></div>
+  </div>
+</section>
+
+<section class="d" id="d5">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>V</b></span></div><div><h2>What if…?</h2><p>Grammar: conditionals. The whole story is a chain of choices. What if Katniss hadn't volunteered?</p></div><span class="time">15 MIN</span></div>
+  <div class="cond">
+    <div style="--c:var(--fire)"><h3>First</h3><span class="f">If + Present, will + V</span><p>Реальна умова в майбутньому.</p><em>If you go into the forest, you'll need a bow.</em><small>unless = if not: Unless you hide, they'll find you.</small></div>
+    <div style="--c:var(--gold2)"><h3>Second</h3><span class="f">If + Past Simple, would + V</span><p>Уявна ситуація зараз або в майбутньому.</p><em>If I were a tribute, I would hide in the trees.</em><small>were для всіх осіб</small></div>
+    <div style="--c:#FF8A7A"><h3>Third</h3><span class="f">If + Past Perfect, would have + V3</span><p>Уявне минуле, яке вже не змінити.</p><em>If Katniss hadn't volunteered, Prim would have died.</em><small>жаль, критика, «якби ж то…»</small></div>
+    <div style="--c:var(--capitol)"><h3>Mixed</h3><span class="f">If + Past Perfect, would + V</span><p>Інше минуле → інше теперішнє (або навпаки).</p><em>If she hadn't shot the force field, she wouldn't be the Mockingjay now.</em><small>If Haymitch weren't clever, they wouldn't have survived.</small></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card stack"><span class="lbl">Task 3 · Choose the correct form</span><ol class="mc" id="g1"></ol><div class="row"><button class="btn" type="button" data-chk="g1">Check</button><span class="msg" id="g1-m"></span></div></div>
+    <div class="card stack"><span class="lbl">Task 4 · Rewrite history</span><p class="ua" style="margin:0">Complete the conditional sentences. Short and full negative forms are both OK.</p><ol class="lines" id="g2"></ol><div class="row"><button class="btn" type="button" data-chk="g2">Check</button><span class="msg" id="g2-m"></span></div></div>
+  </div>
+  <div class="card stack" style="margin-top:18px"><span class="lbl">Speaking · Chain of consequences</span><p>Work in a group. The first person starts with a sentence. Each next person turns the end of the previous sentence into a new <b>if</b>-clause. How long can you keep the chain going?</p>
+  <p class="ua" style="margin:0"><i>If Peeta hadn't thrown Katniss the bread, she would have starved. → If she had starved, Prim would have been alone. → If Prim had been alone…</i></p>
+  <div class="row"><button class="btn alt" type="button" id="chainBtn">New starting point</button><b id="chainTxt" style="color:#FFE7C4">If Katniss hadn't volunteered…</b></div></div>
+</section>
+
+<section class="d" id="d6">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>VI</b></span></div><div><h2>The Arena</h2><p>You are a tribute. The gong sounds. Make four choices and see what happens. Read the outcomes carefully: they are full of conditionals. At the end, write about your Games.</p></div><span class="time">10 MIN</span></div>
+  <div class="arena">
+    <div class="amap"><svg viewBox="0 0 400 300" role="img" aria-label="Map of the arena: forest, lake, the golden Cornucopia in the centre, cliffs and a river">
+      <rect width="400" height="300" fill="#1C2A18"/>
+      <path d="M0 0 H400 V60 Q300 90 200 60 T0 70Z" fill="#253A1F"/>
+      <path d="M0 220 Q80 190 140 230 T260 240 T400 210 V300 H0Z" fill="#26401F"/>
+      <path d="M300 0 Q280 80 330 140 Q370 190 340 300" fill="none" stroke="#3E7BB0" stroke-width="10" opacity=".8"/>
+      <ellipse cx="90" cy="120" rx="60" ry="32" fill="#2E6A9A" opacity=".85"/>
+      <circle cx="200" cy="150" r="58" fill="none" stroke="#5A4A2A" stroke-width="2" stroke-dasharray="4 6"/>
+      <path d="M178 160 Q200 120 230 138 L224 166 Z" fill="#D9A441"/><path d="M178 160 L170 172 L224 166Z" fill="#8A5A16"/>
+      <g id="pins"></g>
+      <g font-family="Cinzel,serif" font-size="11" fill="#EFE6D6" opacity=".85"><text x="185" y="190">Cornucopia</text><text x="62" y="124">Lake</text><text x="310" y="40">River</text><text x="20" y="40">Forest</text><text x="30" y="270">Rocks</text></g>
+    </svg><div style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-weight:800">Health</span><div class="hp" id="hp"></div></div></div>
+    <div class="card astep" id="astep"></div>
+  </div>
+</section>
+
+<section class="d" id="d7">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>VII</b></span></div><div><h2>The Caesar Show</h2><p>Speaking. The night before the Games, every tribute is interviewed on live TV. One person is the host, the other is a tribute. Win the audience, because sponsors are watching! Then try the dilemmas.</p></div><span class="time">10 MIN</span></div>
+  <div class="grid2">
+    <div class="qcard"><span class="lbl" style="color:var(--capitol)">LIVE FROM THE CAPITOL</span><p class="q" id="iq">Press “Next question”.</p><div class="row"><button class="btn" type="button" id="in">Next question</button><span class="timer" id="it">1:00</span><button class="btn alt" type="button" id="is">Start timer</button></div></div>
+    <div class="card stack"><span class="lbl">Dilemmas: what would you do?</span><ol class="ql"><li>You could save yourself or a stranger, but not both. What would you do?</li><li>If the Capitol offered you a rich life in exchange for staying silent, would you accept?</li><li>Would you have volunteered for your brother or sister? Why or why not?</li><li>If you could change one thing about Panem, what would it be?</li></ol><p class="ua" style="margin:0">Use: <i>If I were…, I would… · I would never… unless… · If I had been Katniss, I would have…</i></p></div>
+  </div>
+</section>
+
+<section class="d" id="d8">
+  <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>VIII</b></span></div><div><h2>Homework: a different ending</h2><p>Choose one moment in the story and change it. Write a short alternative ending (150–180 words): what happened differently and how Panem would be different now. Use at least <b>three third conditionals</b> and <b>one mixed conditional</b>, and five words from Words of Panem. Then send it to your teacher.</p></div><span class="time">HOME</span></div>
+  <div class="card stack write">
+    <div class="row" id="moments"></div>
+    <textarea id="essay" aria-label="Your alternative ending" style="min-height:180px" placeholder="What if Katniss hadn't volunteered? … If Prim had gone into the arena, … If that had happened, Panem would still be…"></textarea>
+    <div class="row"><span class="cnt" id="c3">third conditionals: 0 / 3</span><span class="cnt" id="cm">would + verb (mixed): 0 / 1</span><span class="cnt" id="cv">Panem words: 0 / 5</span><span class="cnt" id="cw">0 words</span></div>
+    <div class="row"><input class="namef" id="who" placeholder="Your name" autocomplete="name"><button class="btn fire" type="button" id="send">Send to teacher ✈</button></div>
+    <span class="msg" id="send-m" aria-live="polite"></span>
+  </div>
+</section>
+</main>
+<footer class="wrap">B2 film lesson about The Hunger Games series. Texts, tasks and illustrations were made for this lesson; trailers are official videos on YouTube; the films belong to their owners.</footer>
+</div>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const QUIZLET_URL=''; // paste the Quizlet set link here
+const $=id=>document.getElementById(id);
+const KEY='hunger-games-b2-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const NEG=['are','is','was','were','do','does','did','have','has','had','could','would','should','must'];
+function norm(s){s=' '+(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]/g,' ')+' ';s=s.replace(/\bcan'?t\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bwon'?t\b/g,'will not');NEG.forEach(v=>{s=s.replace(new RegExp('\\b'+v+"n'?t\\b",'g'),v+' not')});
+ return s.replace(/\b(i|you|we|they|he|she)'d have\b/g,'$1 would have').replace(/\b(i|you|we|they|he|she)'d\b/g,'$1 would').replace(/\s+/g,' ').trim()}
+const okv=(v,a)=>a.split('|').some(x=>norm(x)===norm(v));
+const CHK={};function mark(id,o,n){const m=$(id+'-m');m.className='msg '+(o===n?'ok':'no');m.textContent=o===n?'Perfect! The Capitol is impressed.':o+' / '+n+' correct'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b&&CHK[b.dataset.chk]){const [o,n]=CHK[b.dataset.chk]();mark(b.dataset.chk,o,n)}});
+
+/* embers */
+(()=>{const c=$('embers'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let W,H,P=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+ for(let i=0;i<46;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.6+.25,d:Math.random()*Math.PI*2,a:Math.random()*.6+.2});
+ (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.4;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}x.beginPath();x.fillStyle=`rgba(255,${120+Math.floor(p.r*40)},40,${p.a})`;x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})()})();
+
+/* timers */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(secs);b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+
+/* I reaping */
+(()=>{const Q=["Would you volunteer to take a family member's place? Why or why not?","Which skill would help you most in an arena? Why?","If you lived in Panem, which district would you like to be from?","Describe Katniss in three adjectives and explain one of them.","What would you miss most if you lived in District 12?","Is it ever right to break the rules? Give an example.","If you could ask Katniss one question, what would it be?","Which character would you choose as your ally? Why?","What do you think is the main message of the story?","Would you rather be a tribute or a Gamemaker for one day? Why?"];
+ const reset=timerUI('rt','rs',45);let d=shuffle(Q),k=0;const ta=$('names');if(st.names)ta.value=st.names;ta.addEventListener('input',()=>{st.names=ta.value;save()});
+ $('draw').addEventListener('click',()=>{const list=ta.value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=list.length?list:['Tribute 1','Tribute 2','Tribute 3'];const s=$('slip');let n=0;
+  const iv=setInterval(()=>{s.textContent=pool[Math.floor(Math.random()*pool.length)];if(++n>14){clearInterval(iv);s.classList.remove('go');void s.offsetWidth;s.classList.add('go');if(k>=d.length){d=shuffle(Q);k=0}$('rq').textContent=d[k++];reset()}},70)})})();
+
+/* II vocab */
+const VOC=[["tribute","a young person chosen to fight in the Games","учасник Ігор"],["the reaping","the ceremony where tributes' names are drawn","жеребкування"],["volunteer","to offer to do something dangerous for someone else","зголоситися добровольцем"],["victor","the winner of the Games","переможець"],["oppressive","cruel and unfair, controlling people by force","гнобительський"],["rebellion","an attempt to fight against the people in power","повстання"],["uprising","a situation when people start fighting against their rulers","заколот"],["propaganda","information used to make people believe something","пропаганда"],["defiance","refusing to obey someone in power","непокора"],["sacrifice","giving up something important to help others","жертва"],["alliance","an agreement to work together","союз"],["betray","to hurt someone who trusted you","зрадити"],["survival","staying alive in a dangerous situation","виживання"],["ruthless","not caring if other people suffer","безжальний"],["resilient","able to recover quickly from difficulties","стійкий"],["sponsor","someone who sends gifts to a tribute","спонсор"],["spark a revolution","to make a revolution start","запалити революцію"],["scarce","not easy to find because there is very little","дефіцитний"],["outwit","to defeat someone by being cleverer","перехитрити"],["a symbol of hope","something that makes people believe things will get better","символ надії"]];
+(()=>{const g=$('vgrid');VOC.forEach(([w,d,u])=>{const b=document.createElement('button');b.type='button';b.className='vw';b.setAttribute('aria-label',w+': tap to see the meaning');b.innerHTML=`<div class="in"><div class="f"><b>${w}</b><small>tap to flip</small></div><div class="bk"><span>${d}</span><i>${u}</i></div></div>`;b.addEventListener('click',()=>b.classList.toggle('on'));g.appendChild(b)});
+ const ql=$('qlink');if(QUIZLET_URL){ql.href=QUIZLET_URL}else{ql.removeAttribute('href');ql.textContent='Link coming soon';ql.style.opacity='.75'}})();
+function buildMatch(id,items,opts){const ul=$(id);const sels=items.map(([t,a],i)=>{const li=document.createElement('li');const key=id+i;li.innerHTML=`<span>${t}</span><select class="sel" aria-label="answer"><option value="">…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;const s=li.querySelector('select');s.dataset.a=a;if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});ul.appendChild(li);return s});
+ CHK[id]=()=>{let o=0;sels.forEach(s=>{const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,sels.length]}}
+buildMatch('m1',[["refusing to obey someone in power","defiance"],["an agreement to work together","alliance"],["not caring if other people suffer","ruthless"],["to hurt someone who trusted you","betray"],["information used to make people believe something","propaganda"],["able to recover quickly from difficulties","resilient"],["to defeat someone by being cleverer","outwit"],["not easy to find because there is very little","scarce"]],["alliance","betray","defiance","outwit","propaganda","resilient","ruthless","scarce"].sort());
+(()=>{const parts=["Good evening, Panem! Today is the day of the ",["reaping","sacrifice","victor"]," in District 12. Food is ",["scarce","ruthless","resilient"]," here, and people look tired. But then, something unexpected happened: a sixteen-year-old girl decided to ",["volunteer","betray","outwit"]," in place of her little sister! Our viewers have already called it a brave act of ",["sacrifice","propaganda","alliance"],". The President reminds everyone that the Games celebrate the end of the last ",["rebellion","survival","sponsor"],", and that only one ",["victor","tribute","sponsor"]," can return home. Remember: if you like a ",["tribute","rebellion","victor"],", you can become a ",["sponsor","victor","tribute"]," and send them gifts in the arena!"];
+ const el=$('news');let k=0;const p=document.createElement('p');parts.forEach(x=>{if(typeof x==='string'){p.append(x);return}const key='nw'+k++;const s=document.createElement('select');s.className='sel';s.dataset.a=x[0];s.setAttribute('aria-label','gap '+k);s.innerHTML='<option value="">…</option>'+shuffle(x).map(o=>`<option>${o}</option>`).join('');if(st[key])s.value=st[key];s.addEventListener('change',()=>{st[key]=s.value;save();s.classList.remove('ok','no')});p.append(s)});el.appendChild(p);
+ CHK.news=()=>{let o=0,n=0;el.querySelectorAll('select').forEach(s=>{n++;const g=s.value===s.dataset.a;if(g)o++;s.classList.toggle('ok',g);s.classList.toggle('no',!g)});return [o,n]}})();
+
+/* III archive */
+const ICONS={
+ bread:`<svg viewBox="0 0 60 60"><path d="M8 38 Q6 20 30 18 Q54 20 52 38 Q52 46 44 46 H16 Q8 46 8 38z" fill="#B7793A"/><path d="M20 26 l4 12 M30 24 l3 13 M40 26 l2 11" stroke="#7A4A1E" stroke-width="3" stroke-linecap="round"/><g fill="#5B1A3A"><circle cx="50" cy="12" r="5"/><circle cx="44" cy="8" r="4"/><circle cx="54" cy="6" r="3.5"/></g></svg>`,
+ clock:`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#7A1F14" stroke-width="4"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${30+Math.sin(a)*17}" y1="${30-Math.cos(a)*17}" x2="${30+Math.sin(a)*22}" y2="${30-Math.cos(a)*22}" stroke="#7A1F14" stroke-width="2.5"/>`}).join('')}<path d="M30 30 V14 M30 30 L40 36" stroke="#2A2016" stroke-width="3" stroke-linecap="round"/><path d="M44 8 L36 24 H44 L34 40" fill="none" stroke="#C99A2E" stroke-width="3"/></svg>`,
+ camera:`<svg viewBox="0 0 60 60"><rect x="6" y="18" width="36" height="26" rx="4" fill="#2A2016"/><path d="M42 26 L56 18 V44 L42 36Z" fill="#2A2016"/><circle cx="16" cy="12" r="6" fill="none" stroke="#2A2016" stroke-width="3"/><circle cx="30" cy="12" r="6" fill="none" stroke="#2A2016" stroke-width="3"/><circle cx="14" cy="26" r="3" fill="#C2261E"/></svg>`,
+ rose:`<svg viewBox="0 0 60 60"><path d="M30 56 V30" stroke="#3F6B3A" stroke-width="3"/><path d="M30 44 q-12 -2 -14 -12 q12 0 14 12z" fill="#3F6B3A"/><circle cx="30" cy="22" r="13" fill="#F4F0E6" stroke="#9A8E78" stroke-width="1.5"/><path d="M24 20 q6 -8 12 0 q-6 8 -12 0z M22 25 q8 6 16 0" fill="none" stroke="#9A8E78" stroke-width="1.5"/><path d="M6 50 L18 40 L14 52Z M54 48 L44 38 L48 52Z" fill="#7A1F14" opacity=".7"/></svg>`};
+const PAGES={A:{film:"Mockingjay – Part 1",ic:'camera',t:"Katniss is now living underground in District 13, which everyone believed had been destroyed years ago. Its leader, President Coin, wants her to become the Mockingjay, the face of the rebellion. At first Katniss refuses, but after she sees the ruins of her home she agrees, and she starts filming short propaganda videos to inspire the districts to rise up. Meanwhile, Peeta appears on Capitol TV calling for a ceasefire, and Katniss realises that he is being used against the rebels. When a rescue team finally brings him to District 13, Peeta suddenly attacks her: the Capitol has changed his memories and taught him to see her as an enemy."},
+ B:{film:"The Hunger Games",ic:'bread',t:"It all begins on the day of the reaping in District 12, the poorest district in Panem. When twelve-year-old Prim's name is drawn, her sixteen-year-old sister Katniss volunteers to take her place. Together with Peeta, the baker's son, she is taken to the Capitol, where the tributes are dressed up, interviewed on TV and then sent into an arena to fight until only one survives. Katniss becomes friends with a young girl called Rue, and when Rue is killed, Katniss covers her body with flowers: an act of defiance the whole country sees. In the end, when the Gamemakers try to force Katniss and Peeta to fight each other, they threaten to eat poisonous berries together, and the Capitol has to let both of them win."},
+ C:{film:"Mockingjay – Part 2",ic:'rose',t:"As the war reaches its final stage, Katniss joins a unit of soldiers sent into the Capitol. The streets are full of deadly traps, and several members of her team are killed. Katniss plans to kill President Snow herself, but when bombs explode outside his mansion, killing many children and medics, including her sister Prim, the war suddenly ends. Katniss begins to suspect that President Coin may be just as dangerous as Snow. At Snow's public execution, she turns her bow and shoots Coin instead. Years later, Katniss and Peeta live quietly in the rebuilt District 12 with their two children."},
+ D:{film:"Catching Fire",ic:'clock',t:"Back home as victors, Katniss and Peeta go on a tour of the districts. Everywhere they go, people see Katniss's trick with the berries as a sign of rebellion, and President Snow is furious. To get rid of her, he announces a special edition of the Games, the Quarter Quell, in which the tributes are chosen from previous victors. Katniss and Peeta are sent back into the arena, which works like a giant clock with a new danger every hour. With new allies, they fight to survive, until Katniss destroys the arena's force field with an arrow and lightning. She wakes up on a hovercraft and learns that District 12 has been destroyed and Peeta has been captured by the Capitol."}};
+const ORDER='BDAC';
+(()=>{let ord=st.ord&&st.ord.length===4?st.ord.split(''):['A','B','C','D'];const box=$('pages');let checked=false;
+ function draw(){box.innerHTML='';ord.forEach((L,i)=>{const P=PAGES[L];const w=document.createElement('div');w.className='pgwrap';w.innerHTML=`<span class="pgnum">${i+1}</span><article class="pg" data-l="${L}"><span class="let">${L}</span><div><div class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap"><span class="ic" aria-hidden="true">${ICONS[P.ic]}</span><p>${P.t}</p></div><span class="film" ${checked?'':'hidden'}>Film: ${P.film}</span></div><div class="mv"><button type="button" aria-label="Move page ${L} up">↑</button><button type="button" aria-label="Move page ${L} down">↓</button></div></article>`;
+  const [u,d]=w.querySelectorAll('.mv button');u.addEventListener('click',()=>{if(i>0){[ord[i-1],ord[i]]=[ord[i],ord[i-1]];st.ord=ord.join('');save();draw()}});d.addEventListener('click',()=>{if(i<3){[ord[i+1],ord[i]]=[ord[i],ord[i+1]];st.ord=ord.join('');save();draw()}});box.appendChild(w)})}
+ draw();CHK.order=()=>{let o=0;checked=ord.join('')===ORDER;draw();box.querySelectorAll('.pg').forEach((p,i)=>{const g=p.dataset.l===ORDER[i];if(g)o++;p.classList.toggle('ok',g);p.classList.toggle('no',!g)});return [o,4]}})();
+buildMatch('rq2',[["…does Katniss show respect for a friend who has died?","B"],["…does the arena work like a clock?","D"],["…does Katniss make short films to encourage people to fight?","A"],["…does Katniss lose her younger sister?","C"],["…do former winners have to fight again?","D"],["…is someone she loves turned against her?","A"],["…do two tributes refuse to fight each other?","B"],["…does Katniss kill a leader who seemed to be on her side?","C"]],["A","B","C","D"]);
+
+/* IV videos */
+const VIDS=[
+ {id:'mfmrPu43DF8',t:'The Hunger Games',s:'Trailer 1 · 2012',c:'#7A3A10',m:'Trailer detective',task:()=>`<span class="lbl">Mission 1 · Trailer detective</span><p>Tick everything you see. Then tell your partner what each thing tells us about life in Panem.</p><div class="checks">${['a crowd of people in grey clothes','a girl with a bow','a train','a TV studio or audience','a forest','fire','a countdown or a gong','people in colourful costumes'].map((x,i)=>`<label><input type="checkbox"> ${x}</label>`).join('')}</div><p class="ua" style="margin:0">Speak: How is life in District 12 different from life in the Capitol? Use: <i>while, whereas, on the other hand</i>.</p>`},
+ {id:'EAzGXqJSDJ8',t:'Catching Fire',s:'Trailer 2 · 2013',c:'#8A1F10',m:'Mood meter',task:()=>`<span class="lbl">Mission 2 · Mood meter</span><p>Choose three words for the mood of this trailer.</p><div class="mood">${['tense','hopeful','terrifying','romantic','angry','epic','sad','mysterious'].map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('')}</div><p>Write a tagline for the film (max. 8 words). Read it to the class: who wrote the best one?</p><textarea aria-label="Your tagline" placeholder="e.g. The spark has become a fire."></textarea>`},
+ {id:'3PkkHsuMrho',t:'Mockingjay – Part 1',s:'Trailer 3 · 2014',c:'#3A3A44',m:'Make a propo',task:()=>`<span class="lbl">Mission 3 · Make a propo</span><p>A “propo” is a short propaganda video. Watch: who is the message for, and what does it want people to do?</p><ol class="ql"><li>Who is the audience?</li><li>What feelings does the trailer try to create?</li><li>Which words or images are the most powerful?</li></ol><p><b>Now you:</b> in pairs, write and perform a 30-second propo for a cause you believe in (your school, the environment, animals…). Use at least one conditional: <i>If we don't act now, …</i></p>`},
+ {id:'xZCLPaye2bU',t:'Mockingjay – Part 2',s:'Final trailer · 2015',c:'#5A0F0C',m:'Mute challenge',task:()=>`<span class="lbl">Mission 4 · Mute challenge</span><p><b>1.</b> Watch the trailer with the <b>sound off</b>. One student is the voice-over narrator: describe what is happening and guess what the characters are saying.</p><p><b>2.</b> Watch again with sound. How close were you?</p><p><b>3.</b> Predict and react: <i>If I had been Katniss in this moment, I would have…</i></p>`}];
+(()=>{const scr=$('screen');const CAN=/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:';
+ function load(i,auto){const v=VIDS[i];const yt=`https://www.youtube.com/watch?v=${v.id}`;const face=`<span class="src">${v.s} · Capitol TV</span><span class="pl"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#1A0A00"/></svg></span><span class="tt">${v.t}</span>`;
+  if(CAN){scr.innerHTML=`<button class="facade" type="button" style="--c1:${v.c}" aria-label="Play ${v.t} trailer">${face}</button>`;const play=()=>{const origin=encodeURIComponent(location.origin&&location.origin!=='null'?location.origin:'https://irenbirch.github.io');scr.innerHTML=`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&origin=${origin}" title="${v.t} trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};scr.querySelector('.facade').addEventListener('click',play);if(auto)play();$('vlink').innerHTML=`If the video doesn't play, <a href="${yt}" target="_blank" rel="noopener">open it on YouTube</a>.`}
+  else{scr.innerHTML=`<a class="facade" href="${yt}" target="_blank" rel="noopener" style="--c1:${v.c}">${face}</a>`;$('vlink').textContent='In this preview the trailer opens on YouTube. On the class website it plays right here.'}
+  $('vtask').innerHTML=v.task();$('vtask').querySelectorAll('.mood button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')));
+  document.querySelectorAll('#plist button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'))}
+ VIDS.forEach((v,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button"><b>${i+1}</b><span>${v.t}: ${v.m}</span><small>${v.s}</small></button>`;li.querySelector('button').addEventListener('click',()=>load(i,true));$('plist').appendChild(li)});load(0,false)})();
+
+/* V grammar */
+(()=>{const items=[["If Katniss ___ volunteered, Prim would have gone into the arena.",["hadn't","didn't","wouldn't have"]],["If Peeta ___ given Katniss the bread, she might have starved.",["hadn't","didn't","wouldn't"]],["If I ___ a tribute, I would try to find water first.",["were","am","had been"]],["Katniss wouldn't be the Mockingjay now if she ___ the force field.",["hadn't destroyed","didn't destroy","wouldn't destroy"]],["Unless the districts ___ together, the Capitol will win.",["work","will work","worked"]],["If Haymitch weren't so clever, Katniss ___ the first Games.",["wouldn't have survived","won't survive","didn't survive"]],["If you ___ in Panem, which district would you choose?",["lived","live","had lived"]],["If Rue hadn't helped her, Katniss ___ the tracker jackers.",["wouldn't have escaped","wouldn't escape","didn't escape"]]];
+ const ol=$('g1');const rows=items.map(([s,o],i)=>{const li=document.createElement('li');const p=s.split('___');li.innerHTML=`<span class="s">${p[0]}<span class="gap">?</span>${p[1]}</span><div class="opts"></div>`;const g=li.querySelector('.gap');let v=null;const key='g1'+i;
+  const btns=shuffle(o).map(x=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=x;b.setAttribute('aria-pressed','false');li.querySelector('.opts').appendChild(b);return b});
+  const pick=b=>{btns.forEach(z=>{z.setAttribute('aria-pressed','false');z.classList.remove('right','wrong')});b.setAttribute('aria-pressed','true');v=b.textContent;g.textContent=v;g.classList.remove('ok','no')};btns.forEach(b=>{b.addEventListener('click',()=>{pick(b);st[key]=b.textContent;save()});if(st[key]===b.textContent)pick(b)});ol.appendChild(li);return {btns,g,a:o[0],get v(){return v}}});
+ CHK.g1=()=>{let ok=0;rows.forEach(r=>{const c=r.v===r.a;if(c)ok++;r.btns.forEach(b=>{b.classList.remove('right','wrong');if(b.textContent===r.v)b.classList.add(c?'right':'wrong')});r.g.classList.toggle('ok',c);r.g.classList.toggle('no',!c)});return [ok,rows.length]}})();
+(()=>{const L=[{o:'Katniss volunteered, so Prim didn\'t go to the Games.',p:['If Katniss ',['not / volunteer','had not volunteered'],', Prim ',['go','would have gone'],' to the Games.']},
+ {o:'Peeta helped Katniss, so she survived.',p:['If Peeta ',['not / help','had not helped'],' Katniss, she ',['not / survive','would not have survived'],'.']},
+ {o:'Katniss defied the Capitol. That\'s why she is a symbol of hope today.',p:['If Katniss ',['not / defy','had not defied'],' the Capitol, she ',['not / be','would not be'],' a symbol of hope today.']},
+ {o:'I\'m not brave, so I wouldn\'t volunteer.',p:['If I ',['be','were|was'],' braver, I ',['volunteer','would volunteer'],'.']},
+ {o:'The districts are poor because the Capitol takes everything.',p:['If the Capitol ',['not / take','did not take'],' everything, the districts ',['not / be','would not be'],' so poor.']},
+ {o:'Don\'t eat any berries if you don\'t know they\'re safe.',p:['Don\'t eat any berries ',['unless / if','unless'],' you know they\'re safe.']}];
+ const ol=$('g2');let k=0;L.forEach(it=>{const li=document.createElement('li');const s=document.createElement('span');s.className='orig';s.textContent=it.o;li.appendChild(s);
+  it.p.forEach(x=>{if(typeof x==='string')li.append(x);else{const id='g2_'+(k++);const w=document.createElement('span');const i=document.createElement('input');i.className='t'+(x[1].length<8?' s':x[1].length>18?' w':'');i.id=id;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.dataset.a=x[1];i.setAttribute('aria-label',x[0]);if(st[id])i.value=st[id];i.addEventListener('input',()=>{st[id]=i.value;save();i.classList.remove('ok','no')});
+   const h=document.createElement('span');h.className='hn';h.textContent=' ('+x[0]+') ';const f=document.createElement('span');f.className='fix';f.hidden=true;f.textContent='→ '+x[1].split('|')[0].replace(/had not/,"hadn't").replace(/would not/,"wouldn't").replace(/did not/,"didn't")+' ';w.append(i,h,f);li.append(w)}});ol.appendChild(li)});
+ CHK.g2=()=>{let o=0,n=0;ol.querySelectorAll('input.t').forEach(i=>{n++;const g=okv(i.value,i.dataset.a);if(g)o++;i.classList.toggle('ok',g);i.classList.toggle('no',!g);i.parentElement.querySelector('.fix').hidden=g});return [o,n]}})();
+(()=>{const S=["If Katniss hadn't volunteered…","If Peeta hadn't thrown Katniss the bread…","If Rue hadn't died…","If Katniss and Peeta had eaten the berries…","If District 13 hadn't existed…","If Katniss had shot Snow instead of Coin…","If Haymitch hadn't helped them…","If Gale had been chosen at the reaping…"];let i=0;$('chainBtn').addEventListener('click',()=>{i=(i+1)%S.length;$('chainTxt').textContent=S[i]})})();
+
+/* VI arena */
+(()=>{const STEPS=[
+ {sc:"The gong sounds. You're standing on a metal plate, 40 metres from the golden Cornucopia. Weapons, food and backpacks lie on the grass. The other tributes are already running.",pin:[200,150],ch:[
+  ["Run to the Cornucopia for weapons.",-2,"You grab a knife but get a deep cut on your arm. If you had waited a few seconds, the strongest tributes would have taken everything anyway. Lesson learned: if you rush, you get hurt."],
+  ["Grab the nearest backpack and run into the forest.",0,"Smart move! The backpack has a water bottle (empty), a rope and some dried fruit. If you hadn't taken it, you would have had nothing for the night."],
+  ["Run straight to the forest with nothing.",-1,"You're safe for now, but you have nothing. If you find water soon, you'll be fine; if you don't, you'll be in trouble."]]},
+ {sc:"It's day two. You're very thirsty and your lips are cracking. You can hear a river somewhere to the east, but the lake to the west is closer and open on all sides.",pin:[90,120],ch:[
+  ["Go to the lake: it's closer.",-1,"You drink, but a group of tributes sees you. You escape, just. If you had chosen a quieter place, they wouldn't have seen you."],
+  ["Follow the animals: they always know where water is.",1,"The animals lead you to a hidden stream. Brilliant! If you hadn't watched them, you would never have found it."],
+  ["Wait until it rains.",-2,"It doesn't rain for two days. If the Gamemakers wanted to help you, they would send rain, but they don't."]]},
+ {sc:"A small tribute from District 11 is hiding in a tree. She points to a nest of dangerous insects above your enemies. She offers you an alliance.",pin:[40,60],ch:[
+  ["Accept the alliance.",1,"Together you drop the nest on your enemies and escape. If you were alone, you wouldn't have a friend to watch your back at night."],
+  ["Refuse: you trust nobody.",0,"You stay alone and safe, but every night is long and lonely. If you had accepted, you would have had someone to share food with."],
+  ["Pretend to accept, then leave her.",-1,"You get away, but the audience sees everything. If you were a sponsor, would you send gifts to a tribute who betrays a child? Nobody sends you anything."]]},
+ {sc:"Only two tributes are left: you and another tribute you've grown to respect. The Gamemakers announce that only one of you can win. You find a handful of dark, poisonous berries.",pin:[60,250],ch:[
+  ["Fight: only one victor can go home.",-1,"You win, but you never sleep well again. If you hadn't fought, would you be able to live with yourself today?"],
+  ["Show the berries to the cameras together, in defiance.",2,"The Capitol panics and announces two victors. If you hadn't taken the risk, you wouldn't be a symbol of hope now. You may have sparked a revolution!"],
+  ["Offer to die so the other tribute can live.",0,"At the last second, the Gamemakers stop the Games. Your sacrifice moves the whole of Panem. If more people were like you, the Capitol would fall."]]}];
+ let step=0,hp=5,log=[];const box=$('astep');const hpEl=$('hp');const pins=$('pins');
+ const drawHP=()=>{hpEl.innerHTML='';for(let i=0;i<5;i++){const s=document.createElement('i');if(i>=hp)s.className='off';hpEl.appendChild(s)}};
+ function show(){drawHP();pins.innerHTML=STEPS.slice(0,Math.min(step+1,4)).map((s,i)=>`<circle cx="${s.pin[0]}" cy="${s.pin[1]}" r="${i===step?9:6}" fill="${i===step?'#FF6A1A':'#B5A88F'}" stroke="#0E0D0C" stroke-width="2"/>`).join('');
+  if(step>=STEPS.length){const won=hp>0;box.innerHTML=`<span class="lbl">${won?'You survived the Games!':'You didn\'t make it… this time.'}</span><div class="log">${log.map((l,i)=>`<span>Day ${i+1}: ${l}</span>`).join('')}</div><p><b>Write three sentences about your Games with the third conditional:</b> what would have happened if you had chosen differently?</p><textarea id="areflect" aria-label="Your three sentences" style="min-height:90px;border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:10px;padding:10px">${st.areflect||''}</textarea><div class="row"><button class="btn alt" type="button" id="again">Play again</button></div>`;
+   $('areflect').addEventListener('input',e=>{st.areflect=e.target.value;save()});$('again').addEventListener('click',()=>{step=0;hp=5;log=[];show()});return}
+  const S=STEPS[step];box.innerHTML=`<span class="lbl">Day ${step+1}</span><p class="sc">${S.sc}</p><div class="choices"></div>`;const ch=box.querySelector('.choices');
+  S.ch.forEach(([t,d,out])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{hp=Math.max(0,Math.min(5,hp+d));log.push(t);ch.innerHTML='';const o=document.createElement('p');o.className='outcome';o.textContent=out;box.appendChild(o);drawHP();
+   const n=document.createElement('button');n.type='button';n.className='btn';n.textContent=step<STEPS.length-1?(hp>0?'Next day →':'See what happened'):'End of the Games';n.addEventListener('click',()=>{step=hp>0?step+1:STEPS.length;show()});box.appendChild(n);n.focus()});ch.appendChild(b)})}
+ show()})();
+
+/* VII interview */
+(()=>{const Q=["So, tell us: what's the first thing you'd do if you won the Games?","What would you miss most about home if you never went back?","Who is the most important person in your life, and why?","If you could take one object into the arena, what would it be?","What's your secret skill? Come on, the sponsors are listening!","What would you say to the people of your district right now?","Have you ever had to make a really difficult choice? Tell us about it.","If you weren't a tribute, what would you be doing today?","What scares you most about tomorrow?","Describe yourself in three words. Why those words?"];
+ const reset=timerUI('it','is',60);let d=shuffle(Q),k=0;$('in').addEventListener('click',()=>{if(k>=d.length){d=shuffle(Q);k=0}$('iq').textContent=d[k++];reset()})})();
+
+/* VIII homework */
+(()=>{const M=["Katniss doesn't volunteer","Peeta never throws the bread","Rue survives","They eat the berries","Katniss shoots Snow, not Coin","Gale is chosen at the reaping"];const mb=$('moments');
+ M.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='btn alt';b.style.padding='6px 12px';b.textContent='What if '+m+'?';b.addEventListener('click',()=>{const ta=$('essay');if(!ta.value.trim()){ta.value='What if '+m+'? ';ta.dispatchEvent(new Event('input'));ta.focus()}});mb.appendChild(b)});
+ const ta=$('essay');if(st.essay)ta.value=st.essay;const words=VOC.map(v=>v[0].split(' ')[0].replace(/^the$/,'reaping'));
+ const upd=()=>{const t=ta.value;const n3=(t.match(/\bif\b[^.!?]*\b(had|'d)\b[^.!?]*\b(would|could|might)(n'?t|\s+not)?\s+have\b/gi)||[]).length;const nm=(t.match(/\b(would|could|might)(n'?t|\s+not)?\s+(?!have\b)[a-z]+/gi)||[]).length;
+  const lw=t.toLowerCase();const nv=VOC.filter(v=>lw.includes(v[0].replace(/^the /,'').split(' ')[0].slice(0,6))).length;const nw=t.trim().split(/\s+/).filter(Boolean).length;
+  const set=(id,txt,ok)=>{$(id).textContent=txt;$(id).classList.toggle('done',ok)};set('c3','third conditionals: '+n3+' / 3',n3>=3);set('cm','would + verb (mixed): '+Math.min(nm,9)+' / 1',nm>=1);set('cv','Panem words: '+nv+' / 5',nv>=5);set('cw',nw+' words',nw>=150&&nw<=180)};
+ ta.addEventListener('input',()=>{st.essay=ta.value;save();upd()});upd();if(st.who)$('who').value=st.who;$('who').addEventListener('input',e=>{st.who=e.target.value;save()});
+ $('send').addEventListener('click',()=>{const name=$('who').value.trim(),m=$('send-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';$('who').focus();return}if(!ta.value.trim()){m.className='msg no';m.textContent='Your story is empty.';return}
+  const msg=`🔥 The Hunger Games B2: alternative ending\n👤 ${name}\n${$('c3').textContent} · ${$('cv').textContent} · ${$('cw').textContent}\n\n${ta.value.trim()}`+(st.areflect?`\n\n🏹 Arena reflection:\n${st.areflect}`:'');
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
+  $('send').disabled=true;m.className='msg';m.textContent='Sending…';fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your story.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+</script>
+
+</body>
+</html>
