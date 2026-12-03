@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Focus 3 Unit 5 Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: a proper exam paper. One calm narrow column, a sticky invigilator bar with the timer, exercises numbered like the book's unit test. Locked-down: no copy/paste, leaving the tab ends the test. */
+:root{
+  --bg:#F2EFE8; --paper:#FFFFFF; --ink:#1A1D24; --muted:#5E6270; --rule:rgba(26,29,36,.13); --soft:#F4F2EC;
+  --accent:#C2402A; --blue:#2C5DA8; --ok:#1D8A50; --bad:#C93A31; --warn:#B87A00;
+  --f-d:"Fraunces",Georgia,serif; --f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --paper:#1B1D23; --ink:#ECEDF0; --muted:#A4A8B5; --rule:rgba(236,237,240,.13); --soft:#23262E;
+  --accent:#FF7A63; --blue:#7FA8EC; --ok:#46CF86; --bad:#FF6F66; --warn:#F0B33C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --paper:#1B1D23; --ink:#ECEDF0; --muted:#A4A8B5; --rule:rgba(236,237,240,.13); --soft:#23262E;
+  --accent:#FF7A63; --blue:#7FA8EC; --ok:#46CF86; --bad:#FF6F66; --warn:#F0B33C; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.6;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+body.locked .paper{-webkit-user-select:none;user-select:none}
+body.locked input,body.locked select{-webkit-user-select:text;user-select:text}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-d);margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* start */
+.start{padding-block:44px 30px}
+.k{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.start h1{font-size:clamp(2.4rem,7vw,3.8rem);margin-top:10px}
+.card{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--rule),0 10px 30px rgba(0,0,0,.05);padding:22px;margin-top:20px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:.92rem}
+.form input{border:1.5px solid var(--rule);background:var(--soft);border-radius:10px;padding:10px 12px;font-weight:600}
+.rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.rules li::marker{color:var(--accent)}
+.btn{border:0;cursor:pointer;font-weight:800;padding:12px 24px;border-radius:12px;background:var(--ink);color:var(--paper)}
+.btn.red{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.err{color:var(--bad);font-weight:700}
+.qrp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.qrbox{background:#fff;padding:10px;border-radius:12px;width:148px;height:148px;display:grid;place-items:center}
+.qrbox svg{width:128px;height:128px;display:block}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;word-break:break-all;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.82);display:grid;place-items:center;padding:20px}
+.modal .in{background:#fff;color:#1A1D24;border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,560px);text-align:center}
+.modal .big{width:min(78vw,420px);height:min(78vw,420px);display:grid;place-items:center}
+.modal .big svg{width:100%;height:100%;display:block}
+.modal h2{font-size:1.8rem}
+
+/* bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);color:var(--paper)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:9px;flex-wrap:wrap}
+.bar b{font-weight:800}
+.timer{font-family:var(--f-d);font-size:1.6rem;font-variant-numeric:tabular-nums;margin-left:auto}
+.timer.low{color:#FF8A75}
+.prog{font-size:.85rem;opacity:.85}
+
+/* paper */
+.paper{padding-block:24px 30px}
+.ex{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--rule);padding:20px 22px;margin-top:18px}
+.eh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.eh h2{font-size:1.35rem}
+.eh h2 small{display:block;font-family:var(--f-b);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.pts{font-weight:800;color:var(--muted);white-space:nowrap}
+.task{margin:8px 0 14px;font-weight:600}
+.ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:n}
+.ol>li{counter-increment:n;position:relative;padding-left:30px;line-height:2.2}
+.ol>li::before{content:counter(n);position:absolute;left:0;top:.35em;width:22px;height:22px;border-radius:50%;background:var(--soft);font-size:.8rem;font-weight:800;display:grid;place-items:center;line-height:1}
+.ol>li.ex0{counter-increment:none}
+.ol>li.ex0::before{content:"0";background:transparent;border:1.5px solid var(--rule)}
+.orig{display:block;color:var(--muted);line-height:1.5}
+.example{color:var(--muted);font-style:italic}
+.example u{text-decoration:none;border-bottom:2px solid var(--muted);font-style:normal;font-weight:700;color:var(--ink)}
+input.t{border:0;border-bottom:2px solid var(--muted);background:var(--soft);border-radius:6px 6px 0 0;padding:0 8px;height:1.9em;width:9em;max-width:100%;font-weight:600}
+input.t.s{width:6.5em}
+input.t.w{width:15em}
+.fl{display:inline-flex;align-items:baseline;gap:1px;font-weight:700}
+.fl input.t{width:6.2em}
+select.t{border:1.5px solid var(--rule);background:var(--soft);border-radius:8px;padding:3px 6px;font-weight:600;max-width:100%}
+.box{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:14px}
+.box s{color:var(--muted);text-decoration:line-through}
+.text{background:var(--soft);border-radius:12px;padding:16px 18px;line-height:2.25}
+.text h3{text-align:center;font-family:var(--f-d);font-size:1.3rem;margin:0 0 6px;letter-spacing:.06em}
+.text p+p{margin-top:8px}
+.text sup{font-weight:800;color:var(--muted)}
+.finish{margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.warnbox{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--paper));padding:10px 14px;border-radius:0 10px 10px 0;font-weight:600}
+
+/* result */
+.result{padding-block:60px;text-align:center}
+.result h1{font-size:clamp(2.2rem,7vw,3.4rem)}
+.score{font-family:var(--f-d);font-size:4rem;line-height:1;margin-top:18px}
+.score small{font-size:1.6rem;color:var(--muted)}
+.grade{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:8px 16px;font-size:1.2rem}
+.sent{margin-top:16px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:var(--bad);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:700}
+.ptrack{flex:1 1 160px;height:8px;border-radius:9px;background:var(--rule);position:relative;overflow:hidden}
+.ptrack i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+.mcq{display:flex;flex-direction:column;gap:4px;margin-top:4px;line-height:1.5}
+.mcq label{display:flex;gap:9px;align-items:flex-start;padding:6px 10px;border-radius:8px;cursor:pointer}
+.mcq label:hover{background:var(--soft)}
+.mcq input{margin-top:5px;accent-color:var(--accent)}
+.frags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.frags li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--soft);border-radius:10px;padding:8px 12px;line-height:1.5}
+.frags b{color:var(--accent)}
+footer{padding-block:30px 40px;color:var(--muted);font-size:.82rem}
+@media (max-width:620px){.form{grid-template-columns:minmax(0,1fr)}.qrp{grid-template-columns:minmax(0,1fr);justify-items:start}.ex{padding:16px}.ol>li{padding-left:28px}}
+</style>
+
+<!-- START -->
+</head>
+<body>
+<section class="wrap start" id="startScr">
+  <div class="k">Focus 3 · Second Edition · Unit 5</div>
+  <h1>Unit Test 5</h1>
+  <p style="margin-top:10px;color:var(--muted)">Vocabulary, Grammar, Use of English, Listening and Reading · 50 points · 60 minutes</p>
+  <div class="card">
+    <div class="form"><label>Name and surname<input id="who" autocomplete="name" placeholder="e.g. Sofia Kovalenko"></label><label>Class / group<input id="grp" placeholder="e.g. 9-A"></label></div>
+    <ol class="rules" style="margin-top:18px">
+      <li>You have <b>60 minutes</b>. When the time is up, the test ends and your answers are sent to your teacher automatically.</li>
+      <li><b>Do not leave this page.</b> If you switch to another tab or app, minimise the browser or close the page, the test <b>ends immediately</b> and your answers are sent.</li>
+      <li><b>No AI, no translators, no dictionaries, no help from other people.</b> Copying, pasting and right-clicking are turned off. Any attempt is recorded and sent to your teacher.</li>
+      <li>You can do the test only <b>once</b>. You can play the recording <b>twice</b>. Use headphones if other students are near you.</li>
+    </ol>
+    <div class="row" style="margin-top:18px"><button class="btn red" type="button" id="startBtn">Start the test</button><span class="err" id="startErr" aria-live="polite"></span></div>
+  </div>
+  <div class="card qrp">
+    <div class="qrbox" id="qrSmall" aria-label="QR code with the test link"></div>
+    <div><b>Scan to open the test</b><p class="url" id="urlTxt"></p><div class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="qrBig">Show big QR for the class</button></div></div>
+  </div>
+</section>
+<div class="modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="QR code"><div class="in"><h2>Focus 3 · Unit Test 5</h2><div class="big" id="qrLarge"></div><p class="url" id="urlTxt2" style="color:#5E6270"></p><button class="btn" type="button" id="qrClose" style="background:#1A1D24;color:#fff">Close</button></div></div>
+
+<!-- LOCKED (already done) -->
+<section class="wrap result" id="doneScr" hidden>
+  <h1>You have already done this test</h1>
+  <p style="margin-top:12px;color:var(--muted)">Your answers were sent to your teacher. If you need a new attempt, ask your teacher for the code.</p>
+  <div class="row" style="justify-content:center;margin-top:18px"><input id="code" class="t" style="width:12em" placeholder="teacher's code" aria-label="Teacher's code"><button class="btn" type="button" id="codeBtn">Unlock</button></div>
+</section>
+
+<!-- TEST -->
+<div class="bar" id="bar" hidden><div class="wrap"><b id="barName"></b><span class="prog" id="prog">0 / 40 answered</span><span class="timer" id="timer">60:00</span></div></div>
+<main class="wrap paper" id="testScr" hidden>
+
+<section class="ex"><div class="eh"><h2><small>Vocabulary</small>1 · Similar meaning</h2><span class="pts">/5</span></div>
+<p class="task">Complete the second sentence so that it has a similar meaning to the first. The first letters are given.</p>
+<ol class="ol" id="e1">
+ <li class="ex0"><span class="orig">Some animals may disappear forever if we don't protect them.</span><span class="example">Some animals may <u>become extinct</u> if we don't protect them.</span></li>
+</ol></section>
+
+<section class="ex"><div class="eh"><h2><small>Vocabulary</small>2 · Words in the box</h2><span class="pts">/5</span></div>
+<p class="task">Complete the sentences with the words in the box. There are three extra words.</p>
+<div class="box" id="box2"></div>
+<ol class="ol" id="e2"><li class="ex0"><span class="example">Volcanic <u>ash</u> covered the cars and the roofs of the houses.</span></li></ol></section>
+
+<section class="ex"><div class="eh"><h2><small>Grammar</small>3 · Articles</h2><span class="pts">/5</span></div>
+<p class="task">Choose <b>a</b>, <b>an</b>, <b>the</b> or <b>–</b> (no article).</p>
+<ol class="ol" id="e3"><li class="ex0"><span class="example"><u>The</u> sun was shining, so we went for a walk.</span></li></ol></section>
+
+<section class="ex"><div class="eh"><h2><small>Grammar</small>4 · Relative clauses</h2><span class="pts">/5</span></div>
+<p class="task">Join the two sentences with a non-defining relative clause. Use <b>who</b>, <b>which</b>, <b>whose</b> or <b>where</b>.</p>
+<ol class="ol" id="e4"><li class="ex0"><span class="orig">The Nile is the longest river in Africa. It flows into the Mediterranean Sea.</span><span class="example">The Nile, <u>which is the longest river in Africa</u>, flows into the Mediterranean Sea.</span></li></ol></section>
+
+<section class="ex"><div class="eh"><h2><small>Use of English</small>5 · Word formation</h2><span class="pts">/4</span></div>
+<p class="task">Complete the text with the correct form of the words in the box. There are two extra words.</p>
+<div class="box">pollute · environment · protect · danger · science · destroy · extinct</div>
+<div class="text" id="e5"></div></section>
+
+<section class="ex"><div class="eh"><h2><small>Use of English</small>6 · Words in brackets</h2><span class="pts">/6</span></div>
+<p class="task">Complete the sentences with the correct form of the words in brackets. Do not change the order of the words.</p>
+<ol class="ol" id="e6"><li class="ex0"><span class="example">This is the forest <u>we went camping in</u> (we / go / camping) last summer.</span></li></ol></section>
+
+<section class="ex"><div class="eh"><h2><small>Listening</small>7 · Extreme weather</h2><span class="pts">/10</span></div>
+<p class="task">Listen to a radio interview with Roberta Flowers, an environmentalist. Choose the correct answer A, B or C. You can play the recording <b>twice</b>. (2 points each)</p>
+<div class="player"><button class="btn" type="button" id="playBtn">▶ Play the recording</button><span id="plays">Plays left: 2</span><div class="ptrack" aria-hidden="true"><i id="pbar"></i></div><span id="ptime">0:00</span></div>
+<audio id="aud" preload="auto" src="focus3-u5-listening.mp3"></audio>
+<ol class="ol" id="e7"></ol></section>
+
+<section class="ex"><div class="eh"><h2><small>Reading</small>8 · Living with volcanoes</h2><span class="pts">/10</span></div>
+<p class="task">Read the text. Complete gaps 1–5 with fragments A–F. There is one extra fragment. (2 points each)</p>
+<div class="text" id="e8"></div>
+<ul class="frags" id="frags"></ul></section>
+
+<div class="finish"><p class="warnbox">Check your answers before you finish. After you press the button, you can't change anything.</p><button class="btn red" type="button" id="finishBtn">Finish and send to the teacher</button><span class="err" id="finErr"></span></div>
+</main>
+
+<!-- RESULT -->
+<section class="wrap result" id="resScr" hidden>
+  <h1 id="resTitle">Test finished</h1>
+  <p id="resReason" style="margin-top:10px;color:var(--muted)"></p>
+  <div class="score" id="resScore">0<small> / 50</small></div>
+  <div class="grade" id="resGrade">Mark: – / 12</div>
+  <p class="sent" id="resSent">Sending your answers…</p>
+</section>
+<div class="toast" id="toast" hidden role="alert"></div>
+<footer class="wrap">Focus 3 Second Edition, Unit 5 test (vocabulary, grammar, use of English, listening, reading). Tasks written in the format of the book's unit test; the recording is the book's test track.</footer>
+
+<script>
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759';
+const TEST_ID='focus3-u5-test',DURATION=60*60,UNLOCK='irina5';
+const PUBLIC_URL='https://irenbirch.github.io/english-lessons/focus3-unit5-test/';
+const $=id=>document.getElementById(id);
+
+/* ---------- DATA ---------- */
+const E1=[
+ ["The forest fire destroyed the place where the animals lived.","The forest fire destroyed the animals' ",["habitat"],"."],
+ ["Many species of frog have disappeared completely.","Many species of frog have ",["died","out"],"."],
+ ["We need to reduce the amount of plastic we use.","We need to ",["cut","down","on"]," plastic."],
+ ["It hasn't rained here for six months.","There has been a ",["drought"]," here for six months."],
+ ["Solar and wind power will never be used up.","Solar and wind power are ",["renewable"]," sources of energy."]];
+const BOX2=["avalanche","flood","earthquake","endangered","pollution","footprint","rainforest","glacier"];
+const E2=[["The skiers were buried under the snow after an ","avalanche","."],["Pandas are no longer an ","endangered"," species, but they still need protection."],["Air ","pollution"," in big cities causes serious health problems."],["Flying less is one way to reduce your carbon ","footprint","."],["After days of heavy rain, the river burst its banks and caused a ","flood","."]];
+const ART=["a","an","the","–"];
+const E3=[["","The"," Amazon is the largest rainforest in the world."],["My uncle is ","a"," volcanologist, so he travels a lot."],["","–"," tigers are in danger because people destroy their habitat."],["We saw ","an"," eagle flying over the valley."],["Last summer we climbed ","–"," Mount Hoverla."]];
+const E4=[["Iceland has many active volcanoes. It is a popular tourist destination.","Iceland, ","which has many active volcanoes",", is a popular tourist destination."],
+ ["My aunt lives in Japan. She has experienced several earthquakes.","My aunt, ","who lives in Japan",", has experienced several earthquakes."],
+ ["The polar bear's habitat is melting. It needs sea ice to hunt.","The polar bear, ","whose habitat is melting",", needs sea ice to hunt."],
+ ["In 2022 we visited Kraków. The air was very polluted there.","In 2022 we visited Kraków, ","where the air was very polluted","."],
+ ["Our teacher started a recycling club. She is very interested in the environment.","Our teacher, ","who is very interested in the environment",", started a recycling club."]];
+const E5=[["SAVE OUR OCEANS"],["Plastic ","0:pollution"," is one of the biggest ",["environmental"]," problems of our time. Every year, millions of tonnes of plastic end up in the sea."],["Many organisations are working on the ",["protection"]," of marine life, but it isn't easy. Plastic bags look like jellyfish, so they are especially ",["dangerous"]," for sea turtles, which try to eat them."],["Some ",["scientists","scientist"]," believe that by 2050 there could be more plastic than fish in the oceans. The good news is that small changes, like carrying your own bottle, really can help."]];
+const E6=[["Climate change is something ","(we / should / worry)","we should worry about|that we should worry about","."],
+ ["Which animal ","(you / most / afraid)","are you most afraid of","?"],
+ ["This is the village ","(the flood / destroy)","the flood destroyed|that the flood destroyed|which the flood destroyed"," last spring."],
+ ["The scientist, ","(whose / research / be)","whose research is|whose research was"," about glaciers, gave a talk at our school."],
+ ["There ","(not / be / much / rain)","was not much rain|wasn't much rain|has not been much rain|hasn't been much rain"," here last summer."],
+ ["Antarctica is ","(cold / place)","the coldest place"," on Earth."]];
+const E7=[["According to Roberta, extreme weather is…",["weather that is different from what we are used to.","weather that breaks records.","weather that only happens in hot countries."]],
+ ["At the beginning of the year, temperatures in the southern USA were…",["twenty degrees lower than usual.","the lowest ever recorded.","the same as in Canada."]],
+ ["Which record does Roberta mention for 2013?",["Australia had its driest ever January.","Spain had its driest ever March.","California had its wettest year."]],
+ ["Some scientists are worried that melting Arctic ice…",["could push the Gulf Stream away and bring an ice age to Britain.","could make the Gulf Stream too warm.","could cause more tornadoes in Britain."]],
+ ["What do optimists believe about Britain's climate?",["It could stay about the same.","It will get much hotter.","It will stop the rest of the world from suffering."]]];
+const FR={A:"In fact, more than a quarter of the country's electricity comes from this source.",B:"So why do so many families choose to stay in such a dangerous place?",C:"Unfortunately, volcanic soil is too poor for most crops.",D:"Farmers there can grow two or even three crops a year, much more than in other areas.",E:"When these signs appear, local people can be warned and evacuated in time.",F:"For them, leaving would mean losing their history and their identity."};
+const E8=[["LIVING WITH VOLCANOES"],["Around 800 million people around the world live within 100 kilometres of an active volcano. To most of us, this sounds like a crazy decision. ",["B"]],["The main reason is the soil. Volcanic ash is full of minerals, and after some years it turns into some of the richest farmland on the planet. ",["D"]," This is why the slopes of volcanoes such as Mount Etna in Sicily are covered in vineyards and orange trees."],["Volcanoes also bring money in other ways. Tourists travel thousands of kilometres to see them, and hot springs attract visitors who want to relax in warm, natural pools. In Iceland, heat from under the ground is used to produce electricity and to heat people's homes. ",["A"]],["Of course, the risks are real. However, scientists today are much better at predicting eruptions than they were in the past. Special instruments measure tiny earthquakes and changes in the shape of the mountain. ",["E"]],["For many people, though, the most important reason to stay has nothing to do with money or science. Their families have lived on these slopes for hundreds of years. ",["F"]]];
+
+/* ---------- normalisation: all negative forms accepted ---------- */
+const NEG=['are','is','was','were','do','does','did','have','has','had','could','would','should','must','need','might'];
+function norm(s){s=' '+(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”]/g,' ')+' ';
+ s=s.replace(/\bcan ?not\b/g,'can not').replace(/\bcan'?t\b/g,'can not').replace(/\bwon'?t\b/g,'will not').replace(/\bshan'?t\b/g,'shall not').replace(/\bain'?t\b/g,'is not');
+ NEG.forEach(v=>{s=s.replace(new RegExp('\\b'+v+"n'?t\\b",'g'),v+' not')});
+ s=s.replace(/\bi'm\b/g,'i am').replace(/\b(i|you|we|they|he|she)'d\b/g,'$1 had').replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\b(i|you|we|they|he|she|it)'ll\b/g,'$1 will').replace(/\b(he|she|it)'s\b/g,'$1 is').replace(/\b(you|we|they)'re\b/g,'$1 are');
+ return s.replace(/\s+/g,' ').trim()}
+const alt=a=>a.split('|');
+function match(v,a){const n=norm(v);if(!n)return false;return alt(a).some(x=>{const m=norm(x);if(m===n)return true;
+  // "I'd" may be had or would: accept both readings
+  return n.replace(/ had /g,' would ')===m.replace(/ had /g,' would ')})}
+
+/* ---------- build ---------- */
+const ITEMS=[]; // {ex, n, get:()=>string, ans:string, check:()=>bool}
+function inp(cls,label){const i=document.createElement('input');i.className='t '+(cls||'');i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.setAttribute('aria-label',label||'answer');return i}
+(()=>{const ol=$('e1');E1.forEach(([o,b,words,a],k)=>{const li=document.createElement('li');li.innerHTML=`<span class="orig">${o}</span>`;li.append(b);const ins=[];
+ words.forEach((w,wi)=>{const f=document.createElement('span');f.className='fl';f.append(w[0]);const i=inp('','word '+(wi+1)+' starting with '+w[0]);f.append(i);li.append(f,wi<words.length-1?' ':'');ins.push([i,w])});li.append(a);ol.appendChild(li);
+ const chk=()=>ins.every(([i,w])=>{const v=norm(i.value);return v===w||(w[0]+v)===w});
+ ITEMS.push({ex:1,n:k+1,get:()=>ins.map(([i,w])=>{const v=i.value.trim();return !v?'—':(norm(v)===w.slice(1)?w[0]+v:v)}).join(' '),ans:words.join(' '),check:chk,inputs:ins.map(x=>x[0])})})})();
+(()=>{$('box2').innerHTML=BOX2.map(w=>`<span>${w}</span>`).join('');const ol=$('e2');E2.forEach(([b,a,c],k)=>{const li=document.createElement('li');li.append(b);const s=document.createElement('select');s.className='t';s.setAttribute('aria-label','gap '+(k+1));
+ s.innerHTML='<option value="">— choose —</option>'+BOX2.map(w=>`<option>${w}</option>`).join('');li.append(s,c);ol.appendChild(li);ITEMS.push({ex:2,n:k+1,get:()=>s.value||'—',ans:a,check:()=>s.value===a,inputs:[s]})})})();
+(()=>{const ol=$('e3');E3.forEach(([b,a,c],k)=>{const li=document.createElement('li');li.append(b);const sl=document.createElement('select');sl.className='t';sl.setAttribute('aria-label','gap '+(k+1));
+ sl.innerHTML='<option value="">…</option>'+ART.map(w=>`<option>${w}</option>`).join('');li.append(sl,c);ol.appendChild(li);ITEMS.push({ex:3,n:k+1,get:()=>sl.value||'—',ans:a,check:()=>sl.value.toLowerCase()===a.toLowerCase(),inputs:[sl]})})})();
+(()=>{const ol=$('e4');E4.forEach(([o,b,a,c],k)=>{const li=document.createElement('li');li.innerHTML=`<span class="orig">${o}</span>`;li.append(b);const i=inp('w','gap '+(k+1));li.append(i,c);ol.appendChild(li);ITEMS.push({ex:4,n:k+1,get:()=>i.value.trim()||'—',ans:a,check:()=>match(i.value,a),inputs:[i]})})})();
+(()=>{const el=$('e5');let k=0;E5.forEach((par,pi)=>{if(pi===0){const h=document.createElement('h3');h.textContent=par[0];el.appendChild(h);return}const p=document.createElement('p');
+ par.forEach(x=>{if(typeof x==='string'){if(x.startsWith('0:')){p.insertAdjacentHTML('beforeend',`<sup>0</sup><u style="text-decoration:none;border-bottom:2px solid var(--muted);font-weight:700">${x.slice(2)}</u>`)}else p.append(x)}
+  else{k++;const sup=document.createElement('sup');sup.textContent=k;const i=inp('','gap '+k);p.append(sup,i);const a=x.join('|');const n=k;ITEMS.push({ex:5,n,get:()=>i.value.trim()||'—',ans:x[0],check:()=>match(i.value,a),inputs:[i]})}});el.appendChild(p)})})();
+(()=>{const ol=$('e7');E7.forEach(([q,o],k)=>{const li=document.createElement('li');li.innerHTML=`<span>${q}</span><div class="mcq" role="radiogroup" aria-label="Question ${k+1}"></div>`;const box=li.querySelector('.mcq');const L='ABC';
+ const ord=[0,1,2];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}ord.forEach((oi,pos)=>{const lab=document.createElement('label');lab.innerHTML=`<input type="radio" name="q7_${k}" value="${oi}"> <span><b>${L[pos]}</b> ${o[oi]}</span>`;box.appendChild(lab)});ol.appendChild(li);
+ const radios=[...box.querySelectorAll('input')];const proxy={get value(){const r=radios.find(x=>x.checked);return r?r.value:''},set disabled(v){radios.forEach(x=>x.disabled=v)}};
+ ITEMS.push({ex:7,n:k+1,w:2,get:()=>{const v=proxy.value;return v===''?'—':o[+v]},ans:o[0],check:()=>proxy.value==='0',inputs:[proxy]})})})();
+(()=>{const el=$('e8');let k=0;E8.forEach((par,pi)=>{if(pi===0){const h=document.createElement('h3');h.textContent=par[0];el.appendChild(h);return}const p=document.createElement('p');
+ par.forEach(x=>{if(typeof x==='string'){p.append(x);return}k++;const n=k;const sl=document.createElement('select');sl.className='t';sl.setAttribute('aria-label','gap '+n);sl.innerHTML='<option value="">('+n+') …</option>'+'ABCDEF'.split('').map(l=>`<option value="${l}">(${n}) ${l}</option>`).join('');
+  p.append(sl,' ');ITEMS.push({ex:8,n,w:2,get:()=>sl.value||'—',ans:x[0],check:()=>sl.value===x[0],inputs:[sl]})});el.appendChild(p)});
+ $('frags').innerHTML=Object.entries(FR).map(([l,t])=>`<li><b>${l}</b><span>${t}</span></li>`).join('')})();
+(()=>{const ol=$('e6');E6.forEach(([b,h,a,c],k)=>{const li=document.createElement('li');li.append(b);const i=inp('w','gap '+(k+1));const hh=document.createElement('span');hh.textContent=' '+h+' ';hh.style.color='var(--muted)';li.append(i,hh,c);ol.appendChild(li);ITEMS.push({ex:6,n:k+1,get:()=>i.value.trim()||'—',ans:alt(a)[0],check:()=>match(i.value,a),inputs:[i]})})})();
+ITEMS.forEach(it=>{it.w=it.w||1});const MAX=ITEMS.reduce((s,it)=>s+it.w,0); // 50
+
+/* ---------- QR ---------- */
+const LINK=/github\.io$/.test(location.hostname)?location.origin+location.pathname:PUBLIC_URL;
+$('urlTxt').textContent=LINK;$('urlTxt2').textContent=LINK;
+const QRSVG='<svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM14,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM25,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM31,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM34,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM14,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM15,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM22,6h1v1h-1zM25,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM28,7h1v1h-1zM34,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM10,9h1v1h-1zM13,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM33,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM33,13h1v1h-1zM3,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM34,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM18,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM34,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM5,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM18,16h1v1h-1zM22,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM31,16h1v1h-1zM33,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM14,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM34,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM31,19h1v1h-1zM32,19h1v1h-1zM34,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM13,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM22,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM5,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM29,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM24,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM2,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM28,23h1v1h-1zM34,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM26,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM2,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM25,25h1v1h-1zM27,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM34,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM33,26h1v1h-1zM34,26h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM26,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM34,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM18,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM33,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM34,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM24,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM33,30h1v1h-1zM2,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM8,31h1v1h-1zM10,31h1v1h-1zM16,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM24,31h1v1h-1zM27,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM34,31h1v1h-1zM2,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM14,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM26,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1zM32,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM12,33h1v1h-1zM13,33h1v1h-1zM16,33h1v1h-1zM17,33h1v1h-1zM18,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM23,33h1v1h-1zM27,33h1v1h-1zM28,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM2,34h1v1h-1zM3,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM7,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM11,34h1v1h-1zM13,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM25,34h1v1h-1zM26,34h1v1h-1zM27,34h1v1h-1zM28,34h1v1h-1zM29,34h1v1h-1zM33,34h1v1h-1z" fill="#1A1D24"/></svg>';
+function makeQR(el){el.innerHTML=QRSVG}
+makeQR($('qrSmall'),256);
+$('qrBig').addEventListener('click',()=>{$('qrModal').hidden=false;makeQR($('qrLarge'),840)});
+$('qrClose').addEventListener('click',()=>$('qrModal').hidden=true);
+
+/* ---------- state ---------- */
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(TEST_ID+k);localStorage.setItem(TEST_ID+k,v)}catch(e){return null}};
+let started=false,finished=false,t0=0,tick=null,events={paste:0,copy:0,blur:0,rightclick:0,keys:0};
+if(LS(':done')==='1'){$('startScr').hidden=true;$('doneScr').hidden=false}
+$('codeBtn').addEventListener('click',()=>{if($('code').value.trim()===UNLOCK){try{localStorage.removeItem(TEST_ID+':done')}catch(e){}location.reload()}else $('code').value=''});
+
+$('startBtn').addEventListener('click',()=>{const n=$('who').value.trim(),g=$('grp').value.trim();if(n.length<3){$('startErr').textContent='Write your name and surname.';$('who').focus();return}if(!g){$('startErr').textContent='Write your class.';$('grp').focus();return}
+ started=true;t0=Date.now();LS(':done','1');document.body.classList.add('locked');
+ $('startScr').hidden=true;$('qrModal').hidden=true;$('testScr').hidden=false;$('bar').hidden=false;$('barName').textContent=n+' · '+g;window.scrollTo(0,0);
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ tick=setInterval(()=>{const left=DURATION-Math.floor((Date.now()-t0)/1000);const t=$('timer');t.textContent=String(Math.max(0,Math.floor(left/60))).padStart(2,'0')+':'+String(Math.max(0,left%60)).padStart(2,'0');t.classList.toggle('low',left<=300);if(left<=0)finish('time')},500);
+ setTimeout(()=>{armed=true},1200)});
+document.addEventListener('input',()=>{if(!started)return;const a=ITEMS.filter(it=>it.inputs.some(i=>String(i.value).trim())).length;$('prog').textContent=a+' / '+ITEMS.length+' answered'});
+document.addEventListener('change',()=>document.dispatchEvent(new Event('input')));
+
+/* ---------- anti-cheat ---------- */
+let armed=false,toastT;
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+['copy','cut','paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(!started||finished)return;e.preventDefault();events[ev==='cut'?'copy':ev==='drop'?'paste':ev]++;toast('Copying and pasting are not allowed. This attempt has been recorded.')}));
+document.addEventListener('contextmenu',e=>{if(!started||finished)return;e.preventDefault();events.rightclick++});
+document.addEventListener('keydown',e=>{if(!started||finished)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','v','x','a','p','s','u','f'].includes(k)||k==='f12'||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(k))){e.preventDefault();events.keys++;toast('This shortcut is blocked during the test.')}});
+document.addEventListener('beforeinput',e=>{if(!started||finished)return;if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'){e.preventDefault();events.paste++;toast('Pasting is not allowed.')}});
+document.addEventListener('visibilitychange',()=>{if(started&&!finished&&armed&&document.visibilityState==='hidden')finish('tab',true)});
+window.addEventListener('pagehide',()=>{if(started&&!finished)finish('closed',true)});
+window.addEventListener('beforeunload',e=>{if(started&&!finished){e.preventDefault();e.returnValue=''}});
+let blurT=null;window.addEventListener('blur',()=>{if(!started||finished||!armed)return;events.blur++;clearTimeout(blurT);blurT=setTimeout(()=>{if(!document.hasFocus()&&!finished)finish('blur',true)},1500)});
+window.addEventListener('focus',()=>clearTimeout(blurT));
+document.addEventListener('fullscreenchange',()=>{if(started&&!finished&&!document.fullscreenElement)toast('Stay on this page until you finish the test!')});
+
+/* ---------- finish & send ---------- */
+const REASONS={done:'✅ Finished by the student',time:'⏰ Time is up (60 min)',tab:'⚠️ Left the tab / app: test ended automatically',blur:'⚠️ Switched to another window: test ended automatically',closed:'⚠️ Closed or reloaded the page: test ended automatically'};
+const STUDENT_REASON={done:'You finished the test.',time:'The time is up.',tab:'You left the test page, so the test ended automatically.',blur:'You switched to another window, so the test ended automatically.',closed:'The page was closed.'};
+function chunks(msg){const out=[];let cur='';msg.split('\n').forEach(l=>{if((cur+l).length>3700){out.push(cur);cur=''}cur+=l+'\n'});if(cur.trim())out.push(cur);return out.map((c,i,a)=>a.length>1?`(${i+1}/${a.length})\n`+c:c)}
+function finish(reason,urgent){if(finished)return;finished=true;clearInterval(tick);window.__stopAudio&&window.__stopAudio();
+ const name=$('who').value.trim(),grp=$('grp').value.trim();const used=Math.round((Date.now()-t0)/1000);
+ const per={};let tot=0;const lines=[];
+ ITEMS.forEach(it=>{const ok=it.check();if(ok)tot+=it.w;per[it.ex]=per[it.ex]||[0,0];per[it.ex][1]+=it.w;if(ok)per[it.ex][0]+=it.w;it.ok=ok});
+ const mark=Math.max(1,Math.round(tot/MAX*12));
+ const titles={1:'Vocabulary · similar meaning',2:'Vocabulary · words in the box',3:'Grammar · articles',4:'Grammar · relative clauses',5:'Word formation',6:'Words in brackets',7:'Listening (2 pts each)',8:'Reading (2 pts each)'};
+ [1,2,3,4,5,6,7,8].forEach(ex=>{lines.push(`\n📌 ${ex}. ${titles[ex]}: ${per[ex][0]}/${per[ex][1]}`);ITEMS.filter(i=>i.ex===ex).forEach(it=>lines.push(`${it.ok?'✅':'❌'} ${it.n}) ${it.get()}${it.ok?'':'  → '+it.ans}`))});
+ const ev=[];if(events.paste)ev.push(`paste ×${events.paste}`);if(events.copy)ev.push(`copy ×${events.copy}`);if(events.rightclick)ev.push(`right-click ×${events.rightclick}`);if(events.keys)ev.push(`blocked shortcuts ×${events.keys}`);if(events.blur)ev.push(`window lost focus ×${events.blur}`);
+ const head=`📝 Focus 3 · Unit Test 5\n👤 ${name}\n🏫 ${grp}\n${REASONS[reason]}\n⏱ Time: ${Math.floor(used/60)} min ${used%60} s\n⭐ Score: ${tot} / ${MAX}\n🎓 Mark: ${mark} / 12\n🚨 Suspicious actions: ${ev.length?ev.join(', '):'none'}`;
+ const parts=chunks(head+'\n'+lines.join('\n'));
+ const url=`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+ ITEMS.forEach(it=>it.inputs.forEach(i=>i.disabled=true));
+ if(urgent&&navigator.sendBeacon){let okAll=true;parts.forEach(p=>{okAll=navigator.sendBeacon(url,new URLSearchParams({chat_id:CHAT_ID,text:p}))&&okAll});showResult(reason,tot,mark,okAll?'Your answers have been sent to your teacher.':null,parts)}
+ else{showResult(reason,tot,mark,null,parts);(async()=>{try{for(const p of parts){const r=await fetch(url,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:p})});const j=await r.json();if(!j.ok)throw 0}$('resSent').textContent='✅ Your answers have been sent to your teacher.'}catch(e){
+   let ok=false;if(navigator.sendBeacon){ok=parts.every(p=>navigator.sendBeacon(url,new URLSearchParams({chat_id:CHAT_ID,text:p})))}$('resSent').textContent=ok?'✅ Your answers have been sent to your teacher.':'⚠️ Could not send automatically. Show this screen to your teacher.'}})()}}
+function showResult(reason,tot,mark,sentMsg,parts){document.body.classList.remove('locked');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ $('testScr').hidden=true;$('bar').hidden=true;$('resScr').hidden=false;$('resReason').textContent=STUDENT_REASON[reason];$('resScore').innerHTML=`${tot}<small> / ${MAX}</small>`;$('resGrade').textContent=`Mark: ${mark} / 12`;if(sentMsg)$('resSent').textContent='✅ '+sentMsg;window.scrollTo(0,0)}
+/* ---------- audio: max 2 plays, no seeking ---------- */
+(()=>{const a=$('aud'),b=$('playBtn');let left=2,playing=false;const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ b.addEventListener('click',()=>{if(playing){return}if(left<=0)return;left--;$('plays').textContent='Plays left: '+left;a.currentTime=0;a.play().then(()=>{playing=true;b.disabled=true;b.textContent='Playing…'}).catch(()=>{left++;$('plays').textContent='Plays left: '+left;toast('Tap Play again to start the recording.')})});
+ a.addEventListener('timeupdate',()=>{$('pbar').style.width=(a.currentTime/(a.duration||1)*100)+'%';$('ptime').textContent=fmt(a.currentTime)+(a.duration?' / '+fmt(a.duration):'')});
+ a.addEventListener('ended',()=>{playing=false;b.disabled=left<=0;b.textContent=left>0?'▶ Play again':'No plays left';});
+ a.addEventListener('seeking',()=>{if(playing&&Math.abs(a.currentTime-(a._t||0))>2)a.currentTime=a._t||0});a.addEventListener('timeupdate',()=>{a._t=a.currentTime});
+ window.__stopAudio=()=>{try{a.pause()}catch(e){}}})();
+$('finishBtn').addEventListener('click',()=>{const empty=ITEMS.filter(it=>!it.inputs.every(i=>String(i.value).trim())).length;const b=$('finishBtn');
+ if(empty&&!b.dataset.arm){b.dataset.arm='1';b.textContent=`${empty} gap(s) are empty. Click again to finish anyway`;setTimeout(()=>{delete b.dataset.arm;b.textContent='Finish and send to the teacher'},4000);return}finish('done')});
+</script>
+
+</body>
+</html>

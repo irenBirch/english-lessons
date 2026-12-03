@@ -5,200 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Lessons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-:root{--bg:#EEF2F0;--card:#FFFFFF;--ink:#172437;--muted:#5A6878;--rule:rgba(23,36,55,.14);--gold:#EDB23A;
-  --f-d:"Unbounded","Arial Black",system-ui,sans-serif;--f-b:"Manrope",system-ui,sans-serif;--f-m:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1722;--card:#182433;--ink:#E8EEF3;--muted:#98A6B5;--rule:rgba(232,238,243,.14);color-scheme:dark}}
+/* Concept: a teacher's filing cabinet. Levels are big coloured drawers, inside them folders (themes, films, Focus books), and inside Focus books unit folders and a Tests folder. Breadcrumbs + back button; search finds any lesson. */
+:root{
+  --bg:#F4F1EA; --paper:#FFFFFF; --ink:#1C1B22; --muted:#625F6C; --rule:rgba(28,27,34,.12); --soft:#EEEAE1;
+  --a2:#2E9E6B; --b1:#2F6FD6; --b2:#C2402A; --all:#7A55D6;
+  --f-d:"Fraunces",Georgia,serif; --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121216; --paper:#1C1C23; --ink:#EEEDF3; --muted:#A8A6B4; --rule:rgba(238,237,243,.12); --soft:#25252E;
+  --a2:#49C98F; --b1:#6FA0F5; --b2:#FF7A63; --all:#A78BFA; color-scheme:dark}}
 *{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.55}
-.wrap{max-width:980px;margin:0 auto;padding:56px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font-family:var(--f-m);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-d);font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;margin:10px 0 12px;text-wrap:balance}
-.lede{color:var(--muted);max-width:56ch;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
-a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(0,0,0,.45)}
-a.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.band{height:120px;position:relative;display:flex;align-items:flex-end;padding:16px 18px}
-.band b{font-family:var(--f-d);font-size:1.5rem;color:#fff;line-height:1}
-.lvl{position:absolute;top:14px;right:14px;font-family:var(--f-m);font-size:.72rem;padding:4px 10px;border-radius:999px;background:var(--gold);color:#172437}
-.spider .band{background:radial-gradient(120% 120% at 80% 30%,#9A1A22,#3A060B)}
-.spider .band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.4px,transparent 1.6px);background-size:11px 11px}
-.skate .band{background:radial-gradient(120% 120% at 75% 30%,#2B74C7,#0B1F37)}
-.skate .band::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(160deg,rgba(255,255,255,.08) 0 1px,transparent 1px 22px)}
-.hal .band{background:radial-gradient(120% 120% at 80% 20%,#FF7A1A,#3A1240 70%)}
-.hal .band::before,.hal2 .band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(246,231,176,.35) 1px,transparent 1.5px);background-size:17px 17px}
-.hal2 .band{background:radial-gradient(120% 120% at 20% 20%,#7A2A12,#100A18 70%)}
-.f3 .band{background:linear-gradient(135deg,#2F7A4F,#13301F)}
-.f3 .band::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 18px)}
-.gg .band{background:linear-gradient(180deg,#FFD23F 0 8%,#FF8A1E 8% 16%,#FF3E8A 16% 24%,#8B5CFF 24% 32%,#0B0A1F 32%)}
-.gym .band{background:radial-gradient(120% 120% at 70% 0%,#E8B931,#13213B 60%)}
-.city .band{background:linear-gradient(135deg,#22A565,#2D4A57 55%,#FF6B4A)}
-.f2r .band{background:linear-gradient(120deg,#FF6B6B,#FF9F1C 35%,#22B07D 65%,#3D8BFD)}
-.gfc .band{background:linear-gradient(120deg,#0E9F8E,#5B5BF0 45%,#E8392F 75%,#F4C20D)}
-.ppf1 .band{background:linear-gradient(120deg,#2AABEE,#2F80ED 50%,#FF5C8A)}
-.ve .band{background:linear-gradient(120deg,#16213E,#E63946 60%,#F77F00)}
-.sab .band{background:linear-gradient(120deg,#D9472B,#FFC48A 60%,#A9D6FF)}
-.ftr .band{background:linear-gradient(120deg,#17151F,#C8323C 55%,#E9B949)}
-.lvu .band{background:linear-gradient(120deg,#FF5D73,#B357F5 50%,#13B5C8)}
-.u7t .band{background:linear-gradient(120deg,#1A1D24,#C2402A)}
-.trial .band{background:linear-gradient(135deg,#1D3557,#1E8C6E)}
-.trial .band::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 2px,transparent 2px 40px)}
-.band b{position:relative}
-.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.body h2{font-family:var(--f-d);font-size:1.08rem;margin:0}
-.body p{margin:0;color:var(--muted);font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags span{font-family:var(--f-m);font-size:.7rem;padding:3px 8px;border-radius:6px;border:1px solid var(--rule);color:var(--muted)}
-footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-@media (max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--f-d);margin:0;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b1);outline-offset:3px}
+header{padding-block:40px 18px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(2.4rem,7vw,4rem)}
+header p{color:var(--muted);margin:.4em 0 0}
+.search{flex:0 1 340px;min-width:0;border:1.5px solid var(--rule);background:var(--paper);border-radius:12px;padding:11px 14px;font-weight:600}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 18px;font-weight:700}
+.crumbs a{text-decoration:none;padding:5px 11px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.crumbs span{color:var(--muted)}
+.back{border:0;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer;margin-right:4px}
+.sec{margin:26px 0 12px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.drawers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.drawer{text-decoration:none;border-radius:20px;background:var(--c);color:#fff;padding:20px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.12);transition:transform .15s}
+.drawer:hover{transform:translateY(-3px)}
+.drawer b{font-family:var(--f-d);font-size:2.6rem;line-height:1}
+.drawer span{font-weight:700;opacity:.92}
+.drawer small{font-weight:800;opacity:.85}
+.folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.folder{position:relative;text-decoration:none;display:flex;flex-direction:column;gap:6px;padding:26px 16px 16px;border-radius:4px 16px 16px 16px;background:color-mix(in srgb,var(--c) 16%,var(--paper));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 35%,transparent);min-height:120px;transition:transform .15s}
+.folder::before{content:"";position:absolute;top:-10px;left:0;width:42%;height:14px;border-radius:8px 8px 0 0;background:color-mix(in srgb,var(--c) 40%,var(--paper))}
+.folder:hover{transform:translateY(-2px)}
+.folder b{font-size:1.1rem;font-weight:800}
+.folder small{color:var(--muted);font-weight:700}
+.folder i{font-style:normal;font-size:1.6rem;line-height:1}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{text-decoration:none;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--rule);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08),0 0 0 1px var(--rule)}
+.band{background:var(--g);color:#fff;padding:16px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.band .lvl{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.25);border-radius:99px;padding:2px 9px}
+.band b{font-family:var(--f-d);font-size:1.4rem;line-height:1.05}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:.95rem;font-weight:800}
+.body p{margin:0;color:var(--muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+.tags span{font-size:.74rem;font-weight:800;background:var(--soft);border-radius:6px;padding:2px 8px}
+.empty{color:var(--muted);font-weight:700;padding:20px 0}
+footer{padding-block:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:900px){.drawers,.folders{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.folders{gap:12px}.drawer{min-height:140px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="eyebrow">Уроки англійської</div>
-  <h1>English Lessons</h1>
-  <p class="lede">Інтерактивні уроки з вправами, автоперевіркою і граматичними поясненнями. Оберіть урок.</p>
-  <div class="grid">
-    <a class="card spider" href="spider-man-b2/">
-      <div class="band"><span class="lvl">B2+</span><b>Choices &amp; Consequences</b></div>
-      <div class="body">
-        <h2>Spider-Man: No Way Home</h2>
-        <p>Урок за фільмом: warm-up, 12 слів на картках, робота з трейлером, third і mixed conditionals, дебати і домашнє завдання.</p>
-        <div class="tags"><span>80 хв</span><span>Film</span><span>Conditionals</span></div>
-      </div>
-    </a>
-    <a class="card trial" href="trial-lesson-focus1-a2/">
-      <div class="band"><span class="lvl">A2</span><b>Trial lesson</b></div>
-      <div class="body">
-        <h2>Пробний урок · Focus 1</h2>
-        <p>Знайомство, тест на всю граматику Focus 1 з рекомендацією, з чого почати, лексика, читання, говоріння і довідник з граматики українською.</p>
-        <div class="tags"><span>60 хв</span><span>Placement</span><span>Focus 1</span></div>
-      </div>
-    </a>
-    <a class="card skate" href="figure-skating-b2/">
-      <div class="band"><span class="lvl">B2</span><b>On the Edge</b></div>
-      <div class="body">
-        <h2>Figure skating · Milano Cortina 2026</h2>
-        <p>Олімпіада-2026, костюми, відео програм та інтерв'ю, reported speech на реальних цитатах, сезон 2026–27 і розбір елементів.</p>
-        <div class="tags"><span>90 хв</span><span>Sport</span><span>Reported speech</span></div>
-      </div>
-    </a>
-    <a class="card hal" href="halloween-a2/">
-      <div class="band"><span class="lvl">A2</span><b>Escape the Haunted House</b></div>
-      <div class="body">
-        <h2>Halloween quest · A2</h2>
-        <p>Квест із 5 кімнат: слова, загадки, Present Continuous, відео, Past Simple, секретне слово і Pumpkin Quiz у стилі Kahoot.</p>
-        <div class="tags"><span>60 хв</span><span>Quest</span><span>Quiz</span></div>
-      </div>
-    </a>
-    <a class="card hal2" href="halloween-b1-b2/">
-      <div class="band"><span class="lvl">B1+ / B2</span><b>The Blackwood Manor Mystery</b></div>
-      <div class="body">
-        <h2>Halloween detective quest · B1+/B2</h2>
-        <p>Детектив на 5 справ: ідіоми страху, історія Хелловіну, відео, modals of deduction, допит, звинувачення і командна гра Boo-zle.</p>
-        <div class="tags"><span>90 хв</span><span>Mystery</span><span>Team game</span></div>
-      </div>
-    </a>
-    <a class="card f3" href="focus3-unit4-test/">
-      <div class="band"><span class="lvl">B1 / B1+</span><b>Unit Test 4</b></div>
-      <div class="body">
-        <h2>Focus 3 · Unit 4 test</h2>
-        <p>Тест на 60 балів (варіанти A і B разом): лексика про їжу, time clauses, Future Continuous і Future Perfect, Use of English. Автоперевірка й оцінка з 12.</p>
-        <div class="tags"><span>Test</span><span>Auto-check</span><span>Focus 3</span></div>
-      </div>
-    </a>
-    <a class="card gg" href="guardians-b2/">
-      <div class="band"><span class="lvl">B2</span><b>Lesson Mix Vol. 4</b></div>
-      <div class="body">
-        <h2>Guardians of the Galaxy · Focus 4</h2>
-        <p>Урок за фільмом: Past Perfect, Past Perfect Continuous, Future Continuous / Perfect / Perfect Continuous, лексика про характер і місця, вбудовані трейлери, сцени та інтерв'ю.</p>
-        <div class="tags"><span>90 хв</span><span>Film</span><span>Video inside</span></div>
-      </div>
-    </a>
-    <a class="card gym" href="gymnastics-b2/">
-      <div class="band"><span class="lvl">B2</span><b>Stick the Landing</b></div>
-      <div class="body">
-        <h2>Olympic gymnastics · Simone Biles · Focus 4</h2>
-        <p>Present Perfect (Continuous) і Past Perfect (Continuous), лексика про характер і місця, слова з гімнастики, текст про повернення Байлз і вбудовані відео.</p>
-        <div class="tags"><span>90 хв</span><span>Sport</span><span>4 perfects</span></div>
-      </div>
-    </a>
-    <a class="card city" href="city-2050-b2/">
-      <div class="band"><span class="lvl">B2</span><b>City 2050</b></div>
-      <div class="body">
-        <h2>Living spaces · Future forms · Focus 4</h2>
-        <p>Future Continuous, Future Perfect і Future Perfect Continuous, ввічливі питання, словосполучення про житло, подкаст-лістенінг і конструктор міста.</p>
-        <div class="tags"><span>90 хв</span><span>Cities</span><span>Listening</span></div>
-      </div>
-    </a>
-    <a class="card f2r" href="focus2-review-u1-6/">
-      <div class="band"><span class="lvl">A2+</span><b>Revision Road Trip</b></div>
-      <div class="body">
-        <h2>Focus 2 · Units 1–8 · Revision</h2>
-        <p>Повторення граматики і лексики всього підручника, розділи 1–8: карта-подорож, вправи з картинками, автоперевірка, зірочки й картки для говоріння.</p>
-        <div class="tags"><span>90 хв</span><span>Review</span><span>Auto-check</span></div>
-      </div>
-    </a>
-    <a class="card gfc" href="grammar-flashcards/">
-      <div class="band"><span class="lvl">A2–B2</span><b>Grammar Flashcards</b></div>
-      <div class="body">
-        <h2>Tenses · Passive · Reported Speech · Conditionals</h2>
-        <p>Флешкарти з усією граматикою: 12 часів, пасив, непряма мова і умовні речення зі світлофором. Правила українською, приклади, режим навчання.</p>
-        <div class="tags"><span>24 картки</span><span>Grammar</span><span>Study mode</span></div>
-      </div>
-    </a>
-    <a class="card ppf1" href="present-perfect-focus1-a2/">
-      <div class="band"><span class="lvl">A2</span><b>Just, already, yet</b></div>
-      <div class="body">
-        <h2>Focus 1 · Present Perfect · Phrases</h2>
-        <p>Present Perfect з just, already, yet, ever, never; діалог-чат з фразами keep me posted, never mind, how come?, it's up to you. Відповіді надсилаються вчителю в Telegram.</p>
-        <div class="tags"><span>5 завдань</span><span>Grammar</span><span>Telegram</span></div>
-      </div>
-    </a>
-    <a class="card ve" href="focus3-unit5-violent-earth/">
-      <div class="band"><span class="lvl">B1+</span><b>Violent Earth</b></div>
-      <div class="body">
-        <h2>Focus 3 · Unit 5 · Use of English &amp; Writing</h2>
-        <p>Два уроки: prepositions at the end of clauses і for and against essay. Стихійні лиха, лінкери, багато speaking-ігор, дебати і план есе з відправкою вчителю в Telegram.</p>
-        <div class="tags"><span>2 × 60 хв</span><span>Speaking</span><span>Essay</span></div>
-      </div>
-    </a>
-    <a class="card sab" href="focus4-u3-study-abroad/">
-      <div class="band"><span class="lvl">B2</span><b>Study Abroad</b></div>
-      <div class="body">
-        <h2>Focus 4 · 3.5 Quantifiers + 3.6 Speaking</h2>
-        <p>Навчання за кордоном: кімната в гуртожитку, quantifiers, фрази для пропозицій і компромісів, рольова гра «облаштуй квартиру», дилеми з сусідом, домашка FlatMatch-профіль.</p>
-        <div class="tags"><span>60–70 хв</span><span>Speaking</span><span>Telegram</span></div>
-      </div>
-    </a>
-    <a class="card ftr" href="focus4-u3-film-trip/">
-      <div class="band"><span class="lvl">B2</span><b>Film Location Trip</b></div>
-      <div class="body">
-        <h2>Focus 4 · 3.7 Determiners</h2>
-        <p>Місця зйомок фільмів: both, each, every, all, whole, another, other, each other; Hunger Games і Marvel trivia, key word transformations, планувальник подорожі, домашка — сценарій Reels.</p>
-        <div class="tags"><span>60 хв</span><span>Use of English</span><span>Telegram</span></div>
-      </div>
-    </a>
-    <a class="card lvu" href="focus2-level-up/">
-      <div class="band"><span class="lvl">A2+</span><b>Level Up!</b></div>
-      <div class="body">
-        <h2>Focus 2 · Units 1–6.5 · Revision game</h2>
-        <p>Повторення лексики й граматики у стилі гри: 6 рівнів, 18 квестів, підказки з граматики українською, пояснення помилок і відправка всіх відповідей учителю в Telegram.</p>
-        <div class="tags"><span>18 завдань</span><span>Hints</span><span>Telegram</span></div>
-      </div>
-    </a>
-    <a class="card u7t" href="focus3-unit7-test/">
-      <div class="band"><span class="lvl">B1+</span><b>Unit Test 7</b></div>
-      <div class="body">
-        <h2>Focus 3 · Unit 7 · Test</h2>
-        <p>Тест 40 балів, 60 хвилин: лексика, Reported Speech, word formation. Захист від виходу з вкладки та копіювання, автовідправка в Telegram, оцінка за 12-бальною.</p>
-        <div class="tags"><span>40 балів</span><span>Test</span><span>Telegram</span></div>
-      </div>
-    </a>
-  </div>
-  <footer>Нові уроки з'являтимуться тут.</footer>
-</div>
+<header class="wrap">
+  <div><h1>English Lessons</h1><p>Уроки, ігри й тести: обери рівень, потім тему або підручник.</p></div>
+  <input class="search" id="q" type="search" placeholder="Пошук уроку…" aria-label="Пошук уроку">
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">Iryna's English lessons · GitHub Pages</footer>
+<script>
+/* path = levels › folder › subfolder */
+const LEVELS=[{id:'A2',t:'A1–A2',sub:'Elementary',c:'var(--a2)'},{id:'B1',t:'B1–B1+',sub:'Intermediate',c:'var(--b1)'},{id:'B2',t:'B2',sub:'Upper-intermediate',c:'var(--b2)'},{id:'ALL',t:'All levels',sub:'Для всіх рівнів',c:'var(--all)'}];
+const L=[
+ {href:'halloween-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Escape the Haunted House',h:'Halloween quest · A2',p:'Квест з 5 кімнат, Pumpkin Quiz у стилі Kahoot, кнопка Start again.',tags:['Halloween','Quest'],g:'linear-gradient(120deg,#3B1E54,#F77F00)'},
+ {href:'trial-lesson-focus1-a2/',lvl:'A2',path:['A2','Focus 1','Lessons'],t:'Trial lesson',h:'Focus 1 · placement + grammar',p:'Пробний урок на годину: тест на рівень і граматика українською з time expressions.',tags:['60 хв','Placement'],g:'linear-gradient(120deg,#2E9E6B,#9BD27A)'},
+ {href:'present-perfect-focus1-a2/',lvl:'A2',path:['A2','Focus 1','Lessons'],t:'Just, already, yet',h:'Focus 1 · Present Perfect + phrases',p:'Present Perfect з just, already, yet, ever, never; чат з фразами; відповіді в Telegram.',tags:['5 завдань','Telegram'],g:'linear-gradient(120deg,#2AABEE,#2F80ED 50%,#FF5C8A)'},
+ {href:'focus2-review-u1-6/',lvl:'A2',path:['A2','Focus 2','Revision'],t:'Revision Road Trip',h:'Focus 2 · Units 1–8',p:'Повторення граматики й лексики всього підручника: карта-подорож, завдання з картинками, зірочки.',tags:['8 юнітів','Auto-check'],g:'linear-gradient(120deg,#FF6B6B,#FF9F1C 35%,#22B07D 65%,#3D8BFD)'},
+ {href:'focus2-level-up/',lvl:'A2',path:['A2','Focus 2','Revision'],t:'Level Up!',h:'Focus 2 · Units 1–6.5 · game',p:'6 рівнів, 18 квестів, підказки українською, пояснення помилок, відправка в Telegram.',tags:['18 завдань','Telegram'],g:'linear-gradient(120deg,#FF5D73,#B357F5 50%,#13B5C8)'},
+ {href:'halloween-b1-b2/',lvl:'B1',path:['B1','Themes & holidays'],t:'The Blackwood Manor Mystery',h:'Halloween detective · B1+/B2',p:'Детективний квест, modals of deduction, Boo-zle board для старших.',tags:['Halloween','Detective'],g:'linear-gradient(120deg,#1B1B2F,#7B2CBF)'},
+ {href:'focus3-unit5-violent-earth/',lvl:'B1',path:['B1','Focus 3','Unit 5'],t:'Violent Earth',h:'Focus 3 · 5.6 Use of English + 5.7 Writing',p:'Prepositions at the end of clauses, for and against essay, speaking-ігри, дебати, есе в Telegram.',tags:['2 × 60 хв','Speaking'],g:'linear-gradient(120deg,#16213E,#E63946 60%,#F77F00)'},
+ {href:'focus3-unit4-test/',lvl:'B1',path:['B1','Focus 3','Tests'],t:'Unit Test 4',h:'Focus 3 · Unit 4 · Groups A + B',p:'Тест на 60 балів з автоперевіркою, оцінка за 12-бальною, QR-код.',tags:['60 балів','QR'],g:'linear-gradient(120deg,#5A4632,#C08A3E)'},
+ {href:'focus3-unit5-test/',lvl:'B1',path:['B1','Focus 3','Tests'],t:'Unit Test 5',h:'Focus 3 · Unit 5 · with listening & reading',p:'50 балів, 60 хв: лексика, граматика, use of English, аудіювання, читання. Захист вкладки, Telegram.',tags:['50 балів','Listening','Telegram'],g:'linear-gradient(120deg,#1A1D24,#2F6FD6)'},
+ {href:'focus3-unit7-test/',lvl:'B1',path:['B1','Focus 3','Tests'],t:'Unit Test 7',h:'Focus 3 · Unit 7',p:'40 балів, 60 хв: лексика, Reported Speech, word formation. Захист вкладки, Telegram, 12-бальна.',tags:['40 балів','Telegram'],g:'linear-gradient(120deg,#1A1D24,#C2402A)'},
+ {href:'spider-man-b2/',lvl:'B2',path:['B2','Films'],t:'No Way Home',h:'Spider-Man · B2+',p:'Урок за фільмом у стилі коміксу: лексика, відео, граматика, фотокартки.',tags:['Film','Comic'],g:'linear-gradient(120deg,#B11E2B,#1F3A93)'},
+ {href:'guardians-b2/',lvl:'B2',path:['B2','Films'],t:'Lesson Mix Vol. 4',h:'Guardians of the Galaxy 1–2 · Focus 4',p:'Касетний мікс: Past Perfect (Continuous), future forms, лексика Focus 4, 9 відео.',tags:['Film','Video'],g:'linear-gradient(120deg,#FF8A1E,#FF3E8A 55%,#8B5CFF)'},
+ {href:'figure-skating-b2/',lvl:'B2',path:['B2','Sport'],t:'On the Edge',h:'Figure skating · B2',p:'Олімпіада 2026, костюми, елементи, відео з YouTube, Yes/No warm-up.',tags:['Sport','Video'],g:'linear-gradient(120deg,#5BC0EB,#3A5BA0)'},
+ {href:'gymnastics-b2/',lvl:'B2',path:['B2','Sport'],t:'Stick the Landing',h:'Olympic gymnastics · Simone Biles',p:'Чотири perfect-часи, лексика Focus 4, 8 відео.',tags:['Sport','Video'],g:'linear-gradient(120deg,#E63946,#F1C40F)'},
+ {href:'city-2050-b2/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'City 2050',h:'Focus 4 · 3.2 Future forms',p:'Future Continuous / Perfect / Perfect Continuous, подкаст, відео, конструктор міста.',tags:['Listening','Video'],g:'linear-gradient(135deg,#22A565,#2D4A57 55%,#FF6B4A)'},
+ {href:'focus4-u3-study-abroad/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'Study Abroad',h:'Focus 4 · 3.5 Quantifiers + 3.6 Speaking',p:'Гуртожиток, quantifiers, фрази для компромісів, дилеми з сусідом, домашка FlatMatch.',tags:['Speaking','Telegram'],g:'linear-gradient(120deg,#D9472B,#FFC48A 60%,#A9D6FF)'},
+ {href:'focus4-u3-film-trip/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'Film Location Trip',h:'Focus 4 · 3.7 Determiners',p:'Місця зйомок, Hunger Games і Marvel trivia, key word transformations, сценарій Reels.',tags:['Use of English','Telegram'],g:'linear-gradient(120deg,#17151F,#C8323C 55%,#E9B949)'},
+ {href:'grammar-flashcards/',lvl:'ALL',path:['ALL','Grammar'],t:'Grammar Flashcards',h:'Tenses · Passive · Reported · Conditionals',p:'24 флешкарти: усі часи, пасив, непряма мова, умовні речення зі світлофором.',tags:['24 картки','Grammar'],g:'linear-gradient(120deg,#0E9F8E,#5B5BF0 45%,#E8392F 75%,#F4C20D)'}
+];
+const ICON={'Themes & holidays':'🎃','Films':'🎬','Sport':'⛸️','Focus 1':'📗','Focus 2':'📘','Focus 3':'📙','Focus 4':'📕','Tests':'📝','Grammar':'🧠','Revision':'🔁','Lessons':'📚'};
+const ORDER=['Themes & holidays','Films','Sport','Grammar','Focus 1','Focus 2','Focus 3','Focus 4','Lessons','Revision','Tests'];
+const ordKey=n=>{const i=ORDER.indexOf(n);if(i>=0)return String(i).padStart(3,'0');const m=n.match(/Unit (\d+)/);return m?'009.'+String(m[1]).padStart(3,'0'):'900'+n};
+const app=document.getElementById('app');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const enc=p=>'#/'+p.map(encodeURIComponent).join('/');
+function card(x){return `<a class="card" href="${x.href}"><div class="band" style="--g:${x.g}"><span class="lvl">${LEVELS.find(l=>l.id===x.lvl).t}</span><b>${esc(x.t)}</b></div><div class="body"><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`}
+function crumbs(path){const lv=LEVELS.find(l=>l.id===path[0]);let h=`<nav class="crumbs" aria-label="Шлях"><button class="back" type="button" onclick="history.length>1?history.back():location.hash='#/'">← Назад</button><a href="#/">Усі рівні</a>`;
+ path.forEach((p,i)=>{h+=`<span>›</span><a href="${enc(path.slice(0,i+1))}">${esc(i===0?lv.t:p)}</a>`});return h+'</nav>'}
+function render(){const q=document.getElementById('q').value.trim().toLowerCase();
+ if(q){const r=L.filter(x=>(x.t+' '+x.h+' '+x.p+' '+x.tags.join(' ')+' '+x.path.join(' ')).toLowerCase().includes(q));app.innerHTML=`<div class="sec">Знайдено: ${r.length}</div>`+(r.length?`<div class="cards">${r.map(card).join('')}</div>`:'<p class="empty">Нічого не знайдено.</p>');return}
+ const path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
+ if(!path.length){app.innerHTML=`<div class="sec">Рівні</div><div class="drawers">${LEVELS.map(l=>{const n=L.filter(x=>x.lvl===l.id).length;return `<a class="drawer" href="${enc([l.id])}" style="--c:${l.c}"><small>${n} ${n===1?'урок':n<5?'уроки':'уроків'}</small><div><b>${l.t}</b><br><span>${l.sub}</span></div></a>`}).join('')}</div>`;return}
+ const lv=LEVELS.find(l=>l.id===path[0]);if(!lv){location.hash='#/';return}
+ const inside=L.filter(x=>path.every((p,i)=>x.path[i]===p));
+ const subs=[...new Set(inside.filter(x=>x.path.length>path.length).map(x=>x.path[path.length]))].sort((a,b)=>ordKey(a).localeCompare(ordKey(b)));
+ const here=inside.filter(x=>x.path.length===path.length);
+ let h=crumbs(path)+`<h2 style="font-size:clamp(2rem,5vw,3rem)">${esc(path.length===1?lv.t:path[path.length-1])}</h2>`;
+ if(subs.length)h+=`<div class="sec">Папки</div><div class="folders">${subs.map(s=>{const n=inside.filter(x=>x.path[path.length]===s).length;return `<a class="folder" href="${enc([...path,s])}" style="--c:${lv.c}"><i>${ICON[s]||'📁'}</i><b>${esc(s)}</b><small>${n} ${n===1?'урок':n<5?'уроки':'уроків'}</small></a>`}).join('')}</div>`;
+ if(here.length)h+=`<div class="sec">Уроки</div><div class="cards">${here.map(card).join('')}</div>`;
+ if(!subs.length&&!here.length)h+='<p class="empty">Тут поки порожньо.</p>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+addEventListener('hashchange',render);document.getElementById('q').addEventListener('input',render);render();
+</script>
 </body>
 </html>

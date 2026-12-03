@@ -21,5 +21,6 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Film Location Trip: Focus 4 3.7 Determiners | B2 | `focus4-u3-film-trip/` |
 | Level Up!: Focus 2 Units 1–6.5 revision game + Telegram | A2+ | `focus2-level-up/` |
 | Focus 3 Unit Test 7 (timer, anti-cheat, Telegram) | B1+ | `focus3-unit7-test/` |
+| Focus 3 Unit Test 5 (listening, reading, anti-cheat, Telegram) | B1+ | `focus3-unit5-test/` |
 
 Live site: https://irenbirch.github.io/english-lessons/
