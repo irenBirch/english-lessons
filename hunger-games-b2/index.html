@@ -35,6 +35,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* hero */
 .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 30%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,12,0) 0%,rgba(14,13,12,0) 40%,rgba(14,13,12,.55) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(14,13,12,.75) 30%,rgba(14,13,12,0) 62%)}
+.banner{position:relative;margin:70px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/6;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,13,12,.92),rgba(14,13,12,0) 55%)}
+.banner .cap{position:absolute;left:22px;right:22px;bottom:18px;z-index:1;font-family:var(--f-d);font-size:clamp(1.2rem,3.4vw,2.2rem);color:var(--gold2);text-shadow:0 2px 12px #000}
+.banner .cap small{display:block;font-family:var(--f-b);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fire);font-weight:800}
+.song{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.song .screen .facade{background:#000}
+.song .screen .facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.song .screen .facade .pl,.song .screen .facade .tt,.song .screen .facade .src{z-index:1}
+.song .screen .facade::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0) 60%)}
+.song ol{margin:10px 0 0;padding-left:20px;color:var(--ink)}.song ol li{margin:6px 0}
+.song .note{color:var(--muted);font-size:.9rem;margin-top:10px}
+@media (max-width:760px){.song{grid-template-columns:minmax(0,1fr)}.banner{aspect-ratio:16/8}.hero img.photo{height:58%;object-position:62% 30%}.hero .shade{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 46%,rgba(14,13,12,.6) 56%,rgba(14,13,12,0) 75%)}}
+
 .hero .wrap{position:relative;padding-block:120px 54px;width:100%}
 .kick{font-weight:800;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fire)}
 .hero h1{font-size:clamp(3rem,10vw,7.4rem);font-weight:900;margin-top:10px;background:linear-gradient(180deg,#FFE7B0 0%,var(--gold) 45%,#8A5A16 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(255,106,26,.35))}
@@ -202,29 +218,7 @@ footer{padding-block:60px 44px;color:var(--muted);font-size:.84rem}
 <canvas id="embers" aria-hidden="true"></canvas>
 <div class="page">
 <header class="hero">
-  <svg class="scene" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A dark forest at night with a burning orange sky, a girl's silhouette holding a bow on a rock, and sparks rising">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0908"/><stop offset=".55" stop-color="#3A1608"/><stop offset=".8" stop-color="#9A3410"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
-      <radialGradient id="glow" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#FFB03B" stop-opacity=".7"/><stop offset="1" stop-color="#FFB03B" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="1200" height="760" fill="url(#sky)"/>
-    <ellipse cx="600" cy="760" rx="700" ry="260" fill="url(#glow)"/>
-    <circle cx="930" cy="150" r="46" fill="#F3E3C0" opacity=".85"/>
-    <path d="M0 560 L40 470 L70 540 L110 430 L150 540 L190 455 L230 545 L270 440 L320 550 L360 470 L400 545 L450 420 L500 550 L540 470 L590 545 L640 445 L690 550 L740 465 L790 545 L840 430 L890 545 L940 460 L990 550 L1040 450 L1090 545 L1140 470 L1200 540 V760 H0Z" fill="#1F0F08"/>
-    <g class="flick" fill="#FF7A1A" opacity=".55"><path d="M180 560 q20 -60 40 -10 q10 -40 30 0 q-20 30 -70 10z"/><path d="M820 565 q24 -70 48 -12 q12 -44 34 0 q-24 34 -82 12z"/><path d="M1020 570 q16 -50 32 -8 q8 -30 22 0 q-16 24 -54 8z"/></g>
-    <path d="M0 640 L60 520 L100 610 L150 500 L200 620 L260 510 L310 630 L360 520 L420 640 L470 530 L520 640 L580 515 L640 640 L700 520 L760 640 L820 505 L880 640 L940 525 L1000 640 L1060 515 L1120 640 L1200 520 V760 H0Z" fill="#0E0705"/>
-    <path d="M760 760 L790 600 Q860 560 960 590 L1010 760Z" fill="#090504"/>
-    <g fill="#050302">
-      <circle cx="880" cy="482" r="13"/>
-      <path d="M870 495 L892 495 L900 560 L896 600 L884 600 L881 565 L876 600 L864 600 L862 560Z"/>
-      <path d="M892 505 L930 528 L926 534 L890 515Z"/>
-      <path d="M871 505 L846 540 L852 544 L876 514Z"/>
-      <path d="M930 470 Q946 530 930 590" fill="none" stroke="#050302" stroke-width="4"/>
-      <path d="M930 470 L930 590" stroke="#050302" stroke-width="1.2"/>
-      <path d="M884 470 q8 -16 22 -6 l14 26" fill="none" stroke="#050302" stroke-width="5"/>
-    </g>
-    <path d="M930 530 L1010 520" stroke="#FFB03B" stroke-width="2"/><path d="M1010 520 l-10 -5 l2 5 l-2 5z" fill="#FFB03B"/>
-  </svg>
+  <img class="scene photo" src="hg/hg-fire.jpg" alt="Katniss as the Mockingjay, drawing her bow in front of fiery wings"><div class="shade"></div>
   <div class="wrap">
     <div class="kick">Panem · B2 · 90 minutes</div>
     <h1>The Girl on Fire</h1>
@@ -235,10 +229,28 @@ footer{padding-block:60px 44px;color:var(--muted);font-size:.84rem}
 </header>
 
 <nav class="nav" aria-label="Lesson map"><div class="wrap">
-  <a href="#d1"><b>I</b>The Reaping</a><a href="#d2"><b>II</b>Words of Panem</a><a href="#d3"><b>III</b>The Archive</a><a href="#d4"><b>IV</b>Capitol TV</a><a href="#d5"><b>V</b>What if…?</a><a href="#d6"><b>VI</b>The Arena</a><a href="#d7"><b>VII</b>Talk show</a><a href="#d8"><b>VIII</b>Homework</a>
+  <a href="#d0"><b>♪</b>Song</a><a href="#d1"><b>I</b>The Reaping</a><a href="#d2"><b>II</b>Words of Panem</a><a href="#d3"><b>III</b>The Archive</a><a href="#d4"><b>IV</b>Capitol TV</a><a href="#d5"><b>V</b>What if…?</a><a href="#d6"><b>VI</b>The Arena</a><a href="#d7"><b>VII</b>Talk show</a><a href="#d8"><b>VIII</b>Homework</a>
 </div></nav>
 
 <main class="wrap">
+
+<section class="d" id="d0">
+  <div class="dh"><div class="plaque"><span><small>OPENING</small><b>♪</b></span></div><div><h2>The Hanging Tree</h2><p>Lead-in. Katniss sings this old song from District 12 in <i>Mockingjay – Part 1</i>, and it becomes the anthem of the rebellion. Listen to the first verse and think: what kind of place is the hanging tree?</p></div><span class="time">5 MIN</span></div>
+  <div class="song">
+    <div class="stack"><div class="screen" id="songscr"></div><p class="ua" id="songlink" style="margin:0"></p></div>
+    <div class="card">
+      <h3 style="color:var(--gold2);font-size:1.25rem">Listen and discuss</h3>
+      <ol>
+        <li>What is the mood of the song: calm, scary, sad, mysterious? Why?</li>
+        <li>Who or what is the singer inviting to the tree?</li>
+        <li>What happened to the man at the tree, and what did people say he had done?</li>
+        <li>At what time of day does the singer want to meet? Why is that creepy?</li>
+        <li>The Capitol banned this song in District 12. Why do you think an old folk song could be dangerous for a government?</li>
+      </ol>
+      <p class="note">The video stops automatically after the first verse. Press ▶ again to replay it.</p>
+    </div>
+  </div>
+</section>
 
 <section class="d" id="d1">
   <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>I</b></span></div><div><h2>The Reaping</h2><p>Warm-up. Type the names of the people in the class, then hold the reaping: the bowl chooses who answers each question. Nobody can hide!</p></div><span class="time">10 MIN</span></div>
@@ -274,7 +286,8 @@ footer{padding-block:60px 44px;color:var(--muted);font-size:.84rem}
   <div class="card stack" style="margin-top:18px"><span class="lbl">Discuss</span><ol class="ql"><li>Which moment in the story was the turning point for Katniss? Why?</li><li>Was Katniss right to shoot President Coin? What would you have done?</li><li>Peeta or Gale: who was better for Katniss? Explain.</li><li>Which parts of Panem remind you of our world today?</li></ol></div>
 </section>
 
-<section class="d" id="d4">
+<div class="banner"><img src="hg/hg-squad.jpg" alt="Katniss, Peeta, Gale, Finnick and Cressida's team in the ruins of the Capitol" loading="lazy"><div class="cap"><small>The rebellion</small>Squad 451 is ready for the Capitol</div></div>
+<section class="d" id="d4" style="padding-top:34px">
   <div class="dh"><div class="plaque"><span><small>DISTRICT</small><b>IV</b></span></div><div><h2>Capitol TV</h2><p>Four trailers, four different missions. Choose a trailer: it plays on the screen and its mission appears next to it.</p></div><span class="time">15 MIN</span></div>
   <div class="tv">
     <div class="stack"><div class="screen" id="screen"></div><p class="ua" id="vlink" style="margin:0"></p></div>
@@ -472,6 +485,15 @@ const VIDS=[
   const msg=`🔥 The Hunger Games B2: alternative ending\n👤 ${name}\n${$('c3').textContent} · ${$('cv').textContent} · ${$('cw').textContent}\n\n${ta.value.trim()}`+(st.areflect?`\n\n🏹 Arena reflection:\n${st.areflect}`:'');
   const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;window.open(url,'_blank','noopener');m.className='msg';m.innerHTML=`Telegram is opening… press Send there. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a>`};
   $('send').disabled=true;m.className='msg';m.textContent='Sending…';fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your story.'}).catch(fallback).finally(()=>{$('send').disabled=false})})})();
+
+/* song */
+(()=>{const ID='uCzX_6kOgVY', SONG_START=0, SONG_END=36; // first verse only: change SONG_END (seconds) if the cut is too short/long
+ const scr=$('songscr'),lk=$('songlink');const CAN=/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:';
+ const yt=`https://www.youtube.com/watch?v=${ID}&t=${SONG_START}s`;
+ const face=`<img src="hg/hg-ruins.jpg" alt=""><span class="src">Mockingjay – Part 1 · verse 1</span><span class="pl"><svg width="34" height="34" viewBox="0 0 24 24" fill="#1A0E00"><path d="M8 5v14l11-7z"/></svg></span><span class="tt">The Hanging Tree</span>`;
+ const draw=()=>{if(CAN){scr.innerHTML=`<button class="facade" type="button" aria-label="Play The Hanging Tree, first verse">${face}</button>`;scr.querySelector('.facade').addEventListener('click',()=>{const origin=encodeURIComponent(location.origin&&location.origin!=='null'?location.origin:'https://irenbirch.github.io');scr.innerHTML=`<iframe src="https://www.youtube.com/embed/${ID}?autoplay=1&rel=0&playsinline=1&start=${SONG_START}&end=${SONG_END}&origin=${origin}" title="The Hanging Tree" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;lk.innerHTML=`<button type="button" class="btn" id="songagain" style="padding:6px 14px">↺ Play verse 1 again</button> &nbsp;If the video doesn't play, <a href="${yt}" target="_blank" rel="noopener">open it on YouTube</a> (stop after the first verse).`;$('songagain').addEventListener('click',draw)});lk.textContent=''}
+  else{scr.innerHTML=`<a class="facade" href="${yt}" target="_blank" rel="noopener">${face}</a>`;lk.textContent='In this preview the song opens on YouTube (stop after the first verse). On the class website it plays right here and stops by itself.'}};draw();
+})();
 </script>
 
 </body>
