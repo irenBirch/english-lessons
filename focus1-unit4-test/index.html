@@ -254,7 +254,7 @@ const ITEMS=[];
 function inp(cls,label){const i=document.createElement('input');i.className='t '+(cls||'');i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');i.setAttribute('aria-label',label||'answer');return i}
 function choice(opts,cls,label,letters){const wrap=document.createElement('span');wrap.className=cls;wrap.setAttribute('role','group');wrap.setAttribute('aria-label',label);const h=document.createElement('input');h.type='hidden';h.value='';
  const bs=opts.map((o,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=(letters?'<b>'+'ABC'[k]+'</b>':'')+o.replace(/[&<]/g,c=>c==='&'?'&amp;':'&lt;');b.addEventListener('click',()=>{if(finished)return;bs.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');h.value=String(k);document.dispatchEvent(new Event('input'))});wrap.appendChild(b);return b});
- wrap.appendChild(h);Object.defineProperty(h,'disabled',{set(v){bs.forEach(b=>b.disabled=v)},get(){return bs[0].disabled}});return [wrap,h]}
+ h._set=v=>{const k=+v;if(bs[k]){bs.forEach(x=>x.setAttribute('aria-pressed','false'));bs[k].setAttribute('aria-pressed','true');h.value=String(k)}};wrap.appendChild(h);Object.defineProperty(h,'disabled',{set(v){bs.forEach(b=>b.disabled=v)},get(){return bs[0].disabled}});return [wrap,h]}
 (()=>{const ol=$('e1');E1.forEach(([b,o,a,c],k)=>{const li=document.createElement('li');li.append(b);const [w,h]=choice(o,'ch','item '+(k+1));li.append(w,c);ol.appendChild(li);
  ITEMS.push({ex:1,n:k+1,get:()=>h.value===''?'—':o[+h.value],ans:o[a],check:()=>h.value===String(a),inputs:[h]})})})();
 (()=>{const ol=$('e2');E2.forEach(([x,yb,w,ya],k)=>{const li=document.createElement('li');const f=document.createElement('span');f.className='fl';f.append(w[0]);const i=inp('','word starting with '+w[0]);f.append(i);
@@ -327,17 +327,60 @@ function finish(reason,urgent){if(finished)return;finished=true;clearInterval(ti
  const titles={1:'Vocabulary · choose the option',2:'Vocabulary · mini-dialogues',3:'Comparatives & superlatives',4:'have to',5:'One word for both sentences',6:'Choose A, B or C'};
  [1,2,3,4,5,6].forEach(ex=>{lines.push(`\n📌 ${ex}. ${titles[ex]}: ${per[ex][0]}/${per[ex][1]}`);ITEMS.filter(i=>i.ex===ex).forEach(it=>lines.push(`${it.ok?'✅':'❌'} ${it.n}) ${it.get()}${it.ok?'':'  → '+it.ans}`))});
  const ev=[];if(events.paste)ev.push(`paste ×${events.paste}`);if(events.copy)ev.push(`copy ×${events.copy}`);if(events.rightclick)ev.push(`right-click ×${events.rightclick}`);if(events.keys)ev.push(`blocked shortcuts ×${events.keys}`);if(events.blur)ev.push(`window lost focus ×${events.blur}`);
- const head=`📝 Focus 1 · Unit Test 4\n👤 ${name}\n🏫 ${grp}\n${REASONS[reason]}\n⏱ Time: ${Math.floor(used/60)} min ${used%60} s\n⭐ Score: ${tot} / ${MAX}\n🎓 Mark: ${mark} / 12\n🚨 Suspicious actions: ${ev.length?ev.join(', '):'none'}`;
+ const head=`📝 Focus 1 · Unit Test 4\n👤 ${name}\n🏫 ${grp}\n${REASONS[reason]}\n⏱ Time: ${Math.floor(used/60)} min ${used%60} s\n⭐ Score: ${tot} / ${MAX}\n🎓 Mark: ${mark} / 12\n🚨 Suspicious actions: ${ev.length?ev.join(', '):'none'}${window.__netInfo?window.__netInfo():''}`;
  const parts=chunks(head+'\n'+lines.join('\n'));
  const url=`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
  ITEMS.forEach(it=>it.inputs.forEach(i=>i.disabled=true));
- if(urgent&&navigator.sendBeacon){let okAll=true;parts.forEach(p=>{okAll=navigator.sendBeacon(url,new URLSearchParams({chat_id:CHAT_ID,text:p}))&&okAll});showResult(reason,tot,mark,okAll?'Your answers have been sent to your teacher.':null,parts)}
+ if(urgent&&navigator.sendBeacon&&navigator.onLine){let okAll=true;parts.forEach(p=>{okAll=navigator.sendBeacon(url,new URLSearchParams({chat_id:CHAT_ID,text:p}))&&okAll});showResult(reason,tot,mark,okAll?'Your answers have been sent to your teacher.':null,parts)}
  else{showResult(reason,tot,mark,null,parts);(async()=>{try{for(const p of parts){const r=await fetch(url,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:p})});const j=await r.json();if(!j.ok)throw 0}$('resSent').textContent='✅ Your answers have been sent to your teacher.'}catch(e){
-   let ok=false;if(navigator.sendBeacon){ok=parts.every(p=>navigator.sendBeacon(url,new URLSearchParams({chat_id:CHAT_ID,text:p})))}$('resSent').textContent=ok?'✅ Your answers have been sent to your teacher.':'⚠️ Could not send automatically. Show this screen to your teacher.'}})()}}
+   let ok=false;if(navigator.onLine&&navigator.sendBeacon){ok=parts.every(p=>navigator.sendBeacon(url,new URLSearchParams({chat_id:CHAT_ID,text:p})))}try{localStorage.setItem(TEST_ID+':outbox',JSON.stringify(parts))}catch(e){}ok=ok&&navigator.onLine;$('resSent').textContent=ok?'✅ Your answers have been sent to your teacher.':'⏳ No internet right now. Keep this page open: your answers will be sent automatically when the connection is back.'}})()}}
 function showResult(reason,tot,mark,sentMsg,parts){document.body.classList.remove('locked');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
  $('testScr').hidden=true;$('bar').hidden=true;$('resScr').hidden=false;$('resReason').textContent=STUDENT_REASON[reason];$('resScore').innerHTML=`${tot}<small> / ${MAX}</small>`;$('resGrade').textContent=`Mark: ${mark} / 12`;if(sentMsg)$('resSent').textContent='✅ '+sentMsg;window.scrollTo(0,0)}
 $('finishBtn').addEventListener('click',()=>{const empty=ITEMS.filter(it=>!it.inputs.every(i=>i.value.trim())).length;const b=$('finishBtn');
  if(empty&&!b.dataset.arm){b.dataset.arm='1';b.textContent=`${empty} gap(s) are empty. Click again to finish anyway`;setTimeout(()=>{delete b.dataset.arm;b.textContent='Finish and send to the teacher'},4000);return}finish('done')});
+</script>
+<script>
+/* ---------- internet loss: pause, save and continue the attempt ---------- */
+(()=>{
+const K=':state',OB=':outbox';const ORIG=finish;
+let paused=false,pauseAt=0,offN=0,offMs=0,resumed=0;
+const css=document.createElement('style');css.textContent='body.offl #testScr{visibility:hidden}.offov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(18,19,23,.86);padding:20px}.offov .in{max-width:440px;background:var(--paper);color:var(--ink);border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.offov h2{margin:0 0 10px;font-size:1.5rem}.offov p{margin:8px 0;color:var(--muted)}.offov .dot{width:14px;height:14px;border-radius:50%;background:var(--warn);display:inline-block;margin-bottom:10px;animation:offp 1.2s infinite}@keyframes offp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.offov .dot{animation:none}}';document.head.appendChild(css);
+const ov=document.createElement('div');ov.className='offov';ov.hidden=true;ov.setAttribute('role','alertdialog');ov.innerHTML='<div class="in"><span class="dot"></span><h2>No internet connection</h2><p><b>The test is paused.</b> Your answers are saved and the timer is stopped.</p><p>Turn the Wi-Fi or mobile data back on. The test will continue automatically.</p><p style="font-size:.9rem">Інтернет зник: тест на паузі, відповіді збережено, таймер зупинено. Увімкніть Wi-Fi або мобільний інтернет — тест продовжиться сам.</p></div>';document.body.appendChild(ov);
+const fmt=s=>String(Math.max(0,Math.floor(s/60))).padStart(2,'0')+':'+String(Math.max(0,s%60)).padStart(2,'0');
+function runTick(){clearInterval(tick);tick=setInterval(()=>{const left=DURATION-Math.floor((Date.now()-t0)/1000);const t=$('timer');t.textContent=fmt(left);t.classList.toggle('low',left<=300);if(left<=0)finish('time')},500)}
+function elapsed(){return (paused?pauseAt:Date.now())-t0}
+function save(){if(!started||finished)return;try{localStorage.setItem(TEST_ID+K,JSON.stringify({name:$('who').value,grp:$('grp').value,el:elapsed(),paused,offN,offMs,resumed,events,extra:window.__resumeGet?window.__resumeGet():null,ans:ITEMS.map(it=>it.inputs.map(i=>String(i.value==null?'':i.value)))}))}catch(e){}}
+function clear(){try{localStorage.removeItem(TEST_ID+K)}catch(e){}}
+function goOffline(){if(!started||finished||paused)return;paused=true;pauseAt=Date.now();offN++;clearInterval(tick);window.__stopAudio&&window.__stopAudio();document.body.classList.add('offl');ov.hidden=false;save()}
+function goOnline(){flush();if(!paused||finished)return;const gap=Date.now()-pauseAt;offMs+=gap;t0+=gap;paused=false;document.body.classList.remove('offl');ov.hidden=true;armed=false;setTimeout(()=>{armed=true},2000);runTick();save()}
+window.addEventListener('offline',goOffline);window.addEventListener('online',goOnline);setInterval(()=>{flush()},20000);
+document.addEventListener('input',save);setInterval(save,5000);
+finish=function(reason,urgent){if(finished)return;
+ if(reason!=='done'&&reason!=='time'&&(paused||!navigator.onLine)){goOffline();save();return}
+ clear();ORIG(reason,urgent)};
+window.__netInfo=()=>(offN?`\n📶 Internet lost: ${offN}× (paused ${Math.round(offMs/60000)} min)`:'')+(resumed?`\n🔄 Attempt continued after reopening the page: ${resumed}×`:'');
+/* outbox: answers that could not be sent are sent when the internet is back */
+async function flush(){let parts;try{parts=JSON.parse(localStorage.getItem(TEST_ID+OB)||'null')}catch(e){}if(!parts||!navigator.onLine)return;
+ try{for(const p of parts){const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:p})});const j=await r.json();if(!j.ok)throw 0}
+  localStorage.removeItem(TEST_ID+OB);const s=$('resSent');if(s)s.textContent='✅ Your answers have been sent to your teacher.';const d=$('obMsg');if(d)d.textContent='✅ Your answers from the last attempt have now been sent to your teacher.'}catch(e){}}
+/* reopening the page after the internet was lost */
+let st=null;try{st=JSON.parse(localStorage.getItem(TEST_ID+K)||'null')}catch(e){}
+if(LS(':done')==='1'){const ob=localStorage.getItem(TEST_ID+OB);if(ob){const p=document.createElement('p');p.id='obMsg';p.className='sent';p.textContent='⏳ Your answers are waiting to be sent. Keep this page open while you are online.';$('doneScr').appendChild(p)}flush()}
+if(st&&LS(':done')==='1'&&st.ans&&st.el<DURATION*1000){
+ $('doneScr').hidden=true;$('startScr').hidden=true;
+ const sec=document.createElement('section');sec.className='wrap result';sec.innerHTML='<h1>Continue your test</h1><p style="margin-top:12px;color:var(--muted)">Your test stopped because the internet connection was lost. Your answers are saved.</p><p style="margin-top:6px;color:var(--muted)">Тест зупинився, бо зник інтернет. Відповіді збережено — можна продовжити.</p><p class="cont-who" style="margin-top:14px;font-weight:700"></p><p class="cont-time" style="color:var(--muted)"></p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn" type="button" id="contBtn">Continue the test</button></div><p class="err" id="contErr"></p>';
+ sec.querySelector('.cont-who').textContent=st.name+' · '+st.grp;sec.querySelector('.cont-time').textContent='Time left: '+fmt(DURATION-Math.floor(st.el/1000));
+ $('doneScr').after(sec);
+ $('contBtn').addEventListener('click',()=>{if(!navigator.onLine){$('contErr').textContent='Still no internet. Connect and try again.';return}
+  $('who').value=st.name;$('grp').value=st.grp;offN=st.offN||0;offMs=st.offMs||0;resumed=(st.resumed||0)+1;Object.assign(events,st.events||{});
+  ITEMS.forEach((it,k)=>it.inputs.forEach((i,j)=>{const v=((st.ans[k]||[])[j])||'';if(!v)return;if(i._set)i._set(v);else{try{i.value=v}catch(e){}if(i.dispatchEvent)i.dispatchEvent(new Event('input',{bubbles:true}))}}));
+  if(st.extra&&window.__resumeSet)window.__resumeSet(st.extra);
+  sec.remove();started=true;t0=Date.now()-st.el;document.body.classList.add('locked');
+  $('testScr').hidden=false;$('bar').hidden=false;$('barName').textContent=st.name+' · '+st.grp;window.scrollTo(0,0);
+  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  runTick();armed=false;setTimeout(()=>{armed=true},2000);document.dispatchEvent(new Event('input'));save()});
+}
+})();
 </script>
 
 </body>
