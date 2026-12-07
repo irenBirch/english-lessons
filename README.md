@@ -22,6 +22,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Film Location Trip: Focus 4 3.7 Determiners | B2 | `focus4-u3-film-trip/` |
 | Level Up!: Focus 2 Units 1–6.5 revision game + Telegram | A2+ | `focus2-level-up/` |
 | Focus 3 Unit Test 7 (timer, anti-cheat, Telegram) | B1+ | `focus3-unit7-test/` |
+| Focus 1 Unit Test 4 (timer, anti-cheat, Telegram) | A2 | `focus1-unit4-test/` |
 | Focus 3 Unit Test 5 (listening, reading, anti-cheat, Telegram) | B1+ | `focus3-unit5-test/` |
 | The Girl on Fire: The Hunger Games (conditionals) | B2 | `hunger-games-b2/` |
 | Advent Calendar: Christmas & winter (25 tasks) | A2 | `advent-calendar-a2/` |
