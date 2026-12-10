@@ -29,3 +29,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Advent Calendar: Christmas & winter (25 tasks) | A2 | `advent-calendar-a2/` |
 
 Live site: https://irenbirch.github.io/english-lessons/
+| IELTS Writing Task 2: Own or rent? (Cambridge 15 T1) | IELTS | `ielts-writing-task2-housing/` |
+| IELTS Writing Task 1: Coffee & tea bar chart | IELTS | `ielts-writing-task1-bar-chart/` |
+| IELTS Reading: Nutmeg (Passage 1 answer sheet) | IELTS | `ielts-reading-nutmeg/` |
+| IELTS Speaking: Emails, hotels and holidays | IELTS | `ielts-speaking-hotels/` |

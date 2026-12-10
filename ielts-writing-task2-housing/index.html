@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>IELTS Writing Task 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Libre+Franklin:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--acc:#D7263D}
+/*
+VOICE: calm, exam-serious, encouraging: an IELTS prep room, not a toy.
+IDEA: the official answer sheet and examiner's band card.
+PICTURE: each hero draws the lesson's own object (essay sheet, chart, spice, mic).
+COLOUR: ink navy + paper; one skill accent per lesson (--acc).
+TYPE: Libre Franklin for headings, Source Sans 3 body, IBM Plex Mono for numbers.
+*/
+:root{color-scheme:light dark;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--ink);color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"] .hero{background:#0A1020}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
+.kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
+.kick .skill{background:var(--acc);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700}
+.hero h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
+.hero p{color:#CBD5EA;max-width:560px;margin:0 0 14px;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:10px;padding:5px 10px;font:500 14px "IBM Plex Mono",monospace}
+.pic{justify-self:end;width:100%;max-width:400px}
+.pic svg{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 34px rgba(0,0,0,.35))}
+
+nav.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:42px}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+nav.tabs .score{margin-left:auto;flex:none;font:500 13px "IBM Plex Mono",monospace;color:var(--mute);padding-left:10px}
+main{padding:26px 0 70px}
+.part-h{margin:6px 0 18px}
+.part-h h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.015em}
+.part-h p{color:var(--mute);margin:6px 0 0;max-width:70ch}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--acc2),transparent 70%)}
+.no-badge{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.src{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--acc);color:#fff}
+.task.say .src{background:var(--ink)}
+:root[data-theme="dark"] .task.say .src{background:#3A4766}
+.task h3{font-size:21px;font-weight:700;flex:1 1 240px}
+.pts{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.uk{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.uk p{margin:0 0 6px}.uk p:last-child{margin:0}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
+.bank span{font:500 14px "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:10px 0 10px 38px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:11px;width:27px;height:27px;border-radius:50%;background:var(--soft);font:600 13px/27px "IBM Plex Mono",monospace;text-align:center}
+ol.items.start-at>li::before{content:attr(data-n)}
+input.g,select.g{font:500 16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--soft);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:3px 7px;margin:0 2px;min-width:72px;max-width:100%}
+select.g{font-family:"Source Sans 3",sans-serif;font-weight:600;border:1px solid var(--line);border-bottom:2px solid var(--mute);padding:5px 7px}
+input.g.long{display:block;width:100%;margin:6px 0 0}
+input.g:focus,select.g:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:500 13px "IBM Plex Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--card);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:500 14px "IBM Plex Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--soft);padding:8px 13px;border-radius:999px;font-weight:600;font-size:15px;text-align:left;min-height:40px}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:15px;background:var(--acc2);border-radius:10px;padding:8px 12px}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.flip{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:13px 14px;text-align:left;display:flex;flex-direction:column;gap:5px;min-height:96px}
+.flip b{font-size:17px;font-family:"Libre Franklin",sans-serif}
+.flip .m{color:var(--acc);font-size:15px}
+.flip .x{color:var(--mute);font-size:14px;font-style:italic}
+.flip .m.hide,.flip .x.hide{display:none}
+.flip .tap{color:var(--mute);font-size:13px}
+.timer{font:500 26px "IBM Plex Mono",monospace;color:var(--acc);min-width:84px}
+.timer.end{color:var(--no)}
+.cue{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;background:var(--card);max-width:620px}
+.cue h4{margin:0 0 8px;font:700 19px "Libre Franklin",sans-serif}
+.cue ul{margin:6px 0 8px;padding-left:22px}
+.card-big{border:2px solid var(--acc);border-radius:16px;padding:20px;background:var(--acc2);font-size:clamp(19px,2.8vw,25px);font-weight:600;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:400;color:var(--mute)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:15px}
+.model{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--soft);font-size:17px}
+.model p{margin:0 0 12px}.model p:last-child{margin:0}
+.model mark{background:transparent;color:inherit;border-radius:3px;padding:0}
+.model.hl-col mark.c{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.model.hl-link mark.l{background:color-mix(in srgb,#E9B11D 35%,transparent)}
+.model.hl-struct .s{outline:2px dashed var(--acc);outline-offset:4px;border-radius:6px}
+.model .tag{display:none;font:600 12px "IBM Plex Mono",monospace;color:var(--acc);margin-right:6px}
+.model.hl-struct .tag{display:inline}
+.pad textarea{width:100%;min-height:300px;font:17px/1.65 "Source Sans 3",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+.pad input.name{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--soft);font-size:15px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:13px;min-height:16px}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--no)!important;color:var(--no)!important}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:16px}
+table.t th,table.t td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:14px;color:var(--mute);font-weight:600}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--no);display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.rec audio{max-width:100%;height:40px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
+ .pic{justify-self:start;max-width:260px;order:-1}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:11px 14px}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="kick"><span class="skill">Writing Task 2</span> IELTS Academic · Cambridge 15, Test 1</div>
+   <h1>Own or rent?</h1>
+   <p>A two-part question essay: why owning a home matters so much in some countries, and is that a good thing? Plan it, find the language, then write it.</p>
+   <div class="facts"><span>40 minutes</span><span>250+ words</span><span>Two-part question</span><span>Band 6 → 7</span></div>
+  </div>
+  <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="An essay sheet with a house sketch and red examiner ticks">
+   <rect x="70" y="26" width="250" height="260" rx="10" fill="#000" opacity=".25" transform="translate(10 10)"/>
+   <rect x="70" y="26" width="250" height="260" rx="10" fill="#FFFFFF"/>
+   <rect x="70" y="26" width="250" height="34" rx="10" fill="#E8ECF4"/><rect x="70" y="50" width="250" height="10" fill="#E8ECF4"/>
+   <text x="88" y="48" font-family="IBM Plex Mono,monospace" font-size="13" fill="#14213D">TASK 2 · 250 words</text>
+   <g stroke="#C8D0DF" stroke-width="3" stroke-linecap="round"><line x1="92" y1="84" x2="296" y2="84"/><line x1="92" y1="104" x2="270" y2="104"/><line x1="92" y1="124" x2="290" y2="124"/><line x1="92" y1="214" x2="296" y2="214"/><line x1="92" y1="234" x2="250" y2="234"/><line x1="92" y1="254" x2="280" y2="254"/></g>
+   <g transform="translate(150 140)"><path d="M0 34 L44 4 L88 34 Z" fill="#D7263D"/><rect x="10" y="34" width="68" height="34" fill="#14213D"/><rect x="38" y="46" width="14" height="22" fill="#F4C542"/><rect x="18" y="42" width="12" height="10" fill="#9FB4D9"/><rect x="58" y="42" width="12" height="10" fill="#9FB4D9"/></g>
+   <g fill="none" stroke="#D7263D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M300 92 l8 9 16 -20"/><path d="M300 222 l8 9 16 -20"/></g>
+   <rect x="300" y="150" width="78" height="14" rx="7" fill="#D7263D" transform="rotate(-38 330 160)"/><rect x="368" y="126" width="16" height="14" rx="3" fill="#14213D" transform="rotate(-38 330 160)"/>
+  </svg></div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap">
+ <button type="button" data-tab="1" aria-selected="true">1 · The task</button>
+ <button type="button" data-tab="2" aria-selected="false">2 · Language &amp; ideas</button>
+ <button type="button" data-tab="3" aria-selected="false">3 · Model &amp; writing</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>Understand the task</h2><p>Before you write a word: what exactly does the examiner want?</p></div>
+
+ <article class="task say">
+  <header><span class="no-badge">01</span><span class="src">Lead-in</span><h3>Talk about it: rent or buy?</h3></header>
+  <div class="body">
+   <p class="ins">Discuss the questions in pairs for 3 minutes. Try to give a <b>reason</b> and an <b>example</b> for each answer.</p>
+   <ol class="items"><li>In Ukraine, do most people own or rent their homes? Why do you think that is?</li><li>At what age do young people usually move out of their parents' home?</li><li>Would you rather buy a small flat or rent a big one? Why?</li><li>What are the hidden costs of owning a home?</li><li>Some people say renting is "throwing money away". Do you agree?</li></ol>
+   <div class="btns"><button class="btn acc" type="button" id="lead-s">Start timer</button><span class="timer" id="lead-t">3:00</span></div>
+  </div>
+ </article>
+
+ <article class="task">
+  <header><span class="no-badge">02</span><span class="src">Cambridge 15 · p.29</span><h3>The exam question</h3></header>
+  <div class="body">
+   <div class="cue" style="max-width:none"><h4>WRITING TASK 2 · You should spend about 40 minutes on this task.</h4>
+    <p style="margin:0 0 8px"><i><b>In some countries, owning a home rather than renting one is very important for people.</b></i></p>
+    <p style="margin:0 0 4px"><i><b>Why might this be the case?</b></i></p>
+    <p style="margin:0 0 8px"><i><b>Do you think this is a positive or negative situation?</b></i></p>
+    <p style="margin:0;color:var(--mute)">Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p></div>
+   <div class="uk" style="margin-top:14px"><p><b>Тип есе: two-part question (direct questions).</b> Тут два окремі питання, і відповісти треба на <b>обидва</b>: (1) <i>чому</i> людям так важливо мати власне житло; (2) <i>добре це чи погано</i> на твою думку.</p><p>Якщо пропустити одне з питань, оцінка за Task Response не буде вищою за 5.</p></div>
+  </div>
+ </article>
+
+ <article class="task" id="w2-type"></article>
+
+ <article class="task">
+  <header><span class="no-badge">04</span><span class="src">Plan</span><h3>A 4-paragraph plan for this essay</h3></header>
+  <div class="body">
+   <div class="tw"><table class="t">
+    <tr><th>Paragraph</th><th>What to write</th><th>Words</th></tr>
+    <tr><td><b>1 · Introduction</b></td><td>Paraphrase the topic + outline what you will discuss + your opinion in one sentence.</td><td class="mono">40–50</td></tr>
+    <tr><td><b>2 · Body 1: Why?</b></td><td>2 reasons why owning matters (financial security, stability, culture…), each explained with an example.</td><td class="mono">90–100</td></tr>
+    <tr><td><b>3 · Body 2: Positive or negative?</b></td><td>Your opinion with 2 supporting points (debt, mobility, communities…) + an example.</td><td class="mono">90–100</td></tr>
+    <tr><td><b>4 · Conclusion</b></td><td>Summarise both answers and restate your opinion. No new ideas!</td><td class="mono">30–40</td></tr>
+   </table></div>
+   <div class="uk" style="margin-top:14px"><p>⏱ <b>Час:</b> 5 хв план → 30 хв пишемо → 5 хв перевіряємо помилки й кількість слів.</p></div>
+  </div>
+ </article>
+
+ <article class="task" id="w2-para"></article>
+ <article class="task" id="w2-intro"></article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>Language &amp; ideas</h2><p>Topic collocations from <i>English Collocations in Use Advanced</i> (Unit 33 Personal finance) plus useful housing phrases.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">07</span><span class="src">Collocations · Unit 33</span><h3>Money &amp; housing collocations</h3></header>
+  <div class="body"><p class="ins">Try to explain each collocation in English first, then tap the card to check the meaning and an example.</p><div class="flips" id="w2-flips"></div></div>
+ </article>
+
+ <article class="task" id="w2-col"></article>
+ <article class="task" id="w2-ideas"></article>
+ <article class="task" id="w2-link"></article>
+ <article class="task" id="w2-pee"></article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>Model answer &amp; your essay</h2><p>See how a Band 7+ essay is built, fix typical mistakes, then write your own.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">12</span><span class="src">Model · Band 7+</span><h3>A model essay</h3></header>
+  <div class="body">
+   <p class="ins">Read the essay. Use the buttons to highlight its <b>structure</b>, <b>collocations</b> and <b>linking words</b>.</p>
+   <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="w2-model" data-mode="struct" aria-pressed="false">Structure</button><button class="btn ghost" type="button" data-hl="w2-model" data-mode="col" aria-pressed="false">Collocations</button><button class="btn ghost" type="button" data-hl="w2-model" data-mode="link" aria-pressed="false">Linking words</button></div>
+   <div class="model" id="w2-model">
+    <p class="s"><span class="tag">INTRO</span>In many parts of the world, from Britain to Ukraine, buying a property is seen as far more desirable than renting one. This essay will examine why <mark class="c">home ownership</mark> is such a <mark class="c">high priority</mark> for so many households and argue that, <mark class="l">although</mark> it brings stability, this preference has some serious drawbacks.</p>
+    <p class="s"><span class="tag">BODY 1 · WHY?</span>The main reason people want to own their home is <mark class="c">financial security</mark>. <mark class="l">Rather than</mark> handing over rent to a landlord every month, homeowners <mark class="c">pay off a mortgage</mark> and, <mark class="l">in the end</mark>, have a valuable asset that they can pass on to their children. <mark class="l">Furthermore</mark>, in countries where <mark class="c">property prices are soaring</mark>, a house is regarded as a <mark class="c">long-term investment</mark> that is safer than savings in a bank. Owning a home <mark class="l">also</mark> gives a <mark class="c">sense of stability</mark>: owners cannot be asked to move out at short notice, so families can <mark class="c">put down roots</mark> in a community.</p>
+    <p class="s"><span class="tag">BODY 2 · POSITIVE OR NEGATIVE?</span>In my view, <mark class="l">however</mark>, this situation is more negative than positive. <mark class="l">Firstly</mark>, the pressure to <mark class="c">get onto the property ladder</mark> forces many young people to <mark class="c">borrow heavily</mark> and take out loans they can barely afford. If <mark class="c">interest rates rise</mark>, they may struggle to <mark class="c">keep afloat</mark> or even <mark class="c">default on their repayments</mark>. <mark class="l">Secondly</mark>, a strong focus on ownership makes people less mobile. <mark class="l">For instance</mark>, a graduate who has just <mark class="c">put down a deposit</mark> on a flat in a small town may turn down a better job in the capital because selling would be too complicated. <mark class="l">Consequently</mark>, both individuals and the wider economy lose out.</p>
+    <p class="s"><span class="tag">CONCLUSION</span><mark class="l">In conclusion</mark>, people value owning a home because it offers financial security and stability. <mark class="l">Nevertheless</mark>, I believe this attitude is largely detrimental, as it pushes many into debt and limits their freedom. Governments should <mark class="l">therefore</mark> make renting a more secure and attractive option.</p>
+   </div>
+   <p class="ins" style="margin:10px 0 0;font-size:15px">≈ 300 words · written for this lesson (not from Cambridge).</p>
+  </div>
+ </article>
+
+ <article class="task" id="w2-err"></article>
+
+ <article class="task">
+  <header><span class="no-badge">14</span><span class="src">Band descriptors</span><h3>How the examiner marks your essay</h3></header>
+  <div class="body">
+   <div class="tw"><table class="t">
+    <tr><th>Criterion</th><th>Що перевіряють</th><th>Як отримати 7</th></tr>
+    <tr><td><b>Task Response</b></td><td>Чи відповів(-ла) на всі частини завдання, чи є чітка позиція.</td><td>Обидва питання, позиція від вступу до висновку, ідеї розвинені прикладами.</td></tr>
+    <tr><td><b>Coherence &amp; Cohesion</b></td><td>Логіка, абзаци, зв'язки між реченнями.</td><td>Одна головна ідея на абзац, linking words без «перебору».</td></tr>
+    <tr><td><b>Lexical Resource</b></td><td>Різноманітність і точність слів.</td><td>Колокації та менш поширені слова, мало помилок у spelling.</td></tr>
+    <tr><td><b>Grammatical Range &amp; Accuracy</b></td><td>Різні конструкції та точність граматики.</td><td>Складні речення (if, which, although), більшість речень без помилок.</td></tr>
+   </table></div>
+  </div>
+ </article>
+
+ <article class="task pad" id="hw">
+  <header><span class="no-badge">HW</span><span class="src">Your essay</span><h3>Write the essay and send it to your teacher</h3></header>
+  <div class="body">
+   <p class="ins">Write your answer to the Cambridge 15 task (at least <b>250 words</b>, about 40 minutes). The checklist updates while you type.</p>
+   <div class="btns" style="margin:0 0 10px"><button class="btn ghost" type="button" id="w2-ts">Start 40-minute timer</button><span class="timer" id="w2-tt">40:00</span></div>
+   <div class="checks" id="w2-ck"></div>
+   <textarea id="w2-ta" placeholder="In many countries…" aria-label="Your essay"></textarea>
+   <div class="btns"><span class="res" id="w2-wc">0 words</span></div>
+   <label style="display:block;margin-top:10px;font-weight:600">Your name <input class="name" type="text" id="w2-name" placeholder="Name Surname" autocomplete="name"></label>
+   <div class="btns"><button class="btn acc" type="button" id="w2-send">📨 Send to teacher</button><button class="btn ghost" type="button" id="reset-all">Reset whole lesson</button></div>
+   <div class="msg" id="w2-msg" role="status"></div>
+  </div>
+ </article>
+</section>
+</main>
+
+<footer><div class="wrap">IELTS Academic · Writing Task 2. Task: Cambridge IELTS 15, Test 1 (p.29). Collocations: English Collocations in Use Advanced, Unit 33. Model essay and exercises written for this lesson.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+let st={},KEY='';
+function loadState(k){KEY=k;try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}st.v=st.v||{};st.sc=st.sc||{}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- Telegram ---------- */
+function chunks(text){const out=[];let t=text;while(t.length>3800){let i=t.lastIndexOf('\n',3800);if(i<1000)i=3800;out.push(t.slice(0,i));t=t.slice(i)}out.push(t);return out}
+async function sendTG(text){for(const p of chunks(text)){const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:p})});const j=await r.json();if(!j.ok)throw new Error('tg')}}
+async function sendTGFile(blob,name,caption){const fd=new FormData();fd.append('chat_id',CHAT_ID);fd.append('caption',caption.slice(0,1000));fd.append('document',blob,name);const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`,{method:'POST',body:fd});const j=await r.json();if(!j.ok)throw new Error('tg')}
+function tgFallback(msgEl,text){const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(text.slice(0,3500))}`;msgEl.className='msg';msgEl.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`}
+
+/* ---------- task builders ---------- */
+let TASKS={};
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);const el=$('score');if(el)el.textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${esc(t.src)}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function intro(t){return `${t.uk?`<div class="uk">${t.uk}</div>`:''}<p class="ins">${t.ins}</p>${t.bank?`<div class="bank">${t.bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=Array.isArray(st.v[id])?st.v[id]:[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),24)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ wire(el,id,[...el.querySelectorAll('input.g')],i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" placeholder="${esc(start)}" autocomplete="off" spellcheck="false" aria-label="answer ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:15px">Інші правильні варіанти теж можливі: порівняй свою відповідь з ключем або спитай учителя.</p></div>`;
+ wire(el,id,[...el.querySelectorAll('input.g')],(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="answer ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--acc)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABCDE'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+
+/* ---------- widgets ---------- */
+function timerUI(tid,bid,secs,label){let left=secs,iv=null;const t=$(tid),b=$(bid);const L=label||'Start timer';const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent=L};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent=L;left=secs}},1000)});reset();return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+function flips(id,list){const el=$(id);el.innerHTML=list.map(([w,m,x])=>`<button type="button" class="flip"><b>${esc(w)}</b><span class="m hide">${esc(m)}</span>${x?`<span class="x hide">${esc(x)}</span>`:''}<span class="tap">tap for meaning</span></button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;b.querySelectorAll('.m,.x').forEach(s=>s.classList.toggle('hide'));const t=b.querySelector('.tap');t.hidden=!t.hidden})}
+function modelToggles(boxId){const box=$(boxId);document.querySelectorAll(`[data-hl="${boxId}"]`).forEach(b=>b.addEventListener('click',()=>{const c='hl-'+b.dataset.mode;box.classList.toggle(c);b.setAttribute('aria-pressed',box.classList.contains(c))}))}
+function pad(cfg){const ta=$(cfg.ta),nm=$(cfg.name),m=$(cfg.msg),ck=$(cfg.checks);const k=cfg.key;
+ if(st[k])ta.value=st[k];if(st.who)nm.value=st.who;
+ ck.innerHTML=cfg.rules.map((r,i)=>`<div class="ck" id="${cfg.ta}-r${i}"><b>${esc(r.label)}</b><span class="found"></span></div>`).join('');
+ const run=()=>{const t=ta.value;const out=cfg.rules.map((r,i)=>{const [ok,f]=r.test(t);const el=$(`${cfg.ta}-r${i}`);el.classList.toggle('done',!!ok);el.querySelector('.found').textContent=f||'';return [r.label,ok,f]});$(cfg.wc).textContent=words(t)+' words';st[k]=t;save();return out};
+ ta.addEventListener('input',run);nm.addEventListener('input',()=>{st.who=nm.value;save()});run();
+ $(cfg.send).addEventListener('click',async()=>{const name=nm.value.trim();if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(words(ta.value)<20){m.className='msg no';m.textContent='Your text is too short to send.';ta.focus();return}
+  const out=run();const sc=Object.keys(TASKS).filter(x=>st.sc[x]).map(x=>`• ${TASKS[x].title}: ${st.sc[x].s}/${st.sc[x].m}`).join('\n');
+  const text=`${cfg.head}\n👤 ${name}\n🔢 ${words(ta.value)} words\n${out.map(([l,ok,f])=>(ok?'✅ ':'⬜ ')+l+(f?' — '+f:'')).join('\n')}\n\n${ta.value.trim()}${sc?'\n\n📊 Lesson tasks:\n'+sc:''}${cfg.extra?cfg.extra():''}`;
+  const b=$(cfg.send);b.disabled=true;m.className='msg';m.textContent='Sending…';
+  try{await sendTG(text);m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your work.'}catch(e){tgFallback(m,text)}b.disabled=false});
+ return run}
+function recorder(cfg){const rb=$(cfg.rec),out=$(cfg.out),sb=$(cfg.send),m=$(cfg.msg);let mr=null,chunks=[],blob=null,t0=0,iv=null;
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){rb.disabled=true;out.innerHTML='<span class="ins" style="margin:0">Recording is not available in this browser. Open the lesson in Chrome on the class website.</span>';sb.hidden=true;return}
+ const stop=()=>{if(mr&&mr.state!=='inactive')mr.stop()};
+ rb.addEventListener('click',async()=>{if(mr&&mr.state==='recording'){stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   mr.onstop=()=>{s.getTracks().forEach(x=>x.stop());clearInterval(iv);blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});const u=URL.createObjectURL(blob);out.innerHTML=`<audio controls src="${u}"></audio><span class="res">${Math.round((Date.now()-t0)/1000)} s</span>`;rb.textContent='🎙 Record again';sb.disabled=false};
+   mr.start();t0=Date.now();rb.textContent='■ Stop';out.innerHTML='<span class="dot"></span><span class="res" id="'+cfg.rec+'-t">0 s</span>';iv=setInterval(()=>{const e=$(cfg.rec+'-t');if(e)e.textContent=Math.round((Date.now()-t0)/1000)+' s';if(cfg.max&&Date.now()-t0>cfg.max*1000)stop()},500)}
+  catch(e){out.innerHTML='<span class="msg no">The microphone is blocked. Allow microphone access in the browser and try again.</span>'}});
+ sb.addEventListener('click',async()=>{const name=($(cfg.name).value||'').trim();if(!name){m.className='msg no';m.textContent='Please write your name first.';$(cfg.name).focus();return}if(!blob)return;
+  sb.disabled=true;m.className='msg';m.textContent='Sending the recording…';const ext=(blob.type.includes('ogg')?'ogg':blob.type.includes('mp4')?'m4a':'webm');
+  try{await sendTGFile(blob,`${cfg.file}-${name.replace(/\s+/g,'_')}.${ext}`,`${cfg.head}\n👤 ${name}${cfg.extra?cfg.extra():''}`);m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your recording.'}catch(e){m.className='msg no';m.textContent='Could not send the recording. Check your internet connection and try again.'}sb.disabled=false})}
+
+loadState('ielts-w2-housing');
+TASKS={
+"w2-type":{n:"03",src:"Task analysis",title:"Analyse the question",kind:"mc",ab:true,
+ ins:"Choose the correct answer.",
+ items:[["What type of Task 2 essay is this?",["Opinion (agree / disagree)","Advantages and disadvantages","Two-part (direct) question","Problem and solution"],2,"Two different questions in one task: 'Why…?' + 'Positive or negative?'"],
+ ["How many questions must you answer?",["One","Two","Three"],1,"Both questions carry equal weight for Task Response."],
+ ["Where should your opinion about 'positive or negative' appear?",["Only in the conclusion","In the introduction and throughout the essay","Nowhere: IELTS essays must stay neutral"],1,"A clear position from the introduction to the conclusion is needed for Band 7 in Task Response."],
+ ["Which plan is best?",["Intro – Why? – Positive/negative – Conclusion","Intro – Advantages of renting – Disadvantages of renting – Conclusion","Intro – A personal story – Conclusion"],0,"One body paragraph for each question keeps the essay clear."],
+ ["'In some countries' means you should…",["write only about Ukraine","write about countries where owning is valued, with examples","list as many countries as possible"],1,"Examples from Ukraine are welcome, but keep the answer general."]]},
+"w2-para":{n:"05",src:"Paraphrasing",title:"Paraphrase the key words",kind:"gap",
+ uk:"<p>Не переписуй завдання дослівно: скопійовані слова не рахуються в 250. Заміни ключові слова синонімами або зміни частину мови.</p>",
+ ins:"Complete the paraphrases.",
+ items:[["owning a home → home ___",["ownership"]],["renting a home → being a ___ (not a landlord)",["tenant"]],["is very important for people → is a top ___ for many households",["priority"]],["Why might this be the case? → What are the ___ for this?",["reasons|causes"]],["a positive or negative situation → a ___ or detrimental development",["beneficial"]],["in some countries → in certain ___ of the world",["parts|regions"]]]},
+"w2-intro":{n:"06",src:"Introduction",title:"Choose the best introduction",kind:"mc",ab:true,
+ ins:"Which introduction would get the highest score? Why are the others weaker?",
+ items:[["Choose the best introduction.",["In some countries, owning a home rather than renting one is very important for people. Why might this be the case? I will talk about it in this essay.","In certain parts of the world, having a property of one's own is considered far more desirable than renting. This essay will explain the reasons for this attitude and argue that it is a largely negative trend.","Nowadays everybody wants a house. Houses are very expensive and I think it is bad because my family rents a flat and we are happy."],1,"B paraphrases the topic, outlines both questions and gives a clear opinion. A copies the task; C is informal and personal."],
+ ["Which sentence is the best thesis (opinion) statement?",["In my opinion, there are many positive and negative sides.","I believe that this preference does more harm than good, as it pushes young people into debt.","Owning a house is good and bad."],1,"A strong thesis is clear and gives a short reason."]]},
+"w2-col":{n:"08",src:"Collocations · practice",title:"Complete the sentences with collocations",kind:"gap",
+ ins:"Use the collocations from the cards. One word in each gap.",
+ bank:["afloat","deposit","heavily","ladder","mortgage","off","roots","security","soaring","supplement"],
+ items:[["Young couples often need to save for years before they can put down a ___ on their first flat.",["deposit"]],["It can take 25 years to pay ___ a mortgage.",["off"]],["Most buyers have to take out a ___ from a bank.",["mortgage"]],["With property prices ___ in big cities, many graduates can't afford to buy.",["soaring"]],["For many people, owning a home means financial ___ in old age.",["security"]],["Getting onto the property ___ is harder than it was for our parents.",["ladder"]],["Some students take a part-time job to ___ their income.",["supplement"]],["When interest rates rise, many families struggle to stay ___.",["afloat"]],["Families who own their home can put down ___ in a neighbourhood.",["roots"]],["It is risky to borrow ___ to buy a house you cannot really afford.",["heavily"]]]},
+"w2-ideas":{n:"09",src:"Ideas bank",title:"Sort the ideas into your plan",kind:"sel",
+ ins:"Which paragraph does each idea belong to?",
+ opts:["Body 1: why owning matters","Body 2: positive effect","Body 2: negative effect"],
+ items:[["Rent payments go to a landlord, while mortgage payments build an asset.","Body 1: why owning matters"],["Young people take on huge debts to buy a flat.","Body 2: negative effect"],["Homeowners tend to look after their neighbourhood and get involved in local life.","Body 2: positive effect"],["In many cultures, owning property is a sign of success and adulthood.","Body 1: why owning matters"],["People may refuse a better job in another city because they can't sell their flat.","Body 2: negative effect"],["Owners can't be forced to move out at short notice.","Body 1: why owning matters"],["Parents can pass a home on to their children, which reduces inequality between generations.","Body 2: positive effect"],["High demand for buying pushes property prices up for everyone.","Body 2: negative effect"]]},
+"w2-link":{n:"10",src:"Coherence",title:"Linking words",kind:"gap",
+ ins:"Complete the paragraph with linking words from the box. Use each word once.",
+ bank:["As a result","Firstly","For example","Furthermore","However","In conclusion"],
+ items:[["___, buying a home is a way to save money for the future.",["Firstly"]],["___, owners can decorate and change their home as they like.",["Furthermore"]],["___, in Kyiv many young families take a mortgage as soon as they find stable jobs.",["For example"]],["___, buying a flat is not always the wisest choice.",["However"]],["Many buyers borrow more than they can afford. ___, they live under constant financial stress.",["As a result"]],["___, owning a home has clear benefits, but it should not be seen as the only way to live well.",["In conclusion"]]]},
+"w2-pee":{n:"11",src:"P.E.E.",title:"Build a body paragraph: Point – Explain – Example",kind:"sel",
+ uk:"<p><b>P.E.E.</b> = <b>P</b>oint (головна думка) → <b>E</b>xplain (поясни чому) → <b>E</b>xample (приклад) → <b>Link</b> (повернення до питання). Так будується кожен body paragraph.</p>",
+ ins:"Decide what each sentence does in the paragraph.",
+ opts:["Point","Explanation","Example","Link back to the question"],
+ items:[["Another reason why people prefer to buy is the feeling of stability it gives.","Point"],["Tenants can be asked to leave when their contract ends, whereas owners decide for themselves how long they stay.","Explanation"],["My aunt, for instance, has rented five different flats in Lviv in ten years, and her children have had to change schools twice.","Example"],["This is why, for many families, owning a home is worth the financial sacrifice.","Link back to the question"]]},
+"w2-err":{n:"13",src:"Accuracy",title:"Correct the collocation mistakes",kind:"gap",
+ ins:"Each sentence has one wrong word (in brackets). Write the correct word.",
+ items:[["Most people have to (make) ___ out a mortgage to buy a house.",["take"]],["They (did) ___ down a deposit of 20 per cent.",["put"]],["Rents in the capital are very (big) ___.",["high"]],["It took them 20 years to pay (over) ___ their debts.",["off|back"]],["Owning a house gives people financial (safety) ___.",["security"]],["Many buyers see a house as a long-(time) ___ investment.",["term"]]]}
+};
+flips("w2-flips",[
+ ["take out a mortgage","взяти іпотеку","Most buyers take out a 20-year mortgage."],
+ ["pay off a mortgage / a debt","повністю виплатити","They finally paid off their mortgage at 55."],
+ ["put down a deposit","внести перший внесок","You need to put down a deposit of 10–20%."],
+ ["get onto the property ladder","купити перше житло","It's hard for young people to get onto the property ladder."],
+ ["soaring property prices","стрімке зростання цін на житло","Soaring property prices push people to rent."],
+ ["financial security","фінансова стабільність, захищеність","A home gives financial security in old age."],
+ ["a long-term investment","довгострокова інвестиція","Many see a flat as a long-term investment."],
+ ["borrow heavily","брати великі кредити","Some families borrow heavily to buy a house."],
+ ["run up debts","накопичувати борги","Students often run up debts at university."],
+ ["clear / outstanding debts","погасити / непогашені борги","He cleared his outstanding debts last year."],
+ ["keep / stay afloat","залишатися на плаву (фінансово)","Small businesses struggle to stay afloat."],
+ ["default on repayments","не виплачувати кредит вчасно","If rates rise, borrowers may default on repayments."],
+ ["supplement one's income","мати додатковий дохід","She rents out a room to supplement her income."],
+ ["interest rates rise / fall","відсоткові ставки зростають / падають","Interest rates rose sharply in 2023."],
+ ["a sense of stability","відчуття стабільності","Owning gives families a sense of stability."],
+ ["put down roots","пустити коріння, осісти","They bought a house and put down roots in the village."]
+]);
+timerUI("lead-t","lead-s",180);
+timerUI("w2-tt","w2-ts",2400,"Start 40-minute timer");
+modelToggles("w2-model");
+{const COL=["mortgage","deposit","property ladder","financial security","long-term investment","interest rate","borrow heavily","debt","afloat","property prices","sense of stability","put down roots","landlord","tenant","home ownership","priority","asset","afford"];
+ const LINK=["firstly","secondly","furthermore","moreover","however","nevertheless","consequently","as a result","for instance","for example","in addition","on the other hand","therefore","in conclusion","although","whereas"];
+ const found=(t,list)=>list.filter(w=>t.toLowerCase().includes(w));
+ pad({ta:"w2-ta",name:"w2-name",msg:"w2-msg",checks:"w2-ck",wc:"w2-wc",send:"w2-send",key:"hw",head:"✍️ IELTS Writing Task 2 · Own or rent? (Cambridge 15, Test 1)",
+  rules:[
+   {label:"250+ words",test:t=>[words(t)>=250,words(t)+' / 250']},
+   {label:"4 or more paragraphs",test:t=>{const n=t.split(/\n\s*\n|\n/).filter(p=>p.trim().split(/\s+/).length>8).length;return [n>=4,n+' found']}},
+   {label:"Answers 'Why?'",test:t=>{const ok=/\b(reason|because|due to|this is why|why)\b/i.test(t);return [ok,ok?'✓':'']}},
+   {label:"Positive or negative: clear opinion",test:t=>{const ok=/\b(i believe|in my (view|opinion)|i (would )?argue|i think|from my point of view)\b/i.test(t)&&/\b(positive|negative|beneficial|detrimental|harmful|advantageous|good|bad)\b/i.test(t);return [ok,ok?'✓':'']}},
+   {label:"5+ topic collocations",test:t=>{const f=found(t,COL);return [f.length>=5,f.join(', ')]}},
+   {label:"4+ linking words",test:t=>{const f=found(t,LINK);return [f.length>=4,f.join(', ')]}},
+   {label:"No contractions (don't, it's…)",test:t=>{const f=(t.match(/\b\w+n't\b|\b(it|that|there|he|she)'s\b|\b(i|you|we|they)'(re|ve|ll|m|d)\b/gi)||[]);return [t.trim()&&!f.length,f.length?'found: '+[...new Set(f)].slice(0,4).join(', '):'']}}
+  ]});}
+
+/* ---------- init ---------- */
+Object.entries(TASKS).forEach(([id,t])=>{if($(id))({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t)});
+totals();
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
+{const b=$('reset-all');if(b){let armed=null;b.addEventListener('click',()=>{if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}}
+
+}
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/IELTS/Writing';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>

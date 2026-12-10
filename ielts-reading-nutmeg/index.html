@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>IELTS Reading Nutmeg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Libre+Franklin:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--acc:#1E8E5A}
+/*
+VOICE: calm, exam-serious, encouraging: an IELTS prep room, not a toy.
+IDEA: the official answer sheet and examiner's band card.
+PICTURE: each hero draws the lesson's own object (essay sheet, chart, spice, mic).
+COLOUR: ink navy + paper; one skill accent per lesson (--acc).
+TYPE: Libre Franklin for headings, Source Sans 3 body, IBM Plex Mono for numbers.
+*/
+:root{color-scheme:light dark;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--ink);color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"] .hero{background:#0A1020}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
+.kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
+.kick .skill{background:var(--acc);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700}
+.hero h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
+.hero p{color:#CBD5EA;max-width:560px;margin:0 0 14px;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:10px;padding:5px 10px;font:500 14px "IBM Plex Mono",monospace}
+.pic{justify-self:end;width:100%;max-width:400px}
+.pic svg{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 34px rgba(0,0,0,.35))}
+
+nav.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:42px}
+nav.tabs button[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+nav.tabs .score{margin-left:auto;flex:none;font:500 13px "IBM Plex Mono",monospace;color:var(--mute);padding-left:10px}
+main{padding:26px 0 70px}
+.part-h{margin:6px 0 18px}
+.part-h h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.015em}
+.part-h p{color:var(--mute);margin:6px 0 0;max-width:70ch}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--acc2),transparent 70%)}
+.no-badge{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.src{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--acc);color:#fff}
+.task.say .src{background:var(--ink)}
+:root[data-theme="dark"] .task.say .src{background:#3A4766}
+.task h3{font-size:21px;font-weight:700;flex:1 1 240px}
+.pts{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.uk{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.uk p{margin:0 0 6px}.uk p:last-child{margin:0}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
+.bank span{font:500 14px "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:10px 0 10px 38px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:11px;width:27px;height:27px;border-radius:50%;background:var(--soft);font:600 13px/27px "IBM Plex Mono",monospace;text-align:center}
+ol.items.start-at>li::before{content:attr(data-n)}
+input.g,select.g{font:500 16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--soft);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:3px 7px;margin:0 2px;min-width:72px;max-width:100%}
+select.g{font-family:"Source Sans 3",sans-serif;font-weight:600;border:1px solid var(--line);border-bottom:2px solid var(--mute);padding:5px 7px}
+input.g.long{display:block;width:100%;margin:6px 0 0}
+input.g:focus,select.g:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:500 13px "IBM Plex Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--card);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:500 14px "IBM Plex Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--soft);padding:8px 13px;border-radius:999px;font-weight:600;font-size:15px;text-align:left;min-height:40px}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:15px;background:var(--acc2);border-radius:10px;padding:8px 12px}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.flip{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:13px 14px;text-align:left;display:flex;flex-direction:column;gap:5px;min-height:96px}
+.flip b{font-size:17px;font-family:"Libre Franklin",sans-serif}
+.flip .m{color:var(--acc);font-size:15px}
+.flip .x{color:var(--mute);font-size:14px;font-style:italic}
+.flip .m.hide,.flip .x.hide{display:none}
+.flip .tap{color:var(--mute);font-size:13px}
+.timer{font:500 26px "IBM Plex Mono",monospace;color:var(--acc);min-width:84px}
+.timer.end{color:var(--no)}
+.cue{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;background:var(--card);max-width:620px}
+.cue h4{margin:0 0 8px;font:700 19px "Libre Franklin",sans-serif}
+.cue ul{margin:6px 0 8px;padding-left:22px}
+.card-big{border:2px solid var(--acc);border-radius:16px;padding:20px;background:var(--acc2);font-size:clamp(19px,2.8vw,25px);font-weight:600;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:400;color:var(--mute)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:15px}
+.model{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--soft);font-size:17px}
+.model p{margin:0 0 12px}.model p:last-child{margin:0}
+.model mark{background:transparent;color:inherit;border-radius:3px;padding:0}
+.model.hl-col mark.c{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.model.hl-link mark.l{background:color-mix(in srgb,#E9B11D 35%,transparent)}
+.model.hl-struct .s{outline:2px dashed var(--acc);outline-offset:4px;border-radius:6px}
+.model .tag{display:none;font:600 12px "IBM Plex Mono",monospace;color:var(--acc);margin-right:6px}
+.model.hl-struct .tag{display:inline}
+.pad textarea{width:100%;min-height:300px;font:17px/1.65 "Source Sans 3",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+.pad input.name{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--soft);font-size:15px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:13px;min-height:16px}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--no)!important;color:var(--no)!important}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:16px}
+table.t th,table.t td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:14px;color:var(--mute);font-weight:600}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--no);display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.rec audio{max-width:100%;height:40px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
+ .pic{justify-self:start;max-width:260px;order:-1}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:11px 14px}
+}
+</style>
+</head>
+<body>
+<style>
+.sheet{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.sheet .row{display:grid;grid-template-columns:52px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.sheet .row:last-child{border-bottom:0}
+.sheet .qn{background:var(--soft);font:600 16px "IBM Plex Mono",monospace;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;border-right:1px solid var(--line)}
+.sheet .qb{padding:10px 14px}
+.sheet .sec{background:var(--ink);color:var(--card);padding:8px 14px;font-weight:700}
+:root[data-theme="dark"] .sheet .sec{background:#2A3656}
+.tf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tf button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:6px 12px;font:600 14px "IBM Plex Mono",monospace;min-height:40px}
+.tf button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mark{font:600 13px "IBM Plex Mono",monospace;margin-left:6px}
+.mark.ok{color:var(--ok)}.mark.no{color:var(--no)}
+.expl{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.band{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:12px;background:var(--acc2);border:1px solid var(--acc)}
+.band b{font:600 34px "IBM Plex Mono",monospace;color:var(--acc)}
+.mini{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--soft)}
+.mini h4{margin:0 0 6px;font:700 18px "Libre Franklin",sans-serif}
+.mini p{margin:0}
+.examtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+</style>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="kick"><span class="skill">Reading</span> IELTS Academic · Cambridge 15, Test 1, Passage 1</div>
+   <h1>Nutmeg: a valuable spice</h1>
+   <p>Learn how to deal with note completion, TRUE / FALSE / NOT GIVEN and table completion, then do Passage 1 under exam timing with an answer sheet that checks itself.</p>
+   <div class="facts"><span>20 minutes</span><span>13 questions</span><span>Notes · T/F/NG · Table</span></div>
+  </div>
+  <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="A nutmeg fruit split open showing the seed and red aril">
+   <ellipse cx="200" cy="268" rx="120" ry="12" fill="#000" opacity=".25"/>
+   <path d="M120 150 q0 -100 80 -112 q80 12 80 112 q0 96 -80 104 q-80 -8 -80 -104z" fill="#F2D27A"/>
+   <path d="M150 150 q0 -70 50 -80 q50 10 50 80 q0 70 -50 76 q-50 -6 -50 -76z" fill="#FFF4D6"/>
+   <ellipse cx="200" cy="154" rx="38" ry="48" fill="#6B3A22"/>
+   <g fill="none" stroke="#D7263D" stroke-width="7" stroke-linecap="round"><path d="M172 118 q10 30 -4 60"/><path d="M200 106 q14 40 0 96"/><path d="M228 118 q-10 34 4 60"/><path d="M180 112 q40 10 40 50"/></g>
+   <ellipse cx="190" cy="138" rx="9" ry="13" fill="#fff" opacity=".25"/>
+   <path d="M200 38 q-6 -18 10 -26" fill="none" stroke="#4E7D3A" stroke-width="6" stroke-linecap="round"/>
+   <path d="M210 14 q34 -8 46 20 q-34 10 -46 -20z" fill="#3E8E4F"/>
+  </svg></div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap">
+ <button type="button" data-tab="1" aria-selected="true">1 · Strategies</button>
+ <button type="button" data-tab="2" aria-selected="false">2 · Exam: Passage 1</button>
+ <button type="button" data-tab="3" aria-selected="false">3 · After reading</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>Strategies</h2><p>Three question types from Passage 1, and how to beat them.</p></div>
+ <article class="task">
+  <header><span class="no-badge">01</span><span class="src">Strategy</span><h3>Як працювати з цими типами питань</h3></header>
+  <div class="body">
+   <div class="tw"><table class="t">
+    <tr><th>Тип</th><th>Що робити</th><th>Пастки</th></tr>
+    <tr><td><b>Note / table completion</b></td><td>Прочитай ліміт слів (ONE WORD ONLY!). Вгадай частину мови для пропуску. Знайди в тексті синоніми слів навколо пропуску. Відповіді йдуть по порядку тексту.</td><td>Зайве слово = помилка. Слово треба взяти <b>з тексту</b> без змін і без орфографічних помилок.</td></tr>
+    <tr><td><b>TRUE / FALSE / NOT GIVEN</b></td><td>TRUE — текст каже те саме іншими словами. FALSE — текст каже протилежне. NOT GIVEN — у тексті про це нічого немає.</td><td>Не використовуй власні знання! Слова-«пастки»: <i>all, most, only, first, always</i>.</td></tr>
+    <tr><td><b>Skimming &amp; scanning</b></td><td>Спершу 2 хв — швидко переглянь текст: про що кожен абзац. Потім шукай дати, імена, числа.</td><td>Не читай кожне слово: 20 хвилин на 13 питань.</td></tr>
+   </table></div>
+  </div>
+ </article>
+
+ <article class="task">
+  <header><span class="no-badge">02</span><span class="src">Warm-up text</span><h3>Practice text: Cinnamon</h3></header>
+  <div class="body">
+   <div class="mini"><h4>Cinnamon: the bark that crossed oceans</h4>
+    <p>Cinnamon comes from the inner bark of several trees of the genus <i>Cinnamomum</i>. The most prized variety, often called "true cinnamon", grows mainly in Sri Lanka, while the cheaper cassia is produced in China and Indonesia. In ancient Egypt, cinnamon was used in perfumes and in the preparation of mummies, and it was so expensive that it was sometimes presented as a gift to rulers. For centuries, Arab traders kept its origin secret, telling stories of giant birds that built their nests from cinnamon sticks. In the early 1500s, Portuguese sailors reached Sri Lanka and took control of the trade, but they were later replaced by the Dutch, who began growing cinnamon on plantations around 1770. Today, cinnamon is one of the most widely used spices in the world, and Sri Lanka still produces most of the world's true cinnamon.</p></div>
+   <p class="ins" style="margin:8px 0 0;font-size:15px">Practice text written for this lesson.</p>
+  </div>
+ </article>
+ <article class="task" id="rd-tfng"></article>
+ <article class="task" id="rd-type"></article>
+ <article class="task" id="rd-vocab"></article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>Exam: Reading Passage 1</h2><p>Open <b>Cambridge IELTS 15, pages 16–19</b>. Read the passage in the book and write your answers here.</p></div>
+ <article class="task" id="exam">
+  <header><span class="no-badge">05</span><span class="src">Answer sheet</span><h3>Questions 1–13 · Nutmeg – a valuable spice</h3><span class="pts" id="exam-pts"></span></header>
+  <div class="body">
+   <div class="examtop"><label style="font-weight:600">Your name <input class="g" type="text" id="ex-name" placeholder="Name Surname" autocomplete="name" style="width:14em;font-family:'Source Sans 3',sans-serif"></label><button class="btn acc" type="button" id="ex-start">Start 20 minutes</button><span class="timer" id="ex-t">20:00</span></div>
+   <div class="sheet" id="sheet"></div>
+   <div class="btns"><button class="btn acc" type="button" id="ex-check">Check &amp; send to teacher</button><button class="btn ghost" type="button" id="ex-reset">Reset answers</button><span class="res" id="ex-res"></span></div>
+   <div class="band" id="ex-band" hidden></div>
+   <div class="msg" id="ex-msg" role="status"></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>After reading</h2><p>Useful collocations from the passage and a short discussion.</p></div>
+ <article class="task" id="rd-col"></article>
+ <article class="task say">
+  <header><span class="no-badge">07</span><span class="src">Speaking Part 3 style</span><h3>Discussion: trade, food and history</h3></header>
+  <div class="body">
+   <ol class="items"><li>Why do you think spices were once worth more than gold?</li><li>Which foods or products from other countries are now part of everyday life in Ukraine?</li><li>Is it fair when one company controls the trade in an important product? Why / why not?</li><li>How has global trade changed the food people eat today compared with 50 years ago?</li><li>Should countries try to produce more of their own food instead of importing it?</li></ol>
+   <div class="btns"><button class="btn acc" type="button" id="dis-s">Start timer</button><span class="timer" id="dis-t">4:00</span></div>
+   <div class="phr"><span>I'd say that…</span><span>One reason is that…</span><span>It largely depends on…</span><span>On the one hand… on the other hand…</span><span>A good example of this is…</span></div>
+  </div>
+ </article>
+ <div class="btns"><button class="btn ghost" type="button" id="reset-all">Reset whole lesson</button></div>
+</section>
+</main>
+<footer><div class="wrap">IELTS Academic · Reading. Passage and questions: Cambridge IELTS 15, Test 1, Reading Passage 1 (pp.16–19), used from the book; answer key p.120. Practice text, explanations and exercises written for this lesson.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+let st={},KEY='';
+function loadState(k){KEY=k;try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}st.v=st.v||{};st.sc=st.sc||{}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- Telegram ---------- */
+function chunks(text){const out=[];let t=text;while(t.length>3800){let i=t.lastIndexOf('\n',3800);if(i<1000)i=3800;out.push(t.slice(0,i));t=t.slice(i)}out.push(t);return out}
+async function sendTG(text){for(const p of chunks(text)){const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:p})});const j=await r.json();if(!j.ok)throw new Error('tg')}}
+async function sendTGFile(blob,name,caption){const fd=new FormData();fd.append('chat_id',CHAT_ID);fd.append('caption',caption.slice(0,1000));fd.append('document',blob,name);const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`,{method:'POST',body:fd});const j=await r.json();if(!j.ok)throw new Error('tg')}
+function tgFallback(msgEl,text){const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(text.slice(0,3500))}`;msgEl.className='msg';msgEl.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`}
+
+/* ---------- task builders ---------- */
+let TASKS={};
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);const el=$('score');if(el)el.textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${esc(t.src)}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function intro(t){return `${t.uk?`<div class="uk">${t.uk}</div>`:''}<p class="ins">${t.ins}</p>${t.bank?`<div class="bank">${t.bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=Array.isArray(st.v[id])?st.v[id]:[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),24)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ wire(el,id,[...el.querySelectorAll('input.g')],i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" placeholder="${esc(start)}" autocomplete="off" spellcheck="false" aria-label="answer ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:15px">Інші правильні варіанти теж можливі: порівняй свою відповідь з ключем або спитай учителя.</p></div>`;
+ wire(el,id,[...el.querySelectorAll('input.g')],(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="answer ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--acc)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABCDE'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+
+/* ---------- widgets ---------- */
+function timerUI(tid,bid,secs,label){let left=secs,iv=null;const t=$(tid),b=$(bid);const L=label||'Start timer';const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent=L};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent=L;left=secs}},1000)});reset();return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+function flips(id,list){const el=$(id);el.innerHTML=list.map(([w,m,x])=>`<button type="button" class="flip"><b>${esc(w)}</b><span class="m hide">${esc(m)}</span>${x?`<span class="x hide">${esc(x)}</span>`:''}<span class="tap">tap for meaning</span></button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;b.querySelectorAll('.m,.x').forEach(s=>s.classList.toggle('hide'));const t=b.querySelector('.tap');t.hidden=!t.hidden})}
+function modelToggles(boxId){const box=$(boxId);document.querySelectorAll(`[data-hl="${boxId}"]`).forEach(b=>b.addEventListener('click',()=>{const c='hl-'+b.dataset.mode;box.classList.toggle(c);b.setAttribute('aria-pressed',box.classList.contains(c))}))}
+function pad(cfg){const ta=$(cfg.ta),nm=$(cfg.name),m=$(cfg.msg),ck=$(cfg.checks);const k=cfg.key;
+ if(st[k])ta.value=st[k];if(st.who)nm.value=st.who;
+ ck.innerHTML=cfg.rules.map((r,i)=>`<div class="ck" id="${cfg.ta}-r${i}"><b>${esc(r.label)}</b><span class="found"></span></div>`).join('');
+ const run=()=>{const t=ta.value;const out=cfg.rules.map((r,i)=>{const [ok,f]=r.test(t);const el=$(`${cfg.ta}-r${i}`);el.classList.toggle('done',!!ok);el.querySelector('.found').textContent=f||'';return [r.label,ok,f]});$(cfg.wc).textContent=words(t)+' words';st[k]=t;save();return out};
+ ta.addEventListener('input',run);nm.addEventListener('input',()=>{st.who=nm.value;save()});run();
+ $(cfg.send).addEventListener('click',async()=>{const name=nm.value.trim();if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(words(ta.value)<20){m.className='msg no';m.textContent='Your text is too short to send.';ta.focus();return}
+  const out=run();const sc=Object.keys(TASKS).filter(x=>st.sc[x]).map(x=>`• ${TASKS[x].title}: ${st.sc[x].s}/${st.sc[x].m}`).join('\n');
+  const text=`${cfg.head}\n👤 ${name}\n🔢 ${words(ta.value)} words\n${out.map(([l,ok,f])=>(ok?'✅ ':'⬜ ')+l+(f?' — '+f:'')).join('\n')}\n\n${ta.value.trim()}${sc?'\n\n📊 Lesson tasks:\n'+sc:''}${cfg.extra?cfg.extra():''}`;
+  const b=$(cfg.send);b.disabled=true;m.className='msg';m.textContent='Sending…';
+  try{await sendTG(text);m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your work.'}catch(e){tgFallback(m,text)}b.disabled=false});
+ return run}
+function recorder(cfg){const rb=$(cfg.rec),out=$(cfg.out),sb=$(cfg.send),m=$(cfg.msg);let mr=null,chunks=[],blob=null,t0=0,iv=null;
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){rb.disabled=true;out.innerHTML='<span class="ins" style="margin:0">Recording is not available in this browser. Open the lesson in Chrome on the class website.</span>';sb.hidden=true;return}
+ const stop=()=>{if(mr&&mr.state!=='inactive')mr.stop()};
+ rb.addEventListener('click',async()=>{if(mr&&mr.state==='recording'){stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   mr.onstop=()=>{s.getTracks().forEach(x=>x.stop());clearInterval(iv);blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});const u=URL.createObjectURL(blob);out.innerHTML=`<audio controls src="${u}"></audio><span class="res">${Math.round((Date.now()-t0)/1000)} s</span>`;rb.textContent='🎙 Record again';sb.disabled=false};
+   mr.start();t0=Date.now();rb.textContent='■ Stop';out.innerHTML='<span class="dot"></span><span class="res" id="'+cfg.rec+'-t">0 s</span>';iv=setInterval(()=>{const e=$(cfg.rec+'-t');if(e)e.textContent=Math.round((Date.now()-t0)/1000)+' s';if(cfg.max&&Date.now()-t0>cfg.max*1000)stop()},500)}
+  catch(e){out.innerHTML='<span class="msg no">The microphone is blocked. Allow microphone access in the browser and try again.</span>'}});
+ sb.addEventListener('click',async()=>{const name=($(cfg.name).value||'').trim();if(!name){m.className='msg no';m.textContent='Please write your name first.';$(cfg.name).focus();return}if(!blob)return;
+  sb.disabled=true;m.className='msg';m.textContent='Sending the recording…';const ext=(blob.type.includes('ogg')?'ogg':blob.type.includes('mp4')?'m4a':'webm');
+  try{await sendTGFile(blob,`${cfg.file}-${name.replace(/\s+/g,'_')}.${ext}`,`${cfg.head}\n👤 ${name}${cfg.extra?cfg.extra():''}`);m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your recording.'}catch(e){m.className='msg no';m.textContent='Could not send the recording. Check your internet connection and try again.'}sb.disabled=false})}
+
+loadState('ielts-rd-nutmeg');
+const TFNG=["TRUE","FALSE","NOT GIVEN"];
+TASKS={
+"rd-tfng":{n:"03",src:"T / F / NG practice",title:"Cinnamon: TRUE, FALSE or NOT GIVEN?",kind:"mc",
+ ins:"Do the statements agree with the information in the practice text?",
+ items:[["True cinnamon is mainly grown in China.",TFNG,1,"The text says true cinnamon grows mainly in Sri Lanka; China produces cassia."],
+ ["In ancient Egypt, cinnamon was used for more than cooking.",TFNG,0,"It was used in perfumes and in preparing mummies."],
+ ["Egyptian rulers preferred cinnamon to any other gift.",TFNG,2,"It was given to rulers, but nothing is said about what they preferred."],
+ ["Arab traders told stories to hide where cinnamon came from.",TFNG,0,"'kept its origin secret, telling stories of giant birds'."],
+ ["The Portuguese controlled the cinnamon trade until modern times.",TFNG,1,"They were later replaced by the Dutch."],
+ ["Dutch plantations produced more cinnamon than wild trees.",TFNG,2,"Plantations are mentioned, but no comparison of amounts."],
+ ["Most of the world's true cinnamon still comes from Sri Lanka.",TFNG,0,"'Sri Lanka still produces most of the world's true cinnamon.'"]]},
+"rd-type":{n:"04",src:"Prediction",title:"Predict the kind of word for each gap",kind:"mc",
+ uk:"<p>Перед читанням подивися на пропуски в Questions 1–4 і 8–13 і вгадай, <b>яке слово</b> там має бути. Так ти знатимеш, що шукати в тексті.</p>",
+ ins:"Look at the gaps from the exam questions. What kind of word is missing?",
+ items:[["Q1 · the leaves of the tree are ___ in shape",["an adjective","a noun (a thing)","a number"],0,"'… in shape' needs an adjective describing a shape."],
+ ["Q2 · the ___ surrounds the fruit and breaks open when the fruit is ripe",["a verb","a noun (part of the fruit)","an adjective"],1,"After 'the' we need a noun: a part of the fruit."],
+ ["Q8 · Nutmeg was brought to Europe by the ___",["a place","a group of people","a date"],1,"'brought by the…' → people who transported it."],
+ ["Q10 · The Dutch put ___ on nutmeg to avoid it being cultivated outside the islands",["a substance","a person","a number"],0,"You put something (a substance) on the seeds."],
+ ["Q12 · 1770 – nutmeg plants were secretly taken to ___",["a place name","a verb","an adjective"],0,"'taken to…' → a place."],
+ ["Q13 · half the plantations were destroyed by a ___",["a natural event","a person","a tool"],0,"Something that can destroy plantations: a natural disaster."]]},
+"rd-vocab":{n:"05",src:"Pre-reading vocabulary",title:"Key words from the passage",kind:"sel",
+ ins:"Match the words from the passage with their meanings.",
+ opts:["having leaves all year round","the outer covering of a fruit or seed","complete control of the trade in a product","to take something illegally into or out of a place","to grow or develop very well","to take control of something by force","to pull a plant out of the ground","a very infectious disease that kills many people","belonging to only one person or group","to rise very quickly (prices)"],
+ items:[["evergreen","having leaves all year round"],["husk","the outer covering of a fruit or seed"],["monopoly","complete control of the trade in a product"],["smuggle","to take something illegally into or out of a place"],["thrive","to grow or develop very well"],["seize","to take control of something by force"],["uproot","to pull a plant out of the ground"],["plague","a very infectious disease that kills many people"],["exclusive","belonging to only one person or group"],["soar","to rise very quickly (prices)"]]},
+"rd-col":{n:"06",src:"Collocations",title:"Collocations from the passage",kind:"gap",
+ ins:"Complete the sentences (my own examples) with words that collocate as in the passage.",
+ bank:["expense","monopoly","prized","seized","settlement","soared","thrived","wiped"],
+ items:[["Saffron is still a highly ___ spice because it is so hard to harvest.",["prized"]],["When the harvest failed, coffee prices ___ across Europe.",["soared"]],["Wealthy families were willing to spare no ___ to buy rare spices.",["expense"]],["After years of conflict, the two countries reached a compromise ___.",["settlement"]],["For a century, one company had a ___ over the tea trade.",["monopoly"]],["A terrible storm ___ out most of the island's plantations.",["wiped"]],["The navy ___ the port by force in 1809.",["seized"]],["The young trees ___ in the warm, wet climate.",["thrived"]]]}
+};
+timerUI("dis-t","dis-s",240);
+/* ---------- exam answer sheet ---------- */
+{const Q=[
+ {sec:"Questions 1–4 · Complete the notes. Choose ONE WORD ONLY from the passage. · The nutmeg tree and fruit"},
+ {n:1,t:"the leaves of the tree are ___ in shape",a:["oval"],e:"Paragraph 1: 'tough, dark green oval leaves'."},
+ {n:2,t:"the ___ surrounds the fruit and breaks open when the fruit is ripe",a:["husk"],e:"Paragraph 1: the fruit is 'encased in a fleshy husk', which splits when ripe."},
+ {n:3,t:"the ___ is used to produce the spice nutmeg",a:["seed"],e:"Paragraph 1: nutmeg is produced 'from the dried seed'."},
+ {n:4,t:"the covering known as the aril is used to produce ___",a:["mace"],e:"Paragraph 1: 'the latter (mace) from the aril'."},
+ {sec:"Questions 5–7 · TRUE / FALSE / NOT GIVEN"},
+ {n:5,t:"In the Middle Ages, most Europeans knew where nutmeg was grown.",tf:"FALSE",e:"Paragraph 2: the Arabs 'never revealed the exact location' of the source."},
+ {n:6,t:"The VOC was the world's first major trading company.",tf:"NOT GIVEN",e:"Paragraph 4: the VOC was the richest by 1617, but nothing says it was the first."},
+ {n:7,t:"Following the Treaty of Breda, the Dutch had control of all the islands where nutmeg grew.",tf:"TRUE",e:"Paragraph 5: after Breda the Dutch got Run and had a monopoly over every nutmeg-producing island."},
+ {sec:"Questions 8–13 · Complete the table. Choose ONE WORD ONLY from the passage."},
+ {n:8,t:"Middle Ages: Nutmeg was brought to Europe by the ___",a:["arabs"],e:"Paragraph 2: 'the Arabs were the exclusive importers of the spice to Europe'."},
+ {n:9,t:"17th century: demand grew; nutmeg was believed to be effective against the disease known as the ___",a:["plague"],e:"Paragraph 4: doctors decided nutmeg held the cure for the plague."},
+ {n:10,t:"The Dutch put ___ on nutmeg to avoid it being cultivated outside the islands",a:["lime"],e:"Paragraph 5: exported nutmeg was covered with lime so no fertile seed left."},
+ {n:11,t:"The Dutch finally obtained the island of ___ from the British",a:["run"],e:"Paragraph 5: the British gave Run in exchange for Manhattan."},
+ {n:12,t:"Late 18th century: 1770 – nutmeg plants were secretly taken to ___",a:["mauritius"],e:"Paragraph 6: Pierre Poivre smuggled plants to Mauritius."},
+ {n:13,t:"1778 – half the Banda Islands' nutmeg plantations were destroyed by a ___",a:["tsunami"],e:"Paragraph 6: a volcanic eruption caused a tsunami."}];
+ const sv=st.exam||{};const sheet=$("sheet");
+ sheet.innerHTML=Q.map(q=>q.sec?`<div class="sec">${esc(q.sec)}</div>`:`<div class="row"><div class="qn">${q.n}</div><div class="qb">${q.tf?`${esc(q.t)}<div class="tf" data-n="${q.n}">${TFNG.map(o=>`<button type="button" data-v="${o}" aria-pressed="false">${o}</button>`).join('')}</div>`:(()=>{const [b,a]=q.t.split('___');return `${esc(b)}<input class="g" data-n="${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${q.n}" style="width:10ch">${esc(a)}`})()}<span class="mark" data-m="${q.n}"></span><span class="expl" data-e="${q.n}" hidden></span></div></div>`).join('');
+ const val=n=>{const i=sheet.querySelector(`input[data-n="${n}"]`);if(i)return i.value.trim();const p=sheet.querySelector(`.tf[data-n="${n}"] [aria-pressed="true"]`);return p?p.dataset.v:''};
+ const store=()=>{const o={};Q.filter(q=>q.n).forEach(q=>o[q.n]=val(q.n));st.exam=o;save()};
+ sheet.querySelectorAll('input').forEach(i=>{if(sv[i.dataset.n])i.value=sv[i.dataset.n];i.addEventListener('input',store)});
+ sheet.querySelectorAll('.tf').forEach(g=>{const n=g.dataset.n;g.querySelectorAll('button').forEach(b=>{if(sv[n]===b.dataset.v)b.setAttribute('aria-pressed','true');b.addEventListener('click',()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');store()})})});
+ const nm=$("ex-name");if(st.who)nm.value=st.who;nm.addEventListener('input',()=>{st.who=nm.value;save()});
+ let t0=null;const resetT=timerUI("ex-t","ex-start",1200,"Start 20 minutes");$("ex-start").addEventListener('click',()=>{if(!t0)t0=Date.now()});
+ const band=s=>{const p=Math.round(s*40/13);return p>=39?9:p>=37?8.5:p>=35?8:p>=33?7.5:p>=30?7:p>=27?6.5:p>=23?6:p>=19?5.5:p>=15?5:p>=13?4.5:p>=10?4:3.5};
+ $("ex-check").addEventListener('click',async()=>{const name=nm.value.trim(),m=$("ex-msg");if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  let s=0;const lines=[];Q.filter(q=>q.n).forEach(q=>{const v=val(q.n);const ok=q.tf?v===q.tf:q.a.includes(v.toLowerCase());if(ok)s++;
+   const mk=sheet.querySelector(`[data-m="${q.n}"]`);mk.className='mark '+(ok?'ok':'no');const disp=q.tf||({8:'Arabs',11:'Run',12:'Mauritius'}[q.n]||q.a[0]);mk.textContent=ok?'✓':'✗ '+disp;
+   const ex=sheet.querySelector(`[data-e="${q.n}"]`);ex.textContent=q.e;ex.hidden=false;
+   const inp=sheet.querySelector(`input[data-n="${q.n}"]`);if(inp){inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok)}
+   lines.push(`${ok?'✅':'❌'} ${q.n}) ${v||'—'}${ok?'':'  → '+disp}`)});
+  const b=band(s);$("ex-res").textContent=`${s} / 13`;$("exam-pts").textContent=`${s}/13`;st.examScore=s;save();
+  const bd=$("ex-band");bd.hidden=false;bd.innerHTML=`<b>${s}/13</b><span>Rough estimate if you kept this level over 40 questions: <strong>Band ${b}</strong>. Read the explanations under each question to see where the answers are.</span>`;
+  const mins=t0?Math.round((Date.now()-t0)/60000):null;
+  const text=`📖 IELTS Reading · Cambridge 15 Test 1 Passage 1 (Nutmeg)\n👤 ${name}\n⭐ ${s} / 13 (≈ Band ${b})${mins!==null?`\n⏱ ${mins} min`:''}\n\n${lines.join('\n')}`;
+  m.className='msg';m.textContent='Sending…';try{await sendTG(text);m.className='msg ok';m.textContent='✅ Results sent to your teacher.'}catch(e){tgFallback(m,text)}});
+ $("ex-reset").addEventListener('click',()=>{sheet.querySelectorAll('input').forEach(i=>{i.value='';i.classList.remove('ok','no')});sheet.querySelectorAll('.tf button').forEach(b=>b.setAttribute('aria-pressed','false'));sheet.querySelectorAll('.mark').forEach(x=>{x.textContent='';x.className='mark'});sheet.querySelectorAll('.expl').forEach(x=>x.hidden=true);$("ex-band").hidden=true;$("ex-res").textContent='';st.exam={};delete st.examScore;save();resetT();t0=null});
+}
+
+/* ---------- init ---------- */
+Object.entries(TASKS).forEach(([id,t])=>{if($(id))({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t)});
+totals();
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
+{const b=$('reset-all');if(b){let armed=null;b.addEventListener('click',()=>{if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}}
+
+}
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/IELTS/Reading';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>

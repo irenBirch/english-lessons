@@ -10,12 +10,12 @@
 /* Concept: a teacher's filing cabinet. Levels are big coloured drawers, inside them folders (themes, films, Focus books), and inside Focus books unit folders and a Tests folder. Breadcrumbs + back button; search finds any lesson. */
 :root{
   --bg:#F4F1EA; --paper:#FFFFFF; --ink:#1C1B22; --muted:#625F6C; --rule:rgba(28,27,34,.12); --soft:#EEEAE1;
-  --a2:#2E9E6B; --b1:#2F6FD6; --b2:#C2402A; --all:#7A55D6;
+  --a2:#2E9E6B; --b1:#2F6FD6; --b2:#C2402A; --all:#7A55D6; --ielts:#D7263D;
   --f-d:"Fraunces",Georgia,serif; --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#121216; --paper:#1C1C23; --ink:#EEEDF3; --muted:#A8A6B4; --rule:rgba(238,237,243,.12); --soft:#25252E;
-  --a2:#49C98F; --b1:#6FA0F5; --b2:#FF7A63; --all:#A78BFA; color-scheme:dark}}
+  --a2:#49C98F; --b1:#6FA0F5; --b2:#FF7A63; --all:#A78BFA; --ielts:#FF6B78; color-scheme:dark}}
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.55}
@@ -73,7 +73,7 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 <footer class="wrap">Iryna's English lessons · GitHub Pages</footer>
 <script>
 /* path = levels › folder › subfolder */
-const LEVELS=[{id:'A2',t:'A1–A2',sub:'Elementary',c:'var(--a2)'},{id:'B1',t:'B1–B1+',sub:'Intermediate',c:'var(--b1)'},{id:'B2',t:'B2',sub:'Upper-intermediate',c:'var(--b2)'},{id:'ALL',t:'All levels',sub:'Для всіх рівнів',c:'var(--all)'}];
+const LEVELS=[{id:'A2',t:'A1–A2',sub:'Elementary',c:'var(--a2)'},{id:'B1',t:'B1–B1+',sub:'Intermediate',c:'var(--b1)'},{id:'B2',t:'B2',sub:'Upper-intermediate',c:'var(--b2)'},{id:'IELTS',t:'IELTS',sub:'Academic · B2–C1',c:'var(--ielts)'},{id:'ALL',t:'All levels',sub:'Для всіх рівнів',c:'var(--all)'}];
 const L=[
  {href:'halloween-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Escape the Haunted House',h:'Halloween quest · A2',p:'Квест з 5 кімнат, Pumpkin Quiz у стилі Kahoot, кнопка Start again.',tags:['Halloween','Quest'],g:'linear-gradient(120deg,#3B1E54,#F77F00)'},
  {href:'advent-calendar-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Advent Calendar',h:'Christmas & New Year · A2',p:'25 запакованих подаруночків зі speaking-завданнями про зиму, Різдво й Новий рік: питання What? Why? з таймером.',tags:['Christmas','25 tasks'],g:'linear-gradient(120deg,#C8102E,#1E6B3A 55%,#E6B84A)'},
@@ -97,10 +97,14 @@ const L=[
  {href:'city-2050-b2/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'City 2050',h:'Focus 4 · 3.2 Future forms',p:'Future Continuous / Perfect / Perfect Continuous, подкаст, відео, конструктор міста.',tags:['Listening','Video'],g:'linear-gradient(135deg,#22A565,#2D4A57 55%,#FF6B4A)'},
  {href:'focus4-u3-study-abroad/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'Study Abroad',h:'Focus 4 · 3.5 Quantifiers + 3.6 Speaking',p:'Гуртожиток, quantifiers, фрази для компромісів, дилеми з сусідом, домашка FlatMatch.',tags:['Speaking','Telegram'],g:'linear-gradient(120deg,#D9472B,#FFC48A 60%,#A9D6FF)'},
  {href:'focus4-u3-film-trip/',lvl:'B2',path:['B2','Focus 4','Unit 3'],t:'Film Location Trip',h:'Focus 4 · 3.7 Determiners',p:'Місця зйомок, Hunger Games і Marvel trivia, key word transformations, сценарій Reels.',tags:['Use of English','Telegram'],g:'linear-gradient(120deg,#17151F,#C8323C 55%,#E9B949)'},
+ {href:'ielts-writing-task2-housing/',lvl:'IELTS',path:['IELTS','Writing'],t:'Own or rent?',h:'Writing Task 2 · two-part question',p:'Cambridge 15 Test 1: аналіз завдання, paraphrasing, колокації (Collocations in Use, Unit 33), P.E.E., зразок есе, ДЗ у Telegram.',tags:['Task 2','Telegram'],g:'linear-gradient(120deg,#14213D,#D7263D)'},
+ {href:'ielts-writing-task1-bar-chart/',lvl:'IELTS',path:['IELTS','Writing'],t:'Coffee, tea and cafés',h:'Writing Task 1 · bar chart',p:'Cambridge 15 Test 1: інтерактивний графік, overview, мова порівнянь (Units 50, 55), зразок звіту, ДЗ у Telegram.',tags:['Task 1','Telegram'],g:'linear-gradient(120deg,#14213D,#1F6FEB)'},
+ {href:'ielts-reading-nutmeg/',lvl:'IELTS',path:['IELTS','Reading'],t:'Nutmeg: a valuable spice',h:'Reading · Passage 1',p:'Стратегії T/F/NG і completion, бланк відповідей на 20 хв з автоперевіркою й поясненнями, результат у Telegram.',tags:['13 питань','Telegram'],g:'linear-gradient(120deg,#14213D,#1E8E5A)'},
+ {href:'ielts-speaking-hotels/',lvl:'IELTS',path:['IELTS','Speaking'],t:'Emails, hotels and holidays',h:'Speaking · Parts 1–3',p:'Cambridge 15 Test 1: A-R-E, cue card з таймерами, колокації Unit 26, зразок відповіді, запис голосу в Telegram.',tags:['Parts 1–3','Recording'],g:'linear-gradient(120deg,#14213D,#7B4AE2)'},
  {href:'grammar-flashcards/',lvl:'ALL',path:['ALL','Grammar'],t:'Grammar Flashcards',h:'Tenses · Passive · Reported · Conditionals',p:'24 флешкарти: усі часи, пасив, непряма мова, умовні речення зі світлофором.',tags:['24 картки','Grammar'],g:'linear-gradient(120deg,#0E9F8E,#5B5BF0 45%,#E8392F 75%,#F4C20D)'}
 ];
-const ICON={'Themes & holidays':'🎄','Films':'🎬','Sport':'⛸️','Focus 1':'📗','Focus 2':'📘','Focus 3':'📙','Focus 4':'📕','Tests':'📝','Grammar':'🧠','Revision':'🔁','Lessons':'📚'};
-const ORDER=['Themes & holidays','Films','Sport','Grammar','Focus 1','Focus 2','Focus 3','Focus 4','Lessons','Revision','Tests'];
+const ICON={'Themes & holidays':'🎄','Films':'🎬','Sport':'⛸️','Focus 1':'📗','Focus 2':'📘','Focus 3':'📙','Focus 4':'📕','Tests':'📝','Grammar':'🧠','Revision':'🔁','Lessons':'📚','Writing':'✍️','Reading':'📖','Speaking':'🎙'};
+const ORDER=['Themes & holidays','Films','Sport','Grammar','Focus 1','Focus 2','Focus 3','Focus 4','Lessons','Revision','Writing','Reading','Speaking','Tests'];
 const ordKey=n=>{const i=ORDER.indexOf(n);if(i>=0)return String(i).padStart(3,'0');const m=n.match(/Unit (\d+)/);return m?'009.'+String(m[1]).padStart(3,'0'):'900'+n};
 const app=document.getElementById('app');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
