@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>IELTS Reading Nutmeg</title>
+<title>3 · IELTS Reading Test 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Libre+Franklin:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{--acc:#1E8E5A}
@@ -15,9 +15,9 @@ PICTURE: each hero draws the lesson's own object (essay sheet, chart, spice, mic
 COLOUR: ink navy + paper; one skill accent per lesson (--acc).
 TYPE: Libre Franklin for headings, Source Sans 3 body, IBM Plex Mono for numbers.
 */
-:root{color-scheme:light dark;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
-:root[data-theme="dark"]{--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
+:root{color-scheme:light dark;--rule:#B45309;--rule2:#FFF3DC;--vocab:#0F766E;--vocab2:#E0F4F0;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rule:#F5B550;--rule2:#2E2412;--vocab:#4FD1B8;--vocab2:#0F2E2A;--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--rule:#F5B550;--rule2:#2E2412;--vocab:#4FD1B8;--vocab2:#0F2E2A;--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:76px}
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
+.kick .lnum{background:#F3F6FC;color:#14213D;border-radius:8px;padding:3px 10px;font-weight:800}
 .kick .skill{background:var(--acc);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700}
 .hero h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
 .hero p{color:#CBD5EA;max-width:560px;margin:0 0 14px;font-size:18px}
@@ -64,7 +65,15 @@ main{padding:26px 0 70px}
 .body{padding:16px 18px 18px}
 .ins{margin:0 0 12px;color:var(--mute)}
 .ins b{color:var(--ink)}
-.uk{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.uk{--rule:#B7791F;--rulebg:#FFF6DC;background:var(--rulebg);border:1px solid color-mix(in srgb,var(--rule) 35%,transparent);border-left:5px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 0 12px;position:relative}
+.uk::before{content:"📘 Rule";display:block;font:700 12px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--rule);margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .uk{--rule:#F2C14E;--rulebg:#2E2614}}
+:root[data-theme="dark"] .uk{--rule:#F2C14E;--rulebg:#2E2614}
+.uk b{color:var(--rule)}
+.hl,.flip b,.bank span{color:var(--acc)}
+.bank span{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));font-weight:600}
+table.t td:first-child b{color:var(--acc)}
+.dont .card{border-left:5px solid var(--no)}
 .uk p{margin:0 0 6px}.uk p:last-child{margin:0}
 .bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
 .bank span{font:500 14px "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
@@ -154,6 +163,26 @@ dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;borde
 .pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
 .pairs span:nth-child(odd){color:var(--no)}
 .pairs span:nth-child(even){color:var(--ok);font-weight:600}
+/* colour coding: rules = amber, words = teal */
+.uk{background:var(--rule2);border-left-color:var(--rule)}
+.uk b,.task.rule b{color:var(--rule)}
+.task.rule{border-color:color-mix(in srgb,var(--rule) 45%,var(--line))}
+.task.rule>header{background:linear-gradient(90deg,var(--rule2),transparent 75%)}
+.task.rule .src{background:var(--rule);color:#fff}
+.task.rule h3::before{content:"📘 "}
+.task.vocab{border-color:color-mix(in srgb,var(--vocab) 45%,var(--line))}
+.task.vocab>header{background:linear-gradient(90deg,var(--vocab2),transparent 75%)}
+.task.vocab .src{background:var(--vocab);color:#fff}
+.task.vocab h3::before{content:"🔤 "}
+.flip{background:var(--vocab2);border-color:color-mix(in srgb,var(--vocab) 35%,transparent)}
+.flip b{color:var(--vocab)}
+.bank{background:var(--vocab2);border-color:color-mix(in srgb,var(--vocab) 40%,transparent)}
+.bank span{color:var(--vocab);border-color:color-mix(in srgb,var(--vocab) 35%,transparent)}
+.model.hl-col mark.c{background:color-mix(in srgb,var(--vocab) 26%,transparent)}
+.dont .card h4{color:var(--rule)}
+.legendline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:14px}
+.legendline span{border-radius:999px;padding:4px 10px;font-weight:600}
+.legendline .lr{background:var(--rule2);color:var(--rule)}.legendline .lv{background:var(--vocab2);color:var(--vocab)}.legendline .lp{background:var(--acc2);color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -190,10 +219,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 <section class="hero">
  <div class="wrap">
   <div>
-   <div class="kick"><span class="skill">Reading</span> IELTS Academic · Cambridge 15, Test 1, Passage 1</div>
-   <h1>Nutmeg: a valuable spice</h1>
-   <p>Learn how to deal with note completion, TRUE / FALSE / NOT GIVEN and table completion, then do Passage 1 under exam timing with an answer sheet that checks itself.</p>
-   <div class="facts"><span>20 minutes</span><span>13 questions</span><span>Notes · T/F/NG · Table</span></div>
+   <div class="kick"><span class="lnum">Lesson 3</span><span class="skill">Reading</span> IELTS Academic · Cambridge 15, Test 1, Passage 1</div>
+   <h1>Reading: the whole of Test 1</h1>
+   <p>All three passages of Cambridge 15, Test 1: Nutmeg, Driverless cars and What is exploration? Learn the strategies, then do each passage under exam timing with an answer sheet that checks itself.</p>
+   <div class="facts"><span>3 × 20 minutes</span><span>40 questions</span><span>7 question types</span></div>
   </div>
   <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="A nutmeg fruit split open showing the seed and red aril">
    <ellipse cx="200" cy="268" rx="120" ry="12" fill="#000" opacity=".25"/>
@@ -210,21 +239,28 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 
 <nav class="tabs" aria-label="Lesson parts"><div class="wrap">
  <button type="button" data-tab="1" aria-selected="true">1 · Strategies</button>
- <button type="button" data-tab="2" aria-selected="false">2 · Exam: Passage 1</button>
- <button type="button" data-tab="3" aria-selected="false">3 · After reading</button>
+ <button type="button" data-tab="2" aria-selected="false">2 · Passage 1</button>
+ <button type="button" data-tab="3" aria-selected="false">3 · Passage 2</button>
+ <button type="button" data-tab="4" aria-selected="false">4 · Passage 3</button>
+ <button type="button" data-tab="5" aria-selected="false">5 · After reading</button>
  <span class="score" id="score">0 / 0</span>
 </div></nav>
 
 <main class="wrap">
+<p class="legendline"><span class="lr">📘 Правила</span><span class="lv">🔤 Слова й колокації</span><span class="lp">✏️ Вправи</span></p>
 <section data-part="1">
  <div class="part-h"><h2>Strategies</h2><p>Three question types from Passage 1, and how to beat them.</p></div>
- <article class="task">
+ <article class="task rule">
   <header><span class="no-badge">01</span><span class="src">Strategy</span><h3>Як працювати з цими типами питань</h3></header>
   <div class="body">
    <div class="tw"><table class="t">
     <tr><th>Тип</th><th>Що робити</th><th>Пастки</th></tr>
     <tr><td><b>Note / table completion</b></td><td>Прочитай ліміт слів (ONE WORD ONLY!). Вгадай частину мови для пропуску. Знайди в тексті синоніми слів навколо пропуску. Відповіді йдуть по порядку тексту.</td><td>Зайве слово = помилка. Слово треба взяти <b>з тексту</b> без змін і без орфографічних помилок.</td></tr>
     <tr><td><b>TRUE / FALSE / NOT GIVEN</b></td><td>TRUE — текст каже те саме іншими словами. FALSE — текст каже протилежне. NOT GIVEN — у тексті про це нічого немає.</td><td>Не використовуй власні знання! Слова-«пастки»: <i>all, most, only, first, always</i>.</td></tr>
+    <tr><td><b>Matching information (A–G)</b></td><td>Читай питання, а не абзаци: шукай <i>тип</i> інформації (a reference to…, a mention of…). Один абзац може бути відповіддю кілька разів, а деякі — жодного.</td><td>Слова з питання рідко повторюються в тексті: шукай синоніми.</td></tr>
+    <tr><td><b>Summary completion</b></td><td>NO MORE THAN TWO WORDS: слова з тексту без змін. Summary йде за однією частиною тексту по порядку.</td><td>Перевір граматику речення після вставки (однина/множина).</td></tr>
+    <tr><td><b>Choose TWO letters / MC</b></td><td>Кожну опцію перевіряй окремо в тексті. У «choose TWO» порядок букв неважливий.</td><td>Опція може містити слова з тексту, але змінювати зміст.</td></tr>
+    <tr><td><b>Matching people / features</b></td><td>Підкресли імена в тексті, потім шукай перефразовану думку кожної людини.</td><td>Одна людина може підходити до кількох тверджень (NB в інструкції).</td></tr>
     <tr><td><b>Skimming &amp; scanning</b></td><td>Спершу 2 хв — швидко переглянь текст: про що кожен абзац. Потім шукай дати, імена, числа.</td><td>Не читай кожне слово: 20 хвилин на 13 питань.</td></tr>
    </table></div>
   </div>
@@ -244,29 +280,60 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 </section>
 
 <section data-part="2" hidden>
- <div class="part-h"><h2>Exam: Reading Passage 1</h2><p>Cambridge IELTS 15, pages 16–19. Press <b>Start 20 minutes</b>, read the passage and the questions (tap a page to zoom), then write your answers in the answer sheet below.</p></div>
+ <div class="part-h"><h2>Passage 1: Nutmeg – a valuable spice</h2><p>Cambridge IELTS 15, Test 1. Press <b>Start 20 minutes</b>, read the passage and the questions (tap a page to zoom it), then fill in the answer sheet.</p></div>
  <article class="task">
-  <header><span class="no-badge">05</span><span class="src">Cambridge 15 · pp.16–19</span><h3>Reading Passage 1: the passage and the questions</h3></header>
-  <div class="body"><div class="scans">
-   <figure class="scan"><img src="img/p18.jpg" alt="Reading Passage 1, Nutmeg – a valuable spice, page 16" loading="lazy"><figcaption>p.16</figcaption></figure>
-   <figure class="scan"><img src="img/p19.jpg" alt="Reading Passage 1, page 17" loading="lazy"><figcaption>p.17</figcaption></figure>
-   <figure class="scan"><img src="img/p20.jpg" alt="Questions 1–7, page 18" loading="lazy"><figcaption>p.18 · Q1–7</figcaption></figure>
-   <figure class="scan"><img src="img/p21.jpg" alt="Questions 8–13, page 19" loading="lazy"><figcaption>p.19 · Q8–13</figcaption></figure>
-  </div></div>
+  <header><span class="no-badge">00</span><span class="src">Cambridge 15</span><h3>The passage and the questions</h3></header>
+  <div class="body"><div class="scans"><figure class="scan"><img src="img/p18.jpg" alt="Reading Passage 1, page 16" loading="lazy"><figcaption>p.16</figcaption></figure><figure class="scan"><img src="img/p19.jpg" alt="Reading Passage 1, page 17" loading="lazy"><figcaption>p.17</figcaption></figure><figure class="scan"><img src="img/p20.jpg" alt="Questions 1–7, page 18" loading="lazy"><figcaption>p.18 · Q1–7</figcaption></figure><figure class="scan"><img src="img/p21.jpg" alt="Questions 8–13, page 19" loading="lazy"><figcaption>p.19 · Q8–13</figcaption></figure></div></div>
  </article>
- <article class="task" id="exam">
-  <header><span class="no-badge">06</span><span class="src">Answer sheet</span><h3>Questions 1–13 · Nutmeg – a valuable spice</h3><span class="pts" id="exam-pts"></span></header>
+ <article class="task">
+  <header><span class="no-badge">00</span><span class="src">Answer sheet</span><h3>Your answers</h3><span class="pts" id="p1-pts"></span></header>
   <div class="body">
-   <div class="examtop"><label style="font-weight:600">Your name <input class="g" type="text" id="ex-name" placeholder="Name Surname" autocomplete="name" style="width:14em;font-family:'Source Sans 3',sans-serif"></label><button class="btn acc" type="button" id="ex-start">Start 20 minutes</button><span class="timer" id="ex-t">20:00</span></div>
-   <div class="sheet" id="sheet"></div>
-   <div class="btns"><button class="btn acc" type="button" id="ex-check">Check &amp; send to teacher</button><button class="btn ghost" type="button" id="ex-reset">Reset answers</button><span class="res" id="ex-res"></span></div>
-   <div class="band" id="ex-band" hidden></div>
-   <div class="msg" id="ex-msg" role="status"></div>
+   <div class="examtop"><label style="font-weight:600">Your name <input class="g" type="text" id="p1-name" placeholder="Name Surname" autocomplete="name" style="width:14em;font-family:'Source Sans 3',sans-serif"></label><button class="btn acc" type="button" id="p1-start">Start 20 minutes</button><span class="timer" id="p1-t">20:00</span></div>
+   <div class="sheet" id="p1-sheet"></div>
+   <div class="btns"><button class="btn acc" type="button" id="p1-check">Check &amp; send to teacher</button><button class="btn ghost" type="button" id="p1-reset">Reset answers</button><span class="res" id="p1-res"></span></div>
+   <div class="band" id="p1-band" hidden></div>
+   <div class="msg" id="p1-msg" role="status"></div>
   </div>
  </article>
 </section>
 
 <section data-part="3" hidden>
+ <div class="part-h"><h2>Passage 2: Driverless cars</h2><p>Cambridge IELTS 15, Test 1. Press <b>Start 20 minutes</b>, read the passage and the questions (tap a page to zoom it), then fill in the answer sheet.</p></div>
+ <article class="task">
+  <header><span class="no-badge">00</span><span class="src">Cambridge 15</span><h3>The passage and the questions</h3></header>
+  <div class="body"><div class="scans"><figure class="scan"><img src="img/p22.jpg" alt="Reading Passage 2, page 20" loading="lazy"><figcaption>p.20</figcaption></figure><figure class="scan"><img src="img/p23.jpg" alt="Reading Passage 2, page 21" loading="lazy"><figcaption>p.21</figcaption></figure><figure class="scan"><img src="img/p24.jpg" alt="Questions 14–22, page 22" loading="lazy"><figcaption>p.22 · Q14–22</figcaption></figure><figure class="scan"><img src="img/p25.jpg" alt="Questions 23–26, page 23" loading="lazy"><figcaption>p.23 · Q23–26</figcaption></figure></div></div>
+ </article>
+ <article class="task">
+  <header><span class="no-badge">00</span><span class="src">Answer sheet</span><h3>Your answers</h3><span class="pts" id="p2-pts"></span></header>
+  <div class="body">
+   <div class="examtop"><label style="font-weight:600">Your name <input class="g" type="text" id="p2-name" placeholder="Name Surname" autocomplete="name" style="width:14em;font-family:'Source Sans 3',sans-serif"></label><button class="btn acc" type="button" id="p2-start">Start 20 minutes</button><span class="timer" id="p2-t">20:00</span></div>
+   <div class="sheet" id="p2-sheet"></div>
+   <div class="btns"><button class="btn acc" type="button" id="p2-check">Check &amp; send to teacher</button><button class="btn ghost" type="button" id="p2-reset">Reset answers</button><span class="res" id="p2-res"></span></div>
+   <div class="band" id="p2-band" hidden></div>
+   <div class="msg" id="p2-msg" role="status"></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="4" hidden>
+ <div class="part-h"><h2>Passage 3: What is exploration?</h2><p>Cambridge IELTS 15, Test 1. Press <b>Start 20 minutes</b>, read the passage and the questions (tap a page to zoom it), then fill in the answer sheet.</p></div>
+ <article class="task">
+  <header><span class="no-badge">00</span><span class="src">Cambridge 15</span><h3>The passage and the questions</h3></header>
+  <div class="body"><div class="scans"><figure class="scan"><img src="img/p26.jpg" alt="Reading Passage 3, page 24" loading="lazy"><figcaption>p.24</figcaption></figure><figure class="scan"><img src="img/p27.jpg" alt="Reading Passage 3, page 25" loading="lazy"><figcaption>p.25</figcaption></figure><figure class="scan"><img src="img/p28.jpg" alt="Questions 27–32, page 26" loading="lazy"><figcaption>p.26 · Q27–32</figcaption></figure><figure class="scan"><img src="img/p29.jpg" alt="Questions 33–40, page 27" loading="lazy"><figcaption>p.27 · Q33–40</figcaption></figure></div></div>
+ </article>
+ <article class="task">
+  <header><span class="no-badge">00</span><span class="src">Answer sheet</span><h3>Your answers</h3><span class="pts" id="p3-pts"></span></header>
+  <div class="body">
+   <div class="examtop"><label style="font-weight:600">Your name <input class="g" type="text" id="p3-name" placeholder="Name Surname" autocomplete="name" style="width:14em;font-family:'Source Sans 3',sans-serif"></label><button class="btn acc" type="button" id="p3-start">Start 20 minutes</button><span class="timer" id="p3-t">20:00</span></div>
+   <div class="sheet" id="p3-sheet"></div>
+   <div class="btns"><button class="btn acc" type="button" id="p3-check">Check &amp; send to teacher</button><button class="btn ghost" type="button" id="p3-reset">Reset answers</button><span class="res" id="p3-res"></span></div>
+   <div class="band" id="p3-band" hidden></div>
+   <div class="msg" id="p3-msg" role="status"></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="5" hidden>
  <div class="part-h"><h2>After reading</h2><p>Useful collocations from the passage and a short discussion.</p></div>
  <article class="task" id="rd-col"></article>
  <article class="task say">
@@ -280,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  <div class="btns"><button class="btn ghost" type="button" id="reset-all">Reset whole lesson</button></div>
 </section>
 </main>
-<footer><div class="wrap">IELTS Academic · Reading. Passage and questions: Cambridge IELTS 15, Test 1, Reading Passage 1 (pp.16–19); answer key p.120. Practice text, explanations and exercises written for this lesson.</div></footer>
+<footer><div class="wrap">IELTS Academic · Reading. Passages and questions: Cambridge IELTS 15, Test 1, Reading (pp.16–27); answer key p.120. Practice text, explanations and exercises written for this lesson.</div></footer>
 
 <script>
 {
@@ -381,7 +448,7 @@ function recorder(cfg){const rb=$(cfg.rec),out=$(cfg.out),sb=$(cfg.send),m=$(cfg
   sb.disabled=true;m.className='msg';m.textContent='Sending the recording…';const ext=(blob.type.includes('ogg')?'ogg':blob.type.includes('mp4')?'m4a':'webm');
   try{await sendTGFile(blob,`${cfg.file}-${name.replace(/\s+/g,'_')}.${ext}`,`${cfg.head}\n👤 ${name}${cfg.extra?cfg.extra():''}`);m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your recording.'}catch(e){m.className='msg no';m.textContent='Could not send the recording. Check your internet connection and try again.'}sb.disabled=false})}
 
-loadState('ielts-rd-nutmeg');
+loadState('ielts-rd-test1');
 const TFNG=["TRUE","FALSE","NOT GIVEN"];
 TASKS={
 "rd-tfng":{n:"03",src:"T / F / NG practice",title:"Cinnamon: TRUE, FALSE or NOT GIVEN?",kind:"mc",
@@ -412,50 +479,77 @@ TASKS={
  items:[["Saffron is still a highly ___ spice because it is so hard to harvest.",["prized"]],["When the harvest failed, coffee prices ___ across Europe.",["soared"]],["Wealthy families were willing to spare no ___ to buy rare spices.",["expense"]],["After years of conflict, the two countries reached a compromise ___.",["settlement"]],["For a century, one company had a ___ over the tea trade.",["monopoly"]],["A terrible storm ___ out most of the island's plantations.",["wiped"]],["The navy ___ the port by force in 1809.",["seized"]],["The young trees ___ in the warm, wet climate.",["thrived"]]]}
 };
 timerUI("dis-t","dis-s",240);
-/* ---------- exam answer sheet ---------- */
-{const Q=[
- {sec:"Questions 1–4 · Complete the notes. Choose ONE WORD ONLY from the passage. · The nutmeg tree and fruit"},
+/* ---------- exam answer sheets (generic) ---------- */
+const BAND=s=>s>=39?9:s>=37?8.5:s>=35?8:s>=33?7.5:s>=30?7:s>=27?6.5:s>=23?6:s>=19?5.5:s>=15?5:s>=13?4.5:s>=10?4:3.5;
+function examSheet(cfg){const {id,title,Q}=cfg;const total=Q.filter(q=>q.n).length;const sv=(st.ex||{})[id]||{};const sheet=$(id+'-sheet');
+ sheet.innerHTML=Q.map(q=>{if(q.sec)return `<div class="sec">${esc(q.sec)}</div>`;let body;
+  if(q.k==='tf'||q.k==='L'){const opts=q.k==='tf'?TFNG:q.L.split('');body=`${q.t?esc(q.t):''}<div class="tf" data-n="${q.n}">${opts.map(o=>`<button type="button" data-v="${o}" aria-pressed="false">${o}</button>`).join('')}</div>`}
+  else{const [b,a]=(q.t||'___').split('___');body=`${esc(b||'')}<input class="g" data-n="${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${q.n}" style="width:${q.w||12}ch">${esc(a||'')}`}
+  return `<div class="row"><div class="qn">${q.n}</div><div class="qb">${body}<span class="mark" data-m="${q.n}"></span><span class="expl" data-e="${q.n}" hidden></span></div></div>`}).join('');
+ const val=n=>{const i=sheet.querySelector(`input[data-n="${n}"]`);if(i)return i.value.trim();const p=sheet.querySelector(`.tf[data-n="${n}"] [aria-pressed="true"]`);return p?p.dataset.v:''};
+ const store=()=>{const o={};Q.filter(q=>q.n).forEach(q=>o[q.n]=val(q.n));st.ex=st.ex||{};st.ex[id]=o;save()};
+ sheet.querySelectorAll('input').forEach(i=>{if(sv[i.dataset.n])i.value=sv[i.dataset.n];i.addEventListener('input',store)});
+ sheet.querySelectorAll('.tf').forEach(g=>{const n=g.dataset.n;g.querySelectorAll('button').forEach(b=>{if(sv[n]===b.dataset.v)b.setAttribute('aria-pressed','true');b.addEventListener('click',()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');store()})})});
+ const nm=$(id+'-name');if(st.who)nm.value=st.who;nm.addEventListener('input',()=>{st.who=nm.value;save()});
+ let t0=null;const resetT=timerUI(id+'-t',id+'-start',1200,"Start 20 minutes");$(id+'-start').addEventListener('click',()=>{if(!t0)t0=Date.now()});
+ const norm=v=>v.toLowerCase().replace(/[()]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+ $(id+'-check').addEventListener('click',async()=>{const name=nm.value.trim(),m=$(id+'-msg');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  let s=0;const lines=[];const groups={};
+  Q.filter(q=>q.n).forEach(q=>{const v=val(q.n);let ok;
+   if(q.g){const G=groups[q.g]=groups[q.g]||{set:q.a.slice(),used:[]};const vv=v.toUpperCase();ok=G.set.includes(vv)&&!G.used.includes(vv);if(ok)G.used.push(vv)}
+   else if(q.k==='tf'||q.k==='L')ok=v===q.a[0];
+   else ok=q.a.some(a=>norm(a)===norm(v));
+   if(ok)s++;const disp=q.d||q.a.join(' / ');
+   const mk=sheet.querySelector(`[data-m="${q.n}"]`);mk.className='mark '+(ok?'ok':'no');mk.textContent=ok?'✓':'✗ '+disp;
+   if(q.e){const ex=sheet.querySelector(`[data-e="${q.n}"]`);ex.textContent=q.e;ex.hidden=false}
+   const inp=sheet.querySelector(`input[data-n="${q.n}"]`);if(inp){inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok)}
+   lines.push(`${ok?'✅':'❌'} ${q.n}) ${v||'—'}${ok?'':'  → '+disp}`)});
+  const b=BAND(Math.round(s*40/total));$(id+'-res').textContent=`${s} / ${total}`;$(id+'-pts').textContent=`${s}/${total}`;
+  const bd=$(id+'-band');bd.hidden=false;bd.innerHTML=`<b>${s}/${total}</b><span>Rough estimate if you kept this level over 40 questions: <strong>Band ${b}</strong>.</span>`;
+  const mins=t0?Math.round((Date.now()-t0)/60000):null;
+  const text=`📖 IELTS Reading · Cambridge 15 Test 1 · ${title}\n👤 ${name}\n⭐ ${s} / ${total} (≈ Band ${b})${mins!==null?`\n⏱ ${mins} min`:''}\n\n${lines.join('\n')}`;
+  m.className='msg';m.textContent='Sending…';try{await sendTG(text);m.className='msg ok';m.textContent='✅ Results sent to your teacher.'}catch(e){tgFallback(m,text)}});
+ $(id+'-reset').addEventListener('click',()=>{sheet.querySelectorAll('input').forEach(i=>{i.value='';i.classList.remove('ok','no')});sheet.querySelectorAll('.tf button').forEach(b=>b.setAttribute('aria-pressed','false'));sheet.querySelectorAll('.mark').forEach(x=>{x.textContent='';x.className='mark'});sheet.querySelectorAll('.expl').forEach(x=>x.hidden=true);$(id+'-band').hidden=true;$(id+'-res').textContent='';$(id+'-pts').textContent='';if(st.ex)delete st.ex[id];save();resetT();t0=null});
+}
+examSheet({id:'p1',title:'Passage 1 (Nutmeg)',Q:[
+ {sec:"Questions 1–4 · Complete the notes. ONE WORD ONLY. · The nutmeg tree and fruit"},
  {n:1,t:"the leaves of the tree are ___ in shape",a:["oval"],e:"Paragraph 1: 'tough, dark green oval leaves'."},
  {n:2,t:"the ___ surrounds the fruit and breaks open when the fruit is ripe",a:["husk"],e:"Paragraph 1: the fruit is 'encased in a fleshy husk', which splits when ripe."},
  {n:3,t:"the ___ is used to produce the spice nutmeg",a:["seed"],e:"Paragraph 1: nutmeg is produced 'from the dried seed'."},
  {n:4,t:"the covering known as the aril is used to produce ___",a:["mace"],e:"Paragraph 1: 'the latter (mace) from the aril'."},
  {sec:"Questions 5–7 · TRUE / FALSE / NOT GIVEN"},
- {n:5,t:"In the Middle Ages, most Europeans knew where nutmeg was grown.",tf:"FALSE",e:"Paragraph 2: the Arabs 'never revealed the exact location' of the source."},
- {n:6,t:"The VOC was the world's first major trading company.",tf:"NOT GIVEN",e:"Paragraph 4: the VOC was the richest by 1617, but nothing says it was the first."},
- {n:7,t:"Following the Treaty of Breda, the Dutch had control of all the islands where nutmeg grew.",tf:"TRUE",e:"Paragraph 5: after Breda the Dutch got Run and had a monopoly over every nutmeg-producing island."},
- {sec:"Questions 8–13 · Complete the table. Choose ONE WORD ONLY from the passage."},
- {n:8,t:"Middle Ages: Nutmeg was brought to Europe by the ___",a:["arabs"],e:"Paragraph 2: 'the Arabs were the exclusive importers of the spice to Europe'."},
- {n:9,t:"17th century: demand grew; nutmeg was believed to be effective against the disease known as the ___",a:["plague"],e:"Paragraph 4: doctors decided nutmeg held the cure for the plague."},
+ {n:5,k:'tf',t:"In the Middle Ages, most Europeans knew where nutmeg was grown.",a:["FALSE"],e:"Paragraph 2: the Arabs 'never revealed the exact location' of the source."},
+ {n:6,k:'tf',t:"The VOC was the world's first major trading company.",a:["NOT GIVEN"],e:"Paragraph 4: the VOC was the richest by 1617, but nothing says it was the first."},
+ {n:7,k:'tf',t:"Following the Treaty of Breda, the Dutch had control of all the islands where nutmeg grew.",a:["TRUE"],e:"Paragraph 5: after Breda the Dutch had a monopoly over every nutmeg-producing island."},
+ {sec:"Questions 8–13 · Complete the table. ONE WORD ONLY."},
+ {n:8,t:"Middle Ages: Nutmeg was brought to Europe by the ___",a:["Arabs"],e:"Paragraph 2: 'the Arabs were the exclusive importers of the spice to Europe'."},
+ {n:9,t:"17th century: nutmeg was believed to be effective against the disease known as the ___",a:["plague"],e:"Paragraph 4: doctors decided nutmeg held the cure for the plague."},
  {n:10,t:"The Dutch put ___ on nutmeg to avoid it being cultivated outside the islands",a:["lime"],e:"Paragraph 5: exported nutmeg was covered with lime so no fertile seed left."},
- {n:11,t:"The Dutch finally obtained the island of ___ from the British",a:["run"],e:"Paragraph 5: the British gave Run in exchange for Manhattan."},
- {n:12,t:"Late 18th century: 1770 – nutmeg plants were secretly taken to ___",a:["mauritius"],e:"Paragraph 6: Pierre Poivre smuggled plants to Mauritius."},
- {n:13,t:"1778 – half the Banda Islands' nutmeg plantations were destroyed by a ___",a:["tsunami"],e:"Paragraph 6: a volcanic eruption caused a tsunami."}];
- const sv=st.exam||{};const sheet=$("sheet");
- sheet.innerHTML=Q.map(q=>q.sec?`<div class="sec">${esc(q.sec)}</div>`:`<div class="row"><div class="qn">${q.n}</div><div class="qb">${q.tf?`${esc(q.t)}<div class="tf" data-n="${q.n}">${TFNG.map(o=>`<button type="button" data-v="${o}" aria-pressed="false">${o}</button>`).join('')}</div>`:(()=>{const [b,a]=q.t.split('___');return `${esc(b)}<input class="g" data-n="${q.n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${q.n}" style="width:10ch">${esc(a)}`})()}<span class="mark" data-m="${q.n}"></span><span class="expl" data-e="${q.n}" hidden></span></div></div>`).join('');
- const val=n=>{const i=sheet.querySelector(`input[data-n="${n}"]`);if(i)return i.value.trim();const p=sheet.querySelector(`.tf[data-n="${n}"] [aria-pressed="true"]`);return p?p.dataset.v:''};
- const store=()=>{const o={};Q.filter(q=>q.n).forEach(q=>o[q.n]=val(q.n));st.exam=o;save()};
- sheet.querySelectorAll('input').forEach(i=>{if(sv[i.dataset.n])i.value=sv[i.dataset.n];i.addEventListener('input',store)});
- sheet.querySelectorAll('.tf').forEach(g=>{const n=g.dataset.n;g.querySelectorAll('button').forEach(b=>{if(sv[n]===b.dataset.v)b.setAttribute('aria-pressed','true');b.addEventListener('click',()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');store()})})});
- const nm=$("ex-name");if(st.who)nm.value=st.who;nm.addEventListener('input',()=>{st.who=nm.value;save()});
- let t0=null;const resetT=timerUI("ex-t","ex-start",1200,"Start 20 minutes");$("ex-start").addEventListener('click',()=>{if(!t0)t0=Date.now()});
- const band=s=>{const p=Math.round(s*40/13);return p>=39?9:p>=37?8.5:p>=35?8:p>=33?7.5:p>=30?7:p>=27?6.5:p>=23?6:p>=19?5.5:p>=15?5:p>=13?4.5:p>=10?4:3.5};
- $("ex-check").addEventListener('click',async()=>{const name=nm.value.trim(),m=$("ex-msg");if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
-  let s=0;const lines=[];Q.filter(q=>q.n).forEach(q=>{const v=val(q.n);const ok=q.tf?v===q.tf:q.a.includes(v.toLowerCase());if(ok)s++;
-   const mk=sheet.querySelector(`[data-m="${q.n}"]`);mk.className='mark '+(ok?'ok':'no');const disp=q.tf||({8:'Arabs',11:'Run',12:'Mauritius'}[q.n]||q.a[0]);mk.textContent=ok?'✓':'✗ '+disp;
-   const ex=sheet.querySelector(`[data-e="${q.n}"]`);ex.textContent=q.e;ex.hidden=false;
-   const inp=sheet.querySelector(`input[data-n="${q.n}"]`);if(inp){inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok)}
-   lines.push(`${ok?'✅':'❌'} ${q.n}) ${v||'—'}${ok?'':'  → '+disp}`)});
-  const b=band(s);$("ex-res").textContent=`${s} / 13`;$("exam-pts").textContent=`${s}/13`;st.examScore=s;save();
-  const bd=$("ex-band");bd.hidden=false;bd.innerHTML=`<b>${s}/13</b><span>Rough estimate if you kept this level over 40 questions: <strong>Band ${b}</strong>. Read the explanations under each question to see where the answers are.</span>`;
-  const mins=t0?Math.round((Date.now()-t0)/60000):null;
-  const text=`📖 IELTS Reading · Cambridge 15 Test 1 Passage 1 (Nutmeg)\n👤 ${name}\n⭐ ${s} / 13 (≈ Band ${b})${mins!==null?`\n⏱ ${mins} min`:''}\n\n${lines.join('\n')}`;
-  m.className='msg';m.textContent='Sending…';try{await sendTG(text);m.className='msg ok';m.textContent='✅ Results sent to your teacher.'}catch(e){tgFallback(m,text)}});
- $("ex-reset").addEventListener('click',()=>{sheet.querySelectorAll('input').forEach(i=>{i.value='';i.classList.remove('ok','no')});sheet.querySelectorAll('.tf button').forEach(b=>b.setAttribute('aria-pressed','false'));sheet.querySelectorAll('.mark').forEach(x=>{x.textContent='';x.className='mark'});sheet.querySelectorAll('.expl').forEach(x=>x.hidden=true);$("ex-band").hidden=true;$("ex-res").textContent='';st.exam={};delete st.examScore;save();resetT();t0=null});
-}
+ {n:11,t:"The Dutch finally obtained the island of ___ from the British",a:["Run"],e:"Paragraph 5: the British gave Run in exchange for Manhattan."},
+ {n:12,t:"1770 – nutmeg plants were secretly taken to ___",a:["Mauritius"],e:"Paragraph 6: Pierre Poivre smuggled plants to Mauritius."},
+ {n:13,t:"1778 – half the Banda Islands' nutmeg plantations were destroyed by a ___",a:["tsunami"],e:"Paragraph 6: a volcanic eruption caused a tsunami."}]});
+examSheet({id:'p2',title:'Passage 2 (Driverless cars)',Q:[
+ {sec:"Questions 14–18 · Which section contains the following information? Write A–G."},
+ {n:14,k:'L',L:'ABCDEFG',a:["C"]},{n:15,k:'L',L:'ABCDEFG',a:["B"]},{n:16,k:'L',L:'ABCDEFG',a:["E"]},{n:17,k:'L',L:'ABCDEFG',a:["G"]},{n:18,k:'L',L:'ABCDEFG',a:["D"]},
+ {sec:"Questions 19–22 · Complete the summary. NO MORE THAN TWO WORDS."},
+ {n:19,a:["human error"]},{n:20,a:["car sharing","carsharing","car-sharing"],d:"car (-) sharing"},{n:21,a:["ownership"]},{n:22,a:["mileage"]},
+ {sec:"Questions 23–24 · Choose TWO letters, A–E (any order)."},
+ {n:23,k:'L',L:'ABCDE',a:["C","D"],g:'p2a',d:"C / D"},{n:24,k:'L',L:'ABCDE',a:["C","D"],g:'p2a',d:"C / D"},
+ {sec:"Questions 25–26 · Choose TWO letters, A–E (any order)."},
+ {n:25,k:'L',L:'ABCDE',a:["A","E"],g:'p2b',d:"A / E"},{n:26,k:'L',L:'ABCDE',a:["A","E"],g:'p2b',d:"A / E"}]});
+examSheet({id:'p3',title:'Passage 3 (What is exploration?)',Q:[
+ {sec:"Questions 27–32 · Choose the correct letter, A, B, C or D."},
+ {n:27,k:'L',L:'ABCD',a:["A"]},{n:28,k:'L',L:'ABCD',a:["C"]},{n:29,k:'L',L:'ABCD',a:["C"]},{n:30,k:'L',L:'ABCD',a:["D"]},{n:31,k:'L',L:'ABCD',a:["A"]},{n:32,k:'L',L:'ABCD',a:["B"]},
+ {sec:"Questions 33–37 · Match each statement with the correct explorer, A–E."},
+ {n:33,k:'L',L:'ABCDE',a:["E"]},{n:34,k:'L',L:'ABCDE',a:["A"]},{n:35,k:'L',L:'ABCDE',a:["D"]},{n:36,k:'L',L:'ABCDE',a:["E"]},{n:37,k:'L',L:'ABCDE',a:["B"]},
+ {sec:"Questions 38–40 · Complete the summary. NO MORE THAN TWO WORDS."},
+ {n:38,a:["expeditions","unique expeditions"],d:"(unique) expeditions"},{n:39,a:["uncontacted","isolated"],d:"uncontacted / isolated"},{n:40,a:["surface","land surface"],d:"(land) surface"}]});
 
 /* ---------- init ---------- */
 Object.entries(TASKS).forEach(([id,t])=>{if($(id))({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t)});
 totals();
+{let k=0;document.querySelectorAll('.task > header .no-badge').forEach(b=>{if(b.textContent.trim()==='HW')return;k++;b.textContent=String(k).padStart(2,'0')})}
+{let k=0;document.querySelectorAll('.task>header .no-badge').forEach(b=>{if(b.textContent.trim()==='HW')return;k++;b.textContent=String(k).padStart(2,'0')})}
 function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>IELTS Writing Task 2</title>
+<title>1 · IELTS Writing Task 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Libre+Franklin:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{--acc:#D7263D}
@@ -15,9 +15,9 @@ PICTURE: each hero draws the lesson's own object (essay sheet, chart, spice, mic
 COLOUR: ink navy + paper; one skill accent per lesson (--acc).
 TYPE: Libre Franklin for headings, Source Sans 3 body, IBM Plex Mono for numbers.
 */
-:root{color-scheme:light dark;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
-:root[data-theme="dark"]{--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
+:root{color-scheme:light dark;--rule:#B45309;--rule2:#FFF3DC;--vocab:#0F766E;--vocab2:#E0F4F0;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rule:#F5B550;--rule2:#2E2412;--vocab:#4FD1B8;--vocab2:#0F2E2A;--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--rule:#F5B550;--rule2:#2E2412;--vocab:#4FD1B8;--vocab2:#0F2E2A;--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:76px}
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
+.kick .lnum{background:#F3F6FC;color:#14213D;border-radius:8px;padding:3px 10px;font-weight:800}
 .kick .skill{background:var(--acc);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700}
 .hero h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
 .hero p{color:#CBD5EA;max-width:560px;margin:0 0 14px;font-size:18px}
@@ -64,7 +65,15 @@ main{padding:26px 0 70px}
 .body{padding:16px 18px 18px}
 .ins{margin:0 0 12px;color:var(--mute)}
 .ins b{color:var(--ink)}
-.uk{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.uk{--rule:#B7791F;--rulebg:#FFF6DC;background:var(--rulebg);border:1px solid color-mix(in srgb,var(--rule) 35%,transparent);border-left:5px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 0 12px;position:relative}
+.uk::before{content:"📘 Rule";display:block;font:700 12px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--rule);margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .uk{--rule:#F2C14E;--rulebg:#2E2614}}
+:root[data-theme="dark"] .uk{--rule:#F2C14E;--rulebg:#2E2614}
+.uk b{color:var(--rule)}
+.hl,.flip b,.bank span{color:var(--acc)}
+.bank span{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));font-weight:600}
+table.t td:first-child b{color:var(--acc)}
+.dont .card{border-left:5px solid var(--no)}
 .uk p{margin:0 0 6px}.uk p:last-child{margin:0}
 .bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
 .bank span{font:500 14px "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
@@ -154,6 +163,26 @@ dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;borde
 .pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
 .pairs span:nth-child(odd){color:var(--no)}
 .pairs span:nth-child(even){color:var(--ok);font-weight:600}
+/* colour coding: rules = amber, words = teal */
+.uk{background:var(--rule2);border-left-color:var(--rule)}
+.uk b,.task.rule b{color:var(--rule)}
+.task.rule{border-color:color-mix(in srgb,var(--rule) 45%,var(--line))}
+.task.rule>header{background:linear-gradient(90deg,var(--rule2),transparent 75%)}
+.task.rule .src{background:var(--rule);color:#fff}
+.task.rule h3::before{content:"📘 "}
+.task.vocab{border-color:color-mix(in srgb,var(--vocab) 45%,var(--line))}
+.task.vocab>header{background:linear-gradient(90deg,var(--vocab2),transparent 75%)}
+.task.vocab .src{background:var(--vocab);color:#fff}
+.task.vocab h3::before{content:"🔤 "}
+.flip{background:var(--vocab2);border-color:color-mix(in srgb,var(--vocab) 35%,transparent)}
+.flip b{color:var(--vocab)}
+.bank{background:var(--vocab2);border-color:color-mix(in srgb,var(--vocab) 40%,transparent)}
+.bank span{color:var(--vocab);border-color:color-mix(in srgb,var(--vocab) 35%,transparent)}
+.model.hl-col mark.c{background:color-mix(in srgb,var(--vocab) 26%,transparent)}
+.dont .card h4{color:var(--rule)}
+.legendline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:14px}
+.legendline span{border-radius:999px;padding:4px 10px;font-weight:600}
+.legendline .lr{background:var(--rule2);color:var(--rule)}.legendline .lv{background:var(--vocab2);color:var(--vocab)}.legendline .lp{background:var(--acc2);color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -169,7 +198,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 <section class="hero">
  <div class="wrap">
   <div>
-   <div class="kick"><span class="skill">Writing Task 2</span> IELTS Academic · Cambridge 15, Test 1</div>
+   <div class="kick"><span class="lnum">Lesson 1</span><span class="skill">Writing Task 2</span> IELTS Academic · Cambridge 15, Test 1</div>
    <h1>Own or rent?</h1>
    <p>A two-part question essay: why owning a home matters so much in some countries, and is that a good thing? Plan it, find the language, then write it.</p>
    <div class="facts"><span>40 minutes</span><span>250+ words</span><span>Two-part question</span><span>Band 6 → 7</span></div>
@@ -196,6 +225,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 </div></nav>
 
 <main class="wrap">
+<p class="legendline"><span class="lr">📘 Правила</span><span class="lv">🔤 Слова й колокації</span><span class="lp">✏️ Вправи</span></p>
 <section data-part="1">
  <div class="part-h"><h2>Understand the task</h2><p>Before you write a word: what exactly does the examiner want?</p></div>
 
@@ -211,7 +241,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  <article class="task">
   <header><span class="no-badge">02</span><span class="src">Cambridge 15 · p.29</span><h3>The exam question</h3></header>
   <div class="body">
-   <figure class="scan" style="max-width:640px"><img src="img/p31.jpg" alt="Cambridge IELTS 15, Test 1, Writing Task 2 (page 29)" loading="lazy"><figcaption>Cambridge 15 · p.29</figcaption></figure>
    <div class="cue" style="max-width:none"><h4>WRITING TASK 2 · You should spend about 40 minutes on this task.</h4>
     <p style="margin:0 0 8px"><i><b>In some countries, owning a home rather than renting one is very important for people.</b></i></p>
     <p style="margin:0 0 4px"><i><b>Why might this be the case?</b></i></p>
@@ -223,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 
  <article class="task" id="w2-type"></article>
 
- <article class="task">
+ <article class="task rule">
   <header><span class="no-badge">04</span><span class="src">Plan</span><h3>A 4-paragraph plan for this essay</h3></header>
   <div class="body">
    <div class="tw"><table class="t">
@@ -237,7 +266,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   </div>
  </article>
 
- <article class="task">
+ <article class="task rule">
   <header><span class="no-badge">05</span><span class="src">Lesson 2 · Paraphrasing</span><h3>Paraphrasing techniques</h3></header>
   <div class="body">
    <div class="uk"><p><b>Pay attention!</b> We paraphrase in IELTS only when we're sure that the meaning is the same. Some words <b>don't have synonyms</b> and it's better to leave them as they are, for example <i>recycling</i>.</p></div>
@@ -255,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 
 <section data-part="2" hidden>
  <div class="part-h"><h2>Formal (academic) style of writing</h2><p>A formal essay is a piece of writing that informs or persuades its audience. Everything from the "Don't use" slides of Lesson 1.</p></div>
- <article class="task">
+ <article class="task rule">
   <header><span class="no-badge">08</span><span class="src">Lesson 1 · Don't use</span><h3>What a formal essay never contains</h3></header>
   <div class="body"><div class="dont">
    <div class="card"><h4>Do not use</h4><p>Rhetorical questions <b>"?"</b></p><p>Exclamation marks <b>"!"</b></p><p>These words: <b>"etc"</b>, <b>"and so on"</b></p></div>
@@ -275,14 +304,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 <section data-part="3" hidden>
  <div class="part-h"><h2>Language &amp; ideas</h2><p>Topic collocations from <i>English Collocations in Use Advanced</i> (Unit 33 Personal finance) plus useful housing phrases.</p></div>
 
- <article class="task">
+ <article class="task vocab">
   <header><span class="no-badge">12</span><span class="src">Collocations · Unit 33</span><h3>Money &amp; housing collocations</h3></header>
   <div class="body"><p class="ins">Try to explain each collocation in English first, then tap the card to check the meaning and an example.</p><div class="flips" id="w2-flips"></div></div>
  </article>
 
+ <article class="task" id="w2-col"></article>
  <article class="task" id="w2-331"></article>
  <article class="task" id="w2-333"></article>
- <article class="task" id="w2-ideas"></article>
+   <article class="task" id="w2-ideas"></article>
  <article class="task" id="w2-link"></article>
  <article class="task" id="w2-pee"></article>
 </section>
@@ -298,7 +328,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   </div>
  </article>
  <article class="task" id="w2-band7"></article>
- <article class="task">
+ <article class="task" id="w2-err"></article>
+  <article class="task">
   <header><span class="no-badge">20</span><span class="src">Model · Band 8</span><h3>A model essay in formal style</h3></header>
   <div class="body">
    <p class="ins">Read the essay. Use the buttons to highlight its <b>structure</b>, <b>collocations</b> and <b>linking words</b>.</p>
@@ -312,9 +343,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
    <p class="ins" style="margin:10px 0 0;font-size:15px">≈ 300 words · written for this lesson (not from Cambridge).</p>
   </div>
  </article>
+ 
 
-
- <article class="task">
+ <article class="task rule">
   <header><span class="no-badge">21</span><span class="src">Band descriptors</span><h3>How the examiner marks your essay</h3></header>
   <div class="body">
    <div class="tw"><table class="t">
@@ -484,6 +515,9 @@ TASKS={
 "w2-333":{n:"14",src:"Collocations in Use · 33.3",title:"Correct the collocation errors",kind:"gap",
  ins:"Each sentence has one wrong word (in brackets). Write the correct word.",
  items:[["The firm has huge debts and has had to borrow $10 million. The new chief executive has introduced cost-cutting (methods) ___.",["measures"]],["When I left university I had no (upstanding) ___ debts, unlike most of my friends, who owed thousands of pounds.",["outstanding"]],["The manager falsified company (recordings) ___ and stole money from her employer.",["records"]],["I had no (resource) ___ of income, so I had to get a job, and quickly.",["source"]],["We (placed) ___ down a deposit on a new car last week.",["put"]],["She (faulted) ___ on her loan repayment and had to sell her business.",["defaulted"]],["Many people don't trust online banking because they are afraid of (identification) ___ theft.",["identity"]],["If we don't cut (up) ___ on luxuries, we're going to find ourselves in serious debt.",["down"]],["There are special offers for students who (enter) ___ a current account at the university bank.",["open"]],["You will pay a lot of interest if you go over your (discussed) ___ credit limit.",["agreed"]]]},
+"w2-err":{n:"13",src:"★ Extra practice",title:"More practice: correct the collocation mistakes",kind:"gap",
+ ins:"Each sentence has one wrong word (in brackets). Write the correct word.",
+ items:[["Most people have to (make) ___ out a mortgage to buy a house.",["take"]],["They (did) ___ down a deposit of 20 per cent.",["put"]],["Rents in the capital are very (big) ___.",["high"]],["It took them 20 years to pay (over) ___ their debts.",["off|back"]],["Owning a house gives people financial (safety) ___.",["security"]],["Many buyers see a house as a long-(time) ___ investment.",["term"]]]},
 "w2-band7":{n:"19",src:"Band 7.0 sample",title:"What stops this answer from getting Band 8?",kind:"mc",
  ins:"Look at the candidate's essay again. Which rule of formal style does each extract break?",
  items:[["\"Why is that the case? you might wonder.\"",["a rhetorical question + 'you'","a contraction","a phrasal verb"],0,"Rhetorical question and second person; also a capital letter is missing after '?'."],
@@ -491,6 +525,10 @@ TASKS={
  ["\"Bottom line, as a human I feel like…\"",["an idiom / informal phrase","a rhetorical question","an exclamation mark"],0,"'Bottom line' is informal: In conclusion / Overall."],
  ["\"If you as a person are renting an apartment…\"",["second person (you)","a phrasal verb","'etc.'"],0,"Use third person: If a person rents an apartment…"],
  ["What did the examiner praise?",["Very short paragraphs","Good collocations: claim ownership, a major headache, pay mortgage","No opinion at all"],1,"Collocations and clear organisation lifted the score to 7.0."]]},
+"w2-col":{n:"08",src:"★ Extra practice",title:"More practice: housing collocations",kind:"gap",
+ ins:"Use the collocations from the cards. One word in each gap.",
+ bank:["afloat","deposit","heavily","ladder","mortgage","off","roots","security","soaring","supplement"],
+ items:[["Young couples often need to save for years before they can put down a ___ on their first flat.",["deposit"]],["It can take 25 years to pay ___ a mortgage.",["off"]],["Most buyers have to take out a ___ from a bank.",["mortgage"]],["With property prices ___ in big cities, many graduates can't afford to buy.",["soaring"]],["For many people, owning a home means financial ___ in old age.",["security"]],["Getting onto the property ___ is harder than it was for our parents.",["ladder"]],["Some students take a part-time job to ___ their income.",["supplement"]],["When interest rates rise, many families struggle to stay ___.",["afloat"]],["Families who own their home can put down ___ in a neighbourhood.",["roots"]],["It is risky to borrow ___ to buy a house you cannot really afford.",["heavily"]]]},
 "w2-ideas":{n:"15",src:"Ideas bank",title:"Sort the ideas into your plan",kind:"sel",
  ins:"Which paragraph does each idea belong to?",
  opts:["Body 1: why owning matters","Body 2: positive effect","Body 2: negative effect"],
@@ -543,6 +581,8 @@ modelToggles("w2-model");
 /* ---------- init ---------- */
 Object.entries(TASKS).forEach(([id,t])=>{if($(id))({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t)});
 totals();
+{let k=0;document.querySelectorAll('.task > header .no-badge').forEach(b=>{if(b.textContent.trim()==='HW')return;k++;b.textContent=String(k).padStart(2,'0')})}
+{let k=0;document.querySelectorAll('.task>header .no-badge').forEach(b=>{if(b.textContent.trim()==='HW')return;k++;b.textContent=String(k).padStart(2,'0')})}
 function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');

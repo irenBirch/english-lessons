@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>IELTS Writing Task 1</title>
+<title>2 · IELTS Writing Task 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Libre+Franklin:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{--acc:#1F6FEB}
@@ -15,9 +15,9 @@ PICTURE: each hero draws the lesson's own object (essay sheet, chart, spice, mic
 COLOUR: ink navy + paper; one skill accent per lesson (--acc).
 TYPE: Libre Franklin for headings, Source Sans 3 body, IBM Plex Mono for numbers.
 */
-:root{color-scheme:light dark;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
-:root[data-theme="dark"]{--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
+:root{color-scheme:light dark;--rule:#B45309;--rule2:#FFF3DC;--vocab:#0F766E;--vocab2:#E0F4F0;--bg:#F3F5F9;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#D9DEE8;--soft:#EEF1F7;--ok:#17834A;--ok2:#DDF3E5;--no:#C3312B;--no2:#FBE2DF;--shadow:0 1px 0 rgba(0,0,0,.03),0 10px 26px -16px rgba(20,33,61,.35);--acc2:color-mix(in srgb,var(--acc) 12%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rule:#F5B550;--rule2:#2E2412;--vocab:#4FD1B8;--vocab2:#0F2E2A;--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--rule:#F5B550;--rule2:#2E2412;--vocab:#4FD1B8;--vocab2:#0F2E2A;--bg:#0E1424;--card:#151D31;--ink:#E9EDF6;--mute:#9AA5BE;--line:#27324B;--soft:#1C2640;--ok:#5ED291;--ok2:#14301F;--no:#FF7D72;--no2:#3A1C1A;--shadow:0 10px 26px -16px rgba(0,0,0,.7)}
 :root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:76px}
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
+.kick .lnum{background:#F3F6FC;color:#14213D;border-radius:8px;padding:3px 10px;font-weight:800}
 .kick .skill{background:var(--acc);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700}
 .hero h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
 .hero p{color:#CBD5EA;max-width:560px;margin:0 0 14px;font-size:18px}
@@ -64,7 +65,15 @@ main{padding:26px 0 70px}
 .body{padding:16px 18px 18px}
 .ins{margin:0 0 12px;color:var(--mute)}
 .ins b{color:var(--ink)}
-.uk{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.uk{--rule:#B7791F;--rulebg:#FFF6DC;background:var(--rulebg);border:1px solid color-mix(in srgb,var(--rule) 35%,transparent);border-left:5px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 0 12px;position:relative}
+.uk::before{content:"📘 Rule";display:block;font:700 12px "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--rule);margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .uk{--rule:#F2C14E;--rulebg:#2E2614}}
+:root[data-theme="dark"] .uk{--rule:#F2C14E;--rulebg:#2E2614}
+.uk b{color:var(--rule)}
+.hl,.flip b,.bank span{color:var(--acc)}
+.bank span{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));font-weight:600}
+table.t td:first-child b{color:var(--acc)}
+.dont .card{border-left:5px solid var(--no)}
 .uk p{margin:0 0 6px}.uk p:last-child{margin:0}
 .bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
 .bank span{font:500 14px "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
@@ -154,6 +163,26 @@ dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;borde
 .pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
 .pairs span:nth-child(odd){color:var(--no)}
 .pairs span:nth-child(even){color:var(--ok);font-weight:600}
+/* colour coding: rules = amber, words = teal */
+.uk{background:var(--rule2);border-left-color:var(--rule)}
+.uk b,.task.rule b{color:var(--rule)}
+.task.rule{border-color:color-mix(in srgb,var(--rule) 45%,var(--line))}
+.task.rule>header{background:linear-gradient(90deg,var(--rule2),transparent 75%)}
+.task.rule .src{background:var(--rule);color:#fff}
+.task.rule h3::before{content:"📘 "}
+.task.vocab{border-color:color-mix(in srgb,var(--vocab) 45%,var(--line))}
+.task.vocab>header{background:linear-gradient(90deg,var(--vocab2),transparent 75%)}
+.task.vocab .src{background:var(--vocab);color:#fff}
+.task.vocab h3::before{content:"🔤 "}
+.flip{background:var(--vocab2);border-color:color-mix(in srgb,var(--vocab) 35%,transparent)}
+.flip b{color:var(--vocab)}
+.bank{background:var(--vocab2);border-color:color-mix(in srgb,var(--vocab) 40%,transparent)}
+.bank span{color:var(--vocab);border-color:color-mix(in srgb,var(--vocab) 35%,transparent)}
+.model.hl-col mark.c{background:color-mix(in srgb,var(--vocab) 26%,transparent)}
+.dont .card h4{color:var(--rule)}
+.legendline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:14px}
+.legendline span{border-radius:999px;padding:4px 10px;font-weight:600}
+.legendline .lr{background:var(--rule2);color:var(--rule)}.legendline .lv{background:var(--vocab2);color:var(--vocab)}.legendline .lp{background:var(--acc2);color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -178,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 <section class="hero">
  <div class="wrap">
   <div>
-   <div class="kick"><span class="skill">Writing Task 1</span> IELTS Academic · Cambridge 15, Test 1</div>
+   <div class="kick"><span class="lnum">Lesson 2</span><span class="skill">Writing Task 1</span> IELTS Academic · Cambridge 15, Test 1</div>
    <h1>Coffee, tea and cafés</h1>
    <p>Describe a bar chart about coffee and tea habits in five Australian cities: read the data, write a sharp overview and compare without listing every number.</p>
    <div class="facts"><span>20 minutes</span><span>150+ words</span><span>Bar chart</span><span>Overview = key</span></div>
@@ -202,6 +231,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 </div></nav>
 
 <main class="wrap">
+<p class="legendline"><span class="lr">📘 Правила</span><span class="lv">🔤 Слова й колокації</span><span class="lp">✏️ Вправи</span></p>
 <section data-part="1">
  <div class="part-h"><h2>Read the chart</h2><p>Spend 2–3 minutes understanding the data before you write anything.</p></div>
 
@@ -217,7 +247,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
     <p style="margin:0 0 6px"><i><b>The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities.</b></i></p>
     <p style="margin:0 0 6px"><i><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b></i></p>
     <p style="margin:0;color:var(--mute)">Write at least 150 words.</p></div>
-   <div class="grid2" style="margin-top:14px"><figure class="scan"><img src="img/p30.jpg" alt="Cambridge IELTS 15, Test 1, Writing Task 1 bar chart (page 28)" loading="lazy"><figcaption>Cambridge 15 · p.28</figcaption></figure><div class="uk"><p>Ліворуч — сторінка з книги, нижче — той самий графік в інтерактивному вигляді: наведи на стовпчик, щоб побачити значення.</p></div></div>
    <h3 style="font-size:18px;margin:18px 0 6px">Coffee and tea buying and drinking habits in five cities in Australia</h3>
    <p class="ins" style="margin:0 0 6px">Tap or hover over a bar to see its value. Tap the legend to hide or show a group. Values are read from the chart in the book (±1%).</p>
    <div class="chart" id="chart"><svg id="chart-svg" role="img" aria-label="Grouped bar chart: percentage of city residents who bought fresh coffee, bought instant coffee, or went to a café in the last 4 weeks, for Sydney, Melbourne, Brisbane, Adelaide and Hobart"></svg><div class="tip" id="tip"></div></div>
@@ -228,7 +257,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 
  <article class="task" id="w1-read"></article>
 
- <article class="task">
+ <article class="task rule">
   <header><span class="no-badge">04</span><span class="src">Structure</span><h3>How to organise a Task 1 report</h3></header>
   <div class="body">
    <div class="tw"><table class="t">
@@ -247,17 +276,19 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 
 <section data-part="2" hidden>
  <div class="part-h"><h2>Language of comparison</h2><p>Collocations from <i>English Collocations in Use Advanced</i> (Unit 55 Comparing and contrasting, Unit 50 Quantity) plus data language.</p></div>
- <article class="task">
+ <article class="task vocab">
   <header><span class="no-badge">06</span><span class="src">Collocations · Units 50, 55</span><h3>Comparing and describing data</h3></header>
   <div class="body"><p class="ins">Tap a card to see the meaning and an example from this chart.</p><div class="flips" id="w1-flips"></div></div>
  </article>
  <article class="task" id="w1-approx"></article>
+ <article class="task" id="w1-comp"></article>
  <article class="task" id="w1-551"></article>
  <article class="task" id="w1-552"></article>
  <article class="task" id="w1-553"></article>
  <article class="task" id="w1-512"></article>
- <article class="task" id="w1-group"></article>
- <article class="task">
+   <article class="task" id="w1-group"></article>
+ <article class="task" id="w1-err"></article>
+  <article class="task rule">
   <header><span class="no-badge">13</span><span class="src">Lessons 1–2 · Don't use + Synonyms</span><h3>Formal style in Task 1</h3></header>
   <div class="body"><div class="dont">
    <div class="card"><h4>Don't use in Task 1</h4><p>contractions (it's, didn't) · "I think" / any opinion · "In conclusion" (write <b>Overall</b>) · emotional words (amazing, unfortunately) · "etc" · rhetorical questions</p></div>
@@ -275,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
    <figure class="scan" style="max-width:720px"><img src="img/p129.jpg" alt="Cambridge IELTS 15 sample answer, Test 1 Writing Task 1, Band 6.0, with examiner's comment" loading="lazy"><figcaption>tap to zoom</figcaption></figure></div>
  </article>
  <article class="task" id="w1-band6"></article>
- <article class="task">
+  <article class="task">
   <header><span class="no-badge">16</span><span class="src">Model · Band 8</span><h3>A model report</h3></header>
   <div class="body">
    <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="w1-model" data-mode="struct" aria-pressed="false">Structure</button><button class="btn ghost" type="button" data-hl="w1-model" data-mode="col" aria-pressed="false">Comparison language</button><button class="btn ghost" type="button" data-hl="w1-model" data-mode="link" aria-pressed="false">Data &amp; approximations</button></div>
@@ -450,6 +481,10 @@ TASKS={
 "w1-512":{n:"11",src:"Collocations in Use · 51.2",title:"Language of change (trends)",kind:"gap",ins:"Complete each sentence using a word from the box in the appropriate form.",
  bank:["dramatic","make","implement","increase","recognise","show","times","turn","undergo","wild"],
  items:[["The figures ___ a dramatic increase in the number of women in paid employment in the 1940s.",["showed|show"]],["My grandmother loves her ebook reader and her smartphone – she has no problem moving with the ___.",["times"]],["I can't face moving house again – I don't want to have my life ___ upside-down another time.",["turned"]],["The pop music of the 1980s seems to be ___ a bit of a revival.",["undergoing"]],["The weather's been odd this month – temperatures have fluctuated ___.",["wildly"]],["We have experienced a modest ___ in profits this year.",["increase"]],["I ___ some changes to the document but forgot to save them!",["made"]],["I think you'll find that the school has changed beyond ___.",["recognition"]],["The new leader promised that things would change ___ and for the better.",["dramatically"]],["When are they planning to ___ the changes to the school curriculum?",["implement"]]]},
+"w1-comp":{n:"08",src:"★ Extra practice",title:"More practice: comparisons with chart data",kind:"gap",ins:"Use the correct form of the word in brackets.",
+ items:[["Melbourne had the ___ (high) proportion of café visits.",["highest"]],["Instant coffee was ___ (popular) than fresh coffee in every city. (2 words)",["more popular"]],["The figures for fresh coffee were the ___ (low) in Brisbane and Adelaide.",["lowest"]],["In Adelaide, café visits were ___ (slight) lower than instant coffee purchases.",["slightly"]],["Hobart's figure for instant coffee was ___ (marginal) higher than Brisbane's.",["marginally|slightly"]],["Sydney and Melbourne had very ___ (similarity) figures for fresh coffee.",["similar"]]]},
+"w1-err":{n:"10",src:"★ Extra practice",title:"More practice: typical Task 1 mistakes",kind:"gap",ins:"Write the correct word for the word in brackets.",
+ items:[["The chart shows the percentage of people (which) ___ bought fresh coffee.",["who"]],["In Sydney, 61% of residents (go) ___ to a café in the last four weeks.",["went"]],["The (number) ___ of people who bought instant coffee was 53% in Brisbane. (We can't count %!)",["proportion|percentage"]],["Café visits in Adelaide were lower (that) ___ instant coffee purchases.",["than"]],["(In conclusion) ___, going to a café was the most common habit. → Task 1 needs an…",["Overall"]]]},
 "w1-band6":{n:"15",src:"Band 6.0 sample",title:"Why only Band 6.0?",kind:"mc",ab:true,ins:"Answer the questions about the candidate's report.",
  items:[["What does the candidate call the chart in the first sentence?",["a table","a bar chart","a survey"],0,"It is a bar chart, not a table: accuracy matters from the first line."],
  ["What is missing after the introduction?",["a clear overview of the main features","the city names","the percentages"],0,"The summary only comes at the end ('In conclusion…') and is unclear."],
@@ -494,6 +529,8 @@ pad({ta:"w1-ta",name:"w1-name",msg:"w1-msg",checks:"w1-ck",wc:"w1-wc",send:"w1-s
 /* ---------- init ---------- */
 Object.entries(TASKS).forEach(([id,t])=>{if($(id))({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t)});
 totals();
+{let k=0;document.querySelectorAll('.task > header .no-badge').forEach(b=>{if(b.textContent.trim()==='HW')return;k++;b.textContent=String(k).padStart(2,'0')})}
+{let k=0;document.querySelectorAll('.task>header .no-badge').forEach(b=>{if(b.textContent.trim()==='HW')return;k++;b.textContent=String(k).padStart(2,'0')})}
 function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
