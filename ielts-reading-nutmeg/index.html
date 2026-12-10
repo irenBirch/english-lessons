@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.hero{background:var(--ink);color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.hero{background:#14213D;color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0A1020}}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
@@ -55,7 +56,8 @@ main{padding:26px 0 70px}
 .task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--acc2),transparent 70%)}
 .no-badge{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
 .src{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--acc);color:#fff}
-.task.say .src{background:var(--ink)}
+.task.say .src{background:#14213D;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .task.say .src{background:#3A4766}}
 :root[data-theme="dark"] .task.say .src{background:#3A4766}
 .task h3{font-size:21px;font-weight:700;flex:1 1 240px}
 .pts{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
@@ -136,6 +138,22 @@ table.t th{font-size:14px;color:var(--mute);font-weight:600}
 .rec .dot{width:12px;height:12px;border-radius:50%;background:var(--no);display:inline-block;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
 .rec audio{max-width:100%;height:40px}
+figure.scan{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+figure.scan img{display:block;width:100%;height:auto}
+figure.scan figcaption{position:absolute;right:8px;bottom:8px;background:rgba(20,33,61,.85);color:#fff;font:600 12px 'IBM Plex Mono',monospace;padding:3px 8px;border-radius:6px}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.scans{grid-template-columns:minmax(0,1fr)}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,14,25,.88)}
+dialog.lb img{display:block;max-width:96vw;max-height:90vh;border-radius:8px;background:#fff}
+dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213D;font-size:22px}
+.dont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dont .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.dont .card h4{margin:0 0 8px;font:700 17px 'Libre Franklin',sans-serif;color:var(--no)}
+.dont .card p{margin:0 0 6px;font-size:16px}
+.pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
+.pairs span:nth-child(odd){color:var(--no)}
+.pairs span:nth-child(even){color:var(--ok);font-weight:600}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -226,9 +244,18 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 </section>
 
 <section data-part="2" hidden>
- <div class="part-h"><h2>Exam: Reading Passage 1</h2><p>Open <b>Cambridge IELTS 15, pages 16–19</b>. Read the passage in the book and write your answers here.</p></div>
+ <div class="part-h"><h2>Exam: Reading Passage 1</h2><p>Cambridge IELTS 15, pages 16–19. Press <b>Start 20 minutes</b>, read the passage and the questions (tap a page to zoom), then write your answers in the answer sheet below.</p></div>
+ <article class="task">
+  <header><span class="no-badge">05</span><span class="src">Cambridge 15 · pp.16–19</span><h3>Reading Passage 1: the passage and the questions</h3></header>
+  <div class="body"><div class="scans">
+   <figure class="scan"><img src="img/p18.jpg" alt="Reading Passage 1, Nutmeg – a valuable spice, page 16" loading="lazy"><figcaption>p.16</figcaption></figure>
+   <figure class="scan"><img src="img/p19.jpg" alt="Reading Passage 1, page 17" loading="lazy"><figcaption>p.17</figcaption></figure>
+   <figure class="scan"><img src="img/p20.jpg" alt="Questions 1–7, page 18" loading="lazy"><figcaption>p.18 · Q1–7</figcaption></figure>
+   <figure class="scan"><img src="img/p21.jpg" alt="Questions 8–13, page 19" loading="lazy"><figcaption>p.19 · Q8–13</figcaption></figure>
+  </div></div>
+ </article>
  <article class="task" id="exam">
-  <header><span class="no-badge">05</span><span class="src">Answer sheet</span><h3>Questions 1–13 · Nutmeg – a valuable spice</h3><span class="pts" id="exam-pts"></span></header>
+  <header><span class="no-badge">06</span><span class="src">Answer sheet</span><h3>Questions 1–13 · Nutmeg – a valuable spice</h3><span class="pts" id="exam-pts"></span></header>
   <div class="body">
    <div class="examtop"><label style="font-weight:600">Your name <input class="g" type="text" id="ex-name" placeholder="Name Surname" autocomplete="name" style="width:14em;font-family:'Source Sans 3',sans-serif"></label><button class="btn acc" type="button" id="ex-start">Start 20 minutes</button><span class="timer" id="ex-t">20:00</span></div>
    <div class="sheet" id="sheet"></div>
@@ -243,7 +270,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  <div class="part-h"><h2>After reading</h2><p>Useful collocations from the passage and a short discussion.</p></div>
  <article class="task" id="rd-col"></article>
  <article class="task say">
-  <header><span class="no-badge">07</span><span class="src">Speaking Part 3 style</span><h3>Discussion: trade, food and history</h3></header>
+  <header><span class="no-badge">08</span><span class="src">Speaking Part 3 style</span><h3>Discussion: trade, food and history</h3></header>
   <div class="body">
    <ol class="items"><li>Why do you think spices were once worth more than gold?</li><li>Which foods or products from other countries are now part of everyday life in Ukraine?</li><li>Is it fair when one company controls the trade in an important product? Why / why not?</li><li>How has global trade changed the food people eat today compared with 50 years ago?</li><li>Should countries try to produce more of their own food instead of importing it?</li></ol>
    <div class="btns"><button class="btn acc" type="button" id="dis-s">Start timer</button><span class="timer" id="dis-t">4:00</span></div>
@@ -253,7 +280,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  <div class="btns"><button class="btn ghost" type="button" id="reset-all">Reset whole lesson</button></div>
 </section>
 </main>
-<footer><div class="wrap">IELTS Academic · Reading. Passage and questions: Cambridge IELTS 15, Test 1, Reading Passage 1 (pp.16–19), used from the book; answer key p.120. Practice text, explanations and exercises written for this lesson.</div></footer>
+<footer><div class="wrap">IELTS Academic · Reading. Passage and questions: Cambridge IELTS 15, Test 1, Reading Passage 1 (pp.16–19); answer key p.120. Practice text, explanations and exercises written for this lesson.</div></footer>
 
 <script>
 {
@@ -316,8 +343,8 @@ function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[
  el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--acc)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABCDE'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
  const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
  const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
- const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
- el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2],C=Array.isArray(c)?c:[c];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){C.forEach(k=>box.children[k].classList.add('ok'));[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2],C=Array.isArray(c)?c:[c];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=C.includes(j);if(C.includes(j))r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
  el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
  upd();
 }
@@ -379,7 +406,7 @@ TASKS={
  ins:"Match the words from the passage with their meanings.",
  opts:["having leaves all year round","the outer covering of a fruit or seed","complete control of the trade in a product","to take something illegally into or out of a place","to grow or develop very well","to take control of something by force","to pull a plant out of the ground","a very infectious disease that kills many people","belonging to only one person or group","to rise very quickly (prices)"],
  items:[["evergreen","having leaves all year round"],["husk","the outer covering of a fruit or seed"],["monopoly","complete control of the trade in a product"],["smuggle","to take something illegally into or out of a place"],["thrive","to grow or develop very well"],["seize","to take control of something by force"],["uproot","to pull a plant out of the ground"],["plague","a very infectious disease that kills many people"],["exclusive","belonging to only one person or group"],["soar","to rise very quickly (prices)"]]},
-"rd-col":{n:"06",src:"Collocations",title:"Collocations from the passage",kind:"gap",
+"rd-col":{n:"07",src:"Collocations",title:"Collocations from the passage",kind:"gap",
  ins:"Complete the sentences (my own examples) with words that collocate as in the passage.",
  bank:["expense","monopoly","prized","seized","settlement","soared","thrived","wiped"],
  items:[["Saffron is still a highly ___ spice because it is so hard to harvest.",["prized"]],["When the harvest failed, coffee prices ___ across Europe.",["soared"]],["Wealthy families were willing to spare no ___ to buy rare spices.",["expense"]],["After years of conflict, the two countries reached a compromise ___.",["settlement"]],["For a century, one company had a ___ over the tea trade.",["monopoly"]],["A terrible storm ___ out most of the island's plantations.",["wiped"]],["The navy ___ the port by force in 1809.",["seized"]],["The young trees ___ in the warm, wet climate.",["thrived"]]]}
@@ -433,6 +460,10 @@ function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
 {const b=$('reset-all');if(b){let armed=null;b.addEventListener('click',()=>{if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}}
+/* lightbox for book scans */
+{const d=document.createElement('dialog');d.className='lb';d.innerHTML='<button type="button" aria-label="Close">×</button><img alt="">';document.body.appendChild(d);
+ document.addEventListener('click',e=>{const f=e.target.closest('figure.scan');if(!f)return;const i=f.querySelector('img');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;if(d.showModal)d.showModal();else d.setAttribute('open','')});
+ d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()})}
 
 }
 </script>

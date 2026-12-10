@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.hero{background:var(--ink);color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.hero{background:#14213D;color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0A1020}}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
@@ -55,7 +56,8 @@ main{padding:26px 0 70px}
 .task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--acc2),transparent 70%)}
 .no-badge{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
 .src{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--acc);color:#fff}
-.task.say .src{background:var(--ink)}
+.task.say .src{background:#14213D;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .task.say .src{background:#3A4766}}
 :root[data-theme="dark"] .task.say .src{background:#3A4766}
 .task h3{font-size:21px;font-weight:700;flex:1 1 240px}
 .pts{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
@@ -136,6 +138,22 @@ table.t th{font-size:14px;color:var(--mute);font-weight:600}
 .rec .dot{width:12px;height:12px;border-radius:50%;background:var(--no);display:inline-block;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
 .rec audio{max-width:100%;height:40px}
+figure.scan{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+figure.scan img{display:block;width:100%;height:auto}
+figure.scan figcaption{position:absolute;right:8px;bottom:8px;background:rgba(20,33,61,.85);color:#fff;font:600 12px 'IBM Plex Mono',monospace;padding:3px 8px;border-radius:6px}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.scans{grid-template-columns:minmax(0,1fr)}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,14,25,.88)}
+dialog.lb img{display:block;max-width:96vw;max-height:90vh;border-radius:8px;background:#fff}
+dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213D;font-size:22px}
+.dont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dont .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.dont .card h4{margin:0 0 8px;font:700 17px 'Libre Franklin',sans-serif;color:var(--no)}
+.dont .card p{margin:0 0 6px;font-size:16px}
+.pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
+.pairs span:nth-child(odd){color:var(--no)}
+.pairs span:nth-child(even){color:var(--ok);font-weight:600}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -199,6 +217,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
     <p style="margin:0 0 6px"><i><b>The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities.</b></i></p>
     <p style="margin:0 0 6px"><i><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b></i></p>
     <p style="margin:0;color:var(--mute)">Write at least 150 words.</p></div>
+   <div class="grid2" style="margin-top:14px"><figure class="scan"><img src="img/p30.jpg" alt="Cambridge IELTS 15, Test 1, Writing Task 1 bar chart (page 28)" loading="lazy"><figcaption>Cambridge 15 · p.28</figcaption></figure><div class="uk"><p>Ліворуч — сторінка з книги, нижче — той самий графік в інтерактивному вигляді: наведи на стовпчик, щоб побачити значення.</p></div></div>
    <h3 style="font-size:18px;margin:18px 0 6px">Coffee and tea buying and drinking habits in five cities in Australia</h3>
    <p class="ins" style="margin:0 0 6px">Tap or hover over a bar to see its value. Tap the legend to hide or show a group. Values are read from the chart in the book (±1%).</p>
    <div class="chart" id="chart"><svg id="chart-svg" role="img" aria-label="Grouped bar chart: percentage of city residents who bought fresh coffee, bought instant coffee, or went to a café in the last 4 weeks, for Sydney, Melbourne, Brisbane, Adelaide and Hobart"></svg><div class="tip" id="tip"></div></div>
@@ -233,15 +252,31 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   <div class="body"><p class="ins">Tap a card to see the meaning and an example from this chart.</p><div class="flips" id="w1-flips"></div></div>
  </article>
  <article class="task" id="w1-approx"></article>
- <article class="task" id="w1-comp"></article>
+ <article class="task" id="w1-551"></article>
+ <article class="task" id="w1-552"></article>
+ <article class="task" id="w1-553"></article>
+ <article class="task" id="w1-512"></article>
  <article class="task" id="w1-group"></article>
- <article class="task" id="w1-err"></article>
+ <article class="task">
+  <header><span class="no-badge">13</span><span class="src">Lessons 1–2 · Don't use + Synonyms</span><h3>Formal style in Task 1</h3></header>
+  <div class="body"><div class="dont">
+   <div class="card"><h4>Don't use in Task 1</h4><p>contractions (it's, didn't) · "I think" / any opinion · "In conclusion" (write <b>Overall</b>) · emotional words (amazing, unfortunately) · "etc" · rhetorical questions</p></div>
+   <div class="card"><h4>Avoid phrasal verbs</h4><div class="pairs"><span>go up</span><span>rise / increase</span><span>go down</span><span>fall / decline</span><span>level off</span><span>stabilise</span><span>get to</span><span>reach</span><span>stay the same</span><span>remain stable</span></div></div>
+   <div class="card"><h4>Synonyms for the task words</h4><div class="pairs"><span>shows</span><span>illustrates / depicts / compares</span><span>people</span><span>residents / respondents</span><span>a lot of</span><span>a large proportion of</span><span>big</span><span>significant / considerable</span><span>bought</span><span>purchased</span><span>went to a café</span><span>visited a café</span></div></div>
+  </div></div>
+ </article>
 </section>
 
 <section data-part="3" hidden>
  <div class="part-h"><h2>Model answer &amp; your report</h2><p>Study a Band 7+ report, then write your own.</p></div>
  <article class="task">
-  <header><span class="no-badge">11</span><span class="src">Model · Band 7+</span><h3>A model report</h3></header>
+  <header><span class="no-badge">14</span><span class="src">Cambridge 15 · p.127</span><h3>A real candidate's answer: Band 6.0</h3></header>
+  <div class="body"><p class="ins">Read the candidate's report and the examiner's comment, then answer the questions below.</p>
+   <figure class="scan" style="max-width:720px"><img src="img/p129.jpg" alt="Cambridge IELTS 15 sample answer, Test 1 Writing Task 1, Band 6.0, with examiner's comment" loading="lazy"><figcaption>tap to zoom</figcaption></figure></div>
+ </article>
+ <article class="task" id="w1-band6"></article>
+ <article class="task">
+  <header><span class="no-badge">16</span><span class="src">Model · Band 8</span><h3>A model report</h3></header>
   <div class="body">
    <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="w1-model" data-mode="struct" aria-pressed="false">Structure</button><button class="btn ghost" type="button" data-hl="w1-model" data-mode="col" aria-pressed="false">Comparison language</button><button class="btn ghost" type="button" data-hl="w1-model" data-mode="link" aria-pressed="false">Data &amp; approximations</button></div>
    <div class="model" id="w1-model">
@@ -332,8 +367,8 @@ function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[
  el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--acc)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABCDE'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
  const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
  const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
- const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
- el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2],C=Array.isArray(c)?c:[c];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){C.forEach(k=>box.children[k].classList.add('ok'));[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2],C=Array.isArray(c)?c:[c];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=C.includes(j);if(C.includes(j))r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
  el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
  upd();
 }
@@ -383,7 +418,7 @@ const vis=SER.map(()=>true);
   const gw=pw/5,act=SER.map((s,i)=>i).filter(i=>vis[i]),bw=Math.min(34,(gw*0.78)/Math.max(1,act.length));
   CITIES.forEach((c,ci)=>{const gx=L+gw*ci+gw/2-(bw*act.length)/2;act.forEach((si,k)=>{const v=SER[si].d[ci];const x=gx+k*bw;h+=`<rect class="bar" data-c="${ci}" data-s="${si}" x="${x+1}" y="${y(v)}" width="${bw-2}" height="${y(20)-y(v)}" rx="3" fill="${SER[si].c}"/>`});
    h+=`<text x="${L+gw*ci+gw/2}" y="${H-B+18}" text-anchor="middle" font-size="${narrow?12:14}" fill="${ink}" font-weight="600">${narrow?c.slice(0,3)+'.':c}</text>`});
-  svg.innerHTML=h};
+  svg.innerHTML=h;document.querySelectorAll('#legend i').forEach((e,i)=>e.style.background=SER[i].c)};
  const ro=new ResizeObserver(draw);ro.observe(svg);
  svg.addEventListener('pointermove',e=>{const b=e.target.closest('.bar');if(!b){tip.style.opacity=0;return}const r=box.getBoundingClientRect(),br=b.getBoundingClientRect();tip.textContent=`${CITIES[b.dataset.c]} · ${SER[b.dataset.s].d[b.dataset.c]}%`;tip.style.left=(br.left-r.left+br.width/2)+'px';tip.style.top=(br.top-r.top)+'px';tip.style.opacity=1});
  svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
@@ -405,16 +440,28 @@ TASKS={
 "w1-approx":{n:"07",src:"Approximations",title:"Describe the figures without exact numbers",kind:"gap",ins:"Complete the approximations. One word in each gap.",
  bank:["fifths","half","over","nearly","third","under"],
  items:[["61% (Sydney, café) → just ___ 60%",["over"]],["34.5% (Brisbane, fresh) → roughly a ___",["third"]],["50% (Adelaide, café) → exactly ___ of residents",["half"]],["63.5% (Melbourne, café) → ___ two thirds",["nearly|almost"]],["42% (Melbourne, fresh) → just over two ___",["fifths"]],["48.5% (Melbourne, instant) → just ___ half",["under"]]]},
-"w1-comp":{n:"08",src:"Comparisons",title:"Complete the comparisons",kind:"gap",ins:"Use the correct form of the word in brackets.",
- items:[["Melbourne had the ___ (high) proportion of café visits.",["highest"]],["Instant coffee was ___ (popular) than fresh coffee in every city. (2 words)",["more popular"]],["The figures for fresh coffee were the ___ (low) in Brisbane and Adelaide.",["lowest"]],["In Adelaide, café visits were ___ (slight) lower than instant coffee purchases.",["slightly"]],["Hobart's figure for instant coffee was ___ (marginal) higher than Brisbane's.",["marginally|slightly"]],["Sydney and Melbourne had very ___ (similarity) figures for fresh coffee.",["similar"]]]},
-"w1-group":{n:"09",src:"Grouping",title:"Which body paragraph?",kind:"sel",
+"w1-551":{n:"08",src:"Collocations in Use · 55.1",title:"Comparing and contrasting: complete the sentences",kind:"gap",ins:"Complete the sentences with collocations from Unit 55.",
+ items:[["There is a ___ gap between the lives of the rich and the poor. The rich person's experience of life is entirely ___ from that of someone without money.",["yawning","different"]],["Once you have read both ___ of the argument, you can draw your own conclusion.",["sides"]],["The two approaches are in many ways polar ___.",["opposites"]],["There is a world of ___ between your way of life and mine. Your living arrangements are, for a start, in marked ___ to my own.",["difference","contrast"]],["There is a ___ distinction between lying and not telling the whole truth.",["clear|subtle"]],["There was a ___ variation between the exam marks of the stronger and the weaker candidates.",["wide"]]]},
+"w1-552":{n:"09",src:"Collocations in Use · 55.2",title:"Match the beginnings and endings",kind:"sel",ins:"Match the beginning of each sentence (1–8) with its ending (a–h).",
+ opts:["a) difference between the cheeses from these two regions.","b) right balance between their studies and their social life.","c) opposite of what we had predicted.","d) gap between artists and scientists.","e) disparity between the rich and the poor.","f) comparison between language learning and riding a bike.","g) resemblance to her sister.","h) comparison with that of a trained artist."],
+ items:[["Harula bears very little …","g) resemblance to her sister."],["I find it hard to appreciate the subtle …","a) difference between the cheeses from these two regions."],["In my essay I attempted to draw a …","f) comparison between language learning and riding a bike."],["My own painting doesn't bear …","h) comparison with that of a trained artist."],["Our results were the exact …","c) opposite of what we had predicted."],["Students may find it hard to strike the …","b) right balance between their studies and their social life."],["The conference's aim is to bridge the …","d) gap between artists and scientists."],["There seems to be a growing …","e) disparity between the rich and the poor."]]},
+"w1-553":{n:"10",src:"Collocations in Use · 55.3",title:"Choose the correct collocation",kind:"mc",ins:"Choose the correct collocation. More than one option may be possible: any correct one counts.",
+ items:[["The two performers are ___ different.",["entirely","highly","strikingly"],[0,2]],["Politicians talk a lot about how to ___ the gap between rich and poor.",["join","bridge","cross"],1],["Tessa's work is OK, but it doesn't ___ comparison with yours.",["make","work","bear"],2],["There is a ___ distinction between our points of view.",["deep","clear","subtle"],[1,2]],["There is a ___ of difference between our two lifestyles.",["land","world","planet"],1],["The two theories are ___ similar.",["fundamentally","strikingly","widely"],[0,1]],["There is a(n) ___ disparity between the haves and the have-nots.",["growing","rising","extending"],0],["It is important that you also hear the other ___ of the argument.",["edge","side","aspect"],1]]},
+"w1-512":{n:"11",src:"Collocations in Use · 51.2",title:"Language of change (trends)",kind:"gap",ins:"Complete each sentence using a word from the box in the appropriate form.",
+ bank:["dramatic","make","implement","increase","recognise","show","times","turn","undergo","wild"],
+ items:[["The figures ___ a dramatic increase in the number of women in paid employment in the 1940s.",["showed|show"]],["My grandmother loves her ebook reader and her smartphone – she has no problem moving with the ___.",["times"]],["I can't face moving house again – I don't want to have my life ___ upside-down another time.",["turned"]],["The pop music of the 1980s seems to be ___ a bit of a revival.",["undergoing"]],["The weather's been odd this month – temperatures have fluctuated ___.",["wildly"]],["We have experienced a modest ___ in profits this year.",["increase"]],["I ___ some changes to the document but forgot to save them!",["made"]],["I think you'll find that the school has changed beyond ___.",["recognition"]],["The new leader promised that things would change ___ and for the better.",["dramatically"]],["When are they planning to ___ the changes to the school curriculum?",["implement"]]]},
+"w1-band6":{n:"15",src:"Band 6.0 sample",title:"Why only Band 6.0?",kind:"mc",ab:true,ins:"Answer the questions about the candidate's report.",
+ items:[["What does the candidate call the chart in the first sentence?",["a table","a bar chart","a survey"],0,"It is a bar chart, not a table: accuracy matters from the first line."],
+ ["What is missing after the introduction?",["a clear overview of the main features","the city names","the percentages"],0,"The summary only comes at the end ('In conclusion…') and is unclear."],
+ ["How is the report organised?",["one paragraph per city","one paragraph per category (fresh, instant, café)","all data in one paragraph"],1,"The examiner liked the grouping by category."],
+ ["Which spelling mistakes did the examiner point out?",["questionare / amost","Melbourne / Hobart","survey / residents"],0,"questionnaire, almost"],
+ ["What would raise the score?",["a wider range of vocabulary and grammar","more numbers","a personal opinion"],0,"The examiner's last sentence."]]},
+"w1-group":{n:"12",src:"Grouping",title:"Which body paragraph?",kind:"sel",
  uk:"<p>Не описуй міста по черзі (Sydney… Melbourne…). Краще групуй <b>за видом звички</b> або <b>за схожими цифрами</b>.</p>",
  ins:"In the model plan, Body 1 = café visits, Body 2 = buying coffee. Where does each detail go?",
  opts:["Body 1: café visits","Body 2: buying coffee","Overview (no numbers)"],
  items:[["Melbourne and Hobart had the highest café figures (≈63%).","Body 1: café visits"],["Fresh coffee was bought by only about a third of people in Brisbane and Adelaide.","Body 2: buying coffee"],["Fresh coffee was the least common habit in every city.","Overview (no numbers)"],["Only half of Adelaide residents went to a café.","Body 1: café visits"],["Instant coffee: 53–55% in Brisbane and Hobart.","Body 2: buying coffee"]]},
-"w1-err":{n:"10",src:"Accuracy",title:"Correct the typical mistakes",kind:"gap",ins:"Write the correct word for the word in brackets.",
- items:[["The chart shows the percentage of people (which) ___ bought fresh coffee.",["who"]],["In Sydney, 61% of residents (go) ___ to a café in the last four weeks.",["went"]],["The (number) ___ of people who bought instant coffee was 53% in Brisbane. (We can't count %!)",["proportion|percentage"]],["Café visits in Adelaide were lower (that) ___ instant coffee purchases.",["than"]],["(In conclusion) ___, going to a café was the most common habit. → Task 1 needs an…",["Overall"]]]},
-"w1-fig":{n:"12",src:"Data accuracy",title:"Check the figures",kind:"gap",ins:"Complete the sentences with figures or words from the chart.",
+"w1-fig":{n:"17",src:"Data accuracy",title:"Check the figures",kind:"gap",ins:"Complete the sentences with figures or words from the chart.",
  items:[["About ___% of Melbourne residents went to a café.",["63.5|63|64"]],["The lowest figure for café visits was in ___.",["Adelaide"]],["The highest proportion buying instant coffee was in ___.",["Hobart"]],["In Brisbane, ___% bought instant coffee.",["53"]],["The two cities with the lowest figures for fresh coffee were Brisbane and ___.",["Adelaide"]]]}
 };
 flips("w1-flips",[
@@ -451,6 +498,10 @@ function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
 {const b=$('reset-all');if(b){let armed=null;b.addEventListener('click',()=>{if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}}
+/* lightbox for book scans */
+{const d=document.createElement('dialog');d.className='lb';d.innerHTML='<button type="button" aria-label="Close">×</button><img alt="">';document.body.appendChild(d);
+ document.addEventListener('click',e=>{const f=e.target.closest('figure.scan');if(!f)return;const i=f.querySelector('img');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;if(d.showModal)d.showModal();else d.setAttribute('open','')});
+ d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()})}
 
 }
 </script>

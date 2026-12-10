@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.hero{background:var(--ink);color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.hero{background:#14213D;color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0A1020}}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
@@ -55,7 +56,8 @@ main{padding:26px 0 70px}
 .task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--acc2),transparent 70%)}
 .no-badge{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
 .src{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--acc);color:#fff}
-.task.say .src{background:var(--ink)}
+.task.say .src{background:#14213D;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .task.say .src{background:#3A4766}}
 :root[data-theme="dark"] .task.say .src{background:#3A4766}
 .task h3{font-size:21px;font-weight:700;flex:1 1 240px}
 .pts{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
@@ -136,6 +138,22 @@ table.t th{font-size:14px;color:var(--mute);font-weight:600}
 .rec .dot{width:12px;height:12px;border-radius:50%;background:var(--no);display:inline-block;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
 .rec audio{max-width:100%;height:40px}
+figure.scan{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+figure.scan img{display:block;width:100%;height:auto}
+figure.scan figcaption{position:absolute;right:8px;bottom:8px;background:rgba(20,33,61,.85);color:#fff;font:600 12px 'IBM Plex Mono',monospace;padding:3px 8px;border-radius:6px}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.scans{grid-template-columns:minmax(0,1fr)}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,14,25,.88)}
+dialog.lb img{display:block;max-width:96vw;max-height:90vh;border-radius:8px;background:#fff}
+dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213D;font-size:22px}
+.dont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dont .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.dont .card h4{margin:0 0 8px;font:700 17px 'Libre Franklin',sans-serif;color:var(--no)}
+.dont .card p{margin:0 0 6px;font-size:16px}
+.pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
+.pairs span:nth-child(odd){color:var(--no)}
+.pairs span:nth-child(even){color:var(--ok);font-weight:600}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -171,8 +189,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 
 <nav class="tabs" aria-label="Lesson parts"><div class="wrap">
  <button type="button" data-tab="1" aria-selected="true">1 · The task</button>
- <button type="button" data-tab="2" aria-selected="false">2 · Language &amp; ideas</button>
- <button type="button" data-tab="3" aria-selected="false">3 · Model &amp; writing</button>
+ <button type="button" data-tab="2" aria-selected="false">2 · Academic style</button>
+ <button type="button" data-tab="3" aria-selected="false">3 · Language &amp; ideas</button>
+ <button type="button" data-tab="4" aria-selected="false">4 · Model &amp; writing</button>
  <span class="score" id="score">0 / 0</span>
 </div></nav>
 
@@ -192,6 +211,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  <article class="task">
   <header><span class="no-badge">02</span><span class="src">Cambridge 15 · p.29</span><h3>The exam question</h3></header>
   <div class="body">
+   <figure class="scan" style="max-width:640px"><img src="img/p31.jpg" alt="Cambridge IELTS 15, Test 1, Writing Task 2 (page 29)" loading="lazy"><figcaption>Cambridge 15 · p.29</figcaption></figure>
    <div class="cue" style="max-width:none"><h4>WRITING TASK 2 · You should spend about 40 minutes on this task.</h4>
     <p style="margin:0 0 8px"><i><b>In some countries, owning a home rather than renting one is very important for people.</b></i></p>
     <p style="margin:0 0 4px"><i><b>Why might this be the case?</b></i></p>
@@ -217,29 +237,69 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   </div>
  </article>
 
+ <article class="task">
+  <header><span class="no-badge">05</span><span class="src">Lesson 2 · Paraphrasing</span><h3>Paraphrasing techniques</h3></header>
+  <div class="body">
+   <div class="uk"><p><b>Pay attention!</b> We paraphrase in IELTS only when we're sure that the meaning is the same. Some words <b>don't have synonyms</b> and it's better to leave them as they are, for example <i>recycling</i>.</p></div>
+   <div class="tw"><table class="t">
+    <tr><th>Technique</th><th>Original</th><th>Paraphrase</th></tr>
+    <tr><td><b>1 · Use synonyms</b></td><td>The reasons for increasing levels of pollution are the development of industry and air travel.</td><td>The causes of rising levels of pollution are the growth and expansion of industry as well as the number of people travelling by air.</td></tr>
+    <tr><td><b>2 · Change word forms</b></td><td>Many people are unhealthy because they fail to eat well and exercise.</td><td>Many people have poor health because they are failing to eat well and are not exercising enough.</td></tr>
+    <tr><td><b>3 · Change sentence structure</b></td><td>Many people are unhealthy because they fail to eat well and exercise.</td><td>Failing to eat well and not exercising are the reasons that many people have poor health.</td></tr>
+   </table></div>
+  </div>
+ </article>
  <article class="task" id="w2-para"></article>
  <article class="task" id="w2-intro"></article>
 </section>
 
 <section data-part="2" hidden>
+ <div class="part-h"><h2>Formal (academic) style of writing</h2><p>A formal essay is a piece of writing that informs or persuades its audience. Everything from the "Don't use" slides of Lesson 1.</p></div>
+ <article class="task">
+  <header><span class="no-badge">08</span><span class="src">Lesson 1 · Don't use</span><h3>What a formal essay never contains</h3></header>
+  <div class="body"><div class="dont">
+   <div class="card"><h4>Do not use</h4><p>Rhetorical questions <b>"?"</b></p><p>Exclamation marks <b>"!"</b></p><p>These words: <b>"etc"</b>, <b>"and so on"</b></p></div>
+   <div class="card"><h4>No contractions: use full forms</h4><div class="pairs"><span>Aren't</span><span>Are not</span><span>Can't</span><span>Cannot</span><span>Didn't</span><span>Did not</span><span>Hadn't</span><span>Had not</span><span>He'll</span><span>He will</span><span>I'd</span><span>I had / I would</span><span>Let's</span><span>Let us</span><span>She'll</span><span>She will</span><span>That's</span><span>That is</span><span>Wasn't</span><span>Was not</span><span>What's</span><span>What is</span></div></div>
+   <div class="card"><h4>Avoid phrasal verbs</h4><div class="pairs"><span>get ahead</span><span>advance</span><span>get back</span><span>return</span><span>get better</span><span>improve</span><span>get down</span><span>descend</span><span>get in</span><span>enter</span><span>get off</span><span>finish (work)</span><span>get up</span><span>rise</span><span>get over</span><span>recuperate</span><span>get away</span><span>escape</span><span>get to</span><span>arrive</span><span>get by</span><span>manage</span><span>get into</span><span>involve</span><span>get old</span><span>age</span><span>get out</span><span>leave</span><span>get well</span><span>improve</span></div></div>
+   <div class="card"><h4>Avoid familiar words, slang</h4><p>kid, thing, dude, guy, little, big, bad, good, nice, get, lots of, a lot of, let</p><p style="color:var(--mute);font-size:15px">What are the formal equivalents of these words? → exercise below</p></div>
+   <div class="card"><h4>No emotional language</h4><p>amazing, fabulous, crazy, cool, wonderful, fortunately, unfortunately</p></div>
+   <div class="card"><h4>No idioms</h4><p>in a nutshell, pros and cons, long story short</p><p style="color:var(--mute);font-size:15px">in a nutshell → in short / in brief</p></div>
+   <div class="card"><h4>Use only third person</h4><p><b>I, you, we – my, your, our – us, me</b> are not acceptable in formal style.</p><p>Use: <b style="color:var(--ok)">it, he, she, they</b> (+ <b>I</b> to express opinion when needed).</p></div>
+  </div></div>
+ </article>
+ <article class="task" id="w2-slang"></article>
+ <article class="task" id="w2-find"></article>
+ <article class="task" id="w2-style"></article>
+</section>
+
+<section data-part="3" hidden>
  <div class="part-h"><h2>Language &amp; ideas</h2><p>Topic collocations from <i>English Collocations in Use Advanced</i> (Unit 33 Personal finance) plus useful housing phrases.</p></div>
 
  <article class="task">
-  <header><span class="no-badge">07</span><span class="src">Collocations · Unit 33</span><h3>Money &amp; housing collocations</h3></header>
+  <header><span class="no-badge">12</span><span class="src">Collocations · Unit 33</span><h3>Money &amp; housing collocations</h3></header>
   <div class="body"><p class="ins">Try to explain each collocation in English first, then tap the card to check the meaning and an example.</p><div class="flips" id="w2-flips"></div></div>
  </article>
 
- <article class="task" id="w2-col"></article>
+ <article class="task" id="w2-331"></article>
+ <article class="task" id="w2-333"></article>
  <article class="task" id="w2-ideas"></article>
  <article class="task" id="w2-link"></article>
  <article class="task" id="w2-pee"></article>
 </section>
 
-<section data-part="3" hidden>
+<section data-part="4" hidden>
  <div class="part-h"><h2>Model answer &amp; your essay</h2><p>See how a Band 7+ essay is built, fix typical mistakes, then write your own.</p></div>
 
  <article class="task">
-  <header><span class="no-badge">12</span><span class="src">Model · Band 7+</span><h3>A model essay</h3></header>
+  <header><span class="no-badge">18</span><span class="src">Cambridge 15 · p.128</span><h3>A real candidate's answer: Band 7.0</h3></header>
+  <div class="body">
+   <p class="ins">Read the candidate's essay and the examiner's comment. The examiner gave Band 7.0, but the essay still breaks several rules of formal style. Can you find them?</p>
+   <figure class="scan" style="max-width:720px"><img src="img/p130.jpg" alt="Cambridge IELTS 15 sample answer, Test 1 Writing Task 2, Band 7.0, with examiner's comment" loading="lazy"><figcaption>tap to zoom</figcaption></figure>
+  </div>
+ </article>
+ <article class="task" id="w2-band7"></article>
+ <article class="task">
+  <header><span class="no-badge">20</span><span class="src">Model · Band 8</span><h3>A model essay in formal style</h3></header>
   <div class="body">
    <p class="ins">Read the essay. Use the buttons to highlight its <b>structure</b>, <b>collocations</b> and <b>linking words</b>.</p>
    <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="w2-model" data-mode="struct" aria-pressed="false">Structure</button><button class="btn ghost" type="button" data-hl="w2-model" data-mode="col" aria-pressed="false">Collocations</button><button class="btn ghost" type="button" data-hl="w2-model" data-mode="link" aria-pressed="false">Linking words</button></div>
@@ -253,10 +313,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   </div>
  </article>
 
- <article class="task" id="w2-err"></article>
 
  <article class="task">
-  <header><span class="no-badge">14</span><span class="src">Band descriptors</span><h3>How the examiner marks your essay</h3></header>
+  <header><span class="no-badge">21</span><span class="src">Band descriptors</span><h3>How the examiner marks your essay</h3></header>
   <div class="body">
    <div class="tw"><table class="t">
     <tr><th>Criterion</th><th>Що перевіряють</th><th>Як отримати 7</th></tr>
@@ -347,8 +406,8 @@ function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[
  el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--acc)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABCDE'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
  const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
  const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
- const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
- el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2],C=Array.isArray(c)?c:[c];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){C.forEach(k=>box.children[k].classList.add('ok'));[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2],C=Array.isArray(c)?c:[c];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=C.includes(j);if(C.includes(j))r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
  el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
  upd();
 }
@@ -394,34 +453,57 @@ TASKS={
  ["Where should your opinion about 'positive or negative' appear?",["Only in the conclusion","In the introduction and throughout the essay","Nowhere: IELTS essays must stay neutral"],1,"A clear position from the introduction to the conclusion is needed for Band 7 in Task Response."],
  ["Which plan is best?",["Intro – Why? – Positive/negative – Conclusion","Intro – Advantages of renting – Disadvantages of renting – Conclusion","Intro – A personal story – Conclusion"],0,"One body paragraph for each question keeps the essay clear."],
  ["'In some countries' means you should…",["write only about Ukraine","write about countries where owning is valued, with examples","list as many countries as possible"],1,"Examples from Ukraine are welcome, but keep the answer general."]]},
-"w2-para":{n:"05",src:"Paraphrasing",title:"Paraphrase the key words",kind:"gap",
+"w2-para":{n:"06",src:"Paraphrasing",title:"Practice: paraphrase the key words of the task",kind:"gap",
  uk:"<p>Не переписуй завдання дослівно: скопійовані слова не рахуються в 250. Заміни ключові слова синонімами або зміни частину мови.</p>",
  ins:"Complete the paraphrases.",
  items:[["owning a home → home ___",["ownership"]],["renting a home → being a ___ (not a landlord)",["tenant"]],["is very important for people → is a top ___ for many households",["priority"]],["Why might this be the case? → What are the ___ for this?",["reasons|causes"]],["a positive or negative situation → a ___ or detrimental development",["beneficial"]],["in some countries → in certain ___ of the world",["parts|regions"]]]},
-"w2-intro":{n:"06",src:"Introduction",title:"Choose the best introduction",kind:"mc",ab:true,
+"w2-intro":{n:"07",src:"Introduction",title:"Choose the best introduction",kind:"mc",ab:true,
  ins:"Which introduction would get the highest score? Why are the others weaker?",
  items:[["Choose the best introduction.",["In some countries, owning a home rather than renting one is very important for people. Why might this be the case? I will talk about it in this essay.","In certain parts of the world, having a property of one's own is considered far more desirable than renting. This essay will explain the reasons for this attitude and argue that it is a largely negative trend.","Nowadays everybody wants a house. Houses are very expensive and I think it is bad because my family rents a flat and we are happy."],1,"B paraphrases the topic, outlines both questions and gives a clear opinion. A copies the task; C is informal and personal."],
  ["Which sentence is the best thesis (opinion) statement?",["In my opinion, there are many positive and negative sides.","I believe that this preference does more harm than good, as it pushes young people into debt.","Owning a house is good and bad."],1,"A strong thesis is clear and gives a short reason."]]},
-"w2-col":{n:"08",src:"Collocations · practice",title:"Complete the sentences with collocations",kind:"gap",
- ins:"Use the collocations from the cards. One word in each gap.",
- bank:["afloat","deposit","heavily","ladder","mortgage","off","roots","security","soaring","supplement"],
- items:[["Young couples often need to save for years before they can put down a ___ on their first flat.",["deposit"]],["It can take 25 years to pay ___ a mortgage.",["off"]],["Most buyers have to take out a ___ from a bank.",["mortgage"]],["With property prices ___ in big cities, many graduates can't afford to buy.",["soaring"]],["For many people, owning a home means financial ___ in old age.",["security"]],["Getting onto the property ___ is harder than it was for our parents.",["ladder"]],["Some students take a part-time job to ___ their income.",["supplement"]],["When interest rates rise, many families struggle to stay ___.",["afloat"]],["Families who own their home can put down ___ in a neighbourhood.",["roots"]],["It is risky to borrow ___ to buy a house you cannot really afford.",["heavily"]]]},
-"w2-ideas":{n:"09",src:"Ideas bank",title:"Sort the ideas into your plan",kind:"sel",
+"w2-slang":{n:"09",src:"Lesson 1 · Synonyms",title:"Informal word → formal synonym",kind:"sel",
+ ins:"Avoid familiar words and slang. Choose the formal equivalent for each word from the slide.",
+ opts:["child","item","enormous / large","negative","positive","acceptable","obtain / acquire","many / much","allow / permit","small / minor"],
+ items:[["kid","child"],["thing","item"],["little","small / minor"],["big","enormous / large"],["bad","negative"],["good","positive"],["nice","acceptable"],["get","obtain / acquire"],["lots of / a lot of","many / much"],["let","allow / permit"]]},
+"w2-find":{n:"10",src:"Lesson 1 · Find mistakes",title:"Find the mistake in formal style",kind:"mc",
+ ins:"Each sentence from the slides breaks one rule of academic style. Which one?",
+ items:[["First and foremost, what really attracts us to reading news on the online sources is their easy access.",["a contraction","a personal pronoun (us)","an exclamation mark"],1,"Use only third person: 'what attracts readers / people to…'"],
+ ["In fact, latest events, for example, IS Terrorist attacks, would be updated immediately on CNN, New York Times etc.",["'etc.'","a rhetorical question","an idiom"],0,"Do not use 'etc' / 'and so on': give a complete list or 'such as …'."],
+ ["Another reason is a good experience the Internet brings to readers.",["a familiar word (good)","a contraction","a rhetorical question"],0,"'good' is too vague and informal: a positive / convenient experience."],
+ ["Some people believe that despite the widespread popularity of the online media, a traditional newspaper will still hold the most vital position among news readers but is it really so?",["an idiom","a rhetorical question","emotional language"],1,"No rhetorical questions in a formal essay."],
+ ["Therefore, online media aren't better suited to today's technological environment than traditional news sources.",["a contraction (aren't)","a phrasal verb","a personal pronoun"],0,"Use full forms: are not."],
+ ["Unfortunately, newspapers cannot convey visual messages to the people who read news on a regular basis.",["emotional language (Unfortunately)","a contraction","an idiom"],0,"No emotional language: fortunately / unfortunately."],
+ ["I am of the opinion that printed newspaper would not go on to be the most crucial source of information.",["a rhetorical question","a phrasal verb (go on)","an exclamation mark"],1,"Avoid phrasal verbs: would not remain / continue to be."]]},
+"w2-style":{n:"11",src:"Lesson 1 · book exercise",title:"Sentences 1–6 contain one example of incorrect style",kind:"gap",
+ ins:"Find the mistake in each sentence and write the correct formal word or words (the wrong part is in brackets).",
+ items:[["Children with no access to education are most likely (gonna) ___ end up in manual jobs.",["going to"]],["Two of the major problems we are facing today are global warming (&) ___ increased pollution.",["and"]],["A lot of modern conveniences are contributing to our unhealthy lifestyle, (e.g.) ___ we often use a car instead of walking to the local shops.",["for example|for instance"]],["Some businesses think it is (OK) ___ to simply dump toxic waste and pay the necessary fine.",["acceptable"]],["(Kids) ___ of any age need the right type of guidance.",["Children"]],["I find that the internet helps me a lot when I travel. I can use it to book flights, find a hotel, get maps, etc. → Which word must be deleted? ___",["etc|etc."]]]},
+"w2-331":{n:"13",src:"Collocations in Use · 33.1",title:"Match words to form collocations",kind:"gap",
+ ins:"Match words from each box to form collocations from Unit 33 and use them to complete the sentences.",
+ bank:["borrow","make","spend","stay","supplement","afloat","a fortune","heavily","my income","a payment"],
+ items:[["I ___ of €500 every month to my credit-card account.",["make a payment"]],["When I was a student I got a job in a fast-food outlet to ___.",["supplement my income"]],["I used to ___ on books when I was at university.",["spend a fortune"]],["I had no grant or scholarship, so I had to ___ to finance my studies.",["borrow heavily"]],["Small firms find it difficult to ___ when costs and interest rates are high.",["stay afloat"]]]},
+"w2-333":{n:"14",src:"Collocations in Use · 33.3",title:"Correct the collocation errors",kind:"gap",
+ ins:"Each sentence has one wrong word (in brackets). Write the correct word.",
+ items:[["The firm has huge debts and has had to borrow $10 million. The new chief executive has introduced cost-cutting (methods) ___.",["measures"]],["When I left university I had no (upstanding) ___ debts, unlike most of my friends, who owed thousands of pounds.",["outstanding"]],["The manager falsified company (recordings) ___ and stole money from her employer.",["records"]],["I had no (resource) ___ of income, so I had to get a job, and quickly.",["source"]],["We (placed) ___ down a deposit on a new car last week.",["put"]],["She (faulted) ___ on her loan repayment and had to sell her business.",["defaulted"]],["Many people don't trust online banking because they are afraid of (identification) ___ theft.",["identity"]],["If we don't cut (up) ___ on luxuries, we're going to find ourselves in serious debt.",["down"]],["There are special offers for students who (enter) ___ a current account at the university bank.",["open"]],["You will pay a lot of interest if you go over your (discussed) ___ credit limit.",["agreed"]]]},
+"w2-band7":{n:"19",src:"Band 7.0 sample",title:"What stops this answer from getting Band 8?",kind:"mc",
+ ins:"Look at the candidate's essay again. Which rule of formal style does each extract break?",
+ items:[["\"Why is that the case? you might wonder.\"",["a rhetorical question + 'you'","a contraction","a phrasal verb"],0,"Rhetorical question and second person; also a capital letter is missing after '?'."],
+ ["\"…doesn't matter what it is…\" / \"you can't even paint it…\" / \"won't want to have you…\"",["idioms","contractions","emotional language"],1,"Formal style needs full forms: does not, cannot, will not."],
+ ["\"Bottom line, as a human I feel like…\"",["an idiom / informal phrase","a rhetorical question","an exclamation mark"],0,"'Bottom line' is informal: In conclusion / Overall."],
+ ["\"If you as a person are renting an apartment…\"",["second person (you)","a phrasal verb","'etc.'"],0,"Use third person: If a person rents an apartment…"],
+ ["What did the examiner praise?",["Very short paragraphs","Good collocations: claim ownership, a major headache, pay mortgage","No opinion at all"],1,"Collocations and clear organisation lifted the score to 7.0."]]},
+"w2-ideas":{n:"15",src:"Ideas bank",title:"Sort the ideas into your plan",kind:"sel",
  ins:"Which paragraph does each idea belong to?",
  opts:["Body 1: why owning matters","Body 2: positive effect","Body 2: negative effect"],
  items:[["Rent payments go to a landlord, while mortgage payments build an asset.","Body 1: why owning matters"],["Young people take on huge debts to buy a flat.","Body 2: negative effect"],["Homeowners tend to look after their neighbourhood and get involved in local life.","Body 2: positive effect"],["In many cultures, owning property is a sign of success and adulthood.","Body 1: why owning matters"],["People may refuse a better job in another city because they can't sell their flat.","Body 2: negative effect"],["Owners can't be forced to move out at short notice.","Body 1: why owning matters"],["Parents can pass a home on to their children, which reduces inequality between generations.","Body 2: positive effect"],["High demand for buying pushes property prices up for everyone.","Body 2: negative effect"]]},
-"w2-link":{n:"10",src:"Coherence",title:"Linking words",kind:"gap",
+"w2-link":{n:"16",src:"Coherence",title:"Linking words",kind:"gap",
  ins:"Complete the paragraph with linking words from the box. Use each word once.",
  bank:["As a result","Firstly","For example","Furthermore","However","In conclusion"],
  items:[["___, buying a home is a way to save money for the future.",["Firstly"]],["___, owners can decorate and change their home as they like.",["Furthermore"]],["___, in Kyiv many young families take a mortgage as soon as they find stable jobs.",["For example"]],["___, buying a flat is not always the wisest choice.",["However"]],["Many buyers borrow more than they can afford. ___, they live under constant financial stress.",["As a result"]],["___, owning a home has clear benefits, but it should not be seen as the only way to live well.",["In conclusion"]]]},
-"w2-pee":{n:"11",src:"P.E.E.",title:"Build a body paragraph: Point – Explain – Example",kind:"sel",
+"w2-pee":{n:"17",src:"P.E.E.",title:"Build a body paragraph: Point – Explain – Example",kind:"sel",
  uk:"<p><b>P.E.E.</b> = <b>P</b>oint (головна думка) → <b>E</b>xplain (поясни чому) → <b>E</b>xample (приклад) → <b>Link</b> (повернення до питання). Так будується кожен body paragraph.</p>",
  ins:"Decide what each sentence does in the paragraph.",
  opts:["Point","Explanation","Example","Link back to the question"],
- items:[["Another reason why people prefer to buy is the feeling of stability it gives.","Point"],["Tenants can be asked to leave when their contract ends, whereas owners decide for themselves how long they stay.","Explanation"],["My aunt, for instance, has rented five different flats in Lviv in ten years, and her children have had to change schools twice.","Example"],["This is why, for many families, owning a home is worth the financial sacrifice.","Link back to the question"]]},
-"w2-err":{n:"13",src:"Accuracy",title:"Correct the collocation mistakes",kind:"gap",
- ins:"Each sentence has one wrong word (in brackets). Write the correct word.",
- items:[["Most people have to (make) ___ out a mortgage to buy a house.",["take"]],["They (did) ___ down a deposit of 20 per cent.",["put"]],["Rents in the capital are very (big) ___.",["high"]],["It took them 20 years to pay (over) ___ their debts.",["off|back"]],["Owning a house gives people financial (safety) ___.",["security"]],["Many buyers see a house as a long-(time) ___ investment.",["term"]]]}
+ items:[["Another reason why people prefer to buy is the feeling of stability it gives.","Point"],["Tenants can be asked to leave when their contract ends, whereas owners decide for themselves how long they stay.","Explanation"],["My aunt, for instance, has rented five different flats in Lviv in ten years, and her children have had to change schools twice.","Example"],["This is why, for many families, owning a home is worth the financial sacrifice.","Link back to the question"]]}
 };
 flips("w2-flips",[
  ["take out a mortgage","взяти іпотеку","Most buyers take out a 20-year mortgage."],
@@ -465,6 +547,10 @@ function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
 {const b=$('reset-all');if(b){let armed=null;b.addEventListener('click',()=>{if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}}
+/* lightbox for book scans */
+{const d=document.createElement('dialog');d.className='lb';d.innerHTML='<button type="button" aria-label="Close">×</button><img alt="">';document.body.appendChild(d);
+ document.addEventListener('click',e=>{const f=e.target.closest('figure.scan');if(!f)return;const i=f.querySelector('img');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;if(d.showModal)d.showModal();else d.setAttribute('open','')});
+ d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()})}
 
 }
 </script>

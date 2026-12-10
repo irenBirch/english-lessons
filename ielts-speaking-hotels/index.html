@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.hero{background:var(--ink);color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.hero{background:#14213D;color:#F3F6FC;position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:#0A1020}}
 :root[data-theme="dark"] .hero{background:#0A1020}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:42px;padding-bottom:40px}
 .kick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px;color:#C9D3EA}
@@ -55,7 +56,8 @@ main{padding:26px 0 70px}
 .task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--acc2),transparent 70%)}
 .no-badge{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
 .src{font:600 12px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--acc);color:#fff}
-.task.say .src{background:var(--ink)}
+.task.say .src{background:#14213D;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .task.say .src{background:#3A4766}}
 :root[data-theme="dark"] .task.say .src{background:#3A4766}
 .task h3{font-size:21px;font-weight:700;flex:1 1 240px}
 .pts{font:500 13px "IBM Plex Mono",monospace;color:var(--acc)}
@@ -136,6 +138,22 @@ table.t th{font-size:14px;color:var(--mute);font-weight:600}
 .rec .dot{width:12px;height:12px;border-radius:50%;background:var(--no);display:inline-block;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
 .rec audio{max-width:100%;height:40px}
+figure.scan{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+figure.scan img{display:block;width:100%;height:auto}
+figure.scan figcaption{position:absolute;right:8px;bottom:8px;background:rgba(20,33,61,.85);color:#fff;font:600 12px 'IBM Plex Mono',monospace;padding:3px 8px;border-radius:6px}
+.scans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.scans{grid-template-columns:minmax(0,1fr)}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,14,25,.88)}
+dialog.lb img{display:block;max-width:96vw;max-height:90vh;border-radius:8px;background:#fff}
+dialog.lb button{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14213D;font-size:22px}
+.dont{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dont .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.dont .card h4{margin:0 0 8px;font:700 17px 'Libre Franklin',sans-serif;color:var(--no)}
+.dont .card p{margin:0 0 6px;font-size:16px}
+.pairs{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;justify-content:start}
+.pairs span:nth-child(odd){color:var(--no)}
+.pairs span:nth-child(even){color:var(--ok);font-weight:600}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:28px}
@@ -229,9 +247,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   <header><span class="no-badge">06</span><span class="src">Collocations · Unit 26</span><h3>Travel and hotel collocations</h3></header>
   <div class="body"><p class="ins">From <i>English Collocations in Use Advanced</i>, Unit 26 Travel and adventure, plus useful hotel words. Tap to check.</p><div class="flips" id="sp-flips2"></div></div>
  </article>
- <article class="task" id="sp-col"></article>
+ <article class="task" id="sp-261"></article>
+ <article class="task" id="sp-262"></article>
+ <article class="task" id="sp-263"></article>
  <article class="task">
-  <header><span class="no-badge">08</span><span class="src">Cambridge 15 · p.30</span><h3>Your cue card</h3></header>
+  <header><span class="no-badge">10</span><span class="src">Cambridge 15 · p.30</span><h3>Your cue card</h3></header>
   <div class="body">
    <div class="cue"><h4>Describe a hotel that you know.</h4><p style="margin:0">You should say:</p><ul><li>where this hotel is</li><li>what this hotel looks like</li><li>what facilities this hotel has</li></ul><p style="margin:0"><b>and explain whether you think this is a nice hotel to stay in.</b></p></div>
    <div class="steps">
@@ -242,7 +262,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   </div>
  </article>
  <article class="task">
-  <header><span class="no-badge">09</span><span class="src">Model · Band 7+</span><h3>A model answer</h3></header>
+  <header><span class="no-badge">11</span><span class="src">Model · Band 7+</span><h3>A model answer</h3></header>
   <div class="body">
    <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="sp-model" data-mode="struct" aria-pressed="false">Cue card points</button><button class="btn ghost" type="button" data-hl="sp-model" data-mode="col" aria-pressed="false">Collocations</button><button class="btn ghost" type="button" data-hl="sp-model" data-mode="link" aria-pressed="false">Signposting</button></div>
    <div class="model" id="sp-model">
@@ -255,7 +275,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
   </div>
  </article>
  <article class="task say">
-  <header><span class="no-badge">10</span><span class="src">More cue cards</span><h3>Extra Part 2 practice</h3></header>
+  <header><span class="no-badge">12</span><span class="src">More cue cards</span><h3>Extra Part 2 practice</h3></header>
   <div class="body">
    <div class="card-big" id="p2x-q" style="text-align:left">Press "New card"<small>1 minute to prepare, then 2 minutes to speak.</small></div>
    <div class="btns"><button class="btn acc" type="button" id="p2x-n">New card</button><button class="btn ghost" type="button" id="p2x-s">Start timer</button><span class="timer" id="p2x-t">3:00</span></div>
@@ -266,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 <section data-part="3" hidden>
  <div class="part-h"><h2>Part 3: discussion</h2><p>Longer, more abstract answers: give an opinion, explain it, compare, speculate.</p></div>
  <article class="task">
-  <header><span class="no-badge">11</span><span class="src">Technique</span><h3>Як розширювати відповідь у Part 3</h3></header>
+  <header><span class="no-badge">13</span><span class="src">Technique</span><h3>Як розширювати відповідь у Part 3</h3></header>
   <div class="body">
    <div class="tw"><table class="t">
     <tr><th>Крок</th><th>Фрази</th></tr>
@@ -280,7 +300,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
  </article>
  <article class="task" id="sp-p3mc"></article>
  <article class="task say">
-  <header><span class="no-badge">13</span><span class="src">Cambridge 15 · p.30</span><h3>Part 3 practice: hotels</h3></header>
+  <header><span class="no-badge">15</span><span class="src">Cambridge 15 · p.30</span><h3>Part 3 practice: hotels</h3></header>
   <div class="body">
    <p class="ins"><b>Staying in hotels</b></p>
    <ol class="items"><li>What things are important when people are choosing a hotel?</li><li>Why do some people not like staying in hotels?</li><li>Do you think staying in a luxury hotel is a waste of money?</li></ol>
@@ -366,8 +386,8 @@ function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[
  el.innerHTML=header(t)+`<div class="body">${intro(t)}<ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--acc)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABCDE'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
  const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
  const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
- const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
- el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2],C=Array.isArray(c)?c:[c];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){C.forEach(k=>box.children[k].classList.add('ok'));[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💡 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2],C=Array.isArray(c)?c:[c];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=C.includes(j);if(C.includes(j))r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
  el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
  upd();
 }
@@ -412,11 +432,14 @@ TASKS={
  items:[["Do you prefer to email, phone or text your friends?",["Text.","I'd much rather text, mainly because it's quick and my friends can reply whenever they're free. I only phone them if it's something urgent, like changing plans at the last minute."],1,"Answer + reason + example: fluent and natural."],
  ["Do you reply to emails as soon as you receive them?",["It depends. Messages from my teachers I answer straight away, because they're usually about deadlines, but I often leave personal emails for the weekend.","Yes, I reply to emails as soon as I receive them because I reply to emails quickly."],0,"B just repeats the question's words; A gives contrast and detail."],
  ["Are you happy to receive emails that are advertising things?",["No. No. I don't like it. It is bad.","Not really, to be honest. My inbox gets flooded with spam, so important messages get lost. The only ads I don't mind are discounts from shops I actually use."],1,"Varied vocabulary (flooded with spam) and a reason."]]},
-"sp-col":{n:"07",src:"Collocations · practice",title:"Complete the collocations",kind:"gap",
- ins:"Use the collocations from the cards. One word in each gap.",
- bank:["beaten","breathtaking","complimentary","home","itchy","money","stretch","sights"],
- items:[["The guesthouse was off the ___ track, so very few tourists found it.",["beaten"]],["From our balcony we had ___ views of the sea.",["breathtaking"]],["Breakfast is ___, so you don't pay extra for it.",["complimentary"]],["The hotel was cosy and welcoming, a real home from ___.",["home"]],["It wasn't cheap, but it was good value for ___.",["money"]],["My budget wouldn't ___ to a five-star hotel.",["stretch"]],["We spent the second day doing the ___ in the old town.",["sights"]],["After a few months at home I always get ___ feet and want to travel.",["itchy"]]]},
-"sp-p3mc":{n:"12",src:"Part 3",title:"Choose the stronger Part 3 answer",kind:"mc",ab:true,ins:"Which answer is better developed?",
+"sp-261":{n:"07",src:"Collocations in Use · 26.1",title:"Complete the TV documentary descriptions",kind:"gap",ins:"Complete these descriptions of TV documentaries using a word from the box.",
+ bank:["arduous","beaten","intrepid","sense","sights","trekking","unexplored"],
+ items:[["John Howes presents essential holiday tips for those heading off the ___ track, while Anneke Zousa does the ___ of New York in record time.",["beaten","sights"]],["In this fascinating film, Grieshaus gives us a picture of the largely ___ wilderness of the Kara Kum Desert.",["unexplored"]],["Like an ___ explorer of the 19th century, James Westly travelled with only two companions.",["intrepid"]],["In 1957, Anna Trensholm went ___ through the mountains of north-eastern Turkey and filmed every step of her way. This unique footage reveals the harshness of her ___ journey.",["trekking","arduous"]],["This film conveys a genuine ___ of adventure, as we travel with its makers through the dense jungles of Guyana.",["sense"]]]},
+"sp-262":{n:"08",src:"Collocations in Use · 26.2",title:"A trip to the Gobi Desert: choose the correct collocations",kind:"mc",ins:"Choose the correct collocation in the blog post.",
+ items:[["I have always had itchy ___ …",["hands","feet","fingers"],1],["… and last summer I travelled to the – for me at least – ___ territory of the Gobi Desert.",["unexplored","unplanned","unprepared"],0],["My budget wouldn't ___ to travelling on a normal flight …",["spread","stretch","afford"],1],["… but I couldn't find a ___ airline to fly me there.",["low-cost","low-key","low-cut"],0],["In the end, I got a ___ ticket and it was not too expensive.",["stand-up","stand-off","standby"],2],["You wouldn't believe the sheer ___ grandeur of the region.",["very","mere","epic"],2],["If you keep your eyes ___ you can see all sorts of amazing plants and creatures.",["peeled","scaled","washed"],0],["We were told that the previous group had had to ___ severe weather …",["meet","face","address"],1],["… severe weather ___.",["circumstances","coincidences","conditions"],2],["One day we got ___ lost …",["hopelessly","fearlessly","carelessly"],0],["… and they had to send out a search ___ to find us.",["group","party","set"],1],["The Gobi Desert may not be everyone's choice, but it ___ a very special charm of its own.",["does","gets","has"],2]]},
+"sp-263":{n:"09",src:"Collocations in Use · 26.3",title:"Rewrite each sentence using the word in brackets",kind:"open",ins:"Rewrite each sentence using the word in brackets.",
+ items:[["At the beginning the journey was straightforward. (leg)","The first …","The first leg of the journey was straightforward."],["I couldn't afford to travel first class. (stretch)","My budget …","My budget didn't stretch to travelling first class.|My budget did not stretch to travelling first class.|My budget didn't stretch to first-class travel.|My budget wouldn't stretch to travelling first class."],["After we arrived at our base camp we felt more cheerful. (boosted)","Arriving …","Arriving at our base camp boosted our spirits.|Our spirits were boosted when we arrived at our base camp.|On arrival at our base camp our spirits were boosted."],["There will be periods of sunshine in most areas today. (spells)","There will be …","There will be sunny spells in most areas today."],["We broke our journey to Australia in Singapore. (stopover)","We had …","We had a stopover in Singapore on our way to Australia.|We had a stopover in Singapore on the way to Australia."],["Jack has always longed to have adventures. (thirst)","Jack has …","Jack has always had a thirst for adventure."],["Grandmother is very cheerful today. (spirits)","Grandmother's …","Grandmother's spirits are high today.|Grandmother is in high spirits today."],["The movement of the ship helped me to fall asleep. (lulled)","The movement …","The movement of the ship lulled me to sleep."]]},
+"sp-p3mc":{n:"14",src:"Part 3",title:"Choose the stronger Part 3 answer",kind:"mc",ab:true,ins:"Which answer is better developed?",
  items:[["Do you think staying in a luxury hotel is a waste of money?",["Yes, it is a waste of money because it is expensive.","I'd argue it depends on the occasion. For a honeymoon or a special anniversary, the five-star treatment can be worth every penny. For an ordinary business trip, though, a mid-range hotel compares very favourably, since you mostly just need somewhere to sleep."],1,"Opinion + condition + examples + comparison."],
  ["How does working in a big hotel compare with working in a small hotel?",["There's a world of difference between the two. In a big chain hotel, you'd probably do one specific job and have clear career steps, whereas in a small family hotel, you might be a receptionist in the morning and a waiter at night, which is tiring but teaches you a lot.","Big hotels are big and small hotels are small."],0,"Clear contrast with 'whereas' and specific details."],
  ["What skills are needed to be a successful hotel manager?",["Good skills.","First and foremost, people skills: a manager has to keep both guests and staff happy. On top of that, I suppose they need to be well organised and calm under pressure, for example when a big group arrives and the rooms aren't ready."],1,"Ordered points (first and foremost, on top of that) and an example."]]}
@@ -462,6 +485,10 @@ function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
 showTab(st.tab&&document.querySelector(`[data-part="${st.tab}"]`)?st.tab:'1');
 {const b=$('reset-all');if(b){let armed=null;b.addEventListener('click',()=>{if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}}
+/* lightbox for book scans */
+{const d=document.createElement('dialog');d.className='lb';d.innerHTML='<button type="button" aria-label="Close">×</button><img alt="">';document.body.appendChild(d);
+ document.addEventListener('click',e=>{const f=e.target.closest('figure.scan');if(!f)return;const i=f.querySelector('img');d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;if(d.showModal)d.showModal();else d.setAttribute('open','')});
+ d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()})}
 
 }
 </script>
