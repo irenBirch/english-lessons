@@ -497,14 +497,14 @@ function buildGap(id,t){
  const el=$(id);const vals=st.v[id]||[];let k=0;
  const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-k="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,6),18)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}" value="${esc(vals[k]||'')}">`;k++}});return `<li>${h}</li>`}).join('');
  const exli=t.ex?`<li class="ex">${esc(t.ex)}</li>`:'';const cls='items'+(t.nonum?' nonum':'');const list=t.exIn?`<ol class="${cls}">${exli}${lis}</ol>`:`${t.ex?`<ol class="${cls}">${exli}</ol>`:''}<ol class="${cls}">${lis}</ol>`;
- const ctr=`<div class="btns"><button class="btn" data-c>Check</button><button class="btn ghost" data-k>Show answers</button><button class="btn ghost" data-r>Reset</button><span class="res" data-res></span></div>`;
+ const ctr=`<div class="btns"><button class="btn" data-c>Check</button><button class="btn ghost" data-show>Show answers</button><button class="btn ghost" data-r>Reset</button><span class="res" data-res></span></div>`;
  const inner=`<p class="ins">${esc(t.ins)}</p>${bankHTML(t)}${list}${ctr}`;
  el.innerHTML=header(t)+`<div class="body">${t.img?`<div class="split">${figure(t)}<div>${inner}</div></div>`:inner}</div>`;
  const ins=[...el.querySelectorAll('input.g')];
  ins.forEach(i=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[+i.dataset.k]=i.value;st.v[id]=v;save()});i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const n=ins[ins.indexOf(i)+1];n?n.focus():el.querySelector('[data-c]').click()}})});
  const check=()=>{let s=0;ins.forEach(i=>{const ok=i.dataset.a.split('|').some(a=>norm(a)===norm(i.value));i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});el.querySelector('[data-res]').textContent=`${s} / ${ins.length}`;el.querySelector('[data-res]').classList.toggle('good',s===ins.length);el.querySelector('[data-pts]').textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
  el.querySelector('[data-c]').addEventListener('click',check);
- el.querySelector('[data-k]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach(i=>{const ok=i.dataset.a.split('|').some(a=>norm(a)===norm(i.value));if(!ok){const s=document.createElement('span');s.className='key';s.textContent='→ '+i.dataset.a.split('|')[0];i.after(s)}})});
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach(i=>{const ok=i.dataset.a.split('|').some(a=>norm(a)===norm(i.value));if(!ok){const s=document.createElement('span');s.className='key';s.textContent='→ '+i.dataset.a.split('|')[0];i.after(s)}})});
  el.querySelector('[data-r]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();el.querySelector('[data-res]').textContent='';el.querySelector('[data-pts]').textContent=''});
  if(st.sc[id])check();
 }
