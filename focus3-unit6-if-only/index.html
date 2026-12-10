@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>6.2 If Only · Focus 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F6F7;--card:#FFFFFF;--ink:#15232B;--mute:#566872;--line:#D3DEE2;--blue:#1F8AA8;--blue2:#DDF0F5;--star:#E2A72E;--star2:#FBF0D6;--red:#D2463C;--ok:#1E8A4C;--ok2:#DFF3E6;--no:#C2362F;--no2:#FBE1DE;--chip:#E6EEF1;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -14px rgba(21,35,43,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#5CC3DE;--blue2:#123039;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#5CC3DE;--blue2:#123039;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero: night sky of wishes */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0E2A3A,#123E52 55%,#1F8AA8);color:#F4FAFC;padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.tag{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:#BFE7F2}
+.tag .no{background:#F4FAFC;color:#123E52;border-radius:12px;padding:2px 10px;font-weight:800;font-size:20px}
+.hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;letter-spacing:-.03em;margin:12px 0 8px}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero p{max-width:560px;color:#D4ECF3;margin:0 0 10px;font-size:18px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 10px;font:600 14px "JetBrains Mono",monospace}
+.kit{width:100%;max-width:280px;justify-self:end;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.shoot{animation:sh 6s linear infinite}
+@keyframes sh{0%,70%{transform:translate(0,0);opacity:0}75%{opacity:1}90%{transform:translate(-260px,130px);opacity:0}100%{opacity:0}}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.tabs .score{margin-left:auto;flex:none;font:600 13px "JetBrains Mono",monospace;color:var(--blue);padding-left:10px}
+main{padding:24px 0 60px}
+.part-h{margin:8px 0 18px}
+.part-h h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em}
+.part-h p{color:var(--mute);margin:4px 0 0}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(90deg,var(--blue2),transparent 60%)}
+.task.speak>header{background:linear-gradient(90deg,var(--star2),transparent 60%)}
+.task.rule>header{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,transparent),transparent 60%)}
+.no-badge{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.src{font:600 11px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--blue);color:#fff}
+.task.speak .src{background:var(--star);color:#2A1D00}
+.task.rule .src{background:var(--red)}
+.task h3{font-size:21px;font-weight:700;flex:1 1 220px}
+.pts{font:600 12px "JetBrains Mono",monospace;color:var(--blue)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bank span{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:9px 0 9px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--chip);font:600 13px/26px "JetBrains Mono",monospace;text-align:center}
+ol.items>li.ex{color:var(--mute)}
+ol.items>li.ex::before{content:"e.g.";font-size:10px}
+input.g,select.g{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;min-width:70px;max-width:100%}
+select.g{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-bottom:2px solid var(--mute)}
+input.g.long{display:block;width:100%;margin:6px 0 0;font-size:16px}
+input.g:focus,select.g:focus{outline:2px solid var(--blue);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.prompt small{color:var(--mute);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:42px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:600 14px "JetBrains Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:999px;font-weight:600;font-size:15px;text-align:left}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:14px;background:var(--blue2);border-radius:10px;padding:8px 12px}
+.hint{background:color-mix(in srgb,var(--star) 12%,var(--card));border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.tw{overflow-x:auto}
+table.uk{width:100%;border-collapse:collapse;font-size:15px}
+table.uk th,table.uk td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.uk th{font-size:13px;color:var(--mute);font-weight:600}
+.hl{color:var(--blue);font-weight:700}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.light{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.light b{display:flex;gap:8px;align-items:center}
+.light i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.light p{margin:6px 0 0;font-size:14px}
+.card-big{border:2px solid var(--star);border-radius:16px;padding:22px 20px;text-align:center;background:var(--star2);font-size:clamp(20px,3.2vw,28px);font-weight:700;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:500;color:var(--mute)}
+.timer{font:600 26px "JetBrains Mono",monospace;color:var(--blue);min-width:80px}
+.timer.end{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.chain div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:10px;padding:8px 12px}
+.well{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.well svg{width:100%;max-width:200px;cursor:pointer}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);font-size:14px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:12px;min-height:16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+textarea.w{width:100%;min-height:220px;font:16px/1.6 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+input.name{font:16px "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--red)!important;color:var(--red)!important}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .kit{max-width:170px;justify-self:start;order:-1}
+ .lights,.checks{grid-template-columns:minmax(0,1fr)}
+ .well{grid-template-columns:minmax(0,1fr)}
+ .well svg{max-width:150px;margin:0 auto}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="#fff">
+   <circle class="twinkle" cx="80" cy="60" r="2"/><circle cx="210" cy="120" r="1.5"/><circle class="twinkle" cx="340" cy="40" r="2.2" style="animation-delay:.8s"/><circle cx="470" cy="90" r="1.4"/><circle class="twinkle" cx="600" cy="30" r="1.8" style="animation-delay:1.4s"/><circle cx="700" cy="150" r="1.3"/><circle class="twinkle" cx="820" cy="70" r="2" style="animation-delay:.4s"/><circle cx="940" cy="40" r="1.6"/><circle class="twinkle" cx="1080" cy="110" r="2.1" style="animation-delay:1.9s"/><circle cx="1150" cy="30" r="1.4"/><circle cx="150" cy="260" r="1.3"/><circle class="twinkle" cx="560" cy="300" r="1.6" style="animation-delay:1.1s"/><circle cx="1000" cy="250" r="1.3"/>
+  </g>
+  <g class="shoot"><line x1="1100" y1="40" x2="1180" y2="0" stroke="#F1C15A" stroke-width="3" stroke-linecap="round" opacity=".9"/><circle cx="1100" cy="40" r="4" fill="#FFF6D8"/></g>
+ </svg>
+ <div class="wrap">
+  <div>
+   <div class="tag"><span class="no">6.2</span> Focus 3 · Unit 6 Good health · Grammar</div>
+   <h1>If only<em>…</em></h1>
+   <p>Second Conditional and wish / if only: talk about imaginary situations, first aid and the things you'd love to change.</p>
+   <div class="formula"><span>if + Past Simple, would + verb</span><span>I wish + Past Simple</span><span>If only + would + verb</span></div>
+  </div>
+  <svg class="kit" viewBox="0 0 280 240" role="img" aria-label="A first aid kit under a shooting star">
+   <path d="M210 24 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z" fill="#F1C15A"/>
+   <rect x="40" y="86" width="200" height="140" rx="22" fill="#000" opacity=".18" transform="translate(6 8)"/>
+   <rect x="100" y="62" width="80" height="34" rx="12" fill="none" stroke="#E9F3F6" stroke-width="12"/>
+   <rect x="40" y="86" width="200" height="140" rx="22" fill="#F4FAFC"/>
+   <rect x="40" y="86" width="200" height="30" rx="22" fill="#fff"/>
+   <rect x="40" y="200" width="200" height="26" rx="13" fill="#D9E9EE"/>
+   <rect x="122" y="118" width="36" height="88" rx="8" fill="#D2463C"/>
+   <rect x="96" y="144" width="88" height="36" rx="8" fill="#D2463C"/>
+   <rect x="122" y="118" width="12" height="88" rx="6" fill="#fff" opacity=".18"/>
+  </svg>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="1" aria-selected="true">🩹 1 · Second Conditional</button>
+ <button role="tab" data-tab="2" aria-selected="false">🌠 2 · wish / if only</button>
+ <button role="tab" data-tab="3" aria-selected="false">✉️ Homework</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>6.2 · Second Conditional</h2><p>Imaginary situations in the present or future.</p></div>
+
+ <article class="task" id="quiz"></article>
+ <article class="task" id="sb3"></article>
+
+ <article class="task rule">
+  <header><span class="no-badge">03</span><span class="src">Grammar Focus I</span><h3>Second Conditional: правило</h3></header>
+  <div class="body">
+   <p style="margin:0 0 10px">Second Conditional говорить про <b>уявну, малоймовірну або неможливу</b> ситуацію <b>зараз чи в майбутньому</b> і про її результат.</p>
+   <div class="tw"><table class="uk">
+    <tr><th>Уявна ситуація (condition)</th><th>Результат (effect)</th></tr>
+    <tr><td><b>if + Past Simple</b></td><td><b>would / 'd / wouldn't + дієслово</b></td></tr>
+    <tr><td>If I <span class="hl">burnt</span> my hand,</td><td>I<span class="hl">'d hold</span> it under the cold water tap.</td></tr>
+    <tr><td>If he <span class="hl">cycled</span> to work every day,</td><td>he <span class="hl">would feel</span> healthier.</td></tr>
+   </table></div>
+   <div class="lights">
+    <div class="light"><b><i style="background:#2FA65A"></i>Zero / First</b><p>Реально: <i>If it rains, I'll stay at home.</i></p></div>
+    <div class="light"><b><i style="background:#D2463C"></i>Second</b><p>Уявно, малоймовірно: <i>If I won the lottery, I'd travel.</i></p></div>
+    <div class="light"><b><i style="background:#E2A72E"></i>Порада</b><p><i>If I were you, I'd see a doctor.</i></p></div>
+   </div>
+   <p class="hint">💡 Частини можна міняти місцями. Якщо речення починається з <b>if</b>, після першої частини ставимо <b>кому</b>: <i>If I had time, I'd help you.</i> Але: <i>I'd help you if I had time.</i> Після <b>if</b> ніколи не ставимо <b>would</b>! З <b>I / he / she / it</b> можна казати <b>was</b> або <b>were</b> (were звучить формальніше).</p>
+  </div>
+ </article>
+
+ <article class="task" id="sb4"></article>
+ <article class="task" id="gr1"></article>
+ <article class="task" id="wb1"></article>
+ <article class="task" id="wb2"></article>
+ <article class="task" id="wb3"></article>
+
+ <article class="task speak" id="t-what">
+  <header><span class="no-badge">09</span><span class="src">★ Speaking</span><h3>What would you do if…?</h3></header>
+  <div class="body">
+   <p class="ins">Take a card and ask your partner. Your partner answers with a <b>Second Conditional</b> sentence, then you ask <b>“Why?”</b> and one more follow-up question.</p>
+   <div class="card-big" id="w-q">Press “Next question”<small>Answer: If I…, I'd… because…</small></div>
+   <div class="btns"><button class="btn blue" id="w-n" type="button">Next question</button><button class="btn ghost" id="w-s" type="button">Start timer</button><span class="timer" id="w-t">1:00</span></div>
+   <div class="phr"><span>If I…, I'd… because…</span><span>I'd probably…</span><span>I definitely wouldn't…</span><span>It depends.</span><span>What about you?</span></div>
+  </div>
+ </article>
+
+ <article class="task speak" id="t-chain">
+  <header><span class="no-badge">10</span><span class="src">★ Game</span><h3>Consequence chain</h3></header>
+  <div class="body">
+   <p class="ins">Start with the sentence. The next student turns the <b>result</b> into a new <b>if</b>-clause: <i>If I won the lottery, I'd buy a horse. → If I bought a horse, I'd…</i> How long can your chain be? Add each step below.</p>
+   <div class="card-big" id="ch-q" style="font-size:clamp(18px,2.6vw,24px)">If I won the lottery, …</div>
+   <div class="btns"><input class="g long" id="ch-in" placeholder="If I bought a horse, I'd…" aria-label="Next sentence in the chain" style="flex:1 1 260px;margin:0"><button class="btn blue" id="ch-add" type="button">Add</button><button class="btn ghost" id="ch-new" type="button">New start</button></div>
+   <div class="chain" id="ch-list"></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>6.2 · wish / if only</h2><p>Things you'd like to be different.</p></div>
+
+ <article class="task" id="sb6"></article>
+ <article class="task" id="sb7"></article>
+
+ <article class="task rule">
+  <header><span class="no-badge">13</span><span class="src">Grammar Focus II</span><h3>wish / if only: правило</h3></header>
+  <div class="body">
+   <div class="tw"><table class="uk">
+    <tr><th>Структура</th><th>Коли вживаємо</th><th>Приклад</th></tr>
+    <tr><td><b>wish / if only + Past Simple</b></td><td>Хочемо, щоб <b>ситуація зараз</b> була іншою (шкодуємо про неї).</td><td>I wish I <span class="hl">wasn't</span> so clumsy. <br>If only I <span class="hl">had</span> more time.</td></tr>
+    <tr><td><b>wish / if only + could</b></td><td>Шкодуємо, що <b>не вміємо / не можемо</b>.</td><td>I wish I <span class="hl">could</span> play the guitar.</td></tr>
+    <tr><td><b>wish / if only + would + дієслово</b></td><td>Хочемо, щоб <b>хтось інший змінив поведінку</b>; нас це дратує.</td><td>If only the neighbours <span class="hl">would be</span> quiet! <br>I wish my sister <span class="hl">would hurry up</span>.</td></tr>
+   </table></div>
+   <p class="hint" style="margin-top:12px">💡 <b>If only</b> сильніше за <b>wish</b>: більше емоцій і жалю. <br>❌ <i>I wish I would be taller.</i> → ✅ <i>I wish I <b>was/were</b> taller.</i> Про себе з <b>would</b> не кажемо: свою поведінку ми можемо змінити самі.<br>Українською зручно перекладати як «Шкода, що…» / «От якби…»: <i>I wish I lived near the beach.</i> — Шкода, що я не живу біля моря.</p>
+  </div>
+ </article>
+
+ <article class="task" id="gr2"></article>
+ <article class="task" id="gr3"></article>
+ <article class="task" id="sb8"></article>
+ <article class="task" id="wb4"></article>
+ <article class="task" id="gr4"></article>
+ <article class="task" id="wb5"></article>
+
+ <article class="task speak" id="t-well">
+  <header><span class="no-badge">20</span><span class="src">SB 76 · ex 9 · speaking</span><h3>The wishing well</h3></header>
+  <div class="body">
+   <div class="well">
+    <svg viewBox="0 0 200 200" id="well" role="button" tabindex="0" aria-label="Throw a coin into the wishing well">
+     <ellipse cx="100" cy="182" rx="74" ry="10" fill="#000" opacity=".15"/>
+     <rect x="38" y="40" width="10" height="90" fill="#8A5A36"/><rect x="152" y="40" width="10" height="90" fill="#8A5A36"/>
+     <path d="M24 46 L100 14 L176 46 Z" fill="#D2463C"/><path d="M24 46 L100 14 L100 46 Z" fill="#fff" opacity=".12"/>
+     <rect x="44" y="64" width="112" height="6" fill="#6E4628"/><line x1="100" y1="70" x2="100" y2="104" stroke="#6E4628" stroke-width="2"/><rect x="92" y="104" width="16" height="14" rx="2" fill="#8A5A36"/>
+     <ellipse cx="100" cy="126" rx="66" ry="14" fill="#123E52"/>
+     <path d="M34 126 v44 a66 14 0 0 0 132 0 v-44 a66 14 0 0 1 -132 0z" fill="#9DB3BC"/>
+     <path d="M34 140 h132 M34 156 h132 M70 126 v58 M130 126 v58 M100 140 v16 M52 156 v24 M148 156 v24" stroke="#7F98A3" stroke-width="2" fill="none"/>
+     <circle id="coin" cx="100" cy="90" r="0" fill="#F1C15A"/>
+    </svg>
+    <div>
+     <p class="ins">Tap the well. Complete the wish with something <b>true for you</b>, then explain it with a <b>Second Conditional</b> sentence. Your partner asks: <i>Why?</i></p>
+     <div class="card-big" id="wl-q" style="text-align:left">I wish my parents / sister / brother would / wouldn't …<small>e.g. I wish my sister would get her own laptop. If she had her own laptop, she wouldn't use mine.</small></div>
+    </div>
+   </div>
+  </div>
+ </article>
+
+ <article class="task speak" id="t-genie">
+  <header><span class="no-badge">21</span><span class="src">★ Role-play</span><h3>Doctor Maxwell's phone-in</h3></header>
+  <div class="body">
+   <p class="ins">Student A calls Dr Maxwell's radio show with a problem (card below) and uses <b>I wish / If only</b>. Student B is Dr Maxwell and gives advice with <b>If I were you, I'd…</b></p>
+   <div class="card-big" id="g-q" style="text-align:left">Press “New caller”<small>The caller's problem appears here.</small></div>
+   <div class="btns"><button class="btn blue" id="g-n" type="button">New caller</button><button class="btn ghost" id="g-s" type="button">Start timer</button><span class="timer" id="g-t">2:00</span></div>
+   <div class="phr"><span>I wish I didn't…</span><span>If only I could…</span><span>If I were you, I'd…</span><span>If you…, you'd feel better.</span><span>Why don't you…?</span></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>6.2 · Homework</h2><p>Three wishes for the genie.</p></div>
+ <article class="task speak">
+  <header><span class="no-badge">HW</span><span class="src">★ Writing</span><h3>Dear Genie… — three wishes and their results</h3></header>
+  <div class="body">
+   <p class="ins">You've found a magic lamp, and the genie wants a letter. Write <b>80–120 words</b>: make <b>three wishes</b> (I wish / If only) and explain what would happen if they came true (Second Conditional).</p>
+   <div class="checks" id="hw-c"></div>
+   <p class="hint">💡 Приклад: <i>I wish I could fly. If I could fly, I'd never be late for school!</i> Бажання про себе: wish + Past Simple / could. Про інших людей: wish + would.</p>
+   <textarea class="w" id="hw-ta" placeholder="Dear Genie,&#10;Thank you for getting me out of the lamp! Here are my three wishes. First, I wish…" aria-label="Your letter"></textarea>
+   <div class="btns"><span class="res" id="hw-wc">0 words</span></div>
+   <label style="display:block;margin-top:10px;font-weight:600">Your name <input class="name" type="text" id="hw-name" placeholder="Name Surname" autocomplete="name"></label>
+   <div class="btns"><button class="btn blue" id="hw-send" type="button">📨 Send to teacher</button><button class="btn ghost" id="reset-all" type="button">Reset whole lesson</button></div>
+   <div class="msg" id="hw-m" role="status"></div>
+   <p class="ins" style="margin-top:12px;font-size:14px">Your scores from the lesson tasks are sent together with your letter.</p>
+  </div>
+ </article>
+</section>
+</main>
+
+<footer><div class="wrap">Focus 3 · Unit 6 Good health · 6.2 Grammar: Second Conditional, wish / if only. SB p.76, Grammar p.147, WB p.76.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='f3u62-if-only';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.v=st.v||{};st.sc=st.sc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* canonical form: contractions expanded, punctuation removed, were=was */
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/\bwere\b/g,'was').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+
+/* ---------- tasks ---------- */
+const TASKS={
+quiz:{n:'01',src:'SB 76 · ex 1',title:"Dr Maxwell's first aid quiz",kind:'mc',ab:true,
+ ins:'What do you know about first aid? Choose what you would do. Then compare your answers with a partner: “If I had a nosebleed, I’d…”',
+ items:[["If I had a nosebleed, I'd …",['hold my nose and look up.','hold my nose and look down.'],1,'Нахиліть голову вперед і вниз, щоб кров не стікала в горло. Голову назад не закидаємо!'],
+ ["If I burnt my hand, I'd …",['hold it under the cold water tap.','put oil on it.'],0,'Прохолодна вода 10–20 хвилин. Олія тримає тепло в шкірі й робить опік гіршим.'],
+ ["If I twisted my ankle, I'd …",['put it in a bowl of hot water.','put ice on it.'],1,'Лід (через тканину) зменшує набряк. Тепло в перші дні робить набряк більшим.'],
+ ["If I got a black eye, I'd …",['put ice on it.','put some eye drops in.'],0,'Холод зменшує набряк і синець. Краплі для очей від удару не допоможуть.'],
+ ["If a bee stung me, I'd …",['take some antihistamine tablets.','put a plaster on the sting.'],0,'Спочатку обережно приберіть жало. Антигістамінні таблетки зменшують алергічну реакцію.'],
+ ["If I cut my finger and it was bleeding, I'd …",['wash and dry it and then put a plaster on.','tie something around my wrist to stop the blood flowing.'],0,'Для невеликого порізу досить промити й заклеїти. Джгут — лише при дуже сильній кровотечі.']]},
+sb3:{n:'02',src:'SB 76 · ex 3',title:'Grammar Focus I: answer the questions',kind:'mc',
+ ins:'Look at the sentences in the quiz and in Grammar Focus I (next card). Answer the questions.',
+ items:[['Are the example sentences about real or imaginary situations?',['real','imaginary'],1],['Are they about the present/future or the past?',['the present / future','the past'],0],["Do you have to begin a conditional sentence with ‘if’?",['yes','no'],1]]},
+sb4:{n:'04',src:'SB 76 · ex 4',title:'Complete the Second Conditional sentences',kind:'gap',
+ ins:'Complete the Second Conditional sentences with the correct form of the verbs in brackets. Which sentences are true for you?',
+ ex:"If I didn't feel (not feel) well at school, I'd go (go) home.",
+ items:[['If I ___ (have) hay fever, I ___ (get) some antihistamine tablets.',['had','would get']],['I ___ (take) a cold shower if I ___ (have) sunburn.',['would take','had']],['If I ___ (have) flu, I ___ (not come) to school.',['had','would not come']],['I ___ (have) a cat if I ___ (not be) allergic to them.',['would have','was not']],['If I ___ (hear) a mosquito in my room, I ___ (not be able) to sleep.',['heard','would not be able']]]},
+gr1:{n:'05',src:'Grammar 147 · ex 1',title:'More practice: Second Conditional',kind:'gap',
+ ins:'Complete the sentences with the correct form of the verbs in brackets. Use the Second Conditional.',
+ items:[['I ___ (not take up) jogging if I ___ (have) breathing problems.',['would not take up','had']],['People in my city ___ (do) sport more often if there ___ (be) more sports centres.',['would do','was']],['What ___ (you/do) if your teacher ___ (ask) you to play in the school basketball team?',['would you do','asked']],['If my grandfather ___ (have) a dog, he ___ (go) for walks more often.',['had','would go']],['If you ___ (see) an accident, ___ (you/be) able to give someone first aid?',['saw','would you be']],['I ___ (not apply) for this job as a nurse in France if I ___ (not know) the language.',['would not apply','did not know']],['If Tiago ___ (have) a pet, I\'m sure he ___ (look) after it well.',['had','would look']],['I think I ___ (speak) English much better if I ___ (spend) some time in the UK.',['would speak','spent']],['You ___ (not feel) tired if you ___ (go) to bed earlier instead of playing video games.',['would not feel','went']],['If I ___ (win) the lottery, I ___ (travel) around the world.',['won','would travel']]]},
+wb1:{n:'06',src:'WB 76 · ex 1',title:'Show what you know: choose the correct meaning',kind:'mc',ab:true,
+ ins:'Read the sentence and choose what is TRUE now.',
+ items:[["If I had a pair of winter boots, my feet wouldn't be cold.",["The speaker's feet are cold.","The speaker's feet aren't cold."],0],["My brother and I wouldn't fall out if he wasn't so immature.",["The speaker's brother is immature.","The speaker's brother is not immature."],0],["She'd need glasses if she was short-sighted.",['She needs glasses.',"She doesn't need glasses."],1],["Peter, you'd find using these scissors more difficult if you were left-handed.",['Peter is right-handed.','Peter is left-handed.'],0],["Polly wouldn't hang out with Ella if they didn't have so much in common.",['Polly and Ella are very different.','Polly and Ella are very similar.'],1]]},
+wb2:{n:'07',src:'WB 76 · ex 2',title:'randomquestions.com: choose the correct words',kind:'mc',
+ ins:'Today\'s online guest is a teenage rap star, Mikey Silence. Choose the correct words in his answers.',
+ items:[['Claire: What would you do if you weren\'t a rapper? — Mikey: If I ___ a rapper, …',["wasn't","wouldn't be"],0],['… I ___ a doctor or a teacher because I\'d like to do something to help other people.',["wouldn't be","'d be"],1],['Sk8r: If you ___ a superpower, what would it be?',['would have','had'],1],['Mikey: I\'d love to be able to fly. If I ___ to get away from people for a while …',['would want','wanted'],1],['… I ___ up to the clouds and just hang out there for a while.',["'d fly",'will fly'],0],['Lily: Which part of your body would you most like to change? — Mikey: I suppose I could change my height. If I ___ taller …',["'d be",'were'],1],['… I ___ better at basketball.',["'d be",'were'],0]]},
+wb3:{n:'08',src:'WB 76 · ex 3',title:'Write Second Conditional sentences',kind:'open',
+ ins:'Write Second Conditional sentences using the information in bold and in brackets. Use commas where necessary.',
+ ex:"I wish I didn't have this virus (I / go out and meet my friends) → I'd go out and meet my friends if I didn't have this virus.",
+ items:[['If only the exam was next week (we / have a bit longer for revision)','If …',"If the exam was next week, we'd have a bit longer for revision.|If the exam was next week we would have a bit longer for revision|If the exam were next week, we would have a bit longer for revision."],
+ ['I wish my legs were stronger (I / run much further)','I …',"I'd run much further if my legs were stronger.|I would run much further if my legs were stronger"],
+ ['If only we lived on the coast (I / walk on the beach every day)','If …',"If we lived on the coast, I'd walk on the beach every day.|If we lived on the coast I would walk on the beach every day"],
+ ['I wish you liked fish (we / have a healthier diet)','We …',"We'd have a healthier diet if you liked fish.|We would have a healthier diet if you liked fish"]]},
+sb6:{n:'11',src:'SB 76 · ex 5–6',title:"Ron's problems: match the sentence halves",kind:'sel',
+ ins:'Ron is talking to a friend about his problems with the cat, the window, the neighbours, his foot and the doctor\'s phone number. Match the sentence halves. Then listen to the recording in class (2.43) and check.',
+ opts:['so hot.','so clumsy.',"the doctor's phone number.",'come into the house.','play loud music at night.'],
+ items:[["I wish the cat wouldn't …",'come into the house.'],["If only it wasn't …",'so hot.'],["I wish they wouldn't …",'play loud music at night.'],["I wish I wasn't …",'so clumsy.'],["If only I had …","the doctor's phone number."]]},
+sb7:{n:'12',src:'SB 76 · ex 7',title:"Situation or annoying behaviour?",kind:'mc',
+ ins:'Read Grammar Focus II (next card). Which use of wish / if only is each of Ron\'s sentences?',
+ items:[["I wish the cat wouldn't come into the house.",['a present situation (Past Simple)','somebody\'s behaviour (would)'],1],["If only it wasn't so hot.",['a present situation (Past Simple)','somebody\'s behaviour (would)'],0],["I wish they wouldn't play loud music at night.",['a present situation (Past Simple)','somebody\'s behaviour (would)'],1],["I wish I wasn't so clumsy.",['a present situation (Past Simple)','somebody\'s behaviour (would)'],0],["If only I had the doctor's phone number.",['a present situation (Past Simple)','somebody\'s behaviour (would)'],0]]},
+gr2:{n:'14',src:'Grammar 147 · ex 2',title:'wish / if only: choose the correct option',kind:'mc',
+ ins:'Choose the correct option.',
+ items:[['My neighbours are very annoying. If only they ___ their dog chasing after my cat!',['stop',"'d stop"],1],['My sister usually makes wrong decisions. If only she ___ my advice!',['follows','would follow'],1],['I wish this pain ___ away.',['goes','would go'],1],['I want to go to school today. I wish I ___ a temperature.',["didn't have","wouldn't have"],0],['If only I ___ go to school by motorcycle!',['can','could'],1],['I wish my leg ___ hurt so much.',["didn't","doesn't"],0]]},
+gr3:{n:'15',src:'Grammar 147 · ex 3',title:'Choose the correct option, A, B or C',kind:'mc',ab:true,
+ ins:'Second Conditional and wish / if only together.',
+ items:[['If he ___ allergic to pollen, he would spend more time outdoors.',["wouldn't be","wasn't","isn't"],1],['I wish my brother ___ get over his laziness.',['would','should','will'],0],['If only I ___ more time, I would take up yoga.',['have','will have','had'],2],['I wish my grandma ___ infections so often.',["doesn't catch","wouldn't catch","won't catch"],1],['They would feel better if they ___ a bit more.',['exercise','would exercise','exercised'],2],['Martha ___ a professional swimmer if she didn\'t suffer from asthma.',['will be',"would be",'was'],1]]},
+sb8:{n:'16',src:'SB 76 · ex 8',title:'Write a wish',kind:'open',
+ ins:'Write a second sentence to show that you would like the situation or behaviour to be different. Which wishes are true for you? Tell your partner.',
+ ex:"I'm allergic to nuts. → I wish I wasn't allergic to nuts.",
+ items:[["I don't live near the beach.",'I wish …','I wish I lived near the beach.|If only I lived near the beach.'],
+ ['Our teacher gives us a test every week.','I wish …',"I wish our teacher wouldn't give us a test every week.|I wish our teacher didn't give us a test every week.|If only our teacher wouldn't give us a test every week.|I wish our teacher would not give us tests every week.|I wish our teacher didn't give us tests every week."],
+ ["I don't have a motorbike.",'I wish …','I wish I had a motorbike.|If only I had a motorbike.'],
+ ["I can't play the guitar.",'I wish …','I wish I could play the guitar.|If only I could play the guitar.'],
+ ["My friend won't let me copy his homework.",'I wish …','I wish my friend would let me copy his homework.|If only my friend would let me copy his homework.']]},
+wb4:{n:'17',src:'WB 76 · ex 4',title:'Complete the wishes',kind:'gap',
+ ins:'Write a second sentence to show that you would like the situation or behaviour to be different.',
+ ex:"My brother borrows my clothes without asking. → I wish my brother wouldn't borrow my clothes without asking.",
+ items:[['I have a dislocated finger. → If only ___ a dislocated finger.',["I didn't have|i did not have"]],['My daughter never calls me. → I wish ___ call me sometimes.',['my daughter would|she would']],["Our school doesn't have recycling bins. → I wish ___ recycling bins.",['our school had|our school had some|we had']],["My friend isn't talking to me. → If only ___ to me.",['my friend would talk|my friend was talking|my friend were talking|he would talk|she would talk']],['Fast food is bad for you. → If only ___ bad for you.',["fast food wasn't|fast food weren't|fast food was not|fast-food wasn't"]]]},
+gr4:{n:'18',src:'Grammar 147 · ex 4',title:'Rewrite the sentences',kind:'open',
+ ins:'Rewrite the second sentence so that it has a similar meaning as the first. Use the words in capitals.',
+ items:[['I often feel dizzy and that is why I cannot do much jogging. IF ONLY','If only …',"If only I didn't feel dizzy so often.|If only I didn't often feel dizzy.|If only I didn't feel dizzy.|If only I could do more jogging.|If only I didn't feel dizzy so often, I could do more jogging."],
+ ['Unfortunately, Kate often has headaches. I feel sorry for her. WISH','I …',"I wish Kate didn't have headaches so often.|I wish Kate didn't often have headaches.|I wish Kate didn't have headaches."],
+ ["I'm not you. But my suggestion is: take up a sport. IF",'If …',"If I were you, I'd take up a sport.|If I was you, I would take up a sport."],
+ ["Paul doesn't practise enough. That is why he has poor results. WOULD",'If Paul …',"If Paul practised more, he would have better results.|If Paul practised enough, he wouldn't have poor results.|If Paul practised more, he wouldn't have poor results.|If Paul practised enough, he would have better results."],
+ ["My brother doesn't want to see a doctor. It makes me sad. ONLY",'If …','If only my brother would see a doctor.|If only my brother wanted to see a doctor.|If only my brother would go to see a doctor.'],
+ ["Unfortunately, I don't have many friends. WISH",'I …','I wish I had more friends.|I wish I had many friends.|I wish I had lots of friends.'],
+ ['Stop complaining and get down to work! WISH','I …','I wish you would stop complaining and get down to work.|I wish you would stop complaining.|I wish you wouldn\'t complain and would get down to work.']]},
+wb5:{n:'19',src:'WB 76 · ex 5',title:'Show what you\'ve learnt: find and correct the mistakes',kind:'gap',
+ ins:'Each sentence has one mistake. Write the correct word(s).',
+ ex:'If only driving lessons would be cheaper. → were',
+ items:[["If Lucas would have a suit, he'd wear it to the wedding. → ___",['had']],["We save a lot of money if we stayed over at Karen's house. → ___",["would save|'d save"]],["I wish I wouldn't be so pale-skinned. → ___",["wasn't|weren't"]],["I'd ate it if it wasn't so greasy. → ___",["'d eat|would eat|eat"]],['If only broccoli tastes like chocolate. → ___',['tasted']],["I wish my shoes wouldn't smell so bad. → ___",["didn't smell|didn't"]]]}
+};
+
+/* ---------- engine ---------- */
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);$('score').textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${t.src}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=st.v[id]||[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-i="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),22)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start,a],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" data-i="${n}" placeholder="${esc(start)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="sentence ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:14px">Інші правильні варіанти теж можливі: якщо твоє речення позначено червоним, порівняй його з відповіддю або спитай учителя.</p></div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="ending ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--blue)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABC'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='🩺 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+Object.entries(TASKS).forEach(([id,t])=>({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t));
+totals();
+
+/* ---------- tabs ---------- */
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab||'1');
+
+/* ---------- timers & decks ---------- */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+deck(['…found €1,000 in the street?','…could be invisible for one day?','…met your favourite singer?','…had a nosebleed in the middle of a lesson?','…were the head teacher of your school?','…could speak any language perfectly?','…saw someone faint at a bus stop?','…didn\'t have a phone for a month?','…could live in any country?','…were bitten by a snake on a hike?','…had a twin brother or sister?','…could change one thing about your town?','…were stuck in a lift for three hours?','…won a free trip to the Moon?'],'w-q','w-n',q=>`What would you do if you ${esc(q)}<small>If I…, I'd… because…</small>`,timerUI('w-t','w-s',60));
+deck(["My little brother always takes my things without asking.","I can't sleep because my neighbour's dog barks all night.","I'm allergic to cats, but my best friend has three.","I've got hay fever and the exams are next week.","My mum won't let me go to a concert on Saturday.","I'm always tired in the morning and I'm late for school.","My friends eat fast food every day and I want to be healthier.","I sprained my ankle and I can't play in the final.","My sister plays loud music while I'm studying.","I'm too shy to speak English in class."],'g-q','g-n',q=>`📞 ${esc(q)}<small>Caller: “I wish… / If only…” · Dr Maxwell: “If I were you, I'd…”</small>`,timerUI('g-t','g-s',120));
+/* consequence chain */
+{const S=['If I won the lottery, …','If I could fly, …','If I lived on a desert island, …','If I were a famous doctor, …','If I didn\'t have to go to school, …','If I had a pet dragon, …'];const list=$('ch-list'),inp=$('ch-in');
+ const add=()=>{const v=inp.value.trim();if(!v)return;const d=document.createElement('div');d.textContent=(list.children.length+1)+'. '+v;list.appendChild(d);inp.value='';const m=v.match(/(?:'d|would)\s+(.+?)[.!]?$/i);inp.placeholder=m?'If I '+m[1].replace(/^(\w+)/,w=>({buy:'bought',go:'went',have:'had',be:'was',live:'lived',fly:'flew',travel:'travelled',get:'got',give:'gave',eat:'ate',take:'took',make:'made',see:'saw',swim:'swam',build:'built',spend:'spent',visit:'visited',learn:'learnt'}[w.toLowerCase()]||w+'…'))+', I\'d…':'If I…, I\'d…'};
+ $('ch-add').addEventListener('click',add);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+ $('ch-new').addEventListener('click',()=>{list.innerHTML='';$('ch-q').textContent=S[Math.floor(Math.random()*S.length)];inp.placeholder='If I…, I\'d…'})}
+/* wishing well */
+{const W=[["I wish my parents / sister / brother would / wouldn't …","e.g. I wish my sister would get her own laptop. If she had her own laptop, she wouldn't use mine."],["I wish I had / didn't have …","e.g. I wish I had a dog. If I had a dog, I'd go for walks every day."],["If only I was / wasn't …","e.g. If only I wasn't so shy. If I wasn't so shy, I'd talk to more people."],["I wish I knew …","e.g. I wish I knew how to cook. If I knew how to cook, I'd make pizza every Friday."],["If only I could …","e.g. If only I could drive. If I could drive, I'd take my friends to the sea."],["I wish my school had …","e.g. I wish my school had a swimming pool. If it had a pool, we'd swim every week."],["I wish my best friend would …","e.g. I wish my best friend would answer my messages faster!"],["If only I lived …","e.g. If only I lived in the mountains. If I lived there, I'd go skiing every day."]];
+ let d=shuffle(W),i=0;const coin=$('coin');
+ const go=()=>{if(i>=d.length){d=shuffle(W);i=0}const [a,b]=d[i++];$('wl-q').innerHTML=`${esc(a)}<small>${esc(b)}</small>`;
+  if(coin.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){coin.setAttribute('r','7');coin.animate([{transform:'translateY(-60px)',opacity:1},{transform:'translateY(40px)',opacity:0}],{duration:700,easing:'ease-in'}).onfinish=()=>coin.setAttribute('r','0')}};
+ $('well').addEventListener('click',go);$('well').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+
+/* ---------- homework ---------- */
+{const ta=$('hw-ta'),nm=$('hw-name');if(st.hw)ta.value=st.hw;if(st.who)nm.value=st.who;
+ const C=[['ck1','3 wishes','I wish… / If only…'],['ck2','3 Second Conditional sentences','If I…, I would / I\'d…'],['ck3','1 wish with would or could','I wish you would… / I wish I could…'],['ck4','80–120 words','not too short, not too long']];
+ $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b> · ${esc(s)}<span class="found"></span></div>`).join('');
+ const chk=()=>{const t=ta.value.toLowerCase().replace(/[’`]/g,"'");const sents=t.split(/(?<=[.!?])\s+|\n+/);
+  const wishes=(t.match(/\b(i|we|you|he|she|they|my \w+) wish\b|\bif only\b/g)||[]).length;
+  const cond=sents.filter(s=>/\bif\b(?! only)/.test(s)&&/\b(would|could|might)\b|\w'd\b/.test(s)).length;
+  const wc=(ta.value.trim().match(/\S+/g)||[]).length;const wb=/\b(wish|if only)\b[^.!?]*\b(would|could)\b/.test(t);
+  const set=(id,ok,f)=>{$(id).classList.toggle('done',ok);$(id).querySelector('.found').textContent=f};
+  set('ck1',wishes>=3,wishes?wishes+' found':'');set('ck2',cond>=3,cond?cond+' found':'');set('ck3',wb,wb?'✓':'');set('ck4',wc>=80&&wc<=120,wc+' words');
+  $('hw-wc').textContent=wc+' words';st.hw=ta.value;save();return{wishes,cond,wc}};
+ ta.addEventListener('input',chk);nm.addEventListener('input',()=>{st.who=nm.value;save()});chk();
+ $('hw-send').addEventListener('click',()=>{const name=nm.value.trim(),m=$('hw-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(!ta.value.trim()){m.className='msg no';m.textContent='Your letter is empty.';ta.focus();return}
+  const r=chk();const sc=Object.keys(TASKS).filter(k=>st.sc[k]).map(k=>`• ${TASKS[k].src}: ${st.sc[k].s}/${st.sc[k].m}`).join('\n')||'(no tasks checked)';
+  const msg=`🌠 Focus 3 · 6.2 If only — HOMEWORK\n👤 ${name}\n🔢 ${r.wc} words · wishes: ${r.wishes} · 2nd conditionals: ${r.cond}\n\n${ta.value.trim()}\n\n📊 Lesson scores:\n${sc}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;m.className='msg';m.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`};
+  const b=$('hw-send');b.disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your letter.'}).catch(fallback).finally(()=>{b.disabled=false})});
+ let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
+}
+</script>
+<a id="el-back" href="https://irenbirch.github.io/english-lessons/#/B1/Focus%203/Unit%206" aria-label="Back to all lessons">← Усі уроки</a>
+<style>#el-back{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:40px;border-radius:999px;background:rgba(20,24,30,.82);color:#fff!important;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:.88;transition:opacity .2s}#el-back:hover,#el-back:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:2px}body.locked #el-back{display:none}@media print{#el-back{display:none}}</style>
+</body>
+</html>

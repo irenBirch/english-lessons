@@ -18,6 +18,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | Just, already, yet, ever, never: Present Perfect (Focus 1) + Telegram homework | A2 | `present-perfect-focus1-a2/` |
 | Violent Earth: Focus 3 Unit 5, Use of English + Writing | B1+ | `focus3-unit5-violent-earth/` |
 | 6.1 Good health: Focus 3 Unit 6, Vocabulary (body, injuries, idioms) | B1+ | `focus3-unit6-good-health/` |
+| 6.2 If only: Focus 3 Unit 6, Second Conditional + wish/if only | B1+ | `focus3-unit6-if-only/` |
 | Study Abroad: Focus 4 3.5 Quantifiers + 3.6 Speaking | B2 | `focus4-u3-study-abroad/` |
 | Film Location Trip: Focus 4 3.7 Determiners | B2 | `focus4-u3-film-trip/` |
 | Level Up!: Focus 2 Units 1–6.5 revision game + Telegram | A2+ | `focus2-level-up/` |
