@@ -222,6 +222,8 @@ nav.tabs{position:sticky}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:999}
 @media (max-width:760px){.uk-h span{display:none}.uk-h b{font-size:18px}.uk-top{grid-template-columns:minmax(0,1fr)}.polaroid{max-width:280px;margin:0 auto}.ph-right{float:none;display:block;width:min(260px,80%);margin:0 auto 12px}.bal{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.pm{display:none}.banner img{animation:none}}
+.booktools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.bk-sw{display:flex;flex-wrap:wrap;gap:8px}
+.bk-box{border:2px dashed var(--blue);border-radius:14px;padding:12px;margin:0 0 12px;background:var(--blue2)}
 </style>
 </head>
 <body>
@@ -305,8 +307,10 @@ nav.tabs{position:sticky}
  <article class="task">
   <header><span class="no-badge">05</span><span class="src">Model essay</span><h3>Living in halls of residence: for and against</h3></header>
   <div class="body">
-   <p class="ins">Read the essay (a version of the essay on SB p.46). Use the buttons to see how it is built.</p>
+   <p class="ins">Read the essay on living in halls of residence. Use the buttons to see how it is built.</p>
    <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="struct">🧱 Structure</button><button class="btn ghost" type="button" data-hl="fw">🟣 Writing Focus phrases</button><button class="btn ghost" type="button" data-hl="conc">⚖️ Concession</button></div>
+   <div class="booktools"><button class="btn blue" type="button" id="bk-open">📖 Insert text from the book</button><span class="bk-sw" id="bk-sw" hidden><button class="btn ghost" type="button" id="bk-book">Book text</button><button class="btn ghost" type="button" id="bk-mine">Model version</button><button class="btn ghost" type="button" id="bk-edit">✏️ Edit</button></span></div>
+   <div class="bk-box" id="bk-box" hidden><p class="ins" style="margin:0 0 8px">Paste the essay from SB p.46. Leave each paragraph on a new line. The text is saved only in this browser on this device.</p><textarea class="w" id="bk-ta" style="min-height:180px" aria-label="Essay from the book"></textarea><div class="btns"><button class="btn blue" type="button" id="bk-save">Save and show</button><button class="btn ghost" type="button" id="bk-cancel">Cancel</button><button class="btn ghost" type="button" id="bk-del">Delete the text</button></div></div>
    <div class="essay" id="essay">
     <p data-k="Introduction">Nowadays, a large number of students who move to another city for university choose to live in halls of residence rather than rent a flat. <span class="c">Although there are several potential <span class="f">downsides</span> to this type of accommodation, there are also numerous benefits.</span></p>
     <p data-k="Arguments FOR">One of the most <span class="f">convincing</span> arguments for halls is that they give young people their first taste of independent life while they still feel safe. Students quickly make friends, and neighbours often help each other with everything from homework to homesickness. In the same <span class="f">way</span>, the presence of a supervisor means that there is always someone to turn to with a problem. <span class="f">Yet</span> another plus is that halls are usually on or near the campus, which allows residents to save both time and money on transport.</p>
@@ -592,6 +596,24 @@ function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEvent
 /* ---------- essay highlights ---------- */
 document.querySelectorAll('[data-hl]').forEach(b=>b.addEventListener('click',()=>{const e=$('essay'),c='show-'+b.dataset.hl,on=!e.classList.contains(c);e.classList.toggle(c,on);b.classList.toggle('on',on)}));
 
+
+/* ---------- book text ---------- */
+{const BK='f4u38-booktext',E=$('essay'),MINE=E.innerHTML,box=$('bk-box'),ta=$('bk-ta'),sw=$('bk-sw');
+ let txt='';try{txt=localStorage.getItem(BK)||''}catch(e){}
+ const FW=[[/\b(downsides)\b/gi],[/\b(convincing)\b/gi],[/(?<=\bIn the same )(way)\b/gi],[/\b(Yet)(?= another)/g],[/\b(minuses)\b/gi],[/\b(Likewise)\b/g],[/(?<=\bAll things )(considered)\b/gi],[/(?<=\bI )(imagine)\b/gi]];
+ const CONC=/\b(although|even though|though|despite|in spite of)\b/i;
+ const render=t=>{const ps=t.replace(/\r/g,'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const lab=ps.length===4?['Introduction','Arguments FOR','Arguments AGAINST','Conclusion']:ps.map((_,i)=>i===0?'Introduction':i===ps.length-1?'Conclusion':'Paragraph '+(i+1));
+  return ps.map((p,i)=>{const sents=p.split(/(?<=[.!?])\s+/);return `<p data-k="${lab[i]}">`+sents.map(se=>{let h=esc(se);FW.forEach(([re])=>{h=h.replace(re,'<span class="f">$1</span>')});return CONC.test(se)?`<span class="c">${h}</span>`:h}).join(' ')+'</p>'}).join('')};
+ const show=w=>{E.innerHTML=w==='book'&&txt?render(txt):MINE;$('bk-book').classList.toggle('on',w==='book');$('bk-mine').classList.toggle('on',w!=='book')};
+ const sync=()=>{sw.hidden=!txt;$('bk-open').hidden=!!txt};
+ sync();if(txt)show('book');
+ const open=()=>{ta.value=txt;box.hidden=false;ta.focus()};
+ $('bk-open').addEventListener('click',open);$('bk-edit').addEventListener('click',open);
+ $('bk-cancel').addEventListener('click',()=>box.hidden=true);
+ $('bk-save').addEventListener('click',()=>{txt=ta.value.trim();try{txt?localStorage.setItem(BK,txt):localStorage.removeItem(BK)}catch(e){}box.hidden=true;sync();show(txt?'book':'mine')});
+ $('bk-del').addEventListener('click',()=>{txt='';ta.value='';try{localStorage.removeItem(BK)}catch(e){}box.hidden=true;sync();show('mine')});
+ $('bk-book').addEventListener('click',()=>show('book'));$('bk-mine').addEventListener('click',()=>show('mine'));}
 /* ---------- debate ---------- */
 deck(['living in halls of residence','having a part-time job while at school','studying abroad','taking a gap year before university','online lessons instead of school','school uniforms','living in a big city','having a smartphone at the age of ten','studying in your hometown','sharing a flat with friends','learning two foreign languages at school','homework at the weekend'],'d-q','d-n',q=>`Arguments for and against ${esc(q)}<small>A: for ➕ · B: against ➖ · both: one concession</small>`,timerUI('d-t','d-s',180));
 
