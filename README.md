@@ -20,6 +20,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 | 6.1 Good health: Focus 3 Unit 6, Vocabulary (body, injuries, idioms) | B1+ | `focus3-unit6-good-health/` |
 | 6.2 If only: Focus 3 Unit 6, Second Conditional + wish/if only | B1+ | `focus3-unit6-if-only/` |
 | Study Abroad: Focus 4 3.5 Quantifiers + 3.6 Speaking | B2 | `focus4-u3-study-abroad/` |
+| For and Against: Focus 4 3.8 Writing | B2 | `focus4-u3-for-against/` |
 | Film Location Trip: Focus 4 3.7 Determiners | B2 | `focus4-u3-film-trip/` |
 | Level Up!: Focus 2 Units 1–6.5 revision game + Telegram | A2+ | `focus2-level-up/` |
 | Focus 3 Unit Test 7 (timer, anti-cheat, Telegram) | B1+ | `focus3-unit7-test/` |

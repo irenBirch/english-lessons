@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>3.8 For and Against Essay · Focus 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F6F7;--card:#FFFFFF;--ink:#15232B;--mute:#566872;--line:#D3DEE2;--blue:#8A3FA8;--blue2:#F3E7F8;--star:#E2A72E;--star2:#FBF0D6;--red:#D2463C;--ok:#1E8A4C;--ok2:#DFF3E6;--no:#C2362F;--no2:#FBE1DE;--chip:#E6EEF1;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -14px rgba(21,35,43,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#CF97EA;--blue2:#2C1B35;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#CF97EA;--blue2:#2C1B35;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero: night sky of wishes */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#2A1035,#4E1D63 55%,#8A3FA8);color:#F8F2FB;padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.tag{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:#E6CCF2}
+.tag .no{background:#F4FAFC;color:#4E1D63;border-radius:12px;padding:2px 10px;font-weight:800;font-size:20px}
+.hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;letter-spacing:-.03em;margin:12px 0 8px}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero p{max-width:560px;color:#EBDDF2;margin:0 0 10px;font-size:18px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 10px;font:600 14px "JetBrains Mono",monospace}
+.kit{width:100%;max-width:280px;justify-self:end;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.shoot{animation:sh 6s linear infinite}
+@keyframes sh{0%,70%{transform:translate(0,0);opacity:0}75%{opacity:1}90%{transform:translate(-260px,130px);opacity:0}100%{opacity:0}}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.tabs .score{margin-left:auto;flex:none;font:600 13px "JetBrains Mono",monospace;color:var(--blue);padding-left:10px}
+main{padding:24px 0 60px}
+.part-h{margin:8px 0 18px}
+.part-h h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em}
+.part-h p{color:var(--mute);margin:4px 0 0}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(90deg,var(--blue2),transparent 60%)}
+.task.speak>header{background:linear-gradient(90deg,var(--star2),transparent 60%)}
+.task.rule>header{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,transparent),transparent 60%)}
+.no-badge{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.src{font:600 11px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--blue);color:#fff}
+.task.speak .src{background:var(--star);color:#2A1D00}
+.task.rule .src{background:var(--red)}
+.task h3{font-size:21px;font-weight:700;flex:1 1 220px}
+.pts{font:600 12px "JetBrains Mono",monospace;color:var(--blue)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bank span{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:9px 0 9px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--chip);font:600 13px/26px "JetBrains Mono",monospace;text-align:center}
+ol.items>li.ex{color:var(--mute)}
+ol.items>li.ex::before{content:"e.g.";font-size:10px}
+input.g,select.g{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;min-width:70px;max-width:100%}
+select.g{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-bottom:2px solid var(--mute)}
+input.g.long{display:block;width:100%;margin:6px 0 0;font-size:16px}
+input.g:focus,select.g:focus{outline:2px solid var(--blue);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.prompt small{color:var(--mute);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:42px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:600 14px "JetBrains Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:999px;font-weight:600;font-size:15px;text-align:left}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:14px;background:var(--blue2);border-radius:10px;padding:8px 12px}
+.hint{background:color-mix(in srgb,var(--star) 12%,var(--card));border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.tw{overflow-x:auto}
+table.uk{width:100%;border-collapse:collapse;font-size:15px}
+table.uk th,table.uk td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.uk th{font-size:13px;color:var(--mute);font-weight:600}
+.hl{color:var(--blue);font-weight:700}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.light{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.light b{display:flex;gap:8px;align-items:center}
+.light i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.light p{margin:6px 0 0;font-size:14px}
+.card-big{border:2px solid var(--star);border-radius:16px;padding:22px 20px;text-align:center;background:var(--star2);font-size:clamp(20px,3.2vw,28px);font-weight:700;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:500;color:var(--mute)}
+.timer{font:600 26px "JetBrains Mono",monospace;color:var(--blue);min-width:80px}
+.timer.end{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.chain div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:10px;padding:8px 12px}
+.well{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.well svg{width:100%;max-width:200px;cursor:pointer}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);font-size:14px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:12px;min-height:16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+textarea.w{width:100%;min-height:220px;font:16px/1.6 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+input.name{font:16px "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--red)!important;color:var(--red)!important}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .kit{max-width:170px;justify-self:start;order:-1}
+ .lights,.checks{grid-template-columns:minmax(0,1fr)}
+ .well{grid-template-columns:minmax(0,1fr)}
+ .well svg{max-width:150px;margin:0 auto}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:10px 14px}
+}
+
+.tilt{transform-origin:140px 57px;animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.facts div{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.facts p{margin:4px 0 0;font-size:15px}
+.essay{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:6px 18px;font-size:17px;line-height:1.7}
+.essay p{margin:12px 0;position:relative;border-radius:10px;transition:background .2s,padding .2s}
+.essay.show-struct p{padding:26px 12px 10px;border:2px dashed var(--line)}
+.essay.show-struct p::before{content:attr(data-k);position:absolute;top:4px;left:12px;font:600 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.essay.show-struct p:nth-child(2){border-color:#3BB273;background:color-mix(in srgb,#3BB273 8%,transparent)}
+.essay.show-struct p:nth-child(3){border-color:#E4574B;background:color-mix(in srgb,#E4574B 8%,transparent)}
+.essay.show-fw .f{color:var(--blue);font-weight:700;background:var(--blue2);border-radius:4px;padding:0 3px}
+.essay.show-conc .c{background:color-mix(in srgb,var(--star) 30%,transparent);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.plan div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.plan div:nth-child(2){border-left:4px solid #3BB273}.plan div:nth-child(3){border-left:4px solid #E4574B}
+.plan p{margin:4px 0 0;font-size:15px}
+ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
+.checks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.facts,.plan,.checks{grid-template-columns:minmax(0,1fr)!important}.essay{padding:4px 12px;font-size:16px}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="tag"><span class="no">3.8</span> Focus 4 · Unit 3 · Writing</div>
+   <h1>For <em>&amp;</em> against</h1>
+   <p>Write a balanced essay in formal English: arguments on both sides, linkers that sound academic, concession with <b>although</b>, <b>despite</b> and <b>in spite of</b>.</p>
+   <div class="formula"><span>Although + clause</span><span>Despite / In spite of + noun / -ing</span><span>All things considered, …</span></div>
+  </div>
+  <svg class="kit" viewBox="0 0 280 240" role="img" aria-label="Balance scales with a plus and a minus">
+   <ellipse cx="140" cy="222" rx="70" ry="9" fill="#000" opacity=".2"/>
+   <rect x="134" y="40" width="12" height="172" rx="6" fill="#F4ECF8"/>
+   <path d="M100 214 h80 l-10 -16 h-60z" fill="#F4ECF8"/>
+   <g class="tilt">
+    <rect x="40" y="52" width="200" height="10" rx="5" fill="#F1C15A"/>
+    <line x1="56" y1="58" x2="36" y2="130" stroke="#F4ECF8" stroke-width="3"/><line x1="56" y1="58" x2="96" y2="130" stroke="#F4ECF8" stroke-width="3"/>
+    <line x1="224" y1="58" x2="184" y2="130" stroke="#F4ECF8" stroke-width="3"/><line x1="224" y1="58" x2="264" y2="130" stroke="#F4ECF8" stroke-width="3"/>
+    <path d="M28 130 h76 a38 22 0 0 1 -76 0z" fill="#3BB273"/><path d="M176 130 h76 a38 22 0 0 1 -76 0z" fill="#E4574B"/>
+    <path d="M58 112 h16 M66 104 v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M206 112 h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+   </g>
+   <circle cx="140" cy="44" r="12" fill="#F1C15A"/>
+  </svg>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="1" aria-selected="true">🏠 1 · Halls of residence</button>
+ <button role="tab" data-tab="2" aria-selected="false">📝 2 · The essay</button>
+ <button role="tab" data-tab="3" aria-selected="false">⚖️ 3 · Concession</button>
+ <button role="tab" data-tab="4" aria-selected="false">✉️ Homework</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>3.8 · Halls of residence</h2><p>Where do students live when they go to university?</p></div>
+
+ <article class="task speak">
+  <header><span class="no-badge">01</span><span class="src">SB 46 · ex 1 · speaking</span><h3>UK today: student halls</h3></header>
+  <div class="body">
+   <div class="facts">
+    <div><b>🏫 First-year rooms</b><p>Most UK universities offer first-year students a room in a university-owned hall of residence, on or near the campus.</p></div>
+    <div><b>🧑‍🏫 A supervisor</b><p>Many halls have a supervisor who keeps order and helps students with everyday problems.</p></div>
+    <div><b>🛏 Small but private</b><p>Rooms are small but private; bills are usually included in the rent and the kitchen is shared.</p></div>
+    <div><b>💷 The price</b><p>In 2018/19 a room in halls cost about <b>£140 a week</b> on average.</p></div>
+   </div>
+   <p class="ins"><b>Discuss:</b> How similar or different is the situation in your country? Where do Ukrainian students usually live (гуртожиток, a rented flat, at home)? How much does it cost?</p>
+   <div class="phr"><span>In Ukraine, most students…</span><span>It's quite similar / different because…</span><span>Unlike in the UK, …</span><span>As far as I know, …</span></div>
+  </div>
+ </article>
+
+ <article class="task" id="sb2"></article>
+
+ <article class="task rule">
+  <header><span class="no-badge">03</span><span class="src">Vocabulary</span><h3>Pluses and minuses: formal words</h3></header>
+  <div class="body">
+   <div class="tw"><table class="uk">
+    <tr><th>Плюси ➕</th><th>Мінуси ➖</th><th>Як сказати «багато / значні»</th></tr>
+    <tr><td><span class="hl">an advantage</span>, <span class="hl">a benefit</span>, <span class="hl">a plus</span>, <span class="hl">an upside</span>, <span class="hl">a merit</span></td><td><span class="hl">a disadvantage</span>, <span class="hl">a drawback</span>, <span class="hl">a downside</span>, <span class="hl">a minus</span></td><td><span class="hl">numerous</span> / <span class="hl">considerable</span> / <span class="hl">clear</span> / <span class="hl">several</span> benefits</td></tr>
+   </table></div>
+   <p class="hint" style="margin-top:12px">💡 Після цих слів ставимо <b>to</b> або <b>of</b> + <b>-ing</b>: <i>the benefits <b>of living</b> in halls</i>, <i>there are pluses <b>to living</b> at home</i>. <b>pros and cons</b> = «за і проти».</p>
+  </div>
+ </article>
+
+ <article class="task" id="x-formal"></article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>3.8 · The essay</h2><p>How a 'for and against' essay is built.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">05</span><span class="src">Model essay</span><h3>Living in halls of residence: for and against</h3></header>
+  <div class="body">
+   <p class="ins">Read the essay (a version of the essay on SB p.46). Use the buttons to see how it is built.</p>
+   <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="struct">🧱 Structure</button><button class="btn ghost" type="button" data-hl="fw">🟣 Writing Focus phrases</button><button class="btn ghost" type="button" data-hl="conc">⚖️ Concession</button></div>
+   <div class="essay" id="essay">
+    <p data-k="Introduction">Nowadays, a large number of students who move to another city for university choose to live in halls of residence rather than rent a flat. <span class="c">Although there are several potential <span class="f">downsides</span> to this type of accommodation, there are also numerous benefits.</span></p>
+    <p data-k="Arguments FOR">One of the most <span class="f">convincing</span> arguments for halls is that they give young people their first taste of independent life while they still feel safe. Students quickly make friends, and neighbours often help each other with everything from homework to homesickness. In the same <span class="f">way</span>, the presence of a supervisor means that there is always someone to turn to with a problem. <span class="f">Yet</span> another plus is that halls are usually on or near the campus, which allows residents to save both time and money on transport.</p>
+    <p data-k="Arguments AGAINST"><span class="c">Despite these clear advantages, there are also considerable drawbacks.</span> The first downside is that the rooms are often tiny and bathrooms may have to be shared. With so many young people under one roof, halls can also be noisy, which makes it hard to concentrate on studying. <span class="f">Likewise</span>, late-night parties can leave students exhausted the next morning. Other <span class="f">minuses</span> are that food tends to disappear from shared fridges and the kitchens are not always clean.</p>
+    <p data-k="Conclusion">All things <span class="f">considered</span>, there are pros and cons to living in halls. Personally, I <span class="f">imagine</span> that the benefits of living among other students outweigh the drawbacks, as long as residents learn to organise their time sensibly.</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task" id="sb3"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">07</span><span class="src">SB 47 · ex 4 · speaking</span><h3>Discuss the questions</h3></header>
+  <div class="body">
+   <ol class="items"><li>What is the author's opinion of halls of residence?</li><li>Would you like to live in this type of student accommodation? Why? / Why not?</li></ol>
+   <div class="phr"><span>The author believes that…</span><span>I'd love to…, because…</span><span>I wouldn't like to…, mainly because…</span><span>On the one hand…, on the other hand…</span></div>
+  </div>
+ </article>
+
+ <article class="task rule">
+  <header><span class="no-badge">08</span><span class="src">Writing Focus</span><h3>A 'for and against' essay: план</h3></header>
+  <div class="body">
+   <div class="plan">
+    <div><b>1 · Introduction</b><p>Загальний або фактичний коментар про тему. <br>Речення, яке згадує <b>обидві сторони</b>: <i>Although there are several potential downsides to…, there are also numerous benefits.</i></p></div>
+    <div><b>2 · Arguments FOR</b><p>Усі аргументи «за» в одному абзаці. Кожен аргумент розвиваємо: приклад або пояснення. <i>The first / One / A further / Another benefit… This allows residents to…</i></p></div>
+    <div><b>3 · Arguments AGAINST</b><p>Усі аргументи «проти» в іншому абзаці. <i>There are also considerable drawbacks. The first downside is…</i></p></div>
+    <div><b>4 · Conclusion</b><p>Підсумок: <i>All things considered / All in all / On balance, there are pros and cons to…</i> <br>Своя думка лише тут: <i>Personally, I think / feel / believe / imagine…</i></p></div>
+   </div>
+   <p class="hint">💡 Стиль формальний: без скорочень (<i>do not</i>, а не <i>don't</i>), без «I think» у вступі, без розмовних слів (<i>a lot of, stuff, kids</i>). Порівняння: <b>In the same way / Similarly / Equally / Likewise</b>.</p>
+  </div>
+ </article>
+
+ <article class="task" id="sb5"></article>
+ <article class="task" id="sb6"></article>
+ <article class="task" id="x-order"></article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>3.8 · Expressing concession</h2><p>Although, even though, despite, in spite of.</p></div>
+
+ <article class="task rule">
+  <header><span class="no-badge">12</span><span class="src">Language Focus</span><h3>Concession (поступка): правило</h3></header>
+  <div class="body">
+   <p style="margin:0 0 10px">Поступка показує <b>контраст</b>: «хоча… все одно…». Такі речення роблять есе різноманітнішим і формальнішим.</p>
+   <div class="tw"><table class="uk">
+    <tr><th>Слово</th><th>Що після нього</th><th>Приклад</th></tr>
+    <tr><td><b>Although / Even though / Though</b></td><td><b>+ речення</b> (підмет + дієслово)</td><td><span class="hl">Although</span> halls are not always the cheapest option, many students prefer them. <br>Many students prefer halls <span class="hl">even though</span> they are not always the cheapest option.</td></tr>
+    <tr><td><b>Despite / In spite of</b></td><td><b>+ іменник</b> або <b>+ -ing</b></td><td><span class="hl">In spite of the cost</span>, many students prefer halls. <br><span class="hl">Despite living</span> cheaply, many students still find themselves short of money.</td></tr>
+    <tr><td><b>Despite / In spite of the fact that</b></td><td><b>+ речення</b></td><td><span class="hl">Despite the fact that</span> the rooms are small, students like them.</td></tr>
+    <tr><td><b>However / Nevertheless</b></td><td>нове речення, після коми</td><td>The rooms are small. <span class="hl">However,</span> they are cosy.</td></tr>
+   </table></div>
+   <p class="hint" style="margin-top:12px">⚠️ Типові помилки: <s>despite of</s> → <b>despite</b>; <s>in spite the</s> → <b>in spite of the</b>; <s>despite it was</s> → <b>although it was</b>; <s>Although…, but…</s> → лише одне з двох! <br><b>Even though</b> сильніше за <b>although</b>; <b>though</b> може стояти в кінці речення: <i>It was cheap, though.</i></p>
+  </div>
+ </article>
+
+ <article class="task" id="sb7"></article>
+ <article class="task" id="sb8"></article>
+ <article class="task" id="x-conc"></article>
+ <article class="task" id="x-err"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">17</span><span class="src">★ Speaking</span><h3>Mini debate: for and against</h3></header>
+  <div class="body">
+   <p class="ins">Take a topic. Student A gives <b>two arguments for</b>, Student B gives <b>two arguments against</b>. Each of you must use <b>one concession</b> (although / despite / in spite of). Then agree on a conclusion together.</p>
+   <div class="card-big" id="d-q">Press “New topic”<small>Arguments for and against…</small></div>
+   <div class="btns"><button class="btn blue" id="d-n" type="button">New topic</button><button class="btn ghost" id="d-s" type="button">Start timer</button><span class="timer" id="d-t">3:00</span></div>
+   <div class="phr"><span>One of the most convincing arguments for… is…</span><span>Another benefit is…</span><span>Despite…, I still think…</span><span>Although…, …</span><span>The first downside is…</span><span>All things considered, …</span></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="4" hidden>
+ <div class="part-h"><h2>3.8 · Homework</h2><p>SB p.47, exercise 9: your own 'for and against' essay.</p></div>
+
+ <article class="task" id="x-sort"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">HW</span><span class="src">SB 47 · ex 9</span><h3>Living at home during university: for and against</h3></header>
+  <div class="body">
+   <div class="hint" style="font-size:16px"><b>Task.</b> Many young people who enter higher education choose to study in their hometown and continue living with their parents throughout their university years. <b>Write an essay in which you present arguments for and against this arrangement.</b></div>
+   <ul class="plan-q">
+    <li>What general or factual comments could you make on the topic? (Introduction)</li>
+    <li>Write down arguments for and against and choose the ones you want to use. Which ones will you develop and support, and how?</li>
+    <li>What is your personal opinion? Where will you include it? (Only in the conclusion!)</li>
+    <li>Use sentences from exercises 6 and 8 and the Writing Focus phrases.</li>
+   </ul>
+   <div class="checks" id="hw-c"></div>
+   <textarea class="w" id="hw-ta" placeholder="Nowadays, many young people who go to university decide to stay in their hometown…&#10;&#10;One of the most convincing arguments for…&#10;&#10;Despite these clear advantages, …&#10;&#10;All things considered, …" aria-label="Your essay"></textarea>
+   <div class="btns"><span class="res" id="hw-wc">0 words</span></div>
+   <label style="display:block;margin-top:10px;font-weight:600">Your name <input class="name" type="text" id="hw-name" placeholder="Name Surname" autocomplete="name"></label>
+   <div class="btns"><button class="btn blue" id="hw-send" type="button">📨 Send to teacher</button><button class="btn ghost" id="reset-all" type="button">Reset whole lesson</button></div>
+   <div class="msg" id="hw-m" role="status"></div>
+   <p class="ins" style="margin-top:12px;font-size:14px">Your scores from the lesson tasks are sent together with your essay.</p>
+  </div>
+ </article>
+</section>
+</main>
+
+<footer><div class="wrap">Focus 4 · Unit 3 · 3.8 Writing: a 'for and against' essay, expressing concession. SB pp.46–47.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='f4u38-for-against';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.v=st.v||{};st.sc=st.sc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* canonical form: contractions expanded, punctuation removed, were=was */
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/\bwere\b/g,'was').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+
+/* ---------- tasks ---------- */
+const TASKS={
+sb2:{n:'02',src:'SB 46 · ex 2',title:'First-year students: advantage or disadvantage?',kind:'mc',ab:true,
+ ins:'Read the comments made by first-year university students. Decide if they refer to advantages or disadvantages of living in halls of residence. Then compare with a partner.',
+ items:[['“Freedom!” (Ammar, Newcastle)',['advantage','disadvantage','both'],0,'Свобода, самостійне життя без батьків: це плюс.'],
+ ["“It's impossible to get any studying done.” (Ian, Edinburgh)",['advantage','disadvantage','both'],1,'Шумно, важко зосередитися: мінус.'],
+ ["“I'm exhausted. There are parties every night.” (Nick, Hull)",['advantage','disadvantage','both'],1,'Вечірки щоночі, студент виснажений: мінус.'],
+ ["“There's a supervisor we can talk to if we have any problems.” (Emma, Durham)",['advantage','disadvantage','both'],0,'Є до кого звернутися: плюс.'],
+ ['“Rules, rules, rules! Keep quiet, clean up, no visitors.” (Ollie, Oxford)',['advantage','disadvantage','both'],1,'Студента дратують правила: мінус.'],
+ ["“We all help each other out. I've made so many new friends.” (Abigail, Liverpool)",['advantage','disadvantage','both'],0,'Підтримка і нові друзі: плюс.'],
+ ['“Someone stole my sausages!” (Jason, Manchester)',['advantage','disadvantage','both'],1,'Їжа зникає зі спільного холодильника: мінус.'],
+ ['“Our halls are on campus. I fall out of bed and into my lectures.” (Anahita, London)',['advantage','disadvantage','both'],0,'Гуртожиток на території університету, не треба їхати: плюс.'],
+ ["“My room is OK but it's tiny.” (Richard, Nottingham)",['advantage','disadvantage','both'],2,'«OK» звучить як плюс, а «tiny» як мінус, тож тут обидва. Головна думка: кімната замала.']]},
+'x-formal':{n:'04',src:'★ Extra practice',title:'Make it formal',kind:'gap',
+ ins:'Replace the informal words in brackets with a formal word or phrase from the Vocabulary card and the essay.',
+ items:[['There are ___ (lots of) benefits to living in halls.',['numerous|many|several|considerable']],
+ ['The biggest ___ (bad thing) is the noise.',['drawback|downside|disadvantage|minus']],
+ ['Another ___ (good thing) is the location of the building.',['benefit|plus|advantage|upside|merit']],
+ ['Students save money on transport. ___ (also, in the same way), they save time.',['Likewise|Similarly|Equally|In the same way']],
+ ['___ (to sum up), there are pros and cons to living in halls.',['All things considered|All in all|On balance|In conclusion|To conclude']],
+ ['___ (speaking about myself), I believe the advantages outweigh the disadvantages.',['Personally']],
+ ['Living alone has ___ (big) advantages for young people.',['considerable|clear|numerous']],
+ ['One of the most ___ (strong) arguments for halls is safety.',['convincing|persuasive']],
+ ['Students ___ (do not) always have enough money for food.',['do not']],
+ ['Halls ___ (let) students save time and money.',['allow']]]},
+sb3:{n:'06',src:'SB 46 · ex 3',title:'Which points does the author mention?',kind:'mc',ab:true,
+ ins:'Read the essay on living in halls of residence. Which advantages and disadvantages from exercise 2 does the author mention? Which one is NOT included?',
+ items:[['1 Freedom',['mentioned','not mentioned'],0,'“their first taste of independent life”'],
+ ['2 It is impossible to study',['mentioned','not mentioned'],0,'“halls can also be noisy, which makes it hard to concentrate on studying”'],
+ ['3 Parties every night',['mentioned','not mentioned'],0,'“late-night parties can leave students exhausted”'],
+ ['4 A supervisor',['mentioned','not mentioned'],0,'“the presence of a supervisor means that there is always someone to turn to”'],
+ ['5 Rules: keep quiet, clean up, no visitors',['mentioned','not mentioned'],1,'Про правила в есе нічого немає: це відповідь на питання «Which one is NOT included?»'],
+ ['6 Helping each other, new friends',['mentioned','not mentioned'],0,'“Students quickly make friends, and neighbours often help each other”'],
+ ['7 Stolen food',['mentioned','not mentioned'],0,'“food tends to disappear from shared fridges”'],
+ ['8 Halls on campus',['mentioned','not mentioned'],0,'“halls are usually on or near the campus”'],
+ ['9 A tiny room',['mentioned','not mentioned'],0,'“the rooms are often tiny”']]},
+sb5:{n:'09',src:'SB 47 · ex 5',title:'Complete the Writing Focus',kind:'gap',
+ ins:'Complete the Writing Focus phrases with the words in purple in the essay (press 🟣 Writing Focus phrases above the essay to see them).',
+ ex:'Although there are several potential downsides to …, there are also numerous benefits.',
+ items:[['___ another benefit / plus / drawback / downside of …',['Yet']],
+ ['There are numerous / clear / considerable pluses / ___ to …',['minuses']],
+ ['One of the most ___ / most persuasive / strongest arguments for / against … is …',['convincing']],
+ ['In the same ___, …',['way']],
+ ['Similarly, / Equally, / ___, …',['Likewise']],
+ ['All things ___, / All in all, / On balance, there are pros and cons to …',['considered']],
+ ['Personally, I think / feel / believe / ___ …',['imagine']]]},
+sb6:{n:'10',src:'SB 47 · ex 6',title:'Choose the correct option',kind:'mc',
+ ins:'Read the sentences and choose the correct option.',
+ items:[['One of the most ___ arguments for living at home is the amount of money that can be saved.',['persuasive','potential'],0,'the most persuasive / convincing argument. potential = можливий, тут не підходить.'],
+ ['There are also several ___ upsides to living independently while at university.',['numerous','clear'],1,'several і numerous обидва означають «багато», разом їх не ставимо: several clear upsides.'],
+ ['The daily commute is one of the drawbacks ___ living a long way from the university campus.',['of','for'],0,'the drawbacks of + -ing.'],
+ ['Living alone, students learn to cook and clean for themselves. ___, they gain experience in managing their money.',['On balance','Equally'],1,'Equally додає ще один подібний аргумент. On balance вживаємо у висновку.'],
+ ['___, there are pluses and minuses to remaining in the family home while at university.',['All in all','Personally'],0,'All in all підсумовує. Personally вводить власну думку: Personally, I think…']]},
+'x-order':{n:'11',src:'★ Extra practice',title:'What is the job of each sentence?',kind:'sel',
+ ins:'These sentences come from an essay about part-time jobs for teenagers. Decide where each one belongs in the essay.',
+ opts:['Introduction: general comment','Introduction: both sides','Argument for','Supporting example','Argument against','Conclusion: summary','Conclusion: opinion'],
+ items:[['The first downside is that work can leave students with less time for homework.','Argument against'],
+ ['Personally, I believe that a few hours of work a week is a valuable experience.','Conclusion: opinion'],
+ ['Nowadays, many teenagers take a part-time job while they are still at school.','Introduction: general comment'],
+ ['For example, a teenager who earns their own money soon learns how much things really cost.','Supporting example'],
+ ['All in all, there are pluses and minuses to working while at school.','Conclusion: summary'],
+ ['One of the most convincing arguments for a part-time job is that it teaches young people to manage money.','Argument for'],
+ ['Although such jobs have some drawbacks, there are also numerous benefits.','Introduction: both sides']]},
+sb7:{n:'13',src:'SB 47 · ex 7',title:'Find the concession sentences in the essay',kind:'mc',ab:true,
+ ins:'Read the Language Focus. Which sentences from the essay express concession? (There are two.)',
+ items:[['Although there are several potential downsides to this type of accommodation, there are also numerous benefits.',['concession','no concession'],0,'Although + речення: поступка.'],
+ ['Students quickly make friends, and neighbours often help each other with everything from homework to homesickness.',['concession','no concession'],1,'Тут просто два факти, без контрасту.'],
+ ['Yet another plus is that halls are usually on or near the campus.',['concession','no concession'],1,'Yet another = «ще один», це не поступка.'],
+ ['Despite these clear advantages, there are also considerable drawbacks.',['concession','no concession'],0,'Despite + іменник: поступка.'],
+ ['Likewise, late-night parties can leave students exhausted the next morning.',['concession','no concession'],1,'Likewise додає схожий аргумент.'],
+ ['All things considered, there are pros and cons to living in halls.',['concession','no concession'],1,'Це підсумок, не поступка.']]},
+sb8:{n:'14',src:'SB 47 · ex 8',title:'Use of English: rewrite the sentences',kind:'open',
+ ins:'Rewrite the sentences so that they have a similar meaning. Use the words in capitals.',
+ ex:'Although there are numerous arguments for living with your parents while at university, there are also considerable drawbacks. DESPITE → Despite the numerous arguments for living with your parents while at university, there are also considerable drawbacks.',
+ items:[['Many students live at home with their parents, even though there are minuses. SPITE','In spite of …',"In spite of the minuses, many students live at home with their parents.|Many students live at home with their parents in spite of the minuses.|In spite of there being minuses, many students live at home with their parents.|Many students live at home with their parents in spite of there being minuses.|In spite of the fact that there are minuses, many students live at home with their parents.|Many students live at home with their parents, in spite of the fact that there are minuses."],
+ ['In spite of the cooking facilities in halls of residence, students often survive on fast food only. ALTHOUGH','Although …',"Although there are cooking facilities in halls of residence, students often survive on fast food only.|Although halls of residence have cooking facilities, students often survive on fast food only.|Students often survive on fast food only although there are cooking facilities in halls of residence.|Although there are cooking facilities in halls, students often survive on fast food only."],
+ ['Although some student accommodation offers good value for money, it is still likely to be cheaper for students to live with their parents. DESPITE','Despite …',"Despite some student accommodation offering good value for money, it is still likely to be cheaper for students to live with their parents.|Despite the fact that some student accommodation offers good value for money, it is still likely to be cheaper for students to live with their parents.|Despite the good value for money of some student accommodation, it is still likely to be cheaper for students to live with their parents."],
+ ['Many teenagers have plenty of freedom despite living with their parents. THOUGH','Many teenagers …',"Many teenagers have plenty of freedom even though they live with their parents.|Many teenagers have plenty of freedom though they live with their parents.|Even though they live with their parents, many teenagers have plenty of freedom.|Though they live with their parents, many teenagers have plenty of freedom.|Many teenagers have plenty of freedom, even though they live with their parents.|Many teenagers have plenty of freedom although they live with their parents."]]},
+'x-conc':{n:'15',src:'★ Extra practice',title:'Although, despite, in spite of, however…',kind:'gap',
+ ins:'Complete the sentences with although, even though, though, despite, in spite of, however or one missing word.',
+ items:[['___ the high rent, many students choose to live in halls.',['Despite|In spite of']],
+ ['___ the rent is high, many students choose to live in halls.',['Although|Even though|Though']],
+ ['The rooms are small. ___, most students enjoy living there.',['However|Nevertheless']],
+ ['In spite ___ the noise, she managed to study every evening.',['of']],
+ ['Despite ___ (live) at home, Tom is very independent.',['living']],
+ ['___ the fact that halls are expensive, they are very popular.',['Despite|In spite of']],
+ ['He failed the exam ___ he had studied really hard.',['although|even though|though']],
+ ['Despite ___ (be) cheap, the flat was very comfortable.',['being']],
+ ['The kitchen was dirty. It was cheap, ___.',['though']],
+ ['___ having a supervisor, the students were very noisy.',['Despite|In spite of']]]},
+'x-err':{n:'16',src:'★ Extra practice',title:'Correct the mistakes',kind:'open',
+ ins:'Each sentence has one mistake with concession. Write the correct sentence.',
+ items:[['Despite it was late, we carried on studying.','Although …',"Although it was late, we carried on studying.|Even though it was late, we carried on studying.|Though it was late, we carried on studying.|Despite the fact that it was late, we carried on studying.|Despite it being late, we carried on studying.|In spite of the fact that it was late, we carried on studying."],
+ ['In spite the noise, I fell asleep.','In spite …',"In spite of the noise, I fell asleep.|Despite the noise, I fell asleep."],
+ ['Although the rooms are small, but they are cosy.','Although …',"Although the rooms are small, they are cosy.|The rooms are small, but they are cosy.|Even though the rooms are small, they are cosy."],
+ ['Despite of the cost, students love halls of residence.','Despite …',"Despite the cost, students love halls of residence.|In spite of the cost, students love halls of residence."],
+ ["Even the rent is high, I'd rather live alone.",'Even though …',"Even though the rent is high, I'd rather live alone.|Although the rent is high, I'd rather live alone.|Though the rent is high, I'd rather live alone."],
+ ['Despite to live with his parents, he is very independent.','Despite …',"Despite living with his parents, he is very independent.|In spite of living with his parents, he is very independent.|Despite the fact that he lives with his parents, he is very independent."]]},
+'x-sort':{n:'18',src:'★ Before you write',title:'Living at home during university: for or against?',kind:'mc',ab:true,
+ ins:'Brainstorm for exercise 9. Is each point an argument FOR or AGAINST living with your parents while at university? Choose the best 2–3 on each side for your essay.',
+ items:[["You don't have to pay rent or bills.",['for','against'],0],
+ ['You may have to commute a long way to the campus every day.',['for','against'],1],
+ ['Home-cooked meals are healthier than fast food.',['for','against'],0],
+ ['It is harder to make friends with other students.',['for','against'],1],
+ ['Parents may still set rules, for example about coming home late.',['for','against'],1],
+ ['You can focus on your studies without noisy neighbours.',['for','against'],0],
+ ["You don't learn to cook, clean and manage your money yourself.",['for','against'],1],
+ ['Your family can support you when you are stressed before exams.',['for','against'],0]]}
+};
+
+/* ---------- engine ---------- */
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);$('score').textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${t.src}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=st.v[id]||[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-i="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),22)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start,a],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" data-i="${n}" placeholder="${esc(start)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="sentence ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:14px">Інші правильні варіанти теж можливі: якщо твоє речення позначено червоним, порівняй його з відповіддю або спитай учителя.</p></div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="ending ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--blue)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABC'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💬 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+Object.entries(TASKS).forEach(([id,t])=>({gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC})[t.kind](id,t));
+totals();
+
+/* ---------- tabs ---------- */
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab||'1');
+
+/* ---------- timers & decks ---------- */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+/* ---------- essay highlights ---------- */
+document.querySelectorAll('[data-hl]').forEach(b=>b.addEventListener('click',()=>{const e=$('essay'),c='show-'+b.dataset.hl,on=!e.classList.contains(c);e.classList.toggle(c,on);b.classList.toggle('on',on)}));
+
+/* ---------- debate ---------- */
+deck(['living in halls of residence','having a part-time job while at school','studying abroad','taking a gap year before university','online lessons instead of school','school uniforms','living in a big city','having a smartphone at the age of ten','studying in your hometown','sharing a flat with friends','learning two foreign languages at school','homework at the weekend'],'d-q','d-n',q=>`Arguments for and against ${esc(q)}<small>A: for ➕ · B: against ➖ · both: one concession</small>`,timerUI('d-t','d-s',180));
+
+/* ---------- homework ---------- */
+{const ta=$('hw-ta'),nm=$('hw-name');if(st.hw)ta.value=st.hw;if(st.who)nm.value=st.who;
+ const C=[['ck1','4 paragraphs','intro · for · against · conclusion'],['ck2','2+ concessions','although / even though / despite / in spite of'],['ck3','4+ Writing Focus phrases','One of the most… / Another… / Likewise… / All things considered…'],['ck4','Opinion in the conclusion','Personally, I think / believe…'],['ck5','Formal style','no contractions: do not, it is'],['ck6','200–250 words','not too short, not too long']];
+ $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b> · ${esc(s)}<span class="found"></span></div>`).join('');
+ const FW=['the first','one of the most','a further','another','yet another','there are numerous','there are several','there are clear','there are considerable','this allows','this means','in the same way','similarly','equally','likewise','all things considered','all in all','on balance','personally','pros and cons','pluses and minuses','drawback','downside','benefit'];
+ const chk=()=>{const raw=ta.value.replace(/[’`]/g,"'"),t=raw.toLowerCase();
+  const paras=raw.split(/\n+/).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>=5);
+  const conc=(t.match(/\b(although|even though|though|despite|in spite of)\b/g)||[]).length;
+  const fw=FW.filter(p=>t.includes(p));
+  const last=(paras[paras.length-1]||'').toLowerCase();const op=paras.length>=2&&/\b(personally|in my opinion|i (think|believe|feel|imagine)|from my point of view)\b/.test(last);
+  const contr=(raw.match(/\b\w+n't\b|\b(i'm|it's|that's|there's|they're|we're|you're|i've|we've|they've|i'll|you'll|it'll|they'll|i'd|they'd|we'd|he's|she's)\b/gi)||[]);
+  const wc=(raw.trim().match(/\S+/g)||[]).length;
+  const set=(id,ok,f)=>{$(id).classList.toggle('done',ok);$(id).querySelector('.found').textContent=f};
+  set('ck1',paras.length===4,paras.length?paras.length+' paragraph'+(paras.length>1?'s':''):'');set('ck2',conc>=2,conc?conc+' found':'');set('ck3',fw.length>=4,fw.length?fw.length+' found':'');
+  set('ck4',op,op?'✓':'');set('ck5',wc>0&&!contr.length,contr.length?'found: '+[...new Set(contr.map(x=>x.toLowerCase()))].slice(0,4).join(', '):(wc?'✓':''));set('ck6',wc>=200&&wc<=250,wc+' words');
+  $('hw-wc').textContent=wc+' words';st.hw=ta.value;save();return{wc,paras:paras.length,conc,fw:fw.length,op,contr:contr.length}};
+ ta.addEventListener('input',chk);nm.addEventListener('input',()=>{st.who=nm.value;save()});chk();
+ $('hw-send').addEventListener('click',()=>{const name=nm.value.trim(),m=$('hw-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(!ta.value.trim()){m.className='msg no';m.textContent='Your essay is empty.';ta.focus();return}
+  const r=chk();const sc=Object.keys(TASKS).filter(k=>st.sc[k]).map(k=>`• ${TASKS[k].src}: ${st.sc[k].s}/${st.sc[k].m}`).join('\n')||'(no tasks checked)';
+  const msg=`⚖️ Focus 4 · 3.8 For and against essay — HOMEWORK (SB ex 9)\n👤 ${name}\n🔢 ${r.wc} words · paragraphs: ${r.paras} · concessions: ${r.conc} · WF phrases: ${r.fw} · opinion in conclusion: ${r.op?'yes':'no'} · contractions: ${r.contr}\n\n${ta.value.trim()}\n\n📊 Lesson scores:\n${sc}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;m.className='msg';m.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`};
+  const b=$('hw-send');b.disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your essay.'}).catch(fallback).finally(()=>{b.disabled=false})});
+ let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
+}
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/B2/Focus%204/Unit%203';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>
