@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winter Wonderland · Starters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0B1E4A;--night2:#1B3B8A;--ice:#EAF4FF;--card:#FFFFFF;--ink:#1D2B4F;--mute:#5B6B8C;--line:#CFE0F5;--red:#E53945;--green:#2BA84A;--gold:#FFC83D;--blue:#2F80ED;--pink:#FF6FAE;--purple:#8B5CF6;--orange:#FF8A3D;--ok:#22A559;--no:#E53945;--shadow:0 10px 26px -14px rgba(11,30,74,.45)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ice);color:var(--ink);font:500 18px/1.45 "Fredoka",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(circle at 20px 20px,rgba(47,128,237,.08) 2px,transparent 3px);background-size:40px 40px;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.e{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--night),var(--night2) 70%,#3D6FD1);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center;padding-top:30px;padding-bottom:70px}
+.hero h1{font-size:clamp(44px,8vw,86px);line-height:.95;margin:8px 0 10px;font-weight:700;letter-spacing:-.01em;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero h1 span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.hero h1 span:nth-child(2){animation-delay:.3s;color:var(--gold)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.hero p{font-size:20px;margin:0 0 14px;color:#DCE8FF;max-width:520px}
+.say-hi{display:flex;flex-wrap:wrap;gap:10px}
+.say-hi button{border:0;background:#fff;color:var(--night);font-weight:700;padding:10px 18px;border-radius:16px;box-shadow:0 5px 0 #9DB8E8;font-size:18px}
+.say-hi button:active{transform:translateY(4px);box-shadow:0 1px 0 #9DB8E8}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ground{position:absolute;left:-5%;right:-5%;bottom:-40px;height:90px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:1}
+.tree-box{position:relative;justify-self:center;width:260px}
+.tree-box svg{width:100%;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.orn{fill:rgba(255,255,255,.18);transition:fill .4s,r .4s}
+.orn.on{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6}}
+.topstar{fill:rgba(255,255,255,.2);transition:fill .4s}
+.topstar.on{fill:var(--gold);animation:spin 4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stars-count{position:absolute;right:-6px;top:6px;background:var(--gold);color:var(--night);font-weight:700;border-radius:999px;padding:4px 12px;font-size:20px;box-shadow:0 4px 0 #C99A1C}
+.tree-hint{text-align:center;font-size:14px;color:#DCE8FF;margin-top:6px}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:30;background:rgba(234,244,255,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none;align-items:center}
+nav.tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:18px;padding:8px 14px;font-weight:600;font-size:17px;display:flex;gap:6px;align-items:center;min-height:46px}
+nav.tabs button .e{font-size:22px}
+nav.tabs button[aria-selected="true"]{background:var(--night);color:#fff;border-color:var(--night);transform:translateY(-1px)}
+.mini-stars{margin-left:auto;flex:none;font-weight:700;color:var(--night);background:var(--gold);border-radius:999px;padding:6px 12px;font-size:17px}
+.mini-stars.bump{animation:pop .5s}
+
+main{padding:26px 0 60px}
+section.enter{animation:enter .4s ease}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.part-h{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.part-h .e{font-size:54px}
+.part-h h2{margin:0;font-size:clamp(30px,5vw,44px);line-height:1}
+.part-h p{margin:4px 0 0;color:var(--mute)}
+
+.game{background:var(--card);border-radius:26px;box-shadow:var(--shadow);margin:0 0 24px;border:3px solid var(--line);overflow:hidden}
+.game>header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,#DDEBFF,#fff);border-bottom:2px dashed var(--line);flex-wrap:wrap}
+.game>header .num{width:40px;height:40px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.game>header h3{margin:0;font-size:24px;flex:1 1 200px}
+.game>header .new{font:600 12px "Fredoka";background:var(--red);color:#fff;border-radius:8px;padding:3px 8px;letter-spacing:.04em}
+.game.mine>header{background:linear-gradient(90deg,#FFF1C9,#fff)}
+.spk{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:6px 12px;font-weight:600;font-size:16px;box-shadow:0 4px 0 #1C5DB8}
+.spk:active{transform:translateY(3px);box-shadow:0 1px 0 #1C5DB8}
+.gbody{padding:18px}
+.ins{margin:0 0 14px;color:var(--mute);font-size:17px}
+.ins b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:16px;padding:10px 18px;font-weight:700;font-size:18px;background:var(--green);color:#fff;box-shadow:0 5px 0 #1C7A34}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1C7A34}
+.btn.grey{background:#E7EEF8;color:var(--ink);box-shadow:0 5px 0 #C3D2E6}
+.btn.red{background:var(--red);box-shadow:0 5px 0 #A9232D}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.prog i{width:16px;height:16px;border-radius:50%;background:#E1EAF6;display:block}
+.prog i.ok{background:var(--ok)}.prog i.cur{background:var(--gold);transform:scale(1.2)}
+.done-msg{text-align:center;font-size:28px;font-weight:700;padding:20px 0}
+.done-msg .e{font-size:64px;display:block;margin-bottom:6px;animation:bob 1.5s infinite}
+
+/* tiles */
+.pic{display:grid;place-items:center;font-size:56px}
+.tile{border:3px solid var(--line);background:#fff;border-radius:20px;padding:10px;min-width:84px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .15s,border-color .2s,background .2s;box-shadow:0 5px 0 var(--line)}
+.tile:hover{transform:translateY(-3px)}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tile .e{font-size:54px}
+.tile .w{font-weight:600;font-size:19px}
+.tile.sel{border-color:var(--gold);background:#FFF6D8;box-shadow:0 5px 0 #E8B832}
+.tile.ok{border-color:var(--ok);background:#E2F7EA;box-shadow:0 5px 0 #8BD3A7;animation:pop .4s}
+.tile.no{border-color:var(--no);background:#FDE4E6;animation:shake .4s}
+.tile.gone{opacity:.25;pointer-events:none}
+@keyframes pop{40%{transform:scale(1.12)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cards .tile{min-height:150px}
+.cards .tile .e{font-size:70px}
+.cards .tile.new::before{content:"NEW";position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}
+.cards .tile{position:relative}
+
+/* ABC snowflakes */
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px}
+.flake{position:relative;aspect-ratio:1;border:0;background:none;padding:0}
+.flake svg{position:absolute;inset:0;width:100%;height:100%}
+.flake b{position:relative;font-size:28px;font-weight:700;color:var(--night)}
+.flake.ok svg path{stroke:var(--ok)}.flake.ok{animation:pop .4s}.flake.ok b{color:var(--ok)}
+.flake.no{animation:shake .4s}
+.flake:not(.ok) svg{animation:twirl 8s linear infinite}
+@keyframes twirl{to{transform:rotate(360deg)}}
+.next-l{font-size:22px;font-weight:700}
+.next-l span{display:inline-block;background:var(--gold);border-radius:12px;padding:2px 14px;margin-left:6px}
+
+/* sequence */
+.seq{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
+.seq span{width:84px;height:96px;border-radius:18px;background:#DDEBFF;display:grid;place-items:center;font-size:52px;font-weight:700;color:var(--night)}
+.seq span.gap{background:#fff;border:4px dashed var(--gold);color:var(--gold)}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.opts .tile{min-width:96px;font-size:44px;font-weight:700}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.match .tile{flex-direction:row;justify-content:center;min-height:72px}
+.match .tile .e{font-size:44px}
+.match .tile.big-l{font-size:40px;font-weight:700}
+
+/* bag */
+.bagzone{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center}
+.bag{font-size:130px;text-align:center;position:relative}
+.bag.gulp{animation:pop .5s}
+.flyer{position:fixed;z-index:200;font-size:54px;pointer-events:none;transition:all .7s cubic-bezier(.4,-0.3,.6,1)}
+
+/* word builder */
+.wordpic{font-size:110px;text-align:center;margin:0 0 6px}
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
+.slot{width:62px;height:74px;border-radius:14px;border:3px dashed #9DB8E8;display:grid;place-items:center;font-size:40px;font-weight:700;background:#fff}
+.slot.f{border-style:solid;border-color:var(--blue);color:var(--blue)}
+.slot.gapx{border-color:var(--gold);background:#FFF6D8}
+.slots.ok .slot{border-color:var(--ok);color:var(--ok);background:#E2F7EA}
+.slots.no{animation:shake .4s}
+.letters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.letters .tile{min-width:66px;min-height:66px;font-size:36px;font-weight:700;padding:4px}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto}
+.mc{aspect-ratio:1;perspective:600px;border:0;background:none;padding:0}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in,.mc.got .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc .f{background:linear-gradient(135deg,var(--red),#B5212C);color:#fff;font-size:40px;box-shadow:0 5px 0 #8E1A22}
+.mc .f::after{content:"";position:absolute;inset:8px;border:3px dashed rgba(255,255,255,.5);border-radius:12px}
+.mc .b{background:#fff;border:3px solid var(--line);transform:rotateY(180deg);font-size:min(60px,12vw)}
+.mc.got .b{border-color:var(--ok);background:#E2F7EA}
+
+/* colouring */
+.colour{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:center}
+.things{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.thing{border:3px solid var(--line);border-radius:20px;background:#fff;padding:8px}
+.thing svg{width:100%;display:block}
+.thing svg .fillme{transition:fill .3s}
+.thing.ok{border-color:var(--ok);animation:pop .4s}.thing.no{animation:shake .4s;border-color:var(--no)}
+.thing small{display:block;text-align:center;font-weight:600}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.paint{aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px var(--line),0 5px 0 3px var(--line);font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.paint.sel{box-shadow:0 0 0 5px var(--night);transform:scale(1.08)}
+.order{background:#FFF6D8;border:3px solid var(--gold);border-radius:18px;padding:12px 16px;font-size:24px;font-weight:700;text-align:center;margin:0 0 14px}
+
+/* count */
+.count-box{background:#DDEBFF;border-radius:20px;padding:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:120px;margin:0 0 16px}
+.count-box .e{font-size:50px;animation:pop .4s backwards}
+/* kahoot */
+.kh{background:linear-gradient(160deg,#46178F,#6C2BD9);color:#fff;border-radius:22px;padding:18px;min-height:420px;position:relative}
+.kh .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;flex-wrap:wrap}
+.kh .qcount{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 14px}
+.kh .tbar{height:12px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;margin:12px 0}
+.kh .tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.kh .clock{width:64px;height:64px;border-radius:50%;background:#fff;color:#46178F;display:grid;place-items:center;font-size:28px;font-weight:700}
+.kh .q{background:#fff;color:var(--ink);border-radius:18px;padding:16px;text-align:center;font-size:clamp(24px,4vw,34px);font-weight:700;margin:6px 0 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.kh .q .e{font-size:90px}
+.kh .ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kh .a{border:0;border-radius:16px;color:#fff;font-size:clamp(22px,3.4vw,30px);font-weight:700;min-height:96px;display:flex;align-items:center;gap:14px;padding:12px 18px;box-shadow:0 6px 0 rgba(0,0,0,.25);text-align:left}
+.kh .a .sh{font-size:30px;flex:none;width:36px;text-align:center}
+.kh .a .e{font-size:54px}
+.kh .a:nth-child(1){background:#E21B3C}.kh .a:nth-child(2){background:#1368CE}.kh .a:nth-child(3){background:#D89E00}.kh .a:nth-child(4){background:#26890C}
+.kh .a.dim{opacity:.3}.kh .a.right{outline:6px solid #fff;animation:pop .5s}
+.kh .lobby{text-align:center;padding:30px 10px}
+.kh .lobby h4{font-size:40px;margin:0 0 6px}
+.kh .teams{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.kh .teams button{border:3px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:18px;padding:14px 18px;font-size:20px;font-weight:700}
+.kh .teams button.sel{background:#fff;color:#46178F}
+.kh .go{border:0;background:#fff;color:#46178F;font-size:28px;font-weight:700;border-radius:18px;padding:14px 40px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.kh .feedback{text-align:center;font-size:34px;font-weight:700;margin-top:14px}
+.kh .scores{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.kh .scores div{background:rgba(255,255,255,.15);border-radius:14px;padding:8px 16px;font-size:20px}
+.kh .scores div.turn{background:var(--gold);color:#46178F}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:20px 0}
+.podium div{background:#fff;color:#46178F;border-radius:16px 16px 0 0;width:150px;text-align:center;padding:10px;font-weight:700}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.vid{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--line)}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#000}
+.vid .frame img,.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid .frame button{position:absolute;inset:0;border:0;background:transparent;display:grid;place-items:center}
+.vid .frame button span{width:80px;height:80px;border-radius:50%;background:var(--red);color:#fff;font-size:36px;display:grid;place-items:center;box-shadow:0 6px 0 #A9232D;transition:transform .2s}
+.vid .frame button:hover span{transform:scale(1.1)}
+.vid .txt{padding:12px 14px}
+.vid .txt b{font-size:20px;display:block}
+.vid .txt small{color:var(--mute);font-size:15px}
+.phrases{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.phrase{border:0;border-radius:22px;padding:16px 24px;font-size:clamp(24px,4vw,34px);font-weight:700;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.phrase:active{transform:translateY(4px)}
+.flystar{position:fixed;z-index:300;font-size:40px;pointer-events:none;transition:all .9s cubic-bezier(.5,-0.4,.5,1)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:250}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 40px}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:60px}
+ .tree-box{width:200px;order:-1}
+ .bagzone,.colour{grid-template-columns:minmax(0,1fr)}
+ .bag{font-size:90px;order:-1}
+ .match{gap:10px}.match .tile .w{font-size:16px}
+ .things{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .palette{grid-template-columns:repeat(6,1fr)}
+ .kh .ans{grid-template-columns:1fr}
+ .kh .a{min-height:70px}
+ .seq span{width:62px;height:74px;font-size:40px}
+ .slot{width:50px;height:62px;font-size:32px}
+ .gbody{padding:14px}
+ .mem{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+ <div class="ground"></div>
+ <div class="wrap">
+  <div>
+   <span class="badge"><span class="e">❄️</span> Starters · Grade 1 · Winter &amp; Christmas</span>
+   <h1><span>Winter</span> <span>Wonderland</span></h1>
+   <p>Play, listen and move! Get stars ⭐ and light up the Christmas tree.</p>
+   <div class="say-hi"><button type="button" data-say="Merry Christmas!"><span class="e">🎄</span> Merry Christmas!</button><button type="button" data-say="Happy New Year!"><span class="e">🎆</span> Happy New Year!</button></div>
+  </div>
+  <div class="tree-box">
+   <svg viewBox="0 0 240 280" role="img" aria-label="A Christmas tree that lights up when you get stars">
+    <rect x="104" y="236" width="32" height="34" rx="4" fill="#8A5A36"/>
+    <path d="M120 30 L40 120 h28 L28 180 h30 L14 240 h212 L182 180 h30 L172 120 h28 Z" fill="#2BA84A"/>
+    <path d="M120 30 L40 120 h28 L28 180 h30 L14 240 h106 Z" fill="#fff" opacity=".08"/>
+    <g id="orns"></g>
+    <path class="topstar" id="topstar" d="M120 6 l8 17 18 3 -13 12 3 18 -16 -9 -16 9 3 -18 -13 -12 18 -3z"/>
+   </svg>
+   <div class="stars-count"><span class="e">⭐</span> <span id="sc">0</span></div>
+   <div class="tree-hint">Every star lights a light!</div>
+  </div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="abc" aria-selected="true"><span class="e">🔤</span>ABC</button>
+ <button role="tab" data-tab="school" aria-selected="false"><span class="e">🎒</span>School bag</button>
+ <button role="tab" data-tab="winter" aria-selected="false"><span class="e">🎄</span>Winter words</button>
+ <button role="tab" data-tab="games" aria-selected="false"><span class="e">🧩</span>Games</button>
+ <button role="tab" data-tab="quiz" aria-selected="false"><span class="e">🏆</span>Quiz</button>
+ <button role="tab" data-tab="move" aria-selected="false"><span class="e">💃</span>Let's move!</button>
+ <span class="mini-stars" id="ms"><span class="e">⭐</span> <span id="sc2">0</span></span>
+</div></nav>
+
+<main class="wrap">
+
+<section data-part="abc">
+ <div class="part-h"><span class="e">🔤</span><div><h2>The ABC</h2><p>Let's remember the alphabet!</p></div></div>
+
+ <article class="game">
+  <header><span class="num">1</span><h3>Snowflake ABC</h3><button class="spk" type="button" data-say="Tap the snowflakes. A, B, C!">🔊</button></header>
+  <div class="gbody">
+   <p class="ins">Tap the snowflakes in order: <b>A, B, C…</b> Listen to each letter!</p>
+   <div class="row" style="margin-bottom:12px"><div class="next-l">Find:<span id="abc-next">A</span></div><button class="btn grey" type="button" id="abc-new">↻ Again</button></div>
+   <div class="abc" id="abc"></div>
+  </div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">2</span><h3>What letter is missing?</h3><button class="spk" type="button" data-say="What letter is missing?">🔊</button></header>
+  <div class="gbody" id="miss-abc"></div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">3</span><h3>Big letter, small letter</h3><button class="spk" type="button" data-say="Find the big letter and the small letter.">🔊</button></header>
+  <div class="gbody">
+   <p class="ins">Tap a <b>BIG</b> letter, then its <b>small</b> letter. <i>A → a</i></p>
+   <div id="case-m"></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="school" hidden>
+ <div class="part-h"><span class="e">🎒</span><div><h2>My school bag</h2><p>Words we know: school things and more.</p></div></div>
+
+ <article class="game">
+  <header><span class="num">4</span><h3>Tap and listen</h3><button class="spk" type="button" data-say="Tap and listen. Say the words!">🔊</button></header>
+  <div class="gbody">
+   <p class="ins">Tap a picture, listen and <b>say the word</b>.</p>
+   <div class="grid cards" id="cards-school"></div>
+   <p class="ins" style="margin:18px 0 10px"><b>Do you remember these words?</b></p>
+   <div class="grid cards" id="cards-basic"></div>
+  </div>
+ </article>
+
+ <article class="game mine">
+  <header><span class="num">5</span><h3>Pack your school bag!</h3><button class="spk" type="button" id="bag-rep">🔊 Again</button></header>
+  <div class="gbody" id="bag-g"></div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">6</span><h3>Match the picture and the word</h3><button class="spk" type="button" data-say="Match the picture and the word.">🔊</button></header>
+  <div class="gbody"><p class="ins">Tap a picture, then tap its word.</p><div id="match-school"></div></div>
+ </article>
+</section>
+
+<section data-part="winter" hidden>
+ <div class="part-h"><span class="e">🎄</span><div><h2>Winter words</h2><p>New words for winter and Christmas!</p></div></div>
+
+ <article class="game">
+  <header><span class="num">7</span><h3>New words</h3><span class="new">NEW</span><button class="spk" type="button" id="say-all">🔊 Say all</button></header>
+  <div class="gbody">
+   <p class="ins">Tap a picture, listen and <b>repeat</b>. Then close your eyes: what is missing? 🙈</p>
+   <div class="grid cards" id="cards-winter"></div>
+  </div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">8</span><h3>Say it on holidays</h3><button class="spk" type="button" data-say="Merry Christmas! Happy New Year!">🔊</button></header>
+  <div class="gbody">
+   <p class="ins">Tap and say it to your friends and family!</p>
+   <div class="phrases">
+    <button class="phrase" type="button" style="background:var(--red)" data-say="Merry Christmas!"><span class="e">🎄</span> Merry Christmas!</button>
+    <button class="phrase" type="button" style="background:var(--blue)" data-say="Happy New Year!"><span class="e">🎆</span> Happy New Year!</button>
+    <button class="phrase" type="button" style="background:var(--green)" data-say="Thank you!"><span class="e">🎁</span> Thank you!</button>
+    <button class="phrase" type="button" style="background:var(--purple)" data-say="Let's make a snowman!"><span class="e">⛄</span> Let's make a snowman!</button>
+   </div>
+  </div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">9</span><h3>Santa's sack: listen and tap</h3><button class="spk" type="button" id="sack-rep">🔊 Again</button></header>
+  <div class="gbody" id="sack-g"></div>
+ </article>
+</section>
+
+<section data-part="games" hidden>
+ <div class="part-h"><span class="e">🧩</span><div><h2>Games</h2><p>Play and win stars!</p></div></div>
+
+ <article class="game">
+  <header><span class="num">10</span><h3>Match the picture and the word</h3><button class="spk" type="button" data-say="Match the picture and the word.">🔊</button></header>
+  <div class="gbody"><p class="ins">Tap a picture, then tap its word.</p><div id="match-winter"></div></div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">11</span><h3>What letter is missing?</h3><button class="spk" type="button" data-say="What letter is missing?">🔊</button></header>
+  <div class="gbody" id="miss-word"></div>
+ </article>
+
+ <article class="game">
+  <header><span class="num">12</span><h3>Mixed-up letters</h3><button class="spk" type="button" data-say="Look at the picture. Make the word!">🔊</button></header>
+  <div class="gbody" id="scr"></div>
+ </article>
+
+ <article class="game mine">
+  <header><span class="num">13</span><h3>Memory: find the pairs</h3><button class="spk" type="button" data-say="Find the pairs!">🔊</button></header>
+  <div class="gbody"><p class="ins">Open two cards. Same pictures? Say the word! <button class="btn grey" type="button" id="mem-new" style="margin-left:8px;padding:6px 14px;font-size:16px">↻ New game</button></p><div class="mem" id="mem"></div></div>
+ </article>
+
+ <article class="game mine">
+  <header><span class="num">14</span><h3>Listen and colour</h3><button class="spk" type="button" id="col-rep">🔊 Again</button></header>
+  <div class="gbody">
+   <div class="order" id="col-order">Colour the star yellow!</div>
+   <div class="colour"><div class="things" id="things"></div><div><p class="ins" style="text-align:center;margin-bottom:8px">1 · Tap a colour<br>2 · Tap the picture</p><div class="palette" id="palette"></div></div></div>
+  </div>
+ </article>
+
+ <article class="game mine">
+  <header><span class="num">15</span><h3>How many?</h3><button class="spk" type="button" id="cnt-rep">🔊 Again</button></header>
+  <div class="gbody" id="cnt-g"></div>
+ </article>
+
+ <article class="game mine">
+  <header><span class="num">16</span><h3>Odd one out</h3><button class="spk" type="button" data-say="Which one is different?">🔊</button></header>
+  <div class="gbody" id="odd-g"></div>
+ </article>
+</section>
+
+<section data-part="quiz" hidden>
+ <div class="part-h"><span class="e">🏆</span><div><h2>Winter Quiz</h2><p>Like Kahoot, but with more time: 30 seconds for each question!</p></div></div>
+ <div class="kh" id="kh"></div>
+</section>
+
+<section data-part="move" hidden>
+ <div class="part-h"><span class="e">💃</span><div><h2>Let's move!</h2><p>Stand up, sing and dance!</p></div></div>
+ <div class="vids" id="vids"></div>
+</section>
+</main>
+
+<footer>Starters · Winter Wonderland · alphabet, school things, winter &amp; Christmas words<br><button class="reset" type="button" id="reset">Reset stars</button></footer>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- words ---------- */
+const SCHOOL=[['pen','🖊️'],['pencil','✏️'],['ruler','📏'],['book','📕'],['bag','🎒'],['crayon','🖍️'],['scissors','✂️'],['notebook','📓']];
+const BASIC=[['cat','🐱'],['dog','🐶'],['apple','🍎'],['ball','⚽'],['sun','☀️'],['fish','🐟'],['car','🚗'],['house','🏠'],['bird','🐦'],['egg','🥚']];
+const WINTER=[['snow','🌨️'],['snowman','⛄'],['snowflake','❄️'],['Christmas tree','🎄'],['star','⭐'],['present','🎁'],['Santa','🎅'],['reindeer','🦌'],['bell','🔔'],['candle','🕯️'],['scarf','🧣'],['gloves','🧤'],['sledge','🛷'],['skates','⛸️'],['elf','🧝'],['fireworks','🎆']];
+const ALL=[...WINTER,...SCHOOL,...BASIC];
+const emo=w=>(ALL.find(x=>x[0]===w)||['','❓'])[1];
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/* ---------- voice ---------- */
+let voice=null;const pickVoice=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/female|google|serena|libby|sonia|kate/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate=.82){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.1;speechSynthesis.speak(u)}
+const letterSay=l=>say(l.toLowerCase()==='a'?'ay':l,.8);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+/* ---------- sounds ---------- */
+let ac=null;const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return ac};
+function tone(f,d,type='sine',when=0,vol=.18){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,a.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+when+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+when);o.stop(a.currentTime+when+d)}
+const ding=()=>{tone(1318,.25,'sine',0);tone(1760,.35,'sine',.09);tone(2637,.4,'triangle',.18,.08)};
+const buzz=()=>{tone(180,.18,'square',0,.06);tone(140,.22,'square',.1,.06)};
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',i*.12,.15));
+
+/* ---------- stars & tree ---------- */
+const KEY='starters-winter';let stars=0;try{stars=+localStorage.getItem(KEY)||0}catch(e){}
+const ORN=[[120,58],[104,82],[136,90],[88,108],[150,112],[120,104],[72,140],[100,136],[140,140],[168,146],[60,168],[90,164],[122,170],[154,166],[184,172],[50,200],[78,196],[106,204],[134,198],[162,204],[190,198],[36,228],[64,226],[92,230],[120,226],[148,232],[176,226],[204,228],[112,150],[130,214]];
+const OC=['#E53945','#FFC83D','#2F80ED','#FF6FAE','#8B5CF6','#FF8A3D','#fff'];
+$('orns').innerHTML=ORN.map(([x,y],i)=>`<circle class="orn" cx="${x}" cy="${y}" r="7" data-c="${OC[i%OC.length]}" style="animation-delay:${(i%5)*.3}s"/>`).join('');
+function paintTree(){const os=[...document.querySelectorAll('.orn')];os.forEach((o,i)=>{const on=i<stars;o.classList.toggle('on',on);o.style.fill=on?o.dataset.c:''});$('topstar').classList.toggle('on',stars>=ORN.length);$('sc').textContent=stars;$('sc2').textContent=stars}
+paintTree();
+function star(from,n=1){stars+=n;try{localStorage.setItem(KEY,stars)}catch(e){}ding();
+ const tgt=$('ms').getBoundingClientRect();
+ if(from&&!RM){const r=from.getBoundingClientRect();for(let k=0;k<Math.min(n,5);k++){const s=document.createElement('div');s.className='flystar e';s.textContent='⭐';s.style.left=(r.left+r.width/2-20)+'px';s.style.top=(r.top+r.height/2-20)+'px';document.body.appendChild(s);setTimeout(()=>{s.style.left=(tgt.left+10)+'px';s.style.top=(tgt.top-4)+'px';s.style.transform='scale(.5) rotate(360deg)'},30+k*90);setTimeout(()=>s.remove(),1100+k*90)}}
+ setTimeout(()=>{paintTree();const m=$('ms');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump');if(stars>=ORN.length&&stars-n<ORN.length){fanfare();confetti(innerWidth/2,innerHeight/3,200)}},RM?0:950)}
+$('reset').addEventListener('click',()=>{stars=0;try{localStorage.removeItem(KEY)}catch(e){}paintTree()});
+
+/* ---------- confetti ---------- */
+const cv=$('confetti'),cx=cv.getContext('2d');let P=[],run=false;
+const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};fit();addEventListener('resize',fit);
+function confetti(x,y,n=80){if(RM)return;const C=['#E53945','#FFC83D','#2BA84A','#2F80ED','#FF6FAE','#fff'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*8;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:3+Math.random()*5,c:C[i%C.length],t:0,s:Math.random()<.4})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<110);P.forEach(p=>{p.t++;p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;cx.globalAlpha=Math.max(0,1-p.t/110);cx.fillStyle=p.c;if(p.s){cx.font=`${p.r*4}px sans-serif`;cx.fillText('❄',p.x,p.y)}else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}});cx.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=false}
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+function win(el,msg,emoji='🎉'){fanfare();const[x,y]=at(el);confetti(x,y,120);el.innerHTML=`<div class="done-msg"><span class="e">${emoji}</span>${esc(msg)}</div>`}
+function wobble(el){el.classList.remove('no');void el.offsetWidth;el.classList.add('no');buzz();setTimeout(()=>el.classList.remove('no'),450)}
+
+/* ---------- snow in hero ---------- */
+{const c=$('snow'),g=c.getContext('2d');let W,H,F=[];const sz=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;F=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6}))};sz();addEventListener('resize',sz);
+ const loop=t=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.85)';F.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1200+f.d)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()});requestAnimationFrame(loop)};if(!RM)requestAnimationFrame(loop)}
+
+/* ---------- tabs ---------- */
+function show(t){document.querySelectorAll('[data-part]').forEach(s=>{const on=s.dataset.part===t;s.hidden=!on;if(on){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}});document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false'))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+
+/* ---------- generic round game ---------- */
+function rounds(el,N,build){let i=0,ok=0;const go=()=>{if(i>=N){win(el,`Great job! ${ok} / ${N}`,'🏆');const b=document.createElement('div');b.className='row';b.style.justifyContent='center';b.innerHTML='<button class="btn" type="button">↻ Play again</button>';el.appendChild(b);b.firstChild.addEventListener('click',()=>{i=0;ok=0;go()});return}
+ el.innerHTML=`<div class="prog">${Array.from({length:N},(_,k)=>`<i class="${k<i?'ok':k===i?'cur':''}"></i>`).join('')}</div><div class="rb"></div>`;
+ let first=true;build(el.querySelector('.rb'),i,(good,node)=>{if(good){if(first)ok++;star(node);i++;setTimeout(go,900)}else first=false})};go()}
+
+/* ---------- 1 ABC snowflakes ---------- */
+{const FL='<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#9CC7F5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M50 6v88M12 28l76 44M12 72l76-44"/><path d="M50 18l-8-8M50 18l8-8M50 82l-8 8M50 82l8 8M22 34l-11 2M22 34l-3-11M78 66l11-2M78 66l3 11M22 66l-11-2M22 66l-3 11M78 34l11 2M78 34l3-11"/></g><circle cx="50" cy="50" r="22" fill="#fff"/></svg>';
+ const box=$('abc');let n=0;
+ const build=()=>{n=0;$('abc-next').textContent='A';box.innerHTML=shuffle(AB).map(l=>`<button class="flake" type="button" data-l="${l}" aria-label="${l}">${FL}<b>${l}</b></button>`).join('')};
+ box.addEventListener('click',e=>{const b=e.target.closest('.flake');if(!b||b.classList.contains('ok'))return;const l=b.dataset.l;letterSay(l);
+  if(l===AB[n]){b.classList.add('ok');n++;if(n%6===0)star(b);if(n===26){$('abc-next').textContent='🎉';setTimeout(()=>{fanfare();const[x,y]=at(box);confetti(x,y,160);star(box,3)},300)}else $('abc-next').textContent=AB[n]}else wobble(b)});
+ $('abc-new').addEventListener('click',build);build()}
+
+/* ---------- 2 missing letter in ABC ---------- */
+rounds($('miss-abc'),8,(el,i,done)=>{const s=Math.floor(Math.random()*22),seq=AB.slice(s,s+4),h=1+Math.floor(Math.random()*3),ans=seq[h];
+ const wrong=pick(AB.filter(x=>x!==ans),2);
+ el.innerHTML=`<div class="seq">${seq.map((l,k)=>k===h?'<span class="gap">?</span>':`<span>${l}</span>`).join('')}</div><div class="opts">${shuffle([ans,...wrong]).map(l=>`<button class="tile" type="button" data-l="${l}">${l}</button>`).join('')}</div>`;
+ el.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{letterSay(b.dataset.l);if(b.dataset.l===ans){b.classList.add('ok');el.querySelector('.gap').textContent=ans;el.querySelector('.gap').classList.remove('gap');done(true,b)}else{wobble(b);done(false)}}))});
+
+/* ---------- match engine ---------- */
+function matchGame(el,make,onSay){const go=()=>{const pairs=make();let left=null,got=0;
+ el.innerHTML=`<div class="match"><div class="col">${shuffle(pairs).map(p=>`<button class="tile" type="button" data-k="${esc(p.k)}" data-s="L">${p.L}</button>`).join('')}</div><div class="col">${shuffle(pairs).map(p=>`<button class="tile" type="button" data-k="${esc(p.k)}" data-s="R">${p.R}</button>`).join('')}</div></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn grey" type="button" data-new>↻ New words</button></div>`;
+ el.querySelector('[data-new]').addEventListener('click',go);
+ el.querySelectorAll('.match .tile').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('gone'))return;onSay(b.dataset.k,b.dataset.s);
+  if(b.dataset.s==='L'){el.querySelectorAll('.tile.sel').forEach(x=>x.classList.remove('sel'));left=b;b.classList.add('sel');return}
+  if(!left){wobble(b);return}
+  if(left.dataset.k===b.dataset.k){[left,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');setTimeout(()=>x.classList.add('gone'),600)});star(b);got++;left=null;if(got===pairs.length)setTimeout(()=>{fanfare();const[x,y]=at(el);confetti(x,y,120)},500)}
+  else{wobble(b);wobble(left);left.classList.remove('sel');left=null}}))};go()}
+/* 3 upper/lower */
+matchGame($('case-m'),()=>pick(AB,6).map(l=>({k:l,L:`<span style="font-size:40px;font-weight:700">${l}</span>`,R:`<span style="font-size:40px;font-weight:700">${l.toLowerCase()}</span>`})),k=>letterSay(k));
+/* 6 school match */
+const wordPairs=list=>()=>pick(list,5).map(([w,e])=>({k:w,L:`<span class="e">${e}</span>`,R:`<span class="w">${esc(w)}</span>`}));
+matchGame($('match-school'),wordPairs([...SCHOOL,...BASIC.slice(0,4)]),(k,s)=>{if(s==='R')say(k)});
+/* 10 winter match */
+matchGame($('match-winter'),wordPairs(WINTER),(k,s)=>{if(s==='R')say(k)});
+
+/* ---------- flashcards ---------- */
+function cards(id,list,isNew){$(id).innerHTML=list.map(([w,e])=>`<button class="tile${isNew?' new':''}" type="button" data-w="${esc(w)}"><span class="e">${e}</span><span class="w">${esc(w)}</span></button>`).join('');
+ $(id).addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;say(b.dataset.w);b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),500)})}
+cards('cards-school',SCHOOL);cards('cards-basic',BASIC);cards('cards-winter',WINTER,true);
+$('say-all').addEventListener('click',async()=>{const bs=[...$('cards-winter').children];for(const b of bs){b.classList.add('sel');say(b.dataset.w);await new Promise(r=>setTimeout(r,1500));b.classList.remove('sel')}});
+
+/* ---------- 5 pack your bag ---------- */
+{let cur='';$('bag-rep').addEventListener('click',()=>cur&&say('Find the '+cur+'!'));
+ rounds($('bag-g'),8,(el,i,done)=>{const set=pick(SCHOOL,6),ans=set[Math.floor(Math.random()*6)];cur=ans[0];
+  el.innerHTML=`<p class="ins">Listen! Put the right thing in the bag. 🔊</p><div class="bagzone"><div class="grid">${set.map(([w,e])=>`<button class="tile" type="button" data-w="${w}"><span class="e">${e}</span></button>`).join('')}</div><div class="bag e" id="bag-i">🎒</div></div>`;
+  setTimeout(()=>say('Find the '+cur+'!'),300);
+  el.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.w===cur){const r=b.getBoundingClientRect(),t=$('bag-i').getBoundingClientRect();const f=document.createElement('div');f.className='flyer e';f.textContent=emo(cur);f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);b.classList.add('gone');
+   requestAnimationFrame(()=>{f.style.left=(t.left+t.width/2-27)+'px';f.style.top=(t.top+t.height/3)+'px';f.style.transform='scale(.3)'});setTimeout(()=>{f.remove();const g=$('bag-i');g.classList.add('gulp');say('Yes! The '+cur+'!')},700);done(true,b)}else{say(b.dataset.w);wobble(b);done(false)}}))})}
+
+/* ---------- 9 santa's sack ---------- */
+{let cur='';$('sack-rep').addEventListener('click',()=>cur&&say(cur));
+ rounds($('sack-g'),10,(el,i,done)=>{const set=pick(WINTER,4),ans=set[Math.floor(Math.random()*4)];cur=ans[0];
+  el.innerHTML=`<p class="ins">Santa says a word. Tap the picture! <span class="e">🎅</span></p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${set.map(([w,e])=>`<button class="tile" type="button" data-w="${esc(w)}" style="min-height:140px"><span class="e" style="font-size:76px">${e}</span></button>`).join('')}</div>`;
+  setTimeout(()=>say(cur),300);
+  el.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.w===cur){b.classList.add('ok');b.insertAdjacentHTML('beforeend',`<span class="w">${esc(cur)}</span>`);done(true,b)}else{wobble(b);done(false)}}))})}
+
+/* ---------- 11 missing letter in a word ---------- */
+const SHORT=[['snow','🌨️'],['star','⭐'],['bell','🔔'],['elf','🧝'],['scarf','🧣'],['Santa','🎅'],['snowman','⛄'],['gloves','🧤'],['candle','🕯️'],['present','🎁'],['pen','🖊️'],['book','📕'],['bag','🎒'],['ruler','📏'],['cat','🐱'],['dog','🐶'],['tree','🎄'],['sledge','🛷']];
+rounds($('miss-word'),10,(el,i,done)=>{const [w,e]=pick(SHORT,1)[0],h=Math.floor(Math.random()*w.length),ans=w[h].toLowerCase();
+ const wrong=pick('abcdefghijklmnoprstuvwy'.split('').filter(x=>x!==ans),2);
+ el.innerHTML=`<div class="wordpic e">${e}</div><div class="slots">${[...w].map((c,k)=>`<span class="slot ${k===h?'gapx':'f'}">${k===h?'?':c}</span>`).join('')}</div><div class="opts">${shuffle([ans,...wrong]).map(l=>`<button class="tile" type="button" data-l="${l}">${l}</button>`).join('')}</div>`;
+ el.querySelectorAll('.opts .tile').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===ans){b.classList.add('ok');const g=el.querySelector('.gapx');g.textContent=w[h];g.className='slot f';el.querySelector('.slots').classList.add('ok');say(w);done(true,b)}else{letterSay(b.dataset.l);wobble(b);done(false)}}))});
+
+/* ---------- 12 mixed-up letters ---------- */
+const SCR=[['star','⭐'],['bell','🔔'],['snow','🌨️'],['elf','🧝'],['tree','🎄'],['scarf','🧣'],['gift','🎁'],['hat','🎩'],['pen','🖊️'],['book','📕'],['bag','🎒'],['sock','🧦'],['cat','🐱'],['sun','☀️']];
+rounds($('scr'),8,(el,i,done)=>{const [w,e]=pick(SCR,1)[0];let mix;do{mix=shuffle([...w])}while(mix.join('')===w&&w.length>1);let filled=[];
+ el.innerHTML=`<div class="wordpic e">${e}</div><div class="row" style="justify-content:center;margin-bottom:6px"><button class="spk" type="button" data-say="${w}">🔊 Listen</button></div><div class="slots">${[...w].map(()=>'<span class="slot"></span>').join('')}</div><div class="letters">${mix.map((c,k)=>`<button class="tile" type="button" data-k="${k}">${c}</button>`).join('')}</div>`;
+ const slots=[...el.querySelectorAll('.slot')],tiles=[...el.querySelectorAll('.letters .tile')];
+ const draw=()=>{slots.forEach((s,k)=>{s.textContent=filled[k]!==undefined?mix[filled[k]]:'';s.classList.toggle('f',filled[k]!==undefined)});tiles.forEach((t,k)=>t.classList.toggle('gone',filled.includes(k)))};
+ tiles.forEach((t,k)=>t.addEventListener('click',()=>{if(filled.includes(k))return;letterSay(mix[k]);filled.push(k);draw();if(filled.length===w.length){const got=filled.map(x=>mix[x]).join('');if(got===w){el.querySelector('.slots').classList.add('ok');say(w);done(true,el.querySelector('.slots'))}else{const s=el.querySelector('.slots');s.classList.add('no');buzz();done(false);setTimeout(()=>{s.classList.remove('no');filled=[];draw()},600)}}}));
+ slots.forEach((s,k)=>s.addEventListener('click',()=>{if(k<filled.length){filled=filled.slice(0,k);draw()}}))});
+
+/* ---------- 13 memory ---------- */
+{const box=$('mem');const go=()=>{const set=pick(WINTER,6),deck=shuffle([...set,...set]);let open=[],got=0,lock=false;
+ box.innerHTML=deck.map(([w,e],k)=>`<button class="mc" type="button" data-w="${esc(w)}" aria-label="card ${k+1}"><div class="in"><div class="f">❄</div><div class="b e">${e}</div></div></button>`).join('');
+ box.querySelectorAll('.mc').forEach(c=>c.addEventListener('click',()=>{if(lock||c.classList.contains('up')||c.classList.contains('got'))return;c.classList.add('up');open.push(c);
+  if(open.length===2){lock=true;const[a,b]=open;if(a.dataset.w===b.dataset.w){setTimeout(()=>{a.classList.add('got');b.classList.add('got');say(a.dataset.w);star(b);open=[];lock=false;got++;if(got===6)setTimeout(()=>{fanfare();const[x,y]=at(box);confetti(x,y,160)},600)},450)}
+  else setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},1000)}}))};
+ $('mem-new').addEventListener('click',go);go()}
+
+/* ---------- 14 listen and colour ---------- */
+{const COLS=[['red','#E53945'],['yellow','#FFC83D'],['green','#2BA84A'],['blue','#2F80ED'],['pink','#FF6FAE'],['purple','#8B5CF6']];
+ const TH={star:'<path class="fillme" d="M50 6 l12 26 28 4 -20 20 5 28 -25 -13 -25 13 5 -28 -20 -20 28 -4z" stroke="#1D2B4F" stroke-width="3" fill="#fff"/>',
+  bell:'<path class="fillme" d="M50 12 c-18 0 -28 14 -28 34 v18 l-10 12 h76 l-10 -12 v-18 c0 -20 -10 -34 -28 -34z" stroke="#1D2B4F" stroke-width="3" fill="#fff"/><circle cx="50" cy="84" r="7" fill="#1D2B4F"/><rect x="46" y="4" width="8" height="10" rx="3" fill="#1D2B4F"/>',
+  present:'<rect class="fillme" x="12" y="36" width="76" height="56" rx="4" stroke="#1D2B4F" stroke-width="3" fill="#fff"/><rect x="44" y="36" width="12" height="56" fill="#1D2B4F" opacity=".25"/><path d="M50 36 c-10 -18 -30 -18 -26 -4 c2 6 16 4 26 4 c10 0 24 2 26 -4 c4 -14 -16 -14 -26 4z" stroke="#1D2B4F" stroke-width="3" fill="#fff"/>',
+  sock:'<path class="fillme" d="M34 8 h34 v52 l18 16 c8 8 -2 20 -12 14 l-34 -22 c-6 -4 -6 -10 -6 -16z" stroke="#1D2B4F" stroke-width="3" fill="#fff"/><rect x="32" y="8" width="38" height="14" rx="3" fill="#fff" stroke="#1D2B4F" stroke-width="3"/>'};
+ const names=Object.keys(TH);let sel=null,cur=null;
+ $('things').innerHTML=names.map(n=>`<button class="thing" type="button" data-t="${n}"><svg viewBox="0 0 100 100">${TH[n]}</svg><small>${n}</small></button>`).join('');
+ $('palette').innerHTML=COLS.map(([n,c])=>`<button class="paint" type="button" data-c="${n}" style="background:${c}" aria-label="${n}">${n}</button>`).join('');
+ const next=()=>{let c;do{c=[pick(names,1)[0],pick(COLS,1)[0][0]]}while(cur&&c[0]===cur[0]&&c[1]===cur[1]);cur=c;$('col-order').textContent=`Colour the ${cur[0]} ${cur[1]}!`;say(`Colour the ${cur[0]} ${cur[1]}!`)};
+ $('palette').addEventListener('click',e=>{const p=e.target.closest('.paint');if(!p)return;document.querySelectorAll('.paint').forEach(x=>x.classList.toggle('sel',x===p));sel=p.dataset.c;say(sel)});
+ $('things').addEventListener('click',e=>{const t=e.target.closest('.thing');if(!t)return;if(!sel){say('Tap a colour first!');wobble(t);return}
+  const hex=COLS.find(x=>x[0]===sel)[1];t.querySelectorAll('.fillme').forEach(f=>f.setAttribute('fill',hex));
+  if(cur&&t.dataset.t===cur[0]&&sel===cur[1]){t.classList.add('ok');star(t);setTimeout(()=>{t.classList.remove('ok');next()},1300)}else{wobble(t)}});
+ $('col-rep').addEventListener('click',()=>cur&&say(`Colour the ${cur[0]} ${cur[1]}!`));
+ let started=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;cur=null;const c=[pick(names,1)[0],pick(COLS,1)[0][0]];cur=c;$('col-order').textContent=`Colour the ${c[0]} ${c[1]}!`;o.disconnect()}}).observe($('things'))}
+
+/* ---------- 15 how many ---------- */
+{const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];const PL={snowman:'snowmen',present:'presents',star:'stars',bell:'bells',candle:'candles','Christmas tree':'Christmas trees',reindeer:'reindeer',snowflake:'snowflakes',elf:'elves',sledge:'sledges'};
+ let q='';$('cnt-rep').addEventListener('click',()=>q&&say(q));
+ rounds($('cnt-g'),8,(el,i,done)=>{const n=1+Math.floor(Math.random()*10),w=pick(Object.keys(PL),1)[0],e=emo(w);q=`How many ${PL[w]}?`;
+  const opts=shuffle([n,...pick([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n),3)]);
+  el.innerHTML=`<p class="ins" style="text-align:center;font-size:24px"><b>${esc(q)}</b></p><div class="count-box">${Array.from({length:n},(_,k)=>`<span class="e" style="animation-delay:${k*.08}s">${e}</span>`).join('')}</div><div class="opts">${opts.map(x=>`<button class="tile" type="button" data-n="${x}"><span style="font-size:40px;font-weight:700">${x}</span><span class="w" style="font-size:16px">${NUM[x]}</span></button>`).join('')}</div>`;
+  setTimeout(()=>say(q),300);
+  el.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{const x=+b.dataset.n;say(NUM[x]);if(x===n){b.classList.add('ok');done(true,b)}else{wobble(b);done(false)}}))})}
+
+/* ---------- 16 odd one out ---------- */
+rounds($('odd-g'),8,(el,i,done)=>{const groups=[[WINTER,'winter'],[SCHOOL,'school'],[BASIC,'animals and things']];const g=Math.random()<.6?0:1;const main=pick(groups[g][0],3),odd=pick(groups[g===0?1+Math.floor(Math.random()*2):0][0],1)[0];
+ const set=shuffle([...main,odd]);
+ el.innerHTML=`<p class="ins">Which one is <b>different</b>? Tap it and say why!</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${set.map(([w,e])=>`<button class="tile" type="button" data-w="${esc(w)}" style="min-height:140px"><span class="e" style="font-size:72px">${e}</span></button>`).join('')}</div>`;
+ el.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{say(b.dataset.w);if(b.dataset.w===odd[0]){b.classList.add('ok');b.insertAdjacentHTML('beforeend',`<span class="w">${esc(odd[0])}</span>`);done(true,b)}else{wobble(b);done(false)}}))});
+
+/* ---------- quiz (Kahoot style) ---------- */
+{const box=$('kh'),T=30,SH=['▲','◆','●','■'];let mode=1,Q=[],qi=0,sc=[0,0],timer=null,left=T,turn=0;
+ const TEAMS=[['⛄','Snowmen'],['🦌','Reindeer']];
+ const makeQ=()=>{const out=[];
+  pick(WINTER,4).forEach(([w,e])=>out.push({h:`<span class="e">${e}</span>What is it?`,s:'What is it?',o:shuffle([w,...pick(WINTER.filter(x=>x[0]!==w),3).map(x=>x[0])]),a:w}));
+  pick(WINTER,3).forEach(([w,e])=>out.push({h:`Find: <span style="color:#46178F">${esc(w)}</span>`,s:w,o:shuffle([e,...pick(WINTER.filter(x=>x[0]!==w),3).map(x=>x[1])]),a:e,pic:true}));
+  pick(SCHOOL,2).forEach(([w,e])=>out.push({h:`<span class="e">${e}</span>What is it?`,s:'What is it?',o:shuffle([w,...pick(SCHOOL.filter(x=>x[0]!==w),3).map(x=>x[0])]),a:w}));
+  for(let k=0;k<2;k++){const s=Math.floor(Math.random()*24)+1,l=AB[s];const a=AB[s+1]||AB[s-1];const after=!!AB[s+1];out.push({h:`What letter comes <u>${after?'after':'before'}</u> <span style="font-size:60px">${l}</span>?`,s:`What letter comes ${after?'after':'before'} ${l}?`,o:shuffle([a,...pick(AB.filter(x=>x!==a),3)]),a})}
+  {const [w,e]=pick(SHORT,1)[0],h=Math.floor(Math.random()*w.length),a=w[h].toLowerCase();out.push({h:`<span class="e">${e}</span>${[...w].map((c,k)=>k===h?'_':c).join(' ')}`,s:'What letter is missing?',o:shuffle([a,...pick('abcdefghlmnoprstuw'.split('').filter(x=>x!==a),3)]),a})}
+  {const n=2+Math.floor(Math.random()*7),[w,e]=pick([['snowmen','⛄'],['presents','🎁'],['bells','🔔']],1)[0];out.push({h:`<span class="e" style="font-size:44px;letter-spacing:4px">${e.repeat(n)}</span>How many ${w}?`,s:`How many ${w}?`,o:shuffle([String(n),...pick(['1','2','3','4','5','6','7','8','9','10'].filter(x=>x!==String(n)),3)]),a:String(n)})}
+  return shuffle(out)};
+ const scoresH=()=>mode===2?`<div class="scores">${TEAMS.map((t,k)=>`<div class="${k===turn?'turn':''}"><span class="e">${t[0]}</span> ${t[1]}: ${sc[k]}</div>`).join('')}</div>`:`<div class="scores"><div><span class="e">⭐</span> Score: ${sc[0]}</div></div>`;
+ const lobby=()=>{clearInterval(timer);box.innerHTML=`<div class="lobby"><div class="e" style="font-size:80px">🏆</div><h4>Winter Quiz</h4><p>13 questions · 30 seconds each</p><div class="teams"><button type="button" data-m="1" class="${mode===1?'sel':''}"><span class="e">👧👦</span> All together</button><button type="button" data-m="2" class="${mode===2?'sel':''}"><span class="e">⛄</span> vs <span class="e">🦌</span> Two teams</button></div><button class="go" type="button" id="kh-go">Start!</button></div>`;
+  box.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=+b.dataset.m;lobby()}));
+  $('kh-go').addEventListener('click',()=>{Q=makeQ();qi=0;sc=[0,0];turn=0;ask()})};
+ const ask=()=>{if(qi>=Q.length){end();return}const q=Q[qi];left=T;
+  box.innerHTML=`<div class="top"><span class="qcount">${qi+1} / ${Q.length}</span>${mode===2?`<span class="qcount">Turn: <span class="e">${TEAMS[turn][0]}</span> ${TEAMS[turn][1]}</span>`:''}<div class="clock" id="kh-c">${T}</div></div><div class="tbar"><i id="kh-b"></i></div><div class="q">${q.h}<button class="spk" type="button" data-say="${esc(q.s)}">🔊</button></div><div class="ans">${q.o.map((o,k)=>`<button class="a" type="button" data-o="${esc(o)}"><span class="sh">${SH[k]}</span>${q.pic?`<span class="e">${o}</span>`:esc(o)}</button>`).join('')}</div><div class="feedback" id="kh-f"></div>`;
+  setTimeout(()=>say(q.s),250);
+  requestAnimationFrame(()=>{$('kh-b').style.width='100%'});
+  clearInterval(timer);timer=setInterval(()=>{left--;$('kh-c').textContent=left;$('kh-b').style.width=(left/T*100)+'%';if(left<=5&&left>0)tone(880,.08,'square',0,.05);if(left<=0){clearInterval(timer);reveal(null)}},1000);
+  box.querySelectorAll('.a').forEach(b=>b.addEventListener('click',()=>reveal(b)))};
+ const reveal=b=>{clearInterval(timer);const q=Q[qi];const good=b&&b.dataset.o===q.a;
+  box.querySelectorAll('.a').forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add('right');else x.classList.add('dim')});
+  const pts=good?Math.round(500+500*left/T):0;sc[mode===2?turn:0]+=pts;
+  $('kh-f').innerHTML=(good?`<span class="e">✅</span> Correct! +${pts}`:b?`<span class="e">❌</span> Oops! It's ${q.pic?`<span class="e">${q.a}</span>`:esc(q.a)}`:`<span class="e">⏰</span> Time's up!`)+scoresH()+`<div style="margin-top:12px"><button class="go" type="button" id="kh-n">Next ➜</button></div>`;
+  if(good){star(b);const[x,y]=at(b);confetti(x,y,50)}else buzz();
+  if(!q.pic)say(q.a);
+  $('kh-n').addEventListener('click',()=>{qi++;if(mode===2)turn=1-turn;ask()})};
+ const end=()=>{fanfare();confetti(innerWidth/2,innerHeight/3,220);
+  const res=mode===2?`<div class="podium">${TEAMS.map((t,k)=>`<div style="height:${sc[k]>=sc[1-k]?170:120}px"><span class="e" style="font-size:44px">${t[0]}</span><br>${t[1]}<br>${sc[k]}</div>`).join('')}</div><h4>${sc[0]===sc[1]?'It\'s a draw! 🤝':(sc[0]>sc[1]?TEAMS[0][1]:TEAMS[1][1])+' win! 🎉'}</h4>`:`<h4>Score: ${sc[0]} 🎉</h4>`;
+  box.innerHTML=`<div class="lobby"><div class="e" style="font-size:80px">🏆</div>${res}<button class="go" type="button" id="kh-again">Play again</button></div>`;
+  $('kh-again').addEventListener('click',lobby)};
+ lobby()}
+
+/* ---------- videos ---------- */
+{const V=[['eo9bpiwKpx4','Christmas Freeze Dance','Dance, and when the music stops: FREEZE! 🥶','🥶'],
+ ['E48dJsivx7s','Reindeer Hokey Pokey','Put your antlers in, put your antlers out! 🦌','🦌'],
+ ['uX4MWPA5SZk','Shake Them Santa Claus Bones','Shake your arms, legs and body like Santa! 🎅','🎅'],
+ ['mGAYzlqj-aE','S-A-N-T-A','Spell Santa and clap! Like B-I-N-G-O. 👏','🔤'],
+ ['vWy_WNAN7fg','Dance Around the Christmas Tree','Hold hands and dance in a circle! 🎄','🎄'],
+ ['WQjSk0HgjGA',"It's Christmas Time Dance",'Follow the moves with the snow! ❄️','❄️']];
+ $('vids').innerHTML=V.map(([id,t,d])=>`<div class="vid"><div class="frame"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${esc(t)}" loading="lazy"><button type="button" data-v="${id}" aria-label="Play ${esc(t)}"><span>▶</span></button></div><div class="txt"><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('');
+ $('vids').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const f=b.parentNode;f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`})}
+}
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/ST/Themes%20%26%20holidays';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>

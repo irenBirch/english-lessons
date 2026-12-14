@@ -10,12 +10,12 @@
 /* Concept: a teacher's filing cabinet. Levels are big coloured drawers, inside them folders (themes, films, Focus books), and inside Focus books unit folders and a Tests folder. Breadcrumbs + back button; search finds any lesson. */
 :root{
   --bg:#F4F1EA; --paper:#FFFFFF; --ink:#1C1B22; --muted:#625F6C; --rule:rgba(28,27,34,.12); --soft:#EEEAE1;
-  --a2:#2E9E6B; --b1:#2F6FD6; --b2:#C2402A; --all:#7A55D6; --ielts:#D7263D;
+  --a2:#2E9E6B; --b1:#2F6FD6; --b2:#C2402A; --all:#7A55D6; --ielts:#D7263D; --st:#0E9F9A;
   --f-d:"Fraunces",Georgia,serif; --f-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#121216; --paper:#1C1C23; --ink:#EEEDF3; --muted:#A8A6B4; --rule:rgba(238,237,243,.12); --soft:#25252E;
-  --a2:#49C98F; --b1:#6FA0F5; --b2:#FF7A63; --all:#A78BFA; --ielts:#FF6B78; color-scheme:dark}}
+  --a2:#49C98F; --b1:#6FA0F5; --b2:#FF7A63; --all:#A78BFA; --ielts:#FF6B78; --st:#3FD3CC; color-scheme:dark}}
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.55}
@@ -73,8 +73,9 @@ footer{padding-block:40px;color:var(--muted);font-size:.85rem}
 <footer class="wrap">Iryna's English lessons · GitHub Pages</footer>
 <script>
 /* path = levels › folder › subfolder */
-const LEVELS=[{id:'A2',t:'A1–A2',sub:'Elementary',c:'var(--a2)'},{id:'B1',t:'B1–B1+',sub:'Intermediate',c:'var(--b1)'},{id:'B2',t:'B2',sub:'Upper-intermediate',c:'var(--b2)'},{id:'IELTS',t:'IELTS',sub:'Academic · B2–C1',c:'var(--ielts)'},{id:'ALL',t:'All levels',sub:'Для всіх рівнів',c:'var(--all)'}];
+const LEVELS=[{id:'ST',t:'Starters',sub:'1 клас · Pre-A1',c:'var(--st)'},{id:'A2',t:'A1–A2',sub:'Elementary',c:'var(--a2)'},{id:'B1',t:'B1–B1+',sub:'Intermediate',c:'var(--b1)'},{id:'B2',t:'B2',sub:'Upper-intermediate',c:'var(--b2)'},{id:'IELTS',t:'IELTS',sub:'Academic · B2–C1',c:'var(--ielts)'},{id:'ALL',t:'All levels',sub:'Для всіх рівнів',c:'var(--all)'}];
 const L=[
+ {href:'starters-winter-wonderland/',lvl:'ST',path:['ST','Themes & holidays'],t:'Winter Wonderland',h:'Starters · Зима й Різдво',p:'Алфавіт, шкільне приладдя, нові зимові слова з озвученням, ігри (поєднай, пропущена буква, перемішані букви, memory, розфарбуй), квіз як Kahoot і фізкультхвилинки.',tags:['1 клас','Ігри','Відео'],g:'linear-gradient(120deg,#0B1E4A,#2F80ED 55%,#E53945)'},
  {href:'halloween-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Escape the Haunted House',h:'Halloween quest · A2',p:'Квест з 5 кімнат, Pumpkin Quiz у стилі Kahoot, кнопка Start again.',tags:['Halloween','Quest'],g:'linear-gradient(120deg,#3B1E54,#F77F00)'},
  {href:'advent-calendar-a2/',lvl:'A2',path:['A2','Themes & holidays'],t:'Advent Calendar',h:'Christmas & New Year · A2',p:'25 запакованих подаруночків зі speaking-завданнями про зиму, Різдво й Новий рік: питання What? Why? з таймером.',tags:['Christmas','25 tasks'],g:'linear-gradient(120deg,#C8102E,#1E6B3A 55%,#E6B84A)'},
  {href:'trial-lesson-focus1-a2/',lvl:'A2',path:['A2','Focus 1','Lessons'],t:'Trial lesson',h:'Focus 1 · placement + grammar',p:'Пробний урок на годину: тест на рівень і граматика українською з time expressions.',tags:['60 хв','Placement'],g:'linear-gradient(120deg,#2E9E6B,#9BD27A)'},
