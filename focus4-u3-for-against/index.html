@@ -155,6 +155,73 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
 .checks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media (max-width:760px){.facts,.plan,.checks{grid-template-columns:minmax(0,1fr)!important}.essay{padding:4px 12px;font-size:16px}}
+/* ---- fx ---- */
+.uk-top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
+.polaroid{margin:0;background:#fff;padding:8px 8px 6px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transform:rotate(-3deg);transition:transform .35s}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid img{display:block;width:100%;height:auto;border-radius:3px}
+.polaroid figcaption{font:600 13px "JetBrains Mono",monospace;color:#5a4a66;text-align:center;padding-top:6px}
+.uk-today{border:2px solid #C8102E;border-radius:14px;overflow:hidden;background:var(--paper)}
+.uk-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#012169,#24418F);color:#fff}
+.uk-h b{font-size:20px;letter-spacing:.04em}.uk-h span{margin-left:auto;font-size:12px;opacity:.8}
+.flag{width:42px;height:21px;border-radius:3px;flex:none}
+.uk-today .facts{padding:10px;margin:0}
+button.flip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--card);min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,box-shadow .25s}
+button.flip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+button.flip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.flip b{font-size:16px}
+button.flip p{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s,margin .4s;margin:0!important}
+button.flip::after{content:"tap to read ↓";font-size:12px;color:var(--mute);margin-top:4px}
+button.flip.on p{max-height:120px;opacity:1;margin-top:4px!important}
+button.flip.on::after{content:none}
+button.flip.on{animation:pop .35s}
+.banner{margin:0 0 22px;position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.banner img{display:block;width:100%;height:clamp(140px,22vw,230px);object-fit:cover;object-position:center 40%;transform:scale(1.08);animation:pan 18s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
+.banner figcaption{position:absolute;left:14px;bottom:12px;background:rgba(20,10,30,.72);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:15px}
+.ph-right{float:right;width:min(230px,42%);margin:0 0 10px 16px;transform:rotate(2.5deg)}
+.ph-right:hover{transform:rotate(0) scale(1.03)}
+.sb2-clear{clear:both}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+section.enter{animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* feedback */
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.g.ok,.opt.ok{animation:pop .4s}
+.g.no,.opt.no{animation:shake .4s}
+.res.good{animation:pop .5s}
+.task.done-all{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent),var(--shadow)}
+.task.done-all>header h3::after{content:" 🏆";}
+/* progress */
+nav.tabs{position:sticky}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3BB273,#F1C15A,#8A3FA8);border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl{flex:none;font-size:20px;margin-left:6px;transition:transform .3s}
+.lvl.bump{animation:pop .5s}
+/* hero particles */
+.hero{isolation:isolate}
+.pm{position:absolute;z-index:0;font:800 26px "Bricolage Grotesque",sans-serif;opacity:.0;animation:float linear infinite;pointer-events:none}
+@keyframes float{0%{transform:translateY(40px) rotate(0);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-380px) rotate(40deg);opacity:0}}
+/* balance in brainstorm */
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0 16px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
+.bal svg{width:100%}
+.bal .beam{transform-origin:110px 40px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.bal .side{font-weight:700;text-align:center}
+.bal .side b{display:block;font-size:34px;line-height:1}
+.bal .for b{color:#3BB273}.bal .ag b{color:#E4574B}
+.bal .msgb{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}
+/* word meter */
+.meter{position:relative;height:12px;border-radius:999px;background:var(--chip);margin:10px 0 2px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:66.6%;width:16.7%;background:color-mix(in srgb,var(--ok) 25%,transparent)}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:999px;transition:width .3s,background .3s}
+.meter.ok i{background:var(--ok)}.meter.over i{background:var(--red)}
+.meter-l{display:flex;justify-content:space-between;font:600 11px "JetBrains Mono",monospace;color:var(--mute)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media (max-width:760px){.uk-h span{display:none}.uk-h b{font-size:18px}.uk-top{grid-template-columns:minmax(0,1fr)}.polaroid{max-width:280px;margin:0 auto}.ph-right{float:none;display:block;width:min(260px,80%);margin:0 auto 12px}.bal{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.pm{display:none}.banner img{animation:none}}
 </style>
 </head>
 <body>
@@ -199,11 +266,16 @@ ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
  <article class="task speak">
   <header><span class="no-badge">01</span><span class="src">SB 46 · ex 1 · speaking</span><h3>UK today: student halls</h3></header>
   <div class="body">
+   <div class="uk-top">
+    <figure class="polaroid"><img src="img/hall.jpg" alt="A university hall of residence in the UK with tulips in front" width="268" height="151"><figcaption>a hall of residence</figcaption></figure>
+    <div class="uk-today"><div class="uk-h"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fc"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ft"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fc)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ft)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><b>UK TODAY</b><span>Halls of Residence · tap a card</span></div>
    <div class="facts">
-    <div><b>🏫 First-year rooms</b><p>Most UK universities offer first-year students a room in a university-owned hall of residence, on or near the campus.</p></div>
-    <div><b>🧑‍🏫 A supervisor</b><p>Many halls have a supervisor who keeps order and helps students with everyday problems.</p></div>
-    <div><b>🛏 Small but private</b><p>Rooms are small but private; bills are usually included in the rent and the kitchen is shared.</p></div>
-    <div><b>💷 The price</b><p>In 2018/19 a room in halls cost about <b>£140 a week</b> on average.</p></div>
+    <button type="button" class="flip"><b>🏫 First-year rooms</b><p>Most UK universities offer first-year students a room in a university-owned hall of residence, on or near the campus.</p></button>
+    <button type="button" class="flip"><b>🧑‍🏫 A supervisor</b><p>Many halls have a supervisor who keeps order and helps students with everyday problems.</p></button>
+    <button type="button" class="flip"><b>🛏 Small but private</b><p>Rooms are small but private; bills are usually included in the rent and the kitchen is shared.</p></button>
+    <button type="button" class="flip"><b>💷 The price</b><p>In 2018/19 a room in halls cost about <b>£140 a week</b> on average.</p></button>
+   </div>
+    </div>
    </div>
    <p class="ins"><b>Discuss:</b> How similar or different is the situation in your country? Where do Ukrainian students usually live (гуртожиток, a rented flat, at home)? How much does it cost?</p>
    <div class="phr"><span>In Ukraine, most students…</span><span>It's quite similar / different because…</span><span>Unlike in the UK, …</span><span>As far as I know, …</span></div>
@@ -228,6 +300,7 @@ ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
 
 <section data-part="2" hidden>
  <div class="part-h"><h2>3.8 · The essay</h2><p>How a 'for and against' essay is built.</p></div>
+ <figure class="banner"><img src="img/room-wide.jpg" alt="Two students relaxing in a shared room in halls of residence" width="675" height="151"><figcaption>Fun… or too noisy to study? 🤔</figcaption></figure>
 
  <article class="task">
   <header><span class="no-badge">05</span><span class="src">Model essay</span><h3>Living in halls of residence: for and against</h3></header>
@@ -548,6 +621,48 @@ deck(['living in halls of residence','having a part-time job while at school','s
   fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your essay.'}).catch(fallback).finally(()=>{b.disabled=false})});
  let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
 }
+</script>
+<script>(()=>{const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* confetti */
+const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);const cx=cv.getContext('2d');let P=[],run=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};size();addEventListener('resize',size);
+const COL=['#3BB273','#F1C15A','#8A3FA8','#E4574B','#5CC3DE','#FF9BD2'];
+function burst(x,y,n=60,sp=7){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random());P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.6,r:3+Math.random()*4,c:COL[i%COL.length],t:0,rot:Math.random()*6,sh:Math.random()<.5})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<90&&p.y<innerHeight+20);P.forEach(p=>{p.t++;p.vy+=.25;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;cx.save();cx.globalAlpha=Math.max(0,1-p.t/90);cx.fillStyle=p.c;cx.translate(p.x,p.y);cx.rotate(p.rot);p.sh?cx.fillRect(-p.r,-p.r/2,p.r*2,p.r):(cx.beginPath(),cx.arc(0,0,p.r*.8,0,7),cx.fill());cx.restore()});if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+let live=false;setTimeout(()=>live=true,800);
+/* full-marks watcher */
+document.querySelectorAll('article.task').forEach(a=>{const res=a.querySelector('[data-res]');if(!res)return;
+ const upd=()=>{const m=res.textContent.match(/(\d+)\s*\/\s*(\d+)/);const full=m&&m[1]===m[2]&&+m[2]>0;const was=a.classList.contains('done-all');a.classList.toggle('done-all',!!full);if(full&&!was&&live){const [x,y]=at(res);burst(x,y,90,9)}};
+ new MutationObserver(upd).observe(res,{childList:true,characterData:true,subtree:true});upd()});
+/* sparkle on correct option */
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;setTimeout(()=>{if(b.classList.contains('ok')){const [x,y]=at(b);burst(x,y,18,4)}},30)});
+document.addEventListener('click',e=>{if(e.target.matches('[data-check]'))setTimeout(()=>{e.target.closest('article').querySelectorAll('.g.ok').forEach((g,i)=>{if(i<12){const [x,y]=at(g);setTimeout(()=>burst(x,y,8,3),i*40)}})},30)});
+/* progress bar + level */
+const nav=document.querySelector('nav.tabs'),sc=$('score');const pg=document.createElement('div');pg.className='prog';pg.innerHTML='<i></i>';nav.appendChild(pg);
+const lv=document.createElement('span');lv.className='lvl';lv.title='Your level';sc.after(lv);let lastL='';
+const prog=()=>{const m=sc.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const f=+m[2]?m[1]/m[2]:0;pg.firstChild.style.width=(f*100)+'%';const L=f>=.95?'🏆':f>=.7?'🚀':f>=.4?'🔥':f>0?'🌱':'🥚';if(L!==lastL){lv.textContent=L;if(lastL&&live){lv.classList.remove('bump');void lv.offsetWidth;lv.classList.add('bump');if(L==='🏆'){const [x,y]=at(lv);burst(x,y,140,11)}}lastL=L}};
+new MutationObserver(prog).observe(sc,{childList:true,characterData:true,subtree:true});prog();
+/* reveal on scroll */
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});document.querySelectorAll('article.task,.banner').forEach(a=>{a.classList.add('rv');io.observe(a)})}
+/* tab enter animation */
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const s=document.querySelector(`[data-part="${b.dataset.tab}"]`);if(!s)return;s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}));
+/* hero particles */
+if(!RM){const h=document.querySelector('.hero');const S=['+','−','?','!','⚖'];for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='pm';sp.textContent=S[i%S.length];sp.style.left=(Math.random()*96)+'%';sp.style.bottom='-20px';sp.style.color=['#3BB273','#E4574B','#F1C15A','#E6CCF2'][i%4];sp.style.fontSize=(18+Math.random()*22)+'px';sp.style.animationDuration=(7+Math.random()*8)+'s';sp.style.animationDelay=(-Math.random()*12)+'s';h.insertBefore(sp,h.firstChild)}}
+/* flip facts */
+document.querySelectorAll('button.flip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');if(b.classList.contains('on')){const [x,y]=at(b);burst(x,y,10,3)}}));
+/* photo in ex 2 */
+{const body=document.querySelector('#sb2 .body');if(body){const f=document.createElement('figure');f.className='polaroid ph-right';f.innerHTML='<img src="img/room.jpg" alt="A first-year student laughing in his room in halls" width="345" height="215"><figcaption>life in halls 🎧</figcaption>';body.insertBefore(f,body.firstChild);const cl=document.createElement('div');cl.className='sb2-clear';body.querySelector('.ins').after(cl)}}
+/* balance for brainstorm */
+{const box=document.querySelector('#x-sort .body');if(box){const d=document.createElement('div');d.className='bal';d.innerHTML='<div class="side for"><b id="bf">0</b>FOR ➕</div><svg viewBox="0 0 220 150" aria-hidden="true"><rect x="105" y="40" width="10" height="96" rx="5" fill="var(--mute)"/><path d="M80 140h60l-8-10H88z" fill="var(--mute)"/><g class="beam" id="beam"><rect x="20" y="35" width="180" height="9" rx="4.5" fill="#F1C15A"/><path d="M30 40 L12 96 M30 40 L48 96 M190 40 L172 96 M190 40 L208 96" stroke="var(--mute)" stroke-width="2"/><path d="M6 96h48a24 14 0 0 1-48 0z" fill="#3BB273"/><path d="M166 96h48a24 14 0 0 1-48 0z" fill="#E4574B"/><text x="30" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#3BB273">+</text><text x="190" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#E4574B">−</text></g><circle cx="110" cy="38" r="8" fill="#F1C15A"/></svg><div class="side ag"><b id="ba">0</b>AGAINST ➖</div><div class="msgb" id="bm">Sort the arguments and watch the scales.</div>';box.insertBefore(d,box.querySelector('ol.items'));
+ const upd=()=>{let f=0,a=0;box.querySelectorAll('.opts').forEach(o=>{const ok=o.querySelector('.opt.ok');if(ok)(ok.dataset.j==='0'?f++:a++)});$('bf').textContent=f;$('ba').textContent=a;const ang=Math.max(-14,Math.min(14,(a-f)*4));$('beam').style.transform=`rotate(${ang}deg)`;$('bm').textContent=f+a===0?'Sort the arguments and watch the scales.':f+a<8?'Keep going…':'Balanced! 4 for and 4 against: now choose your best 2–3 on each side.'};
+ box.addEventListener('click',()=>setTimeout(upd,40));box.querySelector('[data-reset]').addEventListener('click',()=>setTimeout(upd,40));upd()}}
+/* word meter */
+{const ta=$('hw-ta');if(ta){const m=document.createElement('div');m.innerHTML='<div class="meter" id="wm"><span class="zone"></span><i></i></div><div class="meter-l"><span>0</span><span style="margin-left:auto;margin-right:12%">200–250 ✓</span><span>300</span></div>';ta.after(m);
+ const up=()=>{const wc=(ta.value.trim().match(/\S+/g)||[]).length;const w=$('wm');w.querySelector('i').style.width=Math.min(100,wc/3)+'%';w.classList.toggle('ok',wc>=200&&wc<=250);w.classList.toggle('over',wc>250)};ta.addEventListener('input',up);up()}}
+/* celebrate homework sent */
+{const m=$('hw-m');if(m)new MutationObserver(()=>{if(m.classList.contains('ok')){const [x,y]=at($('hw-send'));burst(x,y,160,12)}}).observe(m,{attributes:true,attributeFilter:['class']})}
+})();
 </script>
 <style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
 <script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/B2/Focus%204/Unit%203';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
