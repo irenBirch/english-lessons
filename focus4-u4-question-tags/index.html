@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>4.2 Question Tags · Focus 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F6F7;--card:#FFFFFF;--ink:#15232B;--mute:#566872;--line:#D3DEE2;--blue:#2A86A8;--blue2:#DDF0F6;--star:#E2A72E;--star2:#FBF0D6;--red:#D2463C;--ok:#1E8A4C;--ok2:#DFF3E6;--no:#C2362F;--no2:#FBE1DE;--chip:#E6EEF1;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -14px rgba(21,35,43,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#6CC6E6;--blue2:#12303A;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#6CC6E6;--blue2:#12303A;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero: night sky of wishes */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0D2B3A,#14506A 55%,#4FB3D3);color:#F8F2FB;padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.tag{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:#DCEFF7}
+.tag .no{background:#F4FAFC;color:#0B3B36;border-radius:12px;padding:2px 10px;font-weight:800;font-size:20px}
+.hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;letter-spacing:-.03em;margin:12px 0 8px}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero p{max-width:560px;color:#DCEFF7;margin:0 0 10px;font-size:18px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 10px;font:600 14px "JetBrains Mono",monospace}
+.kit{width:100%;max-width:280px;justify-self:end;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.shoot{animation:sh 6s linear infinite}
+@keyframes sh{0%,70%{transform:translate(0,0);opacity:0}75%{opacity:1}90%{transform:translate(-260px,130px);opacity:0}100%{opacity:0}}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.tabs .score{margin-left:auto;flex:none;font:600 13px "JetBrains Mono",monospace;color:var(--blue);padding-left:10px}
+main{padding:24px 0 60px}
+.part-h{margin:8px 0 18px}
+.part-h h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em}
+.part-h p{color:var(--mute);margin:4px 0 0}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(90deg,var(--blue2),transparent 60%)}
+.task.speak>header{background:linear-gradient(90deg,var(--star2),transparent 60%)}
+.task.rule>header{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,transparent),transparent 60%)}
+.no-badge{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.src{font:600 11px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--blue);color:#fff}
+.task.speak .src{background:var(--star);color:#2A1D00}
+.task.rule .src{background:var(--red)}
+.task h3{font-size:21px;font-weight:700;flex:1 1 220px}
+.pts{font:600 12px "JetBrains Mono",monospace;color:var(--blue)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bank span{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:9px 0 9px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--chip);font:600 13px/26px "JetBrains Mono",monospace;text-align:center}
+ol.items>li.ex{color:var(--mute)}
+ol.items>li.ex::before{content:"e.g.";font-size:10px}
+input.g,select.g{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;min-width:70px;max-width:100%}
+select.g{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-bottom:2px solid var(--mute)}
+input.g.long{display:block;width:100%;margin:6px 0 0;font-size:16px}
+input.g:focus,select.g:focus{outline:2px solid var(--blue);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.prompt small{color:var(--mute);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:42px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:600 14px "JetBrains Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:999px;font-weight:600;font-size:15px;text-align:left}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:14px;background:var(--blue2);border-radius:10px;padding:8px 12px}
+.hint{background:color-mix(in srgb,var(--star) 12%,var(--card));border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.tw{overflow-x:auto}
+table.uk{width:100%;border-collapse:collapse;font-size:15px}
+table.uk th,table.uk td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.uk th{font-size:13px;color:var(--mute);font-weight:600}
+.hl{color:var(--blue);font-weight:700}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.light{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.light b{display:flex;gap:8px;align-items:center}
+.light i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.light p{margin:6px 0 0;font-size:14px}
+.card-big{border:2px solid var(--star);border-radius:16px;padding:22px 20px;text-align:center;background:var(--star2);font-size:clamp(20px,3.2vw,28px);font-weight:700;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:500;color:var(--mute)}
+.timer{font:600 26px "JetBrains Mono",monospace;color:var(--blue);min-width:80px}
+.timer.end{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.chain div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:10px;padding:8px 12px}
+.well{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.well svg{width:100%;max-width:200px;cursor:pointer}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);font-size:14px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:12px;min-height:16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+textarea.w{width:100%;min-height:220px;font:16px/1.6 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+input.name{font:16px "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--red)!important;color:var(--red)!important}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .kit{max-width:170px;justify-self:start;order:-1}
+ .lights,.checks{grid-template-columns:minmax(0,1fr)}
+ .well{grid-template-columns:minmax(0,1fr)}
+ .well svg{max-width:150px;margin:0 auto}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:10px 14px}
+}
+
+.tilt{transform-origin:140px 57px;animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.facts div{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.facts p{margin:4px 0 0;font-size:15px}
+.essay{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:6px 18px;font-size:17px;line-height:1.7}
+.essay p{margin:12px 0;position:relative;border-radius:10px;transition:background .2s,padding .2s}
+.essay.show-struct p{padding:26px 12px 10px;border:2px dashed var(--line)}
+.essay.show-struct p::before{content:attr(data-k);position:absolute;top:4px;left:12px;font:600 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.essay.show-struct p:nth-child(2){border-color:#3BB273;background:color-mix(in srgb,#3BB273 8%,transparent)}
+.essay.show-struct p:nth-child(3){border-color:#E4574B;background:color-mix(in srgb,#E4574B 8%,transparent)}
+.essay.show-fw .f{color:var(--blue);font-weight:700;background:var(--blue2);border-radius:4px;padding:0 3px}
+.essay.show-conc .c{background:color-mix(in srgb,var(--star) 30%,transparent);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.plan div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.plan div:nth-child(2){border-left:4px solid #3BB273}.plan div:nth-child(3){border-left:4px solid #E4574B}
+.plan p{margin:4px 0 0;font-size:15px}
+ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
+.checks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.facts,.plan,.checks{grid-template-columns:minmax(0,1fr)!important}.essay{padding:4px 12px;font-size:16px}}
+/* ---- fx ---- */
+.uk-top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
+.polaroid{margin:0;background:#fff;padding:8px 8px 6px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transform:rotate(-3deg);transition:transform .35s}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid img{display:block;width:100%;height:auto;border-radius:3px}
+.polaroid figcaption{font:600 13px "JetBrains Mono",monospace;color:#5a4a66;text-align:center;padding-top:6px}
+.uk-today{border:2px solid #C8102E;border-radius:14px;overflow:hidden;background:var(--paper)}
+.uk-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#012169,#24418F);color:#fff}
+.uk-h b{font-size:20px;letter-spacing:.04em}.uk-h span{margin-left:auto;font-size:12px;opacity:.8}
+.flag{width:42px;height:21px;border-radius:3px;flex:none}
+.uk-today .facts{padding:10px;margin:0}
+button.flip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--card);min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,box-shadow .25s}
+button.flip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+button.flip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.flip b{font-size:16px}
+button.flip p{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s,margin .4s;margin:0!important}
+button.flip::after{content:"tap to read ↓";font-size:12px;color:var(--mute);margin-top:4px}
+button.flip.on p{max-height:120px;opacity:1;margin-top:4px!important}
+button.flip.on::after{content:none}
+button.flip.on{animation:pop .35s}
+.banner{margin:0 0 22px;position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.banner img{display:block;width:100%;height:clamp(140px,22vw,230px);object-fit:cover;object-position:center 40%;transform:scale(1.08);animation:pan 18s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
+.banner figcaption{position:absolute;left:14px;bottom:12px;background:rgba(20,10,30,.72);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:15px}
+.ph-right{float:right;width:min(230px,42%);margin:0 0 10px 16px;transform:rotate(2.5deg)}
+.ph-right:hover{transform:rotate(0) scale(1.03)}
+.sb2-clear{clear:both}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+section.enter{animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* feedback */
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.g.ok,.opt.ok{animation:pop .4s}
+.g.no,.opt.no{animation:shake .4s}
+.res.good{animation:pop .5s}
+.task.done-all{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent),var(--shadow)}
+.task.done-all>header h3::after{content:" 🏆";}
+/* progress */
+nav.tabs{position:sticky}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3BB273,#F1C15A,#8A3FA8);border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl{flex:none;font-size:20px;margin-left:6px;transition:transform .3s}
+.lvl.bump{animation:pop .5s}
+/* hero particles */
+.hero{isolation:isolate}
+.pm{position:absolute;z-index:0;font:800 26px "Bricolage Grotesque",sans-serif;opacity:.0;animation:float linear infinite;pointer-events:none}
+@keyframes float{0%{transform:translateY(40px) rotate(0);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-380px) rotate(40deg);opacity:0}}
+/* balance in brainstorm */
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0 16px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
+.bal svg{width:100%}
+.bal .beam{transform-origin:110px 40px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.bal .side{font-weight:700;text-align:center}
+.bal .side b{display:block;font-size:34px;line-height:1}
+.bal .for b{color:#3BB273}.bal .ag b{color:#E4574B}
+.bal .msgb{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}
+/* word meter */
+.meter{position:relative;height:12px;border-radius:999px;background:var(--chip);margin:10px 0 2px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:66.6%;width:16.7%;background:color-mix(in srgb,var(--ok) 25%,transparent)}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:999px;transition:width .3s,background .3s}
+.meter.ok i{background:var(--ok)}.meter.over i{background:var(--red)}
+.meter-l{display:flex;justify-content:space-between;font:600 11px "JetBrains Mono",monospace;color:var(--mute)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media (max-width:760px){.uk-h span{display:none}.uk-h b{font-size:18px}.uk-top{grid-template-columns:minmax(0,1fr)}.polaroid{max-width:280px;margin:0 auto}.ph-right{float:none;display:block;width:min(260px,80%);margin:0 auto 12px}.bal{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.pm{display:none}.banner img{animation:none}}
+.booktools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.bk-sw{display:flex;flex-wrap:wrap;gap:8px}
+.bk-box{border:2px dashed var(--blue);border-radius:14px;padding:12px;margin:0 0 12px;background:var(--blue2)}
+/* ---- unit 4 extras ---- */
+.kit .bag1{animation:bagb 3.2s ease-in-out infinite;transform-origin:100px 220px}
+.kit .bag2{animation:bagb 3.2s ease-in-out infinite .6s;transform-origin:186px 220px}
+.kit .tag1{animation:swing 2.6s ease-in-out infinite;transform-origin:222px 20px}
+.kit .bub1{animation:bagb 3s ease-in-out infinite}.kit .bub2{animation:bagb 3s ease-in-out infinite 1.2s}
+@keyframes bagb{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes swing{50%{transform:rotate(9deg)}}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:600 15px var(--f-b,inherit);cursor:pointer;transition:transform .15s,background .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ff{border:2px dashed #E3343F;border-radius:14px;overflow:hidden;background:var(--paper)}
+.ff-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#0E8C7E,#14B8A6);color:#fff}
+.ff-h b{font-size:22px;letter-spacing:.05em}.ff-h span{margin-left:auto;font-size:12px;opacity:.85}
+.ff .facts{padding:10px;margin:0}
+.essay.shop h4{margin:18px 0 4px;font-size:19px;display:flex;align-items:center;gap:8px;color:var(--blue)}
+.essay.shop .wn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;flex:none}
+.essay.shop .lead{font-weight:600;color:var(--blue)}
+.essay.show-pv .pv{color:#fff;background:#E3343F;border-radius:4px;padding:0 3px}
+.essay.show-col .col{background:color-mix(in srgb,#22A06B 22%,transparent);border-bottom:2px solid #22A06B;border-radius:3px}
+.essay.show-vp .vp{background:color-mix(in srgb,#F5C842 45%,transparent);border-radius:4px;padding:0 2px}
+.booktools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.bk-sw{display:flex;flex-wrap:wrap;gap:8px}
+.wardrobe{display:grid;gap:8px;margin:0 0 12px}
+.wr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper)}
+.wr-i{font-size:26px}.wr-n{font-weight:600}.wr-b{display:flex;gap:6px;flex-wrap:wrap}
+.wr-out{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--blue2);min-height:44px;align-items:center}
+.wr-out span{background:var(--paper);border-radius:10px;padding:4px 10px;font-weight:600;animation:pop .35s}
+.ways{display:grid;gap:8px;margin:0 0 12px}
+.way{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}
+.way .wn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.wb3{display:flex;gap:6px}
+.mk{width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:800;cursor:pointer}
+.mk.on{background:var(--blue);border-color:var(--blue);color:#fff;animation:pop .35s}
+.probs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.probs span{background:var(--blue2);border-radius:999px;padding:6px 14px;font-weight:600}
+.wc-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.wcard{position:relative;min-height:112px;border-radius:14px;cursor:pointer;perspective:800px;outline:none}
+.wcard .wf,.wcard .wb{position:absolute;inset:0;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s}
+.wcard .wf{background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.wcard .wf b{font-size:18px;line-height:1.25}
+.wcard .wg{position:absolute;top:8px;left:12px;font:600 11px "JetBrains Mono",monospace;color:var(--mute)}
+.wcard .say{position:absolute;right:8px;bottom:8px;border:0;background:var(--blue2);border-radius:10px;padding:4px 8px;cursor:pointer}
+.wcard .wb{background:var(--blue);color:#fff;transform:rotateY(180deg);font-size:15px}
+.wcard .wb i{margin-top:6px;opacity:.85;font-size:14px}
+.wcard.on .wf{transform:rotateY(180deg)}.wcard.on .wb{transform:rotateY(360deg)}
+.wcard:focus-visible .wf{outline:2px solid var(--blue)}
+.pq-q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;background:var(--paper)}
+.pq-o{display:grid;gap:6px;margin-top:8px}
+.pq-b{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font:inherit;cursor:pointer}
+.pq-b span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue2);font-weight:700;flex:none}
+.pq-b.on{border-color:var(--blue);background:var(--blue2)}
+.pq-r{display:flex;gap:16px;align-items:center;border-radius:18px;padding:16px;background:linear-gradient(120deg,var(--blue2),var(--paper));border:2px solid var(--blue);animation:pop .5s}
+.pq-e{font-size:64px}.pq-r b{font-size:24px}.pq-r p{margin:6px 0}
+.rb{display:grid;gap:8px}
+.rb-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center}
+.rb-r input{width:100%}
+.found-w{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.found-w span{background:var(--blue2);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600;animation:pop .3s}
+/* tag builder */
+.tb-p{display:flex;gap:5px;margin:0 0 12px;flex-wrap:wrap}.tb-p i{width:14px;height:14px;border-radius:50%;background:var(--line)}.tb-p i.d{background:var(--ok)}.tb-p i.c{background:var(--star)}
+.tb-s{font-size:clamp(22px,3.4vw,30px);font-weight:700;text-align:center;padding:16px;border-radius:16px;background:var(--blue2);margin:0 0 12px}
+.tb-s.shake{animation:shake .4s}
+.tb-slot{display:inline-block;min-width:70px;border-bottom:3px dashed var(--blue);color:var(--blue);padding:0 6px}
+.tb-slot.ok{border-color:var(--ok);color:var(--ok)}
+.tb-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.tb-f{text-align:center;font-weight:700;min-height:26px;font-size:18px}.tb-f.ok{color:var(--ok)}.tb-f.no{color:var(--red)}
+.tb-end,.pp-l{text-align:center;font-size:22px;font-weight:700;padding:16px}
+/* ping-pong */
+.pp-ball{font-size:60px;animation:bagb 1.2s ease-in-out infinite}
+.pp-top{display:flex;justify-content:space-between;font-weight:700}
+.pp-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 14px}.pp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--star),var(--ok))}
+.pp-s{display:flex;gap:12px;align-items:center;justify-content:center;margin:0 0 14px}
+.pp-av{font-size:44px}
+.pp-bub{background:var(--paper);border:2px solid var(--blue);border-radius:18px 18px 18px 4px;padding:12px 18px;font-size:clamp(20px,3vw,26px);font-weight:700;animation:pop .35s}
+.pp-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pp-btn{border:0;border-radius:14px;padding:14px;font:700 20px var(--f-b,inherit);color:#fff;background:var(--blue);cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--blue) 60%,#000)}
+.pp-btn:nth-child(2){background:#E3343F;box-shadow:0 5px 0 #A9232D}.pp-btn:nth-child(3){background:#22A06B;box-shadow:0 5px 0 #157049}
+.pp-btn.ok{outline:4px solid var(--ok);animation:pop .4s}.pp-btn.no{opacity:.5;animation:shake .4s}.pp-btn:disabled{cursor:default}
+.pp-f{text-align:center;font-weight:700;font-size:20px;min-height:30px;margin-top:10px}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (max-width:760px){.wr{grid-template-columns:32px minmax(0,1fr)}.wr-b{grid-column:1/-1}.rb-r{grid-template-columns:minmax(0,1fr)}.pp-o{grid-template-columns:minmax(0,1fr)}.way{grid-template-columns:30px minmax(0,1fr)}.wb3{grid-column:1/-1}.wcards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="tag"><span class="no">4.2</span> Focus 4 · Unit 4 · Grammar</div>
+   <h1>Tags <em>&amp;</em> replies</h1>
+   <p>Check information, ask for agreement and show interest: question tags and reply questions.</p>
+   <div class="formula"><span>It's great, isn't it?</span><span>“I've got a credit card.” “Have you?”</span></div>
+  </div>
+  <svg class="kit" viewBox="0 0 280 240" role="img" aria-label="Two speech bubbles: a question tag and a reply question">
+   <g class="bub1"><rect x="12" y="24" width="210" height="76" rx="22" fill="#fff"/><path d="M48 98 l-8 26 30 -24z" fill="#fff"/><text x="117" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#14506A" font-family="sans-serif">You paid him,</text><text x="117" y="84" text-anchor="middle" font-size="22" font-weight="800" fill="#E3343F" font-family="sans-serif">didn't you? ↘</text></g>
+   <g class="bub2"><rect x="96" y="128" width="170" height="70" rx="22" fill="#F5C842"/><path d="M228 196 l14 26 -34 -24z" fill="#F5C842"/><text x="181" y="172" text-anchor="middle" font-size="26" font-weight="800" fill="#14506A" font-family="sans-serif">Did I? ↗</text></g>
+  </svg>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="1" aria-selected="true">🏷 1 · Question tags</button>
+ <button role="tab" data-tab="2" aria-selected="false">💬 2 · Reply questions</button>
+ <button role="tab" data-tab="3" aria-selected="false">✏️ 3 · Practice</button>
+ <button role="tab" data-tab="4" aria-selected="false">🎮 4 · Games</button>
+ <button role="tab" data-tab="5" aria-selected="false">✉️ Speaking &amp; HW</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>4.2 · Question tags</h2><p>Short questions at the end of a sentence.</p></div>
+
+ <article class="task rule">
+  <header><span class="no-badge">01</span><span class="src">Grammar Focus I · SB p.157</span><h3>Question tags: правило</h3></header>
+  <div class="body">
+   <p style="margin:0 0 10px">Question tag (розділове питання) — коротке питання в кінці речення: <i>«так?», «правда ж?», «чи не так?»</i>. Будуємо з <b>допоміжного або модального дієслова</b> (be, have, do, will, can, should…) і <b>займенника</b>, який відповідає підмету.</p>
+   <div class="tw"><table class="uk">
+    <tr><th>Речення</th><th>Tag</th><th>Приклад</th></tr>
+    <tr><td>стверджувальне ➕</td><td>заперечний ➖</td><td>You've already been to this café, <span class="hl">haven't you</span>? <br>They made a complaint, <span class="hl">didn't they</span>?</td></tr>
+    <tr><td>заперечне ➖</td><td>стверджувальний ➕</td><td>Olivia can't swim, <span class="hl">can she</span>? <br>You aren't going to reduce the price, <span class="hl">are you</span>?</td></tr>
+   </table></div>
+   <p class="ins" style="margin:14px 0 8px"><b>Особливі випадки</b> (натисни, щоб відкрити):</p>
+   <div class="facts">
+    <button type="button" class="flip"><b>🙋 I am …</b><p>I'm late, <span class="hl">aren't I</span>? (не <s>amn't I</s>)</p></button>
+    <button type="button" class="flip"><b>👫 Let's …</b><p>Let's meet for a coffee later, <span class="hl">shall we</span>?</p></button>
+    <button type="button" class="flip"><b>🚫 never, no, nobody, hardly, rarely</b><p>Речення вже заперечне, тому tag <b>стверджувальний</b>: They never listen to you, <span class="hl">do they</span>?</p></button>
+    <button type="button" class="flip"><b>👉 Наказ</b><p>Sit down, <span class="hl">will you</span>? Open the door, <span class="hl">would/could you</span>? <br>Заперечний наказ → лише <b>will you</b>: Don't spend too much, <span class="hl">will you</span>?</p></button>
+    <button type="button" class="flip"><b>👥 everybody, somebody, nobody</b><p>займенник <b>they</b>: Everybody's having a good time, <span class="hl">aren't they</span>? Nobody signed up, <span class="hl">did they</span>?</p></button>
+    <button type="button" class="flip"><b>📦 something, nothing, this, that</b><p>займенник <b>it</b>: Something is wrong, <span class="hl">isn't it</span>? Nothing can be done, <span class="hl">can it</span>? That's your car, <span class="hl">isn't it</span>?</p></button>
+    <button type="button" class="flip"><b>🏠 there is / there are</b><p>повторюємо <b>there</b>: There was an alarm, <span class="hl">wasn't there</span>? There won't be any problems, <span class="hl">will there</span>?</p></button>
+    <button type="button" class="flip"><b>🎵 Інтонація</b><p>↘ <b>спадна</b>: ми впевнені, просимо погодитися. ↗ <b>висхідна</b>: ми не впевнені, це справжнє питання.</p></button>
+   </div>
+   <p class="hint">💡 Немає допоміжного дієслова (Present / Past Simple)? Беремо <b>do / does / did</b>: She hates being criticised, <b>doesn't</b> she? He bought it, <b>didn't</b> he?</p>
+  </div>
+ </article>
+
+ <article class="task" id="sb2"></article>
+ <article class="task" id="r1"></article>
+ <article class="task" id="r2"></article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>4.2 · Reply questions</h2><p>React and show interest: “Really? Tell me more!”</p></div>
+
+ <article class="task rule">
+  <header><span class="no-badge">05</span><span class="src">Grammar Focus II · SB p.157</span><h3>Reply questions: правило</h3></header>
+  <div class="body">
+   <p style="margin:0 0 10px">Reply question (питання-реакція) показує, що нам <b>цікаво</b> і ми хочемо почути більше, як українське <i>«Справді?», «Та невже?», «Так?»</i>. Зазвичай <b>висхідна інтонація ↗</b>.</p>
+   <div class="tw"><table class="uk">
+    <tr><th>Речення</th><th>Reply question</th><th>Приклад</th></tr>
+    <tr><td>стверджувальне ➕</td><td>стверджувальне ➕</td><td>“I went to the new shop in Green Street yesterday.” “<span class="hl">Did you?</span>” <br>“Your dad lent me some money.” “<span class="hl">Did he?</span>”</td></tr>
+    <tr><td>заперечне ➖</td><td>заперечне ➖</td><td>“Chris and Lisa aren't flying to Japan after all.” “<span class="hl">Aren't they?</span>” <br>“I never buy shoes online.” “<span class="hl">Don't you?</span>”</td></tr>
+   </table></div>
+   <p class="hint" style="margin-top:12px">⚖️ Порівняй: <b>tag</b> змінює ➕/➖ (<i>You like it, <b>don't</b> you?</i>), а <b>reply question</b> залишає як було (<i>“I like it.” “<b>Do</b> you?”</i>).</p>
+   <figure class="banner"><img src="img/mum.jpg" alt="A mother and her teenage daughter talking seriously" width="705" height="360" style="object-position:center 22%"><figcaption>“You haven't paid him yet, have you?” 🤔</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="task" id="sb5"></article>
+ <article class="task" id="sb6"></article>
+ <article class="task" id="r3"></article>
+ <article class="task" id="wb2"></article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>4.2 · Practice</h2><p>Student's Book and Workbook exercises.</p></div>
+ <article class="task" id="sb3"></article>
+ <article class="task" id="sb4"></article>
+ <article class="task" id="wb1"></article>
+ <article class="task" id="wb3"></article>
+ <article class="task" id="wb4a"></article>
+ <article class="task" id="wb4b"></article>
+ <article class="task" id="wb5"></article>
+</section>
+
+<section data-part="4" hidden>
+ <div class="part-h"><h2>4.2 · Games</h2><p>Practise fast!</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">17</span><span class="src">★ Game</span><h3>Tag builder</h3><span class="pts" id="tb-pts"></span></header>
+  <div class="body">
+   <p class="ins">Build the question tag: choose the <b>verb</b>, then the <b>pronoun</b>.</p>
+   <div class="tb" id="tb"></div>
+  </div>
+ </article>
+
+ <article class="task">
+  <header><span class="no-badge">18</span><span class="src">★ Game</span><h3>Reply ping-pong 🏓</h3><span class="pts" id="pp-pts"></span></header>
+  <div class="body">
+   <p class="ins">Your friend says something. Hit back with the right reply question <b>before the time runs out</b>! Build a streak 🔥</p>
+   <div class="pp" id="pp"></div>
+  </div>
+ </article>
+
+ <article class="task" id="x-int"></article>
+ <article class="task" id="x-err"></article>
+</section>
+
+<section data-part="5" hidden>
+ <div class="part-h"><h2>4.2 · Speaking &amp; homework</h2><p>Use tags and reply questions in real dialogues.</p></div>
+
+ <article class="task speak">
+  <header><span class="no-badge">21</span><span class="src">SB 54 · ex 6–7 · speaking</span><h3>Tell me about you!</h3></header>
+  <div class="body">
+   <p class="ins">Student A: make a <b>true</b> sentence from the prompt and read it out. Student B: react with a reply question and ask one more question.</p>
+   <div class="card-big" id="p-q">Press “Next prompt”<small>e.g. A: I don't need a new phone. B: Don't you? Why not?</small></div>
+   <div class="btns"><button class="btn blue" id="p-n" type="button">Next prompt</button></div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">22</span><span class="src">SB 54 · ex 8 · speaking</span><h3>Teenager and parent</h3></header>
+  <div class="body">
+   <p class="ins">Prepare and act out a dialogue between a teenager and a parent. Use at least <b>five</b> question tags and/or reply questions.</p>
+   <div class="card-big" id="s-q">Press “New situation”<small>The teenager wants to…</small></div>
+   <div class="btns"><button class="btn blue" id="s-n" type="button">New situation</button><button class="btn ghost" id="s-s" type="button">Start timer</button><span class="timer" id="s-t">3:00</span></div>
+   <div class="phr"><span>You'll let me…, won't you?</span><span>Everybody else is going, aren't they?</span><span>Are they?</span><span>You haven't finished your homework, have you?</span><span>Let's talk about it later, shall we?</span><span>Don't be angry, will you?</span></div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">HW</span><span class="src">SB 54 · ex 8 · writing</span><h3>Write your dialogue</h3></header>
+  <div class="body">
+   <p class="ins">Write the dialogue between a teenager and a parent (one situation from the cards or your own idea). Use at least <b>5 question tags</b> and <b>3 reply questions</b>. Start each line with the speaker: <i>T:</i> or <i>P:</i></p>
+   <div class="checks" id="hw-c"></div>
+   <textarea class="w" id="hw-ta" placeholder="T: Mum, you love music, don't you?&#10;P: Yes, I do. Why?&#10;T: I want to dye my hair pink.&#10;P: Do you?" aria-label="Your dialogue"></textarea>
+   <div class="btns"><span class="res" id="hw-wc">0 words</span></div>
+   <div class="found-w" id="hw-found"></div>
+   <label style="display:block;margin-top:10px;font-weight:600">Your name <input class="name" type="text" id="hw-name" placeholder="Name Surname" autocomplete="name"></label>
+   <div class="btns"><button class="btn blue" id="hw-send" type="button">📨 Send to teacher</button><button class="btn ghost" id="reset-all" type="button">Reset whole lesson</button></div>
+   <div class="msg" id="hw-m" role="status"></div>
+   <p class="ins" style="margin-top:12px;font-size:14px">Your scores from the lesson tasks and games are sent together with your dialogue.</p>
+  </div>
+ </article>
+</section>
+</main>
+
+<footer><div class="wrap">Focus 4 · Unit 4 · 4.2 Grammar: question tags and reply questions. SB p.54, p.157 · WB p.54.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='f4u42-tags';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.v=st.v||{};st.sc=st.sc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* canonical form: contractions expanded, punctuation removed, were=was */
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/\bwere\b/g,'was').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+
+/* ---------- tasks ---------- */
+const TASKS={
+sb2:{n:'02',src:'SB 54 · ex 2',title:'Grammar Focus I: complete the examples',kind:'gap',
+ ins:'Complete the examples from the conversation between Laura and her mum with auxiliary verbs.',
+ ex:"You know it's risky buying tickets online, don't you?",
+ items:[["He hasn't passed his driving test, ___ he?",['has']],
+ ["I'm always careful when I borrow your things, ___ I?",["aren't"]],
+ ['But you never wear them, ___ you?',['do']],
+ ["Don't lose them, ___ you?",['will']]]},
+r1:{n:'03',src:'SB 157 · ex 1',title:'Choose the correct option',kind:'mc',
+ ins:'Choose the correct option.',
+ items:[['She hates being criticised, ___ she?',["isn't","doesn't"],1,'hates = Present Simple → doesn’t she?'],
+ ["Don't buy the first coat you see, ___ you?",['will','could'],0,'Negative imperative → always will you?'],
+ ["I'm the last to arrive, ___ I?",["don't","aren't"],1,"I am → aren't I?"],
+ ['Nobody in the complaints department helped you, ___ they?',['did',"didn't"],0,'Nobody is negative → positive tag: did they?'],
+ ["There wasn't anything affordable in that shop, was ___?",['it','there'],1,'there was / there wasn’t → was there?'],
+ ["He's just placed his order, ___ he?",["hasn't","didn't"],0,"He's placed = he has placed → hasn't he?"]]},
+r2:{n:'04',src:'SB 157 · ex 2',title:'Complete with the correct question tag',kind:'gap',
+ ins:'Complete the sentences with the correct question tag.',
+ items:[["You've forgotten to post my letters, ___?",["haven't you"]],
+ ["I think I'm going to have to start again from the beginning, ___?",["aren't I|don't I"]],
+ ['No matter what we do, nothing will change, ___?',['will it']],
+ ["Don't get lost, ___?",['will you']],
+ ["I guess there'll be no buses going to Woodside on New Year's Day, ___?",['will there']],
+ ['Everybody loves chocolate cake, ___?',["don't they"]],
+ ["Nobody's in the changing room at the moment, ___?",['are they']],
+ ["Let's get something to eat first, ___?",['shall we']]]},
+sb5:{n:'06',src:'SB 54 · ex 5',title:'Find the reply questions',kind:'mc',ab:true,
+ ins:'Which of these from the conversation in exercise 3 are reply questions? (There are three.)',
+ items:[['J: He said he’d meet me at the main entrance. L: Did he?',['reply question','question tag','normal question'],0,'Did he? reacts to what Jamie said.'],
+ ['L: Let’s call him, shall we?',['reply question','question tag','normal question'],1,"Let's … shall we? is a question tag."],
+ ['J: I transferred the money to his account online. L: Did you?',['reply question','question tag','normal question'],0,'Did you? shows interest.'],
+ ['L: That’s him over there, isn’t it? J: Is it?',['reply question','question tag','normal question'],0,'Is it? is a reply question.'],
+ ['J: He’ll call me, won’t he?',['reply question','question tag','normal question'],1,"won't he? is a question tag."],
+ ['J: How do you know?',['reply question','question tag','normal question'],2,'This is a normal wh- question.']]},
+sb6:{n:'07',src:'SB 54 · ex 6',title:'React with a reply question',kind:'mc',
+ ins:'Student A says a sentence. Choose the best reply question for Student B.',
+ items:[["A: I don't need a new phone.",["Don't you?","Do you?","Didn't you?"],0,'negative → negative reply'],
+ ['A: Dad gave me money for my last birthday.',['Did he?',"Didn't he?",'Does he?'],0,'gave = Past Simple, positive → Did he?'],
+ ["A: I haven't been shopping recently.",["Haven't you?",'Have you?',"Didn't you?"],0,"haven't been → Haven't you?"],
+ ["A: I'm a very lucky person.",['Are you?','Do you?',"Aren't you?"],0,"I'm → Are you?"],
+ ['A: Mum usually does the shopping online.',['Does she?','Is she?',"Doesn't she?"],0,'does → Does she?'],
+ ["A: I've got a credit card.",['Have you?',"Haven't you?",'Do you?'],0,"I've got → Have you?"]]},
+r3:{n:'08',src:'SB 157 · ex 3',title:'Write the reply questions',kind:'gap',
+ ins:'Write the correct reply questions to complete the dialogues.',
+ items:[["A: I'm not going to the theatre tomorrow. B: ___?",["Aren't you"]],
+ ['A: My brother never buys anything online. B: ___?',["Doesn't he"]],
+ ['A: I think the shop on the corner sells bus tickets. B: ___?',['Do you|Does it']],
+ ["A: I don't think you can book a table in advance. B: ___?",["Don't you|Can't you"]],
+ ["A: They don't allow you to take your own drinks into the stadium. B: ___?",["Don't they"]],
+ ['A: Don’t worry, most foreign films have subtitles. B: ___?',['Do they']]]},
+wb2:{n:'09',src:'WB 54 · ex 2',title:'Match the statements and the reply questions',kind:'sel',
+ ins:'Match the statements to the reply questions. (e.g. I love your new jeans. → Do you?)',
+ opts:['Does he?','Was she?','Are they?','Did she?','Did it?','Have they?'],
+ items:[['Kelly wanted to come shopping too.','Did she?'],['Leo has his haircut every three weeks.','Does he?'],['Fran was late again.','Was she?'],['The girls have all bought new sports gear.','Have they?'],['Mike and Marta are coming for dinner.','Are they?'],['It snowed half a metre here yesterday.','Did it?']]},
+sb3:{n:'10',src:'SB 54 · ex 3',title:'Laura and Jamie: complete the question tags',kind:'gap',
+ ins:'Complete the conversation between Laura (L) and Jamie (J) with question tags. What was Laura concerned about?',
+ ex:"L: Let's call him, shall we?",
+ items:[['L: You took his phone number, ___?',["didn't you"]],
+ ["J: No, but he's got mine. He'll call me, ___?",["won't he"]],
+ ["L: Yes – I suppose he wants his cash. Don't lose it, ___?",['will you']],
+ ["L: For the tickets. You haven't paid him yet, ___?",['have you']],
+ ["L: Did you? Oh, hey, that's him over there, ___?",["isn't it"]]]},
+sb4:{n:'11',src:'SB 54 · ex 4',title:'At the concert: Jamie’s question tags',kind:'gap',
+ ins:'Complete some things Jamie said at the concert with question tags.',
+ ex:"We can go in now, can't we?",
+ items:[["Let's get closer to the stage, ___?",['shall we']],
+ ['Look after my coat for a minute, ___?',["will you|would you|could you|can you|won't you"]],
+ ['This is a great concert, ___?',["isn't it"]],
+ ["Everybody's dancing, ___?",["aren't they"]],
+ ["Don't forget where we're sitting, ___?",['will you']],
+ ["Excuse me, nobody's seen a silver earring, ___?",['have they']]]},
+wb1:{n:'12',src:'WB 54 · ex 1',title:'Choose the correct pronoun',kind:'gap',
+ ins:'Complete the question tags and reply questions with the correct pronoun.',
+ ex:"I am your best friend, aren't I?",
+ items:[["You aren't well, are ___?",['you']],["Dad is coming, isn't ___?",['he']],["Stella and George weren't happy, were ___?",['they']],['A: We want to go shopping. B: Do ___?',['you']],['A: The supermarket was closed. B: Was ___?',['it']],['A: You and I are going to have a serious talk. B: Are ___?',['we']]]},
+wb3:{n:'13',src:'WB 54 · ex 3',title:'Tag + reply question',kind:'gap',
+ ins:'Choose the correct auxiliary verb for the question tag (type it). Then add a reply question.',
+ ex:"A: We can pay by credit card, can't we? I don't have enough cash on me. B: Don't you? I've got some cash, so don't worry.",
+ items:[["A: This isn't going to be enough money for a burger, ___ it? I'll have a hot dog instead. B: ___? Actually, that's a good idea.",['is',"Will you|Won't you"]],
+ ['A: The players were tired, ___ they? They were really slow in the second half. B: ___? I must say I didn’t notice.',["weren't",'Were they']],
+ ["A: You won't be late, ___ you? The Smiths are arriving at 5 o'clock. B: ___? Oh goodness. OK, I'll try to leave early.",['will',"Are they|Won't I"]],
+ ["A: I haven't been picked for Saturday's team, ___ I? That's it! I'm not coming to the training sessions anymore. B: ___? Then you'll never be picked.",['have',"Aren't you|Haven't you"]],
+ ["A: They will pay their share, ___ they? I can't afford to pay for everyone. B: ___? I thought your dad gave you loads of money for Christmas.",["won't","Can't you"]]]},
+wb4a:{n:'14',src:'WB 54 · ex 4a',title:'Complete the tags',kind:'gap',
+ ins:'Complete the tags with the appropriate auxiliary verbs.',
+ ex:"Don't forget them, will you?",
+ items:[["Let's just go, ___ we?",['shall']],['Nothing bad happened, ___ it?',['did']],["That's Mandy's brother, ___ it?",["isn't"]],["You do realise that it won't make much difference, ___ you?",["don't"]],['Everybody enjoyed it, ___ they?',["didn't"]],["That's a little bit dramatic, ___ it?",["isn't"]]]},
+wb4b:{n:'15',src:'WB 54 · ex 4b',title:'Use the tags in the dialogues',kind:'sel',
+ ins:'Choose the sentence from exercise 4a for each gap in the dialogues.',
+ opts:["Let's just go, shall we?","Nothing bad happened, did it?","That's Mandy's brother, isn't it?","You do realise that it won't make much difference, don't you?","Everybody enjoyed it, didn't they?","That's a little bit dramatic, isn't it?"],
+ items:[['Ralph: OK, OK, got them. (1) … There’s so much unnecessary packaging that a couple of bags won’t change much.',"You do realise that it won't make much difference, don't you?"],
+ ['Sasha: That attitude will lead to the extinction of the human race. Ralph: (2) …, Sasha?',"That's a little bit dramatic, isn't it?"],
+ ['Sasha: (3) …, Ralph?',"Let's just go, shall we?"],
+ ['Mum: How was the party, Adam? (4) …',"Everybody enjoyed it, didn't they?"],
+ ['Adam: Elliot left early. Mum: Did he? Elliot? (5) …',"That's Mandy's brother, isn't it?"],
+ ['Adam: He said he wasn’t in a party mood and left. Mum: Did he? Why? (6) …',"Nothing bad happened, did it?"]]},
+wb5:{n:'16',src:'WB 54 · ex 5',title:'Find and correct the mistakes',kind:'gap',
+ ins:'Each sentence has a mistake in the tag or the reply question. Write the correct word.',
+ ex:"She won't buy anything that doesn't cost a fortune, won't she? → will",
+ items:[["The pizza's ready. Take it out of the oven, do you? Sorry, I've got my hands full. → ___",['will|would|could|can']],
+ ["Don't get ripped off, do you? → ___",['will']],
+ ["Let's withdraw another 100 euros, will we? → ___",['shall']],
+ ['Nothing broke when you dropped your bag, was it? → ___',['did']],
+ ["A: They're going to splash out on a new car. B: Will they? → ___",['Are']],
+ ["That's Ella over there, isn't she? → ___",['it']]]},
+tb:{n:'17',src:'★ Tag builder',title:'Tag builder',kind:'game',items:Array(12).fill(0)},
+pp:{n:'18',src:'★ Reply ping-pong',title:'Reply ping-pong',kind:'game',items:Array(12).fill(0)},
+'x-int':{n:'19',src:'★ Extra practice',title:'Intonation: ↗ or ↘?',kind:'mc',
+ ins:'Read the situation. Will the voice go up ↗ (a real question) or down ↘ (you are sure and want agreement)?',
+ items:[["“It's cold today, isn't it?” You can see it's snowing. You want your friend to agree.",['↗ up','↘ down'],1,'You are sure: falling intonation.'],
+ ["“You've got my keys, haven't you?” You really don't know and need the answer.",['↗ up','↘ down'],0,'A real question: rising intonation.'],
+ ["“The shop closes at eight, doesn't it?” You aren't sure.",['↗ up','↘ down'],0,'Not sure: rising.'],
+ ["“That was a great film, wasn't it?” You loved it.",['↗ up','↘ down'],1,'You are sure: falling.'],
+ ["“We're going to a concert.” “Are you?” You are surprised and interested.",['↗ up','↘ down'],0,'Reply questions usually go up.'],
+ ["“You haven't seen my phone, have you?” You are looking for it.",['↗ up','↘ down'],0,'You need information: rising.']]},
+'x-err':{n:'20',src:'★ Extra practice',title:'Tags in shops: complete the dialogue',kind:'gap',
+ ins:'At the shop: complete the question tags and reply questions.',
+ items:[["Assistant: You're looking for a winter coat, ___?",["aren't you"]],
+ ["Customer: Yes. This one is on special offer, ___?",["isn't it"]],
+ ['Assistant: It is. It was reduced yesterday. Customer: ___? Great!',['Was it']],
+ ["Customer: I can send it back if it doesn't fit, ___?",["can't I"]],
+ ['Assistant: Of course. Nobody has complained about this brand, ___?',['have they']],
+ ["Customer: I've never bought anything here before. Assistant: ___? Welcome!",["Haven't you"]],
+ ["Customer: Let's try the black one too, ___?",['shall we']],
+ ["Assistant: Enter your PIN here, ___?",['will you|would you|could you|can you']]]}
+};
+
+/* ---------- engine ---------- */
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);$('score').textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${t.src}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=st.v[id]||[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-i="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),22)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start,a],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" data-i="${n}" placeholder="${esc(start)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="sentence ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:14px">Other correct answers are possible: if your sentence is marked red, compare it with the answer or ask your teacher.</p></div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="ending ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--blue)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABC'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💬 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+Object.entries(TASKS).forEach(([id,t])=>{const B={gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC}[t.kind];B&&B(id,t)});
+totals();
+
+/* ---------- tabs ---------- */
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab||'1');
+
+/* ---------- timers & decks ---------- */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+const sayEN=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+
+/* ---------- tag builder ---------- */
+{const IT=[["She's from Kyiv,","isn't","she"],["You've seen this film,","haven't","you"],["They didn't call,","did","they"],["He can swim,","can't","he"],["I'm late,","aren't","I"],["Let's dance,","shall","we"],['Nobody came,','did','they'],["There's a problem,","isn't","there"],['Everybody loves pizza,',"don't",'they'],['Nothing happened,','did','it'],['Tom never cooks,','does','he'],["Don't touch it,",'will','you']];
+ const AUX=["isn't","aren't","haven't","did","didn't","can't","shall","will","does","doesn't","don't","do"],PR=['I','you','he','she','it','we','they','there'];
+ const box=$('tb');let order,i,first,ok,a,p,wrong;
+ const start=()=>{order=shuffle(IT);i=0;ok=0;next()};
+ const next=()=>{a=null;p=null;first=true;if(i>=order.length){box.innerHTML=`<div class="tb-end">🏆 ${ok} / ${order.length} correct first time!<div class="btns" style="justify-content:center"><button class="btn blue" type="button" id="tb-again">Play again</button></div></div>`;$('tb-pts').textContent=`${ok}/${order.length}`;setScore('tb',ok,order.length);$('tb-again').addEventListener('click',start);return}
+  const [s]=order[i];box.innerHTML=`<div class="tb-p">${order.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('')}</div><div class="tb-s">${esc(s)} <span class="tb-slot" id="tb-a">…</span> <span class="tb-slot" id="tb-p">…</span>?</div><div class="tb-row" data-r="a">${AUX.map(x=>`<button type="button" class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="tb-row" data-r="p">${PR.map(x=>`<button type="button" class="chip" data-v="${x}">${x}</button>`).join('')}</div><div class="tb-f" id="tb-f"></div>`};
+ box.addEventListener('click',e=>{if(e.target.id==='tb-again')return;const b=e.target.closest('.chip');if(!b)return;const r=b.parentNode.dataset.r;
+  b.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));if(r==='a'){a=b.dataset.v;$('tb-a').textContent=a}else{p=b.dataset.v;$('tb-p').textContent=p}
+  if(a&&p){const [s,A,P]=order[i];const f=$('tb-f');if(a===A&&p===P){if(first)ok++;f.className='tb-f ok';f.textContent='✅ '+s+' '+A+' '+P+'?';sayEN(s+' '+A+' '+P+'?');document.querySelectorAll('#tb .tb-slot').forEach(x=>x.classList.add('ok'));i++;setTimeout(next,1300)}else{first=false;f.className='tb-f no';f.textContent='❌ Try again!';box.querySelector('.tb-s').classList.remove('shake');void box.offsetWidth;box.querySelector('.tb-s').classList.add('shake')}}});
+ start()}
+
+/* ---------- reply ping-pong ---------- */
+{const S=[["I've never been to London.","Haven't you?",["Have you?","Didn't you?"]],["My sister works in a bank.","Does she?",["Is she?","Doesn't she?"]],["We're going shopping tomorrow.","Are you?",["Do you?","Will you?"]],["I didn't like the film.","Didn't you?",["Did you?","Don't you?"]],["Tom can speak Chinese.","Can he?",["Does he?","Can't he?"]],["The shop wasn't open.","Wasn't it?",["Was it?","Isn't it?"]],["I'll pay for the pizza.","Will you?",["Won't you?","Do you?"]],["They've bought a new car.","Have they?",["Did they?","Haven't they?"]],["Anna doesn't eat meat.","Doesn't she?",["Does she?","Isn't she?"]],["I was born in Lviv.","Were you?",["Was I?","Did you?"]],["My parents never shop online.","Don't they?",["Do they?","Aren't they?"]],["It rained all day yesterday.","Did it?",["Was it?","Didn't it?"]],["You're my best friend.","Am I?",["Are you?","Aren't I?"]],["We should leave now.","Should we?",["Shall we?","Do we?"]]];
+ const T=8,box=$('pp');let order,i,ok,streak,best,iv,left;
+ const lobby=()=>{box.innerHTML=`<div class="pp-l"><div class="pp-ball">🏓</div><b>12 statements · ${T} seconds each</b><div class="btns" style="justify-content:center"><button class="btn blue" type="button" id="pp-go">Start!</button></div></div>`;$('pp-go').addEventListener('click',start)};
+ const start=()=>{order=shuffle(S).slice(0,12);i=0;ok=0;streak=0;best=0;ask()};
+ const ask=()=>{clearInterval(iv);if(i>=order.length){box.innerHTML=`<div class="pp-l"><div class="pp-ball">🏆</div><b>${ok} / ${order.length} · best streak 🔥 ${best}</b><div class="btns" style="justify-content:center"><button class="btn blue" type="button" id="pp-go">Play again</button></div></div>`;$('pp-pts').textContent=`${ok}/${order.length}`;setScore('pp',ok,order.length);$('pp-go').addEventListener('click',start);return}
+  const [st_,good,bad]=order[i];left=T;const opts=shuffle([good,...bad]);
+  box.innerHTML=`<div class="pp-top"><span>${i+1} / ${order.length}</span><span>🔥 ${streak}</span></div><div class="pp-bar"><i id="pp-b"></i></div><div class="pp-s"><span class="pp-av">🧑</span><div class="pp-bub">${esc(st_)}</div></div><div class="pp-o">${opts.map(o=>`<button type="button" class="pp-btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="pp-f" id="pp-f"></div>`;
+  sayEN(st_);requestAnimationFrame(()=>{$('pp-b').style.width='100%';requestAnimationFrame(()=>{$('pp-b').style.transition=`width ${T}s linear`;$('pp-b').style.width='0%'})});
+  iv=setInterval(()=>{left--;if(left<=0){clearInterval(iv);hit(null)}},1000)};
+ const hit=b=>{clearInterval(iv);const good=order[i][1];box.querySelectorAll('.pp-btn').forEach(x=>{x.disabled=true;if(x.dataset.o===good)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  const f=$('pp-f');if(b&&b.dataset.o===good){ok++;streak++;best=Math.max(best,streak);f.textContent=streak>=3?`🔥 ${streak} in a row!`:'✅ Nice!';sayEN(good)}else{streak=0;f.textContent=b?'❌ It’s “'+good+'”':'⏰ Too slow! “'+good+'”'}
+  i++;setTimeout(ask,1500)};
+ box.addEventListener('click',e=>{const b=e.target.closest('.pp-btn');if(b&&!b.disabled)hit(b)});
+ lobby()}
+
+/* ---------- decks ---------- */
+deck(['I / need / a new phone','Dad / give / me money for my last birthday','I / go / shopping recently','I / think / I’m a very lucky person','Mum / usually / do / the shopping online','I / have got / a credit card','I / like / shopping for clothes','My best friend / never / buy / anything online','I / be / to a concert last month','I / can / cook really well','My family / go / on holiday this summer','I / not / like / chain stores'],'p-q','p-n',q=>`${esc(q)}<small>Make a TRUE sentence (positive or negative). Your partner reacts: “Do you?” / “Didn’t he?”…</small>`);
+deck(['dye their hair pink 💗','form a band 🎸','get more pocket money 💰','give up a sport or a musical instrument 🎻','go abroad with friends ✈️','get a tattoo','stay at a friend’s house all weekend','buy expensive designer trainers 👟','have a party at home 🎉','get a part-time job'],'s-q','s-n',q=>`The teenager wants to ${esc(q)}<small>Teenager and parent: use 5+ tags / reply questions.</small>`,timerUI('s-t','s-s',180));
+
+/* ---------- homework ---------- */
+{const ta=$('hw-ta'),nm=$('hw-name');if(st.hw)ta.value=st.hw;if(st.who)nm.value=st.who;
+ const C=[['ck1','5+ question tags',', isn’t it? / , will you?'],['ck2','3+ reply questions','Do you? / Haven’t they?'],['ck3','8+ lines','T: … / P: …']];
+ $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b> · ${esc(s)}<span class="found"></span></div>`).join('');
+ const AUX="(?:am|is|are|was|were|do|does|did|have|has|had|can|could|will|would|shall|should|must|might)";
+ const TAG=new RegExp(`,\\s*(?:${AUX}(?:n't)?|aren't|won't|can't|shan't)\\s+(?:i|you|he|she|it|we|they|there)\\s*\\?`,'gi');
+ const REP=new RegExp(`(?:^|[:.!?"“]\\s*)((?:${AUX}(?:n't)?|aren't|won't|can't)\\s+(?:i|you|he|she|it|we|they|there)\\s*\\?)`,'gim');
+ const chk=()=>{const t=ta.value.replace(/[’`]/g,"'");const tags=t.match(TAG)||[];const reps=[...t.matchAll(REP)].map(m=>m[1]);const lines=t.split(/\n/).filter(x=>x.trim()).length;const wc=(t.trim().match(/\S+/g)||[]).length;
+  const set=(id,ok,f)=>{$(id).classList.toggle('done',ok);$(id).querySelector('.found').textContent=f};
+  set('ck1',tags.length>=5,tags.length?tags.length+' found':'');set('ck2',reps.length>=3,reps.length?reps.length+' found':'');set('ck3',lines>=8,lines?lines+' lines':'');
+  $('hw-found').innerHTML=[...tags.map(x=>x.replace(/^,\s*/,'')),...reps].map(w=>`<span>${esc(w)}</span>`).join('');$('hw-wc').textContent=wc+' words';st.hw=ta.value;save();return{tags,reps,lines,wc}};
+ ta.addEventListener('input',chk);nm.addEventListener('input',()=>{st.who=nm.value;save()});chk();
+ $('hw-send').addEventListener('click',()=>{const name=nm.value.trim(),m=$('hw-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(!ta.value.trim()){m.className='msg no';m.textContent='Your dialogue is empty.';ta.focus();return}
+  const r=chk();const sc=Object.keys(TASKS).filter(k=>st.sc[k]).map(k=>`• ${TASKS[k].src}: ${st.sc[k].s}/${st.sc[k].m}`).join('\n')||'(no tasks checked)';
+  const msg=`🏷 Focus 4 · 4.2 Question tags & reply questions: HOMEWORK (SB ex 8)\n👤 ${name}\n🔢 tags: ${r.tags.length} · reply questions: ${r.reps.length} · lines: ${r.lines}\n\n${ta.value.trim()}\n\n📊 Lesson scores:\n${sc}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;m.className='msg';m.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`};
+  const b=$('hw-send');b.disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your dialogue.'}).catch(fallback).finally(()=>{b.disabled=false})});
+ let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
+
+}
+</script>
+<script>(()=>{const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* confetti */
+const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);const cx=cv.getContext('2d');let P=[],run=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};size();addEventListener('resize',size);
+const COL=['#3BB273','#F1C15A','#8A3FA8','#E4574B','#5CC3DE','#FF9BD2'];
+function burst(x,y,n=60,sp=7){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random());P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.6,r:3+Math.random()*4,c:COL[i%COL.length],t:0,rot:Math.random()*6,sh:Math.random()<.5})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<90&&p.y<innerHeight+20);P.forEach(p=>{p.t++;p.vy+=.25;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;cx.save();cx.globalAlpha=Math.max(0,1-p.t/90);cx.fillStyle=p.c;cx.translate(p.x,p.y);cx.rotate(p.rot);p.sh?cx.fillRect(-p.r,-p.r/2,p.r*2,p.r):(cx.beginPath(),cx.arc(0,0,p.r*.8,0,7),cx.fill());cx.restore()});if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+let live=false;setTimeout(()=>live=true,800);
+/* full-marks watcher */
+document.querySelectorAll('article.task').forEach(a=>{const res=a.querySelector('[data-res]');if(!res)return;
+ const upd=()=>{const m=res.textContent.match(/(\d+)\s*\/\s*(\d+)/);const full=m&&m[1]===m[2]&&+m[2]>0;const was=a.classList.contains('done-all');a.classList.toggle('done-all',!!full);if(full&&!was&&live){const [x,y]=at(res);burst(x,y,90,9)}};
+ new MutationObserver(upd).observe(res,{childList:true,characterData:true,subtree:true});upd()});
+/* sparkle on correct option */
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;setTimeout(()=>{if(b.classList.contains('ok')){const [x,y]=at(b);burst(x,y,18,4)}},30)});
+document.addEventListener('click',e=>{if(e.target.matches('[data-check]'))setTimeout(()=>{e.target.closest('article').querySelectorAll('.g.ok').forEach((g,i)=>{if(i<12){const [x,y]=at(g);setTimeout(()=>burst(x,y,8,3),i*40)}})},30)});
+/* progress bar + level */
+const nav=document.querySelector('nav.tabs'),sc=$('score');const pg=document.createElement('div');pg.className='prog';pg.innerHTML='<i></i>';nav.appendChild(pg);
+const lv=document.createElement('span');lv.className='lvl';lv.title='Your level';sc.after(lv);let lastL='';
+const prog=()=>{const m=sc.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const f=+m[2]?m[1]/m[2]:0;pg.firstChild.style.width=(f*100)+'%';const L=f>=.95?'🏆':f>=.7?'🚀':f>=.4?'🔥':f>0?'🌱':'🥚';if(L!==lastL){lv.textContent=L;if(lastL&&live){lv.classList.remove('bump');void lv.offsetWidth;lv.classList.add('bump');if(L==='🏆'){const [x,y]=at(lv);burst(x,y,140,11)}}lastL=L}};
+new MutationObserver(prog).observe(sc,{childList:true,characterData:true,subtree:true});prog();
+/* reveal on scroll */
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});document.querySelectorAll('article.task,.banner').forEach(a=>{a.classList.add('rv');io.observe(a)})}
+/* tab enter animation */
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const s=document.querySelector(`[data-part="${b.dataset.tab}"]`);if(!s)return;s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}));
+/* hero particles */
+if(!RM){const h=document.querySelector('.hero');const S=['+','−','?','!','⚖'];for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='pm';sp.textContent=S[i%S.length];sp.style.left=(Math.random()*96)+'%';sp.style.bottom='-20px';sp.style.color=['#3BB273','#E4574B','#F1C15A','#E6CCF2'][i%4];sp.style.fontSize=(18+Math.random()*22)+'px';sp.style.animationDuration=(7+Math.random()*8)+'s';sp.style.animationDelay=(-Math.random()*12)+'s';h.insertBefore(sp,h.firstChild)}}
+/* flip facts */
+document.querySelectorAll('button.flip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');if(b.classList.contains('on')){const [x,y]=at(b);burst(x,y,10,3)}}));
+/* photo in ex 2 */
+{const body=document.querySelector('#sb2 .body');if(body){const f=document.createElement('figure');f.className='polaroid ph-right';f.innerHTML='<img src="img/room.jpg" alt="A first-year student laughing in his room in halls" width="345" height="215"><figcaption>life in halls 🎧</figcaption>';body.insertBefore(f,body.firstChild);const cl=document.createElement('div');cl.className='sb2-clear';body.querySelector('.ins').after(cl)}}
+/* balance for brainstorm */
+{const box=document.querySelector('#x-sort .body');if(box){const d=document.createElement('div');d.className='bal';d.innerHTML='<div class="side for"><b id="bf">0</b>FOR ➕</div><svg viewBox="0 0 220 150" aria-hidden="true"><rect x="105" y="40" width="10" height="96" rx="5" fill="var(--mute)"/><path d="M80 140h60l-8-10H88z" fill="var(--mute)"/><g class="beam" id="beam"><rect x="20" y="35" width="180" height="9" rx="4.5" fill="#F1C15A"/><path d="M30 40 L12 96 M30 40 L48 96 M190 40 L172 96 M190 40 L208 96" stroke="var(--mute)" stroke-width="2"/><path d="M6 96h48a24 14 0 0 1-48 0z" fill="#3BB273"/><path d="M166 96h48a24 14 0 0 1-48 0z" fill="#E4574B"/><text x="30" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#3BB273">+</text><text x="190" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#E4574B">−</text></g><circle cx="110" cy="38" r="8" fill="#F1C15A"/></svg><div class="side ag"><b id="ba">0</b>AGAINST ➖</div><div class="msgb" id="bm">Sort the arguments and watch the scales.</div>';box.insertBefore(d,box.querySelector('ol.items'));
+ const upd=()=>{let f=0,a=0;box.querySelectorAll('.opts').forEach(o=>{const ok=o.querySelector('.opt.ok');if(ok)(ok.dataset.j==='0'?f++:a++)});$('bf').textContent=f;$('ba').textContent=a;const ang=Math.max(-14,Math.min(14,(a-f)*4));$('beam').style.transform=`rotate(${ang}deg)`;$('bm').textContent=f+a===0?'Sort the arguments and watch the scales.':f+a<8?'Keep going…':'Balanced! 4 for and 4 against: now choose your best 2–3 on each side.'};
+ box.addEventListener('click',()=>setTimeout(upd,40));box.querySelector('[data-reset]').addEventListener('click',()=>setTimeout(upd,40));upd()}}
+/* celebrate homework sent */
+{const m=$('hw-m');if(m)new MutationObserver(()=>{if(m.classList.contains('ok')){const [x,y]=at($('hw-send'));burst(x,y,160,12)}}).observe(m,{attributes:true,attributeFilter:['class']})}
+})();
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/B2/Focus%204/Unit%204';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>

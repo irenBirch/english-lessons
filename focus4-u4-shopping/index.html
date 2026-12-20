@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>4.1 Shopping Around · Focus 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F6F7;--card:#FFFFFF;--ink:#15232B;--mute:#566872;--line:#D3DEE2;--blue:#0E8C7E;--blue2:#DDF3EF;--star:#E2A72E;--star2:#FBF0D6;--red:#D2463C;--ok:#1E8A4C;--ok2:#DFF3E6;--no:#C2362F;--no2:#FBE1DE;--chip:#E6EEF1;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -14px rgba(21,35,43,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#4FD1BE;--blue2:#10302B;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#4FD1BE;--blue2:#10302B;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero: night sky of wishes */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0B3B36,#0E6B61 55%,#E3343F);color:#F8F2FB;padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.tag{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:#D9F2EE}
+.tag .no{background:#F4FAFC;color:#0B3B36;border-radius:12px;padding:2px 10px;font-weight:800;font-size:20px}
+.hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;letter-spacing:-.03em;margin:12px 0 8px}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero p{max-width:560px;color:#D9F2EE;margin:0 0 10px;font-size:18px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 10px;font:600 14px "JetBrains Mono",monospace}
+.kit{width:100%;max-width:280px;justify-self:end;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.shoot{animation:sh 6s linear infinite}
+@keyframes sh{0%,70%{transform:translate(0,0);opacity:0}75%{opacity:1}90%{transform:translate(-260px,130px);opacity:0}100%{opacity:0}}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.tabs .score{margin-left:auto;flex:none;font:600 13px "JetBrains Mono",monospace;color:var(--blue);padding-left:10px}
+main{padding:24px 0 60px}
+.part-h{margin:8px 0 18px}
+.part-h h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em}
+.part-h p{color:var(--mute);margin:4px 0 0}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(90deg,var(--blue2),transparent 60%)}
+.task.speak>header{background:linear-gradient(90deg,var(--star2),transparent 60%)}
+.task.rule>header{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,transparent),transparent 60%)}
+.no-badge{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.src{font:600 11px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--blue);color:#fff}
+.task.speak .src{background:var(--star);color:#2A1D00}
+.task.rule .src{background:var(--red)}
+.task h3{font-size:21px;font-weight:700;flex:1 1 220px}
+.pts{font:600 12px "JetBrains Mono",monospace;color:var(--blue)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bank span{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:9px 0 9px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--chip);font:600 13px/26px "JetBrains Mono",monospace;text-align:center}
+ol.items>li.ex{color:var(--mute)}
+ol.items>li.ex::before{content:"e.g.";font-size:10px}
+input.g,select.g{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;min-width:70px;max-width:100%}
+select.g{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-bottom:2px solid var(--mute)}
+input.g.long{display:block;width:100%;margin:6px 0 0;font-size:16px}
+input.g:focus,select.g:focus{outline:2px solid var(--blue);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.prompt small{color:var(--mute);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:42px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:600 14px "JetBrains Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:999px;font-weight:600;font-size:15px;text-align:left}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:14px;background:var(--blue2);border-radius:10px;padding:8px 12px}
+.hint{background:color-mix(in srgb,var(--star) 12%,var(--card));border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.tw{overflow-x:auto}
+table.uk{width:100%;border-collapse:collapse;font-size:15px}
+table.uk th,table.uk td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.uk th{font-size:13px;color:var(--mute);font-weight:600}
+.hl{color:var(--blue);font-weight:700}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.light{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.light b{display:flex;gap:8px;align-items:center}
+.light i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.light p{margin:6px 0 0;font-size:14px}
+.card-big{border:2px solid var(--star);border-radius:16px;padding:22px 20px;text-align:center;background:var(--star2);font-size:clamp(20px,3.2vw,28px);font-weight:700;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:500;color:var(--mute)}
+.timer{font:600 26px "JetBrains Mono",monospace;color:var(--blue);min-width:80px}
+.timer.end{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.chain div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:10px;padding:8px 12px}
+.well{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.well svg{width:100%;max-width:200px;cursor:pointer}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);font-size:14px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:12px;min-height:16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+textarea.w{width:100%;min-height:220px;font:16px/1.6 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+input.name{font:16px "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--red)!important;color:var(--red)!important}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .kit{max-width:170px;justify-self:start;order:-1}
+ .lights,.checks{grid-template-columns:minmax(0,1fr)}
+ .well{grid-template-columns:minmax(0,1fr)}
+ .well svg{max-width:150px;margin:0 auto}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:10px 14px}
+}
+
+.tilt{transform-origin:140px 57px;animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.facts div{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.facts p{margin:4px 0 0;font-size:15px}
+.essay{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:6px 18px;font-size:17px;line-height:1.7}
+.essay p{margin:12px 0;position:relative;border-radius:10px;transition:background .2s,padding .2s}
+.essay.show-struct p{padding:26px 12px 10px;border:2px dashed var(--line)}
+.essay.show-struct p::before{content:attr(data-k);position:absolute;top:4px;left:12px;font:600 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.essay.show-struct p:nth-child(2){border-color:#3BB273;background:color-mix(in srgb,#3BB273 8%,transparent)}
+.essay.show-struct p:nth-child(3){border-color:#E4574B;background:color-mix(in srgb,#E4574B 8%,transparent)}
+.essay.show-fw .f{color:var(--blue);font-weight:700;background:var(--blue2);border-radius:4px;padding:0 3px}
+.essay.show-conc .c{background:color-mix(in srgb,var(--star) 30%,transparent);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.plan div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.plan div:nth-child(2){border-left:4px solid #3BB273}.plan div:nth-child(3){border-left:4px solid #E4574B}
+.plan p{margin:4px 0 0;font-size:15px}
+ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
+.checks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.facts,.plan,.checks{grid-template-columns:minmax(0,1fr)!important}.essay{padding:4px 12px;font-size:16px}}
+/* ---- fx ---- */
+.uk-top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
+.polaroid{margin:0;background:#fff;padding:8px 8px 6px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transform:rotate(-3deg);transition:transform .35s}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid img{display:block;width:100%;height:auto;border-radius:3px}
+.polaroid figcaption{font:600 13px "JetBrains Mono",monospace;color:#5a4a66;text-align:center;padding-top:6px}
+.uk-today{border:2px solid #C8102E;border-radius:14px;overflow:hidden;background:var(--paper)}
+.uk-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#012169,#24418F);color:#fff}
+.uk-h b{font-size:20px;letter-spacing:.04em}.uk-h span{margin-left:auto;font-size:12px;opacity:.8}
+.flag{width:42px;height:21px;border-radius:3px;flex:none}
+.uk-today .facts{padding:10px;margin:0}
+button.flip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--card);min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,box-shadow .25s}
+button.flip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+button.flip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.flip b{font-size:16px}
+button.flip p{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s,margin .4s;margin:0!important}
+button.flip::after{content:"tap to read ↓";font-size:12px;color:var(--mute);margin-top:4px}
+button.flip.on p{max-height:120px;opacity:1;margin-top:4px!important}
+button.flip.on::after{content:none}
+button.flip.on{animation:pop .35s}
+.banner{margin:0 0 22px;position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.banner img{display:block;width:100%;height:clamp(140px,22vw,230px);object-fit:cover;object-position:center 40%;transform:scale(1.08);animation:pan 18s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
+.banner figcaption{position:absolute;left:14px;bottom:12px;background:rgba(20,10,30,.72);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:15px}
+.ph-right{float:right;width:min(230px,42%);margin:0 0 10px 16px;transform:rotate(2.5deg)}
+.ph-right:hover{transform:rotate(0) scale(1.03)}
+.sb2-clear{clear:both}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+section.enter{animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* feedback */
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.g.ok,.opt.ok{animation:pop .4s}
+.g.no,.opt.no{animation:shake .4s}
+.res.good{animation:pop .5s}
+.task.done-all{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent),var(--shadow)}
+.task.done-all>header h3::after{content:" 🏆";}
+/* progress */
+nav.tabs{position:sticky}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3BB273,#F1C15A,#8A3FA8);border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl{flex:none;font-size:20px;margin-left:6px;transition:transform .3s}
+.lvl.bump{animation:pop .5s}
+/* hero particles */
+.hero{isolation:isolate}
+.pm{position:absolute;z-index:0;font:800 26px "Bricolage Grotesque",sans-serif;opacity:.0;animation:float linear infinite;pointer-events:none}
+@keyframes float{0%{transform:translateY(40px) rotate(0);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-380px) rotate(40deg);opacity:0}}
+/* balance in brainstorm */
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0 16px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
+.bal svg{width:100%}
+.bal .beam{transform-origin:110px 40px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.bal .side{font-weight:700;text-align:center}
+.bal .side b{display:block;font-size:34px;line-height:1}
+.bal .for b{color:#3BB273}.bal .ag b{color:#E4574B}
+.bal .msgb{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}
+/* word meter */
+.meter{position:relative;height:12px;border-radius:999px;background:var(--chip);margin:10px 0 2px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:66.6%;width:16.7%;background:color-mix(in srgb,var(--ok) 25%,transparent)}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:999px;transition:width .3s,background .3s}
+.meter.ok i{background:var(--ok)}.meter.over i{background:var(--red)}
+.meter-l{display:flex;justify-content:space-between;font:600 11px "JetBrains Mono",monospace;color:var(--mute)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media (max-width:760px){.uk-h span{display:none}.uk-h b{font-size:18px}.uk-top{grid-template-columns:minmax(0,1fr)}.polaroid{max-width:280px;margin:0 auto}.ph-right{float:none;display:block;width:min(260px,80%);margin:0 auto 12px}.bal{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.pm{display:none}.banner img{animation:none}}
+.booktools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.bk-sw{display:flex;flex-wrap:wrap;gap:8px}
+.bk-box{border:2px dashed var(--blue);border-radius:14px;padding:12px;margin:0 0 12px;background:var(--blue2)}
+/* ---- unit 4 extras ---- */
+.kit .bag1{animation:bagb 3.2s ease-in-out infinite;transform-origin:100px 220px}
+.kit .bag2{animation:bagb 3.2s ease-in-out infinite .6s;transform-origin:186px 220px}
+.kit .tag1{animation:swing 2.6s ease-in-out infinite;transform-origin:222px 20px}
+.kit .bub1{animation:bagb 3s ease-in-out infinite}.kit .bub2{animation:bagb 3s ease-in-out infinite 1.2s}
+@keyframes bagb{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes swing{50%{transform:rotate(9deg)}}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:600 15px var(--f-b,inherit);cursor:pointer;transition:transform .15s,background .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ff{border:2px dashed #E3343F;border-radius:14px;overflow:hidden;background:var(--paper)}
+.ff-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#0E8C7E,#14B8A6);color:#fff}
+.ff-h b{font-size:22px;letter-spacing:.05em}.ff-h span{margin-left:auto;font-size:12px;opacity:.85}
+.ff .facts{padding:10px;margin:0}
+.essay.shop h4{margin:18px 0 4px;font-size:19px;display:flex;align-items:center;gap:8px;color:var(--blue)}
+.essay.shop .wn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;flex:none}
+.essay.shop .lead{font-weight:600;color:var(--blue)}
+.essay.show-pv .pv{color:#fff;background:#E3343F;border-radius:4px;padding:0 3px}
+.essay.show-col .col{background:color-mix(in srgb,#22A06B 22%,transparent);border-bottom:2px solid #22A06B;border-radius:3px}
+.essay.show-vp .vp{background:color-mix(in srgb,#F5C842 45%,transparent);border-radius:4px;padding:0 2px}
+.booktools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.bk-sw{display:flex;flex-wrap:wrap;gap:8px}
+.wardrobe{display:grid;gap:8px;margin:0 0 12px}
+.wr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper)}
+.wr-i{font-size:26px}.wr-n{font-weight:600}.wr-b{display:flex;gap:6px;flex-wrap:wrap}
+.wr-out{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:var(--blue2);min-height:44px;align-items:center}
+.wr-out span{background:var(--paper);border-radius:10px;padding:4px 10px;font-weight:600;animation:pop .35s}
+.ways{display:grid;gap:8px;margin:0 0 12px}
+.way{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}
+.way .wn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.wb3{display:flex;gap:6px}
+.mk{width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:800;cursor:pointer}
+.mk.on{background:var(--blue);border-color:var(--blue);color:#fff;animation:pop .35s}
+.probs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.probs span{background:var(--blue2);border-radius:999px;padding:6px 14px;font-weight:600}
+.wc-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.wcard{position:relative;min-height:112px;border-radius:14px;cursor:pointer;perspective:800px;outline:none}
+.wcard .wf,.wcard .wb{position:absolute;inset:0;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s}
+.wcard .wf{background:var(--paper);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.wcard .wf b{font-size:18px;line-height:1.25}
+.wcard .wg{position:absolute;top:8px;left:12px;font:600 11px "JetBrains Mono",monospace;color:var(--mute)}
+.wcard .say{position:absolute;right:8px;bottom:8px;border:0;background:var(--blue2);border-radius:10px;padding:4px 8px;cursor:pointer}
+.wcard .wb{background:var(--blue);color:#fff;transform:rotateY(180deg);font-size:15px}
+.wcard .wb i{margin-top:6px;opacity:.85;font-size:14px}
+.wcard.on .wf{transform:rotateY(180deg)}.wcard.on .wb{transform:rotateY(360deg)}
+.wcard:focus-visible .wf{outline:2px solid var(--blue)}
+.pq-q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;background:var(--paper)}
+.pq-o{display:grid;gap:6px;margin-top:8px}
+.pq-b{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font:inherit;cursor:pointer}
+.pq-b span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue2);font-weight:700;flex:none}
+.pq-b.on{border-color:var(--blue);background:var(--blue2)}
+.pq-r{display:flex;gap:16px;align-items:center;border-radius:18px;padding:16px;background:linear-gradient(120deg,var(--blue2),var(--paper));border:2px solid var(--blue);animation:pop .5s}
+.pq-e{font-size:64px}.pq-r b{font-size:24px}.pq-r p{margin:6px 0}
+.rb{display:grid;gap:8px}
+.rb-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px;align-items:center}
+.rb-r input{width:100%}
+.found-w{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.found-w span{background:var(--blue2);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600;animation:pop .3s}
+/* tag builder */
+.tb-p{display:flex;gap:5px;margin:0 0 12px;flex-wrap:wrap}.tb-p i{width:14px;height:14px;border-radius:50%;background:var(--line)}.tb-p i.d{background:var(--ok)}.tb-p i.c{background:var(--star)}
+.tb-s{font-size:clamp(22px,3.4vw,30px);font-weight:700;text-align:center;padding:16px;border-radius:16px;background:var(--blue2);margin:0 0 12px}
+.tb-s.shake{animation:shake .4s}
+.tb-slot{display:inline-block;min-width:70px;border-bottom:3px dashed var(--blue);color:var(--blue);padding:0 6px}
+.tb-slot.ok{border-color:var(--ok);color:var(--ok)}
+.tb-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.tb-f{text-align:center;font-weight:700;min-height:26px;font-size:18px}.tb-f.ok{color:var(--ok)}.tb-f.no{color:var(--red)}
+.tb-end,.pp-l{text-align:center;font-size:22px;font-weight:700;padding:16px}
+/* ping-pong */
+.pp-ball{font-size:60px;animation:bagb 1.2s ease-in-out infinite}
+.pp-top{display:flex;justify-content:space-between;font-weight:700}
+.pp-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 14px}.pp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--star),var(--ok))}
+.pp-s{display:flex;gap:12px;align-items:center;justify-content:center;margin:0 0 14px}
+.pp-av{font-size:44px}
+.pp-bub{background:var(--paper);border:2px solid var(--blue);border-radius:18px 18px 18px 4px;padding:12px 18px;font-size:clamp(20px,3vw,26px);font-weight:700;animation:pop .35s}
+.pp-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pp-btn{border:0;border-radius:14px;padding:14px;font:700 20px var(--f-b,inherit);color:#fff;background:var(--blue);cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--blue) 60%,#000)}
+.pp-btn:nth-child(2){background:#E3343F;box-shadow:0 5px 0 #A9232D}.pp-btn:nth-child(3){background:#22A06B;box-shadow:0 5px 0 #157049}
+.pp-btn.ok{outline:4px solid var(--ok);animation:pop .4s}.pp-btn.no{opacity:.5;animation:shake .4s}.pp-btn:disabled{cursor:default}
+.pp-f{text-align:center;font-weight:700;font-size:20px;min-height:30px;margin-top:10px}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (max-width:760px){.wr{grid-template-columns:32px minmax(0,1fr)}.wr-b{grid-column:1/-1}.rb-r{grid-template-columns:minmax(0,1fr)}.pp-o{grid-template-columns:minmax(0,1fr)}.way{grid-template-columns:30px minmax(0,1fr)}.wb3{grid-column:1/-1}.wcards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="tag"><span class="no">4.1</span> Focus 4 · Unit 4 · Vocabulary</div>
+   <h1>Shopping <em>around</em></h1>
+   <p>Talk about shops and buying clothes: phrasal verbs, shopping collocations and verb phrases. Shop smart, shop responsibly!</p>
+   <div class="formula"><span>shop around</span><span>pick up a bargain</span><span>be on a limited budget</span></div>
+  </div>
+  <svg class="kit" viewBox="0 0 280 240" role="img" aria-label="Shopping bags and a price tag">
+   <ellipse cx="140" cy="226" rx="96" ry="9" fill="#000" opacity=".2"/>
+   <g class="bag1"><path d="M58 92 h86 l10 128 h-106z" fill="#E3343F"/><path d="M80 92 v-16 a21 21 0 0 1 42 0 v16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><text x="101" y="168" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="sans-serif">SALE</text></g>
+   <g class="bag2"><path d="M136 118 h92 l8 102 h-108z" fill="#F5C842"/><path d="M160 118 v-14 a22 22 0 0 1 44 0 v14" fill="none" stroke="#0B3B36" stroke-width="6" stroke-linecap="round"/><circle cx="182" cy="168" r="20" fill="#0E8C7E"/><path d="M174 168 l6 6 11-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g class="tag1"><path d="M196 26 h52 v38 l-26 20 -26 -20z" fill="#fff"/><circle cx="222" cy="38" r="5" fill="#0B3B36"/><text x="222" y="62" text-anchor="middle" font-size="16" font-weight="800" fill="#E3343F" font-family="sans-serif">-50%</text><path d="M222 33 C210 10 190 14 180 30" fill="none" stroke="#fff" stroke-width="2"/></g>
+  </svg>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="1" aria-selected="true">🛍 1 · Shopping habits</button>
+ <button role="tab" data-tab="2" aria-selected="false">📰 2 · Six ways</button>
+ <button role="tab" data-tab="3" aria-selected="false">🗂 3 · Word Store</button>
+ <button role="tab" data-tab="4" aria-selected="false">★ 4 · More practice</button>
+ <button role="tab" data-tab="5" aria-selected="false">✉️ Homework</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>4.1 · Shopping habits</h2><p>What kind of shopper are you?</p></div>
+
+ <article class="task" id="sb1"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">02</span><span class="src">SB 52 · ex 2 · speaking</span><h3>My wardrobe: too few, enough, too many</h3></header>
+  <div class="body">
+   <p class="ins">Think about all the clothes in your wardrobe. Make sentences with <b>too few</b>, <b>enough</b> and <b>too many</b>. Compare with a partner.</p>
+   <div class="wardrobe" id="wardrobe"></div>
+   <div class="phr"><span>I have too few smart shirts.</span><span>I've got enough pairs of jeans.</span><span>I have too many T-shirts.</span><span>I don't have enough…</span></div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">03</span><span class="src">SB 53 · ex 3 · speaking</span><h3>Fact file: fashion and the planet</h3></header>
+  <div class="body">
+   <div class="uk-top">
+    <figure class="polaroid"><img src="img/girl.jpg" alt="A girl lying on a pile of clothes" width="655" height="353"><figcaption>too many clothes? 🤔</figcaption></figure>
+    <div class="ff"><div class="ff-h"><b>FACT FILE</b><span>tap a card</span></div>
+     <div class="facts">
+      <button type="button" class="flip"><b>🏭 Pollution</b><p>The clothing industry is one of the biggest polluters on the planet.</p></button>
+      <button type="button" class="flip"><b>📈 More and more</b><p>Since 2000, the world has made twice as many clothes, and the average person buys about 60% more every year.</p></button>
+      <button type="button" class="flip"><b>🗑 Throw-away society</b><p>The USA throws away about 15 million tonnes of used textiles a year: twice as much as twenty years ago.</p></button>
+      <button type="button" class="flip"><b>⏳ Short life</b><p>Today an average piece of clothing is used for less than three years.</p></button>
+      <button type="button" class="flip"><b>🧪 Synthetic fabrics</b><p>Nylon or polyester can take hundreds of years to decompose, just like plastic.</p></button>
+      <button type="button" class="flip"><b>🇺🇦 And you?</b><p>Do you think textile waste is a big problem in your country?</p></button>
+     </div>
+    </div>
+   </div>
+   <div class="phr"><span>I was surprised that…</span><span>I think it's a big problem because…</span><span>In Ukraine, people often…</span><span>We live in a throw-away society.</span></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>4.1 · Six ways to buy clothes responsibly</h2><p>Read, find the phrases, learn them.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">04</span><span class="src">SB 52–53 · text</span><h3>6 ways to buy clothes responsibly</h3></header>
+  <div class="body">
+   <p class="ins">Read the text. Use the buttons to find the words for Word Store 4A, 4B and 4C.</p>
+   <div class="btns" style="margin:0 0 12px"><button class="btn ghost" type="button" data-hl="pv">🔴 4A Phrasal verbs</button><button class="btn ghost" type="button" data-hl="col">🟢 4B Collocations</button><button class="btn ghost" type="button" data-hl="vp">🟡 4C Verb phrases</button></div>
+   <div class="booktools"><button class="btn blue" type="button" id="bk-open">📖 Insert text from the book</button><span class="bk-sw" id="bk-sw" hidden><button class="btn ghost" type="button" id="bk-book">Book text</button><button class="btn ghost" type="button" id="bk-mine">Model version</button><button class="btn ghost" type="button" id="bk-edit">✏️ Edit</button></span></div>
+   <div class="bk-box" id="bk-box" hidden><p class="ins" style="margin:0 0 8px">Paste the text from SB pp.52–53. Put each paragraph and each heading on a new line. The text is saved only in this browser on this device.</p><textarea class="w" id="bk-ta" style="min-height:200px" aria-label="Text from the book"></textarea><div class="btns"><button class="btn blue" type="button" id="bk-save">Save and show</button><button class="btn ghost" type="button" id="bk-cancel">Cancel</button><button class="btn ghost" type="button" id="bk-del">Delete the text</button></div></div>
+   <div class="essay shop" id="essay">
+    <p class="lead">Most teenagers <span class="vp">are on a limited budget</span>, so it is tempting to <span class="vp">go bargain-hunting</span>. Before you spend your money, think about these six ways to shop more responsibly.</p>
+    <h4><span class="wn">1</span> Shop locally</h4>
+    <p>You may have to <span class="pv">pay out</span> a little more <span class="pv">for</span> <span class="col">local brands</span>, but it is good to <span class="vp">support local producers</span>. Big <span class="col">chain stores</span> can sell the latest fashion at <span class="col">bargain prices</span> because their workers often get low pay and work in poor conditions. <span class="pv">Check up on</span> a brand before you buy and avoid companies that <span class="vp">have a bad reputation</span>.</p>
+    <h4><span class="wn">2</span> Choose brands with <span class="col">ethical values</span></h4>
+    <p>Not every chain store is bad. <span class="pv">Shop around</span> for shops that recycle old clothes. Lots of new companies with <span class="col">responsible attitudes</span> have <span class="pv">sprung up</span> recently, and these are the shops to choose.</p>
+    <h4><span class="wn">3</span> Make a list</h4>
+    <p><span class="pv">Cut down on</span> <span class="col">impulse purchases</span> by writing a list before you go shopping. When you feel like <span class="vp">treating yourself to</span> something new, stop before you <span class="vp">enter your PIN</span> and look at your list. Not on the list? Leave it, or ask the shop assistant to <span class="pv">put</span> it <span class="pv">aside</span> for a day while you decide.</p>
+    <h4><span class="wn">4</span> Think about how you shop</h4>
+    <p><span class="col">Online shopping</span> may look greener because you don't drive to the shops. But delivery vans also produce emissions, especially when people <span class="pv">send</span> things <span class="pv">back</span>.</p>
+    <h4><span class="wn">5</span> Choose natural materials</h4>
+    <p>Synthetic fabrics such as polyester are bad news for the planet. Go for organic cotton, and when you buy sportswear, <span class="pv">look out for</span> labels that say “recycled”.</p>
+    <h4><span class="wn">6</span> Go for second-hand goods</h4>
+    <p>In charity shops and vintage shops you can find something original instead of the <span class="col">mass-produced products</span> you see on every high street, and you will help the environment too.</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">05</span><span class="src">SB 52 · ex 4</span><h3>The six ways and you: ✓ ? !</h3></header>
+  <div class="body">
+   <p class="ins">Mark the six ways: <b>✓</b> I do this already, <b>?</b> I'm not sure, <b>!</b> good idea. Then tell a partner why.</p>
+   <div class="ways" id="ways"></div>
+   <div class="phr"><span>I already… because…</span><span>I'm not sure about… because…</span><span>It's a good idea to…</span></div>
+  </div>
+ </article>
+
+ <article class="task" id="sb5"></article>
+ <article class="task" id="sb6"></article>
+ <article class="task" id="sb7"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">09</span><span class="src">SB 53 · ex 8 · speaking</span><h3>Complete the statements with your own ideas</h3></header>
+  <div class="body">
+   <div class="card-big" id="st-q">Press “Next”<small>Finish the sentence and compare with a partner.</small></div>
+   <div class="btns"><button class="btn blue" id="st-n" type="button">Next</button></div>
+   <div class="phr"><span>I don't have a favourite chain store. I usually…</span><span>…because they are a waste of money.</span><span>…because people throw things away so quickly.</span></div>
+  </div>
+ </article>
+
+ <article class="task" id="sb9"></article>
+ <article class="task" id="sb10"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">12</span><span class="src">SB 53 · ex 11 · speaking</span><h3>Which clothing industry problem is the most serious?</h3></header>
+  <div class="body">
+   <p class="ins">Discuss: which problem is the most serious? Can the government deal with it? What action could be taken?</p>
+   <div class="probs"><span>🏭 pollution</span><span>🧪 synthetic fabrics</span><span>🗑 textile waste</span><span>👷 poor working conditions</span><span>🛒 impulse buying</span><span>🚚 delivery emissions</span></div>
+   <div class="phr"><span>In my opinion, the most serious problem is…</span><span>The government could…</span><span>Shops should…</span><span>We, as customers, can…</span></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>4.1 · Word Store 4</h2><p>Learn the words, then practise with the Workbook.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">13</span><span class="src">Word cards</span><h3>Learn the words</h3></header>
+  <div class="body">
+   <p class="ins">Tap a card to see the meaning. 🔊 listen. Use the filter to learn one group at a time.</p>
+   <div class="wc-f" id="wc-f"></div>
+   <div class="wcards" id="wcards"></div>
+   <div class="btns"><a class="btn blue" id="ql" href="#" target="_blank" rel="noopener" hidden>📚 Practise on Quizlet</a><button class="btn ghost" type="button" id="wc-mix">🔀 Shuffle</button><button class="btn ghost" type="button" id="wc-flip">↺ Show all meanings</button></div>
+  </div>
+ </article>
+
+ <article class="task" id="wb1"></article>
+ <article class="task" id="wb2"></article>
+ <article class="task" id="wb3"></article>
+ <article class="task" id="wb4"></article>
+ <article class="task" id="wb5"></article>
+ <article class="task" id="wb6"></article>
+ <article class="task" id="wb7"></article>
+</section>
+
+<section data-part="4" hidden>
+ <div class="part-h"><h2>4.1 · More practice</h2><p>Extra exercises and games.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">21</span><span class="src">★ Quiz</span><h3>What kind of shopper are you?</h3></header>
+  <div class="body">
+   <p class="ins">Answer honestly! Then read your result and tell a partner if you agree.</p>
+   <div id="pq"></div>
+  </div>
+ </article>
+
+ <article class="task" id="x-pv"></article>
+ <article class="task" id="x-odd"></article>
+ <article class="task" id="x-err"></article>
+
+ <article class="task speak">
+  <header><span class="no-badge">25</span><span class="src">★ Speaking</span><h3>Shopping dilemmas</h3></header>
+  <div class="body">
+   <p class="ins">Take a card. What would you do and why? Use at least <b>two</b> words from the lesson.</p>
+   <div class="card-big" id="d-q">Press “New card”<small>What would you do?</small></div>
+   <div class="btns"><button class="btn blue" id="d-n" type="button">New card</button><button class="btn ghost" id="d-s" type="button">Start timer</button><span class="timer" id="d-t">1:30</span></div>
+   <div class="phr"><span>I would probably…</span><span>I'd shop around first.</span><span>I'd ask them to put it aside.</span><span>I'd send it back.</span><span>It's an impulse purchase!</span></div>
+  </div>
+ </article>
+</section>
+
+<section data-part="5" hidden>
+ <div class="part-h"><h2>4.1 · Homework</h2><p>Remember better + write about your shopping habits.</p></div>
+
+ <article class="task speak">
+  <header><span class="no-badge">HW</span><span class="src">WB 53 · Remember better + writing</span><h3>My shopping</h3></header>
+  <div class="body">
+   <p class="ins"><b>Part A · Remember better.</b> Write one product or service for each category.</p>
+   <div class="rb" id="rb"></div>
+   <p class="ins" style="margin-top:16px"><b>Part B · Writing.</b> Write 80–120 words: <i>“What kind of shopper am I?”</i> Use at least <b>8</b> words and phrases from the lesson (phrasal verbs, collocations, verb phrases).</p>
+   <div class="checks" id="hw-c"></div>
+   <textarea class="w" id="hw-ta" placeholder="I think I'm quite a careful shopper. I'm usually on a limited budget, so I always shop around…" aria-label="Your text"></textarea>
+   <div class="btns"><span class="res" id="hw-wc">0 words</span></div>
+   <div class="found-w" id="hw-found"></div>
+   <label style="display:block;margin-top:10px;font-weight:600">Your name <input class="name" type="text" id="hw-name" placeholder="Name Surname" autocomplete="name"></label>
+   <div class="btns"><button class="btn blue" id="hw-send" type="button">📨 Send to teacher</button><button class="btn ghost" id="reset-all" type="button">Reset whole lesson</button></div>
+   <div class="msg" id="hw-m" role="status"></div>
+   <p class="ins" style="margin-top:12px;font-size:14px">Your scores from the lesson tasks are sent together with your homework.</p>
+  </div>
+ </article>
+</section>
+</main>
+
+<footer><div class="wrap">Focus 4 · Unit 4 · 4.1 Vocabulary: shopping, phrasal verbs, shopping collocations, verb phrases. SB pp.52–53 · WB pp.52–53.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='f4u41-shopping';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.v=st.v||{};st.sc=st.sc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* canonical form: contractions expanded, punctuation removed, were=was */
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/\bwere\b/g,'was').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+
+/* ---------- tasks ---------- */
+const TASKS={
+sb1:{n:'01',src:'SB 52 · ex 1',title:'Show what you know: for, in, on, to or up',kind:'gap',
+ ins:'Complete the sentences with for, in, on, to or up. Then tick the ones that are true for you and compare with a partner.',
+ items:[['I only buy clothes that are reduced or ___ special offer.',['on']],
+ ['I pay more attention ___ price than fashion.',['to']],
+ ['I often buy clothes ___ charity shops or vintage shops.',['in']],
+ ['I buy designer clothes and brands are important ___ me.',['to']],
+ ['I never manage to pick ___ a bargain in the sales.',['up']],
+ ['I look for clothes that are good quality and will last ___ ages.',['for']]]},
+sb5:{n:'06',src:'SB 53 · ex 5 · Word Store 4A',title:'Phrasal verbs: complete the particles',kind:'gap',
+ ins:'Complete Word Store 4A with the particles of the phrasal verbs in red in the text (press 🔴 above the text to see them).',
+ items:[['pay ___ (for)',['out']],['check ___ ___',['up','on']],['shop ___',['around']],['spring ___',['up']],['cut ___ ___',['down','on']],['put something ___',['aside']],['send something ___',['back']],['look ___ ___',['out','for']]]},
+sb6:{n:'07',src:'SB 53 · ex 6',title:'Replace with a phrasal verb',kind:'gap',
+ ins:'Replace the words in brackets with the correct form of a phrasal verb from Word Store 4A. Then answer the questions about the text.',
+ ex:"It's good to pay out for local brands to support local producers.",
+ items:[['Why is it worth ___ ___ ___ local brands? (spending more on)',['paying','out','for']],
+ ['Why should ___ ___ ___ employment policies influence where you shop? (finding information about)',['checking','up','on']],
+ ['Why is it a good idea to ___ ___ for places that recycle? (look in different shops)',['shop','around']],
+ ['Why might you ask a shop assistant to ___ an item ___ for you? (reserve)',['put','aside']],
+ ["Why don't you ___ ___ ___ carbon emissions when you shop online? (reduce)",['cut','down','on']],
+ ['Why should you ___ ___ ___ sports clothes made from recycled materials? (look carefully for)',['look','out','for']]]},
+sb7:{n:'08',src:'SB 53 · ex 7 · Word Store 4B',title:'Shopping collocations',kind:'gap',
+ ins:'Complete Word Store 4B with the words in the text (press 🟢 above the text).',
+ items:[['local ___',['brands|brand']],['chain ___',['stores|store']],['bargain ___',['prices|price']],['ethical ___',['values|value']],['responsible ___',['attitudes|attitude']],['impulse ___',['purchases|purchase']],['online ___',['shopping']],['mass-produced ___',['products|product']]]},
+sb9:{n:'10',src:'SB 53 · ex 9 · Word Store 4C',title:'Verb phrases',kind:'gap',
+ ins:'Complete Word Store 4C with the verbs from the highlighted phrases in the text (press 🟡 above the text).',
+ items:[['___ on a limited budget',['be']],['___ bargain-hunting',['go']],['___ local producers',['support']],['___ a bad reputation',['have']],['___ yourself to something',['treat']],['___ your PIN',['enter']]]},
+sb10:{n:'11',src:'SB 53 · ex 10',title:'Complete with the verbs from Word Store 4C',kind:'gap',
+ ins:'Complete the sentences with the correct form of the verbs in Word Store 4C. Are the sentences true for you? Compare with a partner.',
+ items:[["I'm not good at ___ on a limited budget.",['being']],
+ ['When I get birthday money, I like to ___ myself to something nice.',['treat']],
+ ['I agree with the idea of ___ local producers.',['supporting']],
+ ["I can't be bothered to ___ bargain-hunting.",['go']],
+ ["I don't think chain stores care if they ___ a bad reputation.",['have']],
+ ["I'm always very cautious when I ___ my PIN in public.",['enter']]]},
+wb1:{n:'14',src:'WB 52 · ex 1',title:'Shop shop shop! Complete the words',kind:'gap',
+ ins:'Complete each gap with one word. The first letters are given.',
+ ex:"If the price is low, I'll buy it, even if I don't need it.",
+ items:[["I can't resist a ___ (b…)!",['bargain']],
+ ['I love going to the ___ (s…) to see what I can ___ (p…) up!',['sales','pick']],
+ ["I'm good with money. I look for things that are on ___ (s…) offer.",['special']],
+ ['I go to ___ (c…) shops too. You can find brilliant second-hand stuff there.',['charity']],
+ ["It's worth paying a bit more for something that's good ___ (q…) that will ___ (l…) for ages.",['quality','last']],
+ ["I'm not bothered by ___ (f…). Who cares about being on trend?",['fashion']],
+ ['I love stuff from years ago, so I go to ___ (v…) shops.',['vintage']],
+ ['You can get great ___ (d…) clothes in the best ones!',['designer']],
+ ['I buy things for the ___ (b…). I think people look at labels.',['brand|brands']],
+ ['Sometimes things are ___ (r…), so I don’t spend so much.',['reduced']]]},
+wb2:{n:'15',src:'WB 52 · ex 2',title:'Complete the phrasal verbs',kind:'gap',
+ ins:'Complete the phrasal verbs in the sentences with the correct particles.',
+ ex:'Emily checked up on the best online sites before she bought anything.',
+ items:[["Don't just buy something in the first place you go to; shop ___ a bit and make sure you get the best price.",['around']],
+ ["Katia is going to a wedding next month, so she's looking ___ for some red shoes to go with her outfit.",['out']],
+ ["We spend loads on eating out in restaurants. We've got to cut ___ on the amount we spend.",['down']],
+ ["I ordered some shoes online, but they're too small, so I'm going to send them ___ and get a refund.",['back']],
+ ["When they went into town, they saw that two new clothes shops had sprung ___ on the same street.",['up']],
+ ["Matt wasn't sure about the suit, so the shop assistant agreed to put it ___ for 24 hours.",['aside']],
+ ["Maxine is always happy to pay ___ for expensive sunglasses. I wouldn't spend that much!",['out']]]},
+wb3:{n:'16',src:'WB 52 · ex 3',title:'Free advice for careful consumers',kind:'gap',
+ ins:'Complete the advice with five of the phrasal verbs from exercise 2. Change the form if necessary.',
+ ex:'If you are going to pay out for an expensive new phone…',
+ items:[["First ___ ___ on the manufacturer's plans: they may be bringing out a new model soon.",['check','up']],
+ ['You should also ___ ___, as prices vary between companies.',['shop','around']],
+ ['Before you sign a contract for a new phone plan, ___ ___ ___ any potential disadvantages.',['look','out','for']],
+ ['Could you get a cheaper deal if you ___ ___ ___ the number of messages you send?',['cut','down','on']],
+ ["If you don't like the phone when it arrives, ___ it ___ immediately.",['send','back']]]},
+wb4:{n:'17',src:'WB 52 · ex 4',title:'Collocations: match them to the definitions',kind:'sel',
+ ins:'Choose the collocation for each definition. (e.g. things that are made cheaply and in big quantities using machines = mass-produced products)',
+ opts:['impulse purchases','chain store','online shopping','bargain prices','ethical values','local brands','responsible attitude'],
+ items:[['things that you buy without planning to','impulse purchases'],['one of a group of shops owned by the same company','chain store'],['buying things from websites','online shopping'],['when the cost of something is less than usual, or very low','bargain prices'],['morally correct beliefs about what is right and wrong','ethical values'],['products made in a particular region or area','local brands'],['when your approach to things is sensible and can be trusted','responsible attitude']]},
+wb5:{n:'18',src:'WB 53 · ex 5',title:'An interview about shopping',kind:'gap',
+ ins:'Complete the interview with the collocations from exercise 4.',
+ ex:'A: Do you think it’s important to support brands that promote ethical values?',
+ items:[['A: What about ___? Are there any businesses round here that sell products made in this area?',['local brands']],
+ ['B: We mostly have high-street shops, you know, the usual ___.',['chain stores']],
+ ['B: That’s why I think ___ is so great. There are lots of websites where you can buy cool stuff.',['online shopping']],
+ ['A: But don’t you think the Internet encourages ___? It’s so easy to buy things you weren’t intending to.',['impulse purchases']],
+ ['A: Where do you shop for ___? B: I think you get the best deals online, too.',['bargain prices']],
+ ['B: The only things you can get in town are the ___ that everyone buys.',['mass-produced products']],
+ ['A: Would you say you have a ___ to shopping and buying things?',['responsible attitude']]]},
+wb6:{n:'19',src:'WB 53 · ex 6',title:'Word Store 4C: choose A, B or C',kind:'mc',ab:true,
+ ins:"Choose A, B or C to complete the sentences. (e.g. I'm saving up for my holiday, so I am on a limited budget at the moment.)",
+ items:[['When you’re ready to pay, ___ your PIN in the machine.',['type','enter','give'],1,'enter your PIN'],
+ ['Some shops ___ a bad reputation, but actually they’re pretty good.',['give','do','have'],2,'have a bad reputation'],
+ ['You’ve worked really hard. You should ___ yourself to something nice.',['pay','give','treat'],2,'treat yourself to something'],
+ ['There’s a great market here on Sunday mornings. It’s a brilliant place to ___ bargain-hunting.',['find','look','go'],2,'go bargain-hunting'],
+ ['It’s important to ___ local producers, so I avoid supermarkets and chain stores.',['support','spend','buy'],0,'support local producers']]},
+wb7:{n:'20',src:'WB 53 · ex 7 · Show what you’ve learnt',title:'Green Wardrobe: our story',kind:'gap',
+ ins:'Read the text and complete each gap with one word.',
+ items:[['Green Wardrobe is for people who care about the planet. Our customers love our ethical ___!',['values']],
+ ['Buying our organic clothes can help you cut ___ on the damage you do to the environment.',['down']],
+ ['We sell bags and jewellery made in our town because we believe in ___ local producers.',['supporting']],
+ ['Everything is hand-made: nothing in our shop is ___-produced.',['mass']],
+ ["If you don't like something, you can send it ___ within 30 days.",['back']],
+ ['You can cancel an order if it was an ___ purchase and you regret it later.',['impulse']],
+ ['If you are on a limited ___, check our sale section.',['budget']],
+ ["There's no need to ___ around: if you find the same item cheaper somewhere else, we'll refund the difference.",['shop']],
+ ['Our ___ prices will surprise you!',['bargain']],
+ ['Why not treat ___ to one of our silk scarves?',['yourself']]]},
+'x-pv':{n:'22',src:'★ Extra practice',title:'Phrasal verbs: what do they mean?',kind:'sel',
+ ins:'Choose the phrasal verb for each meaning.',
+ opts:['pay out','check up on','shop around','spring up','cut down on','put aside','send back','look out for'],
+ items:[['to reduce the amount of something','cut down on'],['to keep something for a customer until later','put aside'],['to spend a lot of money on something','pay out'],['to try to notice or find something','look out for'],['to return something to the place it came from','send back'],['to find out information about somebody or something','check up on'],['to appear or start suddenly','spring up'],['to compare prices in different shops before you buy','shop around']]},
+'x-odd':{n:'23',src:'★ Extra practice',title:'Odd one out',kind:'mc',
+ ins:'Which word does NOT go with the phrase?',
+ items:[['Which verb does NOT go with “a bargain”?',['pick up','find','spend'],2,'We pick up / find / get a bargain. We spend money.'],
+ ['Which word does NOT go with “prices”?',['bargain','low','impulse'],2,'We say impulse purchases, not impulse prices.'],
+ ['Which word does NOT go with “shopping”?',['online','window','chain'],2,'We say chain stores.'],
+ ['Which verb does NOT go with “a bad reputation”?',['have','get','enter'],2,'We enter a PIN.'],
+ ['Which word does NOT go with “shops”?',['charity','vintage','impulse'],2,'charity shops, vintage shops, but impulse purchases.'],
+ ['Which word does NOT go with “clothes”?',['designer','second-hand','ethical'],2,'We say ethical values or ethical brands.'],
+ ['Which is the opposite of “mass-produced”?',['hand-made','reduced','throw-away'],0,'Hand-made products are made by people, not machines.'],
+ ['Which phrase means “I don’t have much money to spend”?',["I'm on a limited budget.","I'm on special offer.","I'm on trend."],0,'be on a limited budget']]},
+'x-err':{n:'24',src:'★ Extra practice',title:'Correct the mistakes',kind:'open',
+ ins:'Each sentence has one mistake. Write the correct sentence.',
+ items:[['I always shop about before I buy a new phone.','I always…','I always shop around before I buy a new phone.'],
+ ['Can you put this jacket away for me until tomorrow?','Can you…','Can you put this jacket aside for me until tomorrow?|Can you put aside this jacket for me until tomorrow?'],
+ ['My parents want to cut down at the money we spend on clothes.','My parents…','My parents want to cut down on the money we spend on clothes.'],
+ ["I'm in a limited budget this month.","I'm…","I'm on a limited budget this month."],
+ ['Let’s make bargain-hunting at the market on Sunday!','Let’s…','Let’s go bargain-hunting at the market on Sunday!'],
+ ['The shoes were too small, so I sent them away.','The shoes…','The shoes were too small, so I sent them back.'],
+ ['Type your PIN and press OK.','Enter…','Enter your PIN and press OK.'],
+ ['I treated me to a new pair of trainers.','I treated…','I treated myself to a new pair of trainers.']]}
+};
+
+/* ---------- engine ---------- */
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);$('score').textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${t.src}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=st.v[id]||[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-i="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),22)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start,a],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" data-i="${n}" placeholder="${esc(start)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="sentence ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:14px">Other correct answers are possible: if your sentence is marked red, compare it with the answer or ask your teacher.</p></div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="ending ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--blue)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABC'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💬 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+Object.entries(TASKS).forEach(([id,t])=>{const B={gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC}[t.kind];B&&B(id,t)});
+totals();
+
+/* ---------- tabs ---------- */
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab||'1');
+
+/* ---------- timers & decks ---------- */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+/* ---------- word list ---------- */
+const QUIZLET_URL='';
+const WORDS=[
+['Basics','on special offer','sold at a lower price for a short time','по акції'],
+['Basics','reduced','cheaper than before','уцінений'],
+['Basics','the sales','a time when shops sell things cheaper','розпродаж'],
+['Basics','pick up a bargain','buy something good for a low price','вдало купити щось дешево'],
+['Basics','charity shop','a shop that sells second-hand things to raise money for people in need','благодійний магазин'],
+['Basics','vintage shop','a shop that sells old, stylish clothes','вінтажний магазин'],
+['Basics','designer clothes','expensive clothes made by a famous designer','дизайнерський одяг'],
+['Basics','brand','the name of a product made by a company','бренд, марка'],
+['Basics','good quality','well made','якісний'],
+['Basics','last for ages','be used for a long time without getting old or broken','служити дуже довго'],
+['Basics','second-hand','used before by someone else','вживаний, секонд-хенд'],
+['4A','pay out (for)','spend a lot of money on something','викласти гроші (за)'],
+['4A','check up on','find out information about somebody or something','перевіряти, дізнаватися про'],
+['4A','shop around','compare prices in different shops before you buy','порівнювати ціни в різних магазинах'],
+['4A','spring up','appear or start suddenly','раптово з’являтися'],
+['4A','cut down on','reduce the amount of something','скорочувати, зменшувати'],
+['4A','put something aside','keep something for a customer until later','відкласти (товар)'],
+['4A','send something back','return something to the place it came from','повернути, відправити назад'],
+['4A','look out for','try to notice or find something','шукати, звертати увагу на'],
+['4B','local brands','products made in a particular region or area','місцеві бренди'],
+['4B','chain store','one of a group of shops owned by the same company','мережевий магазин'],
+['4B','bargain prices','prices that are much lower than usual','дуже вигідні ціни'],
+['4B','ethical values','morally correct beliefs about right and wrong','етичні цінності'],
+['4B','responsible attitude','a sensible approach that can be trusted','відповідальне ставлення'],
+['4B','impulse purchase','something you buy without planning to','імпульсивна покупка'],
+['4B','online shopping','buying things from websites','онлайн-шопінг'],
+['4B','mass-produced products','things made cheaply in big quantities by machines','товари масового виробництва'],
+['4C','be on a limited budget','not have much money to spend','мати обмежений бюджет'],
+['4C','go bargain-hunting','look for things at low prices','шукати вигідні покупки'],
+['4C','support local producers','buy from people who make things in your area','підтримувати місцевих виробників'],
+['4C','have a bad reputation','be thought of badly by people','мати погану репутацію'],
+['4C','treat yourself to something','buy something nice for yourself','побалувати себе (чимось)'],
+['4C','enter your PIN','type your secret number when you pay by card','ввести PIN-код'],
+['Fact file','throw-away society','a society where people throw things away very quickly','суспільство «купи й викинь»'],
+['Fact file','synthetic fabrics','materials such as nylon and polyester','синтетичні тканини'],
+['Fact file','textile waste','old clothes and fabrics that are thrown away','текстильні відходи'],
+['Fact file','decompose','break down naturally over time','розкладатися'],
+['Fact file','polluter','a person or company that makes air, water or land dirty','забруднювач']];
+const sayEN=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+{let grp='All',order=WORDS.slice();const G=['All','Basics','4A','4B','4C','Fact file'];
+ const draw=()=>{$('wc-f').innerHTML=G.map(g=>`<button type="button" class="chip${g===grp?' on':''}" data-g="${g}">${g}</button>`).join('');
+  $('wcards').innerHTML=order.filter(w=>grp==='All'||w[0]===grp).map(([g,t,d,u])=>`<div class="wcard" tabindex="0" role="button" aria-label="${esc(t)}"><div class="wf"><span class="wg">${g}</span><b>${esc(t)}</b><button type="button" class="say" data-say="${esc(t)}" aria-label="listen">🔊</button></div><div class="wb"><span>${esc(d)}</span><i>${esc(u)}</i></div></div>`).join('')};
+ draw();
+ $('wc-f').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;draw()}});
+ $('wcards').addEventListener('click',e=>{const s=e.target.closest('.say');if(s){e.stopPropagation();sayEN(s.dataset.say);return}const c=e.target.closest('.wcard');if(c)c.classList.toggle('on')});
+ $('wcards').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.wcard');if(c){e.preventDefault();c.classList.toggle('on')}}});
+ $('wc-mix').addEventListener('click',()=>{order=shuffle(order);draw()});
+ $('wc-flip').addEventListener('click',()=>{const cs=[...document.querySelectorAll('.wcard')];const all=cs.every(c=>c.classList.contains('on'));cs.forEach(c=>c.classList.toggle('on',!all))});
+ if(QUIZLET_URL){$('ql').href=QUIZLET_URL;$('ql').hidden=false}}
+
+/* ---------- text highlights ---------- */
+document.querySelectorAll('[data-hl]').forEach(b=>b.addEventListener('click',()=>{const e=$('essay'),c='show-'+b.dataset.hl,on=!e.classList.contains(c);e.classList.toggle(c,on);b.classList.toggle('on',on)}));
+
+/* ---------- book text (saved locally) ---------- */
+{const BK='f4u41-booktext',E=$('essay'),MINE=E.innerHTML,box=$('bk-box'),ta=$('bk-ta'),sw=$('bk-sw');
+ let txt='';try{txt=localStorage.getItem(BK)||''}catch(e){}
+ const HL=[['pv',/\b(pay(?:s|ing)? out|paid out|check(?:s|ed|ing)? up on|shop(?:s|ped|ping)? around|(?:spring|sprang|sprung|springs) up|cut(?:s|ting)? down on|put(?:s|ting)?(?: \w+)? aside|send(?:s|ing)? \w+ back|sent \w+ back|send back|look(?:s|ed|ing)? out for)\b/gi],
+  ['col',/\b(local brands?|chain stores?|bargain prices?|ethical values|responsible attitudes?|impulse purchases?|online shopping|mass-produced products)\b/gi],
+  ['vp',/\b((?:are|is|be|am) on a limited budget|go(?:ing)? bargain-hunting|support(?:ing)? local producers|ha(?:ve|s|ving) a bad reputation|treat(?:ing|s)? yourself to|enter(?:ing)? your PIN)\b/gi]];
+ const render=t=>t.replace(/\r/g,'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(p=>{let h=esc(p);HL.forEach(([c,re])=>{h=h.replace(re,`<span class="${c}">$1</span>`)});const head=p.length<60&&!/[.!?]$/.test(p);return head?`<h4>${h}</h4>`:`<p>${h}</p>`}).join('');
+ const show=w=>{E.innerHTML=w==='book'&&txt?render(txt):MINE;$('bk-book').classList.toggle('on',w==='book');$('bk-mine').classList.toggle('on',w!=='book')};
+ const sync=()=>{sw.hidden=!txt;$('bk-open').hidden=!!txt};sync();if(txt)show('book');
+ const open=()=>{ta.value=txt;box.hidden=false;ta.focus()};
+ $('bk-open').addEventListener('click',open);$('bk-edit').addEventListener('click',open);$('bk-cancel').addEventListener('click',()=>box.hidden=true);
+ $('bk-save').addEventListener('click',()=>{txt=ta.value.trim();try{txt?localStorage.setItem(BK,txt):localStorage.removeItem(BK)}catch(e){}box.hidden=true;sync();show(txt?'book':'mine')});
+ $('bk-del').addEventListener('click',()=>{txt='';ta.value='';try{localStorage.removeItem(BK)}catch(e){}box.hidden=true;sync();show('mine')});
+ $('bk-book').addEventListener('click',()=>show('book'));$('bk-mine').addEventListener('click',()=>show('mine'))}
+
+/* ---------- wardrobe ---------- */
+{const IT=[['👕','T-shirts'],['👖','pairs of jeans'],['👔','smart shirts'],['🧥','jackets'],['👟','pairs of trainers'],['🧦','pairs of socks'],['👗','dresses or skirts'],['🧢','caps and hats']];st.wr=st.wr||{};
+ const Q=[['too few','too few'],['enough','enough'],['too many','too many']];
+ const draw=()=>{$('wardrobe').innerHTML=IT.map(([e,n],k)=>`<div class="wr"><span class="wr-i">${e}</span><span class="wr-n">${n}</span><span class="wr-b">${Q.map(([q])=>`<button type="button" class="chip${st.wr[k]===q?' on':''}" data-k="${k}" data-q="${q}">${q}</button>`).join('')}</span></div>`).join('')+`<div class="wr-out">${IT.map(([e,n],k)=>st.wr[k]?`<span>I have ${st.wr[k]} ${n}.</span>`:'').join('')||'<i>Your sentences appear here.</i>'}</div>`};
+ draw();$('wardrobe').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;st.wr[b.dataset.k]=b.dataset.q;save();draw();sayEN(`I have ${b.dataset.q} ${IT[b.dataset.k][1]}.`)})}
+
+/* ---------- six ways ---------- */
+{const W=['Shop locally','Choose brands with ethical values','Make a list','Think about how you shop','Choose natural materials','Go for second-hand goods'];st.ways=st.ways||{};
+ const M=[['✓','I do this already'],['?','I’m not sure'],['!','Good idea']];
+ const draw=()=>{$('ways').innerHTML=W.map((w,k)=>`<div class="way"><span class="wn">${k+1}</span><b>${w}</b><span class="wb3">${M.map(([m,t])=>`<button type="button" class="mk${st.ways[k]===m?' on':''}" data-k="${k}" data-m="${m}" title="${t}">${m}</button>`).join('')}</span></div>`).join('')};
+ draw();$('ways').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.ways[b.dataset.k]=b.dataset.m;save();draw()})}
+
+/* ---------- decks ---------- */
+deck(['My favourite chain store is …','A synthetic fabric I am wearing at the moment is …','Impulse purchases are not a good idea because …','We live in a throw-away society because …','The last time I did some online shopping, I bought …','A shop near here that always has bargain prices is …'],'st-q','st-n',q=>`${esc(q)}<small>Finish the sentence. Is it true for your partner?</small>`);
+deck(['Your favourite jeans are 50% off, but you already have three pairs.','You bought a jacket online, but it looks different in real life.','You want new trainers, but you are on a limited budget this month.','A shop assistant says the hoodie you like will be sold out tomorrow.','Your friend wants to go bargain-hunting every weekend.','A cheap chain store has a bad reputation for working conditions.','You find a great vintage coat, but it is a bit too big.','Your grandma gives you money: “Treat yourself to something nice!”','A new phone model is coming out next month.','A T-shirt made from recycled bottles costs twice as much as a normal one.'],'d-q','d-n',q=>`${esc(q)}<small>What would you do? Why?</small>`,timerUI('d-t','d-s',90));
+
+/* ---------- shopper quiz ---------- */
+{const Q=[['You get 1,000 hryvnias for your birthday. You…',[['put it aside and shop around for the best deal.','S'],['treat yourself to something nice the same day.','I'],['look for something special in a vintage or charity shop.','E']]],
+ ['You see trainers you love, but they are expensive. You…',[['check up on the prices online first.','S'],['enter your PIN immediately: you need them!','I'],['ask yourself if you really need them. Maybe second-hand?','E']]],
+ ['The sales start tomorrow. You…',[['make a list and go bargain-hunting early.','S'],['buy lots of things you didn’t plan to buy.','I'],['stay at home: the sales make us a throw-away society.','E']]],
+ ['A new chain store has sprung up in your town. You…',[['compare its prices with other shops.','S'],['go in and pick up three T-shirts.','I'],['check if it has ethical values and a good reputation.','E']]],
+ ['For you, online shopping is…',[['great for finding bargain prices.','S'],['dangerous: too many impulse purchases!','I'],['OK, but I try not to send things back because of the emissions.','E']]],
+ ['Your favourite clothes are…',[['good quality things that last for ages.','S'],['whatever is on trend this week.','I'],['hand-made things from local brands.','E']]]];
+ const R={S:['🧠','Smart shopper','You are careful with money. You shop around, look out for bargain prices and don’t pay out for things you don’t need.'],I:['🛍','Impulse buyer','You love treating yourself to new things! Try to cut down on impulse purchases: make a list and ask the shop to put things aside while you decide.'],E:['🌱','Eco warrior','You care about the planet. You support local producers, go for second-hand goods and choose brands with ethical values.']};
+ let a={};const box=$('pq');
+ const draw=()=>{const done=Object.keys(a).length===Q.length;
+  box.innerHTML=Q.map(([q,o],k)=>`<div class="pq-q"><b>${k+1}. ${esc(q)}</b><div class="pq-o">${o.map(([t,v],j)=>`<button type="button" class="pq-b${a[k]===j?' on':''}" data-k="${k}" data-j="${j}"><span>${'abc'[j]}</span>${esc(t)}</button>`).join('')}</div></div>`).join('')+(done?(()=>{const c={S:0,I:0,E:0};Object.entries(a).forEach(([k,j])=>c[Q[k][1][j][1]]++);const top=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];const r=R[top];return `<div class="pq-r"><span class="pq-e">${r[0]}</span><div><b>You are a ${r[1]}!</b><p>${esc(r[2])}</p><small>🧠 ${c.S} · 🛍 ${c.I} · 🌱 ${c.E}</small></div></div><div class="btns"><button class="btn ghost" type="button" id="pq-r">Try again</button></div>`})():'')};
+ draw();
+ box.addEventListener('click',e=>{if(e.target.id==='pq-r'){a={};draw();return}const b=e.target.closest('.pq-b');if(!b)return;const was=Object.keys(a).length;a[b.dataset.k]=+b.dataset.j;draw();if(was<Q.length&&Object.keys(a).length===Q.length){const r=box.querySelector('.pq-r');r&&r.scrollIntoView({behavior:'smooth',block:'center'})}})}
+
+/* ---------- homework ---------- */
+{const RB=['A product or service that you got for a bargain price','A product or service that you paid out for','A product or service you shopped around for','A product or service which you found through online shopping','A product or service that you got in a chain store','A product that was an impulse purchase'];st.rb=st.rb||[];
+ $('rb').innerHTML=RB.map((r,k)=>`<label class="rb-r"><span>${esc(r)}</span><input class="g" data-k="${k}" value="${esc(st.rb[k]||'')}" placeholder="e.g. my headphones" autocomplete="off"></label>`).join('');
+ $('rb').addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;st.rb[i.dataset.k]=i.value;save();chk()});
+ const ta=$('hw-ta'),nm=$('hw-name');if(st.hw)ta.value=st.hw;if(st.who)nm.value=st.who;
+ const C=[['ck1','80–120 words',''],['ck2','8+ words from the lesson','phrasal verbs, collocations, verb phrases'],['ck3','2+ phrasal verbs','shop around, cut down on…'],['ck4','Part A: 6 answers','Remember better']];
+ $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b>${s?' · '+esc(s):''}<span class="found"></span></div>`).join('');
+ const PV=[['pay out',/\b(pay(s|ing)?|paid) out\b/],['check up on',/\bcheck(s|ed|ing)? up on\b/],['shop around',/\bshop(s|ped|ping)? around\b/],['spring up',/\b(spring|springs|sprang|sprung|springing) up\b/],['cut down on',/\bcut(s|ting)? down on\b/],['put aside',/\bput(s|ting)? (\w+ ){0,2}aside\b/],['send back',/\b(send|sends|sent|sending) (\w+ ){0,2}back\b/],['look out for',/\blook(s|ed|ing)? out for\b/]];
+ const OT=[['local brand',/\blocal brands?\b/],['chain store',/\bchain (stores?|shops?)\b/],['bargain prices',/\bbargain prices?\b/],['ethical values',/\bethical values?\b/],['responsible attitude',/\bresponsible attitudes?\b/],['impulse purchase',/\bimpulse (purchases?|buy(s|ing)?)\b/],['online shopping',/\bonline shopping\b/],['mass-produced',/\bmass[- ]produced\b/],['limited budget',/\blimited budget\b/],['bargain-hunting',/\bbargain[- ]hunting\b/],['local producers',/\blocal producers?\b/],['bad reputation',/\bbad reputation\b/],['treat yourself',/\btreat(s|ed|ing)? (myself|yourself|himself|herself|ourselves|themselves)\b/],['PIN',/\b(enter|type)(s|ed|ing)? (my|your|the|a) pin\b/],['special offer',/\bspecial offer\b/],['charity shop',/\bcharity shops?\b/],['vintage',/\bvintage\b/],['designer clothes',/\bdesigner (clothes|brands?)\b/],['second-hand',/\bsecond[- ]hand\b/],['the sales',/\bthe sales\b/],['bargain',/\b(a|pick(ed)? up a|find a|got a) bargain\b/],['good quality',/\bgood quality\b/],['last for ages',/\blast(s|ed)? for ages\b/],['throw-away',/\bthrow[- ]away\b/],['reduced',/\breduced\b/]];
+ const chk=()=>{const t=ta.value.toLowerCase().replace(/[’`]/g,"'");const wc=(ta.value.trim().match(/\S+/g)||[]).length;
+  const pv=PV.filter(([,r])=>r.test(t)).map(x=>x[0]),ot=OT.filter(([,r])=>r.test(t)).map(x=>x[0]);const all=[...pv,...ot];const rb=RB.filter((_,k)=>(st.rb[k]||'').trim()).length;
+  const set=(id,ok,f)=>{$(id).classList.toggle('done',ok);$(id).querySelector('.found').textContent=f};
+  set('ck1',wc>=80&&wc<=120,wc+' words');set('ck2',all.length>=8,all.length?all.length+' found':'');set('ck3',pv.length>=2,pv.length?pv.length+' found':'');set('ck4',rb===6,rb+'/6');
+  $('hw-found').innerHTML=all.map(w=>`<span>${esc(w)}</span>`).join('');$('hw-wc').textContent=wc+' words';st.hw=ta.value;save();return{wc,all,pv,rb}};
+ ta.addEventListener('input',chk);nm.addEventListener('input',()=>{st.who=nm.value;save()});chk();
+ $('hw-send').addEventListener('click',()=>{const name=nm.value.trim(),m=$('hw-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(!ta.value.trim()&&!st.rb.some(x=>x&&x.trim())){m.className='msg no';m.textContent='Your homework is empty.';ta.focus();return}
+  const r=chk();const sc=Object.keys(TASKS).filter(k=>st.sc[k]).map(k=>`• ${TASKS[k].src}: ${st.sc[k].s}/${st.sc[k].m}`).join('\n')||'(no tasks checked)';
+  const rbT=RB.map((x,k)=>`• ${x}: ${(st.rb[k]||'—').trim()||'—'}`).join('\n');
+  const msg=`🛍 Focus 4 · 4.1 Shopping around: HOMEWORK\n👤 ${name}\n\n📝 Part A · Remember better:\n${rbT}\n\n✍️ Part B · ${r.wc} words · lesson words: ${r.all.length} (${r.all.join(', ')})\n\n${ta.value.trim()}\n\n📊 Lesson scores:\n${sc}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;m.className='msg';m.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`};
+  const b=$('hw-send');b.disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Your teacher has got your homework.'}).catch(fallback).finally(()=>{b.disabled=false})});
+ let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
+
+}
+</script>
+<script>(()=>{const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* confetti */
+const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);const cx=cv.getContext('2d');let P=[],run=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};size();addEventListener('resize',size);
+const COL=['#3BB273','#F1C15A','#8A3FA8','#E4574B','#5CC3DE','#FF9BD2'];
+function burst(x,y,n=60,sp=7){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random());P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.6,r:3+Math.random()*4,c:COL[i%COL.length],t:0,rot:Math.random()*6,sh:Math.random()<.5})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<90&&p.y<innerHeight+20);P.forEach(p=>{p.t++;p.vy+=.25;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;cx.save();cx.globalAlpha=Math.max(0,1-p.t/90);cx.fillStyle=p.c;cx.translate(p.x,p.y);cx.rotate(p.rot);p.sh?cx.fillRect(-p.r,-p.r/2,p.r*2,p.r):(cx.beginPath(),cx.arc(0,0,p.r*.8,0,7),cx.fill());cx.restore()});if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+let live=false;setTimeout(()=>live=true,800);
+/* full-marks watcher */
+document.querySelectorAll('article.task').forEach(a=>{const res=a.querySelector('[data-res]');if(!res)return;
+ const upd=()=>{const m=res.textContent.match(/(\d+)\s*\/\s*(\d+)/);const full=m&&m[1]===m[2]&&+m[2]>0;const was=a.classList.contains('done-all');a.classList.toggle('done-all',!!full);if(full&&!was&&live){const [x,y]=at(res);burst(x,y,90,9)}};
+ new MutationObserver(upd).observe(res,{childList:true,characterData:true,subtree:true});upd()});
+/* sparkle on correct option */
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;setTimeout(()=>{if(b.classList.contains('ok')){const [x,y]=at(b);burst(x,y,18,4)}},30)});
+document.addEventListener('click',e=>{if(e.target.matches('[data-check]'))setTimeout(()=>{e.target.closest('article').querySelectorAll('.g.ok').forEach((g,i)=>{if(i<12){const [x,y]=at(g);setTimeout(()=>burst(x,y,8,3),i*40)}})},30)});
+/* progress bar + level */
+const nav=document.querySelector('nav.tabs'),sc=$('score');const pg=document.createElement('div');pg.className='prog';pg.innerHTML='<i></i>';nav.appendChild(pg);
+const lv=document.createElement('span');lv.className='lvl';lv.title='Your level';sc.after(lv);let lastL='';
+const prog=()=>{const m=sc.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const f=+m[2]?m[1]/m[2]:0;pg.firstChild.style.width=(f*100)+'%';const L=f>=.95?'🏆':f>=.7?'🚀':f>=.4?'🔥':f>0?'🌱':'🥚';if(L!==lastL){lv.textContent=L;if(lastL&&live){lv.classList.remove('bump');void lv.offsetWidth;lv.classList.add('bump');if(L==='🏆'){const [x,y]=at(lv);burst(x,y,140,11)}}lastL=L}};
+new MutationObserver(prog).observe(sc,{childList:true,characterData:true,subtree:true});prog();
+/* reveal on scroll */
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});document.querySelectorAll('article.task,.banner').forEach(a=>{a.classList.add('rv');io.observe(a)})}
+/* tab enter animation */
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const s=document.querySelector(`[data-part="${b.dataset.tab}"]`);if(!s)return;s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}));
+/* hero particles */
+if(!RM){const h=document.querySelector('.hero');const S=['+','−','?','!','⚖'];for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='pm';sp.textContent=S[i%S.length];sp.style.left=(Math.random()*96)+'%';sp.style.bottom='-20px';sp.style.color=['#3BB273','#E4574B','#F1C15A','#E6CCF2'][i%4];sp.style.fontSize=(18+Math.random()*22)+'px';sp.style.animationDuration=(7+Math.random()*8)+'s';sp.style.animationDelay=(-Math.random()*12)+'s';h.insertBefore(sp,h.firstChild)}}
+/* flip facts */
+document.querySelectorAll('button.flip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');if(b.classList.contains('on')){const [x,y]=at(b);burst(x,y,10,3)}}));
+/* photo in ex 2 */
+{const body=document.querySelector('#sb2 .body');if(body){const f=document.createElement('figure');f.className='polaroid ph-right';f.innerHTML='<img src="img/room.jpg" alt="A first-year student laughing in his room in halls" width="345" height="215"><figcaption>life in halls 🎧</figcaption>';body.insertBefore(f,body.firstChild);const cl=document.createElement('div');cl.className='sb2-clear';body.querySelector('.ins').after(cl)}}
+/* balance for brainstorm */
+{const box=document.querySelector('#x-sort .body');if(box){const d=document.createElement('div');d.className='bal';d.innerHTML='<div class="side for"><b id="bf">0</b>FOR ➕</div><svg viewBox="0 0 220 150" aria-hidden="true"><rect x="105" y="40" width="10" height="96" rx="5" fill="var(--mute)"/><path d="M80 140h60l-8-10H88z" fill="var(--mute)"/><g class="beam" id="beam"><rect x="20" y="35" width="180" height="9" rx="4.5" fill="#F1C15A"/><path d="M30 40 L12 96 M30 40 L48 96 M190 40 L172 96 M190 40 L208 96" stroke="var(--mute)" stroke-width="2"/><path d="M6 96h48a24 14 0 0 1-48 0z" fill="#3BB273"/><path d="M166 96h48a24 14 0 0 1-48 0z" fill="#E4574B"/><text x="30" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#3BB273">+</text><text x="190" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#E4574B">−</text></g><circle cx="110" cy="38" r="8" fill="#F1C15A"/></svg><div class="side ag"><b id="ba">0</b>AGAINST ➖</div><div class="msgb" id="bm">Sort the arguments and watch the scales.</div>';box.insertBefore(d,box.querySelector('ol.items'));
+ const upd=()=>{let f=0,a=0;box.querySelectorAll('.opts').forEach(o=>{const ok=o.querySelector('.opt.ok');if(ok)(ok.dataset.j==='0'?f++:a++)});$('bf').textContent=f;$('ba').textContent=a;const ang=Math.max(-14,Math.min(14,(a-f)*4));$('beam').style.transform=`rotate(${ang}deg)`;$('bm').textContent=f+a===0?'Sort the arguments and watch the scales.':f+a<8?'Keep going…':'Balanced! 4 for and 4 against: now choose your best 2–3 on each side.'};
+ box.addEventListener('click',()=>setTimeout(upd,40));box.querySelector('[data-reset]').addEventListener('click',()=>setTimeout(upd,40));upd()}}
+/* celebrate homework sent */
+{const m=$('hw-m');if(m)new MutationObserver(()=>{if(m.classList.contains('ok')){const [x,y]=at($('hw-send'));burst(x,y,160,12)}}).observe(m,{attributes:true,attributeFilter:['class']})}
+})();
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/B2/Focus%204/Unit%204';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>
