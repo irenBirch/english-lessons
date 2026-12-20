@@ -4,6 +4,8 @@ Interactive English lessons with exercises, self-check and grammar notes.
 
 | Lesson | Level | Folder |
 | --- | --- | --- |
+| Christmas & New Year lesson: words, traditions, going to, Christmas Boozle team game (Focus 1) | A2 | `focus1-christmas-lesson/` |
+| Save New Year! Christmas quest (Focus 1) | A2 | `focus1-christmas-quest/` |
 | Winter Wonderland: alphabet, school things, winter & Christmas words, games, quiz, dance breaks | Starters (Grade 1) | `starters-winter-wonderland/` |
 | Choices & Consequences (Spider-Man: No Way Home) | B2+ | `spider-man-b2/` |
 | Trial lesson, Focus 1 | A2 | `trial-lesson-focus1-a2/` |

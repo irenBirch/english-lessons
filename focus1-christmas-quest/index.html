@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Save New Year! · Christmas Quest · Focus 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@600&family=Nunito:wght@500;700;800;900&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0A1633;--night2:#16295E;--ice:#E8F3FF;--gold:#FFD447;--red:#E63946;--green:#2BA84A;--blue:#4FA3FF;--ink:#16213E;--mute:#5E6B8A;--card:#fff;--ok:#22A559;--no:#E63946;--line:#D6E4F5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:600 18px/1.45 "Nunito",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top,#22408A,var(--night) 60%) fixed;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.e{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-weight:400;line-height:1}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.hud{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin:0 -2px 16px;border-radius:0 0 18px 18px;background:rgba(10,22,51,.85);backdrop-filter:blur(8px);color:#fff}
+.hud .team{font-weight:800}.hud .pill{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:15px;display:flex;gap:6px;align-items:center}
+.hud .keys{display:flex;gap:4px;margin-left:auto}
+.hud .keys span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-weight:900;color:var(--gold)}
+.hud .keys span.got{background:var(--gold);color:var(--night);animation:pop .5s}
+h1,.title{font-family:"Mountains of Christmas",cursive;letter-spacing:.01em}
+.screen{animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{40%{transform:scale(1.14)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);margin:0 0 16px;border:3px solid #fff}
+/* start */
+.start{text-align:center;color:#fff;padding:20px 0}
+.start h1{font-size:clamp(52px,10vw,96px);margin:6px 0;color:var(--gold);text-shadow:0 4px 0 #8A5A00,0 10px 30px rgba(0,0,0,.4);line-height:1}
+.start .clock{width:200px;margin:0 auto;animation:bob 3s ease-in-out infinite}
+.start p{max-width:640px;margin:10px auto;font-size:19px;color:#DCE8FF}
+.start .story{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:16px;max-width:680px;margin:14px auto;text-align:left;color:#fff}
+.start input{font:800 20px inherit;padding:12px 16px;border-radius:14px;border:3px solid var(--gold);width:min(360px,100%);text-align:center}
+.btn{border:0;border-radius:16px;padding:12px 22px;font-weight:800;font-size:18px;background:var(--green);color:#fff;box-shadow:0 5px 0 #17733A;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #17733A}
+.btn.gold{background:var(--gold);color:var(--night);box-shadow:0 5px 0 #B8901C}
+.btn.red{background:var(--red);box-shadow:0 5px 0 #9E1F2A}
+.btn.ghost{background:#EEF3FA;color:var(--ink);box-shadow:0 5px 0 #C9D6E8}
+.btn.big{font-size:24px;padding:16px 34px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px}
+/* map */
+.map{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(#1B3778,#2D58A8 55%,#E8F3FF 56%);aspect-ratio:16/10;border:4px solid #fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0}
+.node .ic{width:clamp(56px,9vw,84px);height:clamp(56px,9vw,84px);border-radius:50%;display:grid;place-items:center;font-size:clamp(30px,5vw,44px);background:#fff;border:5px solid #C9D6E8;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .2s}
+.node .lb{background:rgba(10,22,51,.85);color:#fff;font-size:clamp(11px,1.6vw,14px);font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.node.open .ic{border-color:var(--gold);animation:glow 1.6s ease-in-out infinite}
+.node.open:hover .ic{transform:scale(1.1)}
+.node.done .ic{border-color:var(--ok)}.node.done .ic::after{content:"✓";position:absolute;margin:-44px -44px 0 0;background:var(--ok);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:900 16px "Nunito"}
+.node.lock{cursor:not-allowed}.node.lock .ic{filter:grayscale(1) brightness(.75)}
+.node.lock .ic::before{content:"🔒";position:absolute;font-size:22px;margin:40px 0 0 40px;font-family:"Noto Color Emoji",sans-serif}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(255,212,71,.35),0 8px 0 rgba(0,0,0,.25)}}
+.map-msg{text-align:center;color:#fff;margin:12px 0 0;font-size:18px}
+/* room */
+.room-h{display:flex;gap:14px;align-items:center;color:#fff;margin:0 0 12px}
+.room-h .ic{font-size:56px}.room-h h2{margin:0;font-family:"Mountains of Christmas",cursive;font-size:clamp(34px,6vw,52px);color:var(--gold);line-height:1}
+.room-h small{display:block;color:#C8D8F5;font-size:15px}
+.say{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.say .av{font-size:50px;flex:none;animation:bob 2.5s ease-in-out infinite}
+.say .bub{background:#FFF7DA;border:2px solid #F3D27A;border-radius:6px 20px 20px 20px;padding:12px 16px;font-size:17px}
+.task-t{font-size:20px;font-weight:900;margin:6px 0 10px}
+.q{margin:0 0 14px}.q b{display:block;margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-weight:700;box-shadow:0 4px 0 var(--line);transition:.15s}
+.opt:hover{transform:translateY(-2px)}
+.opt.ok{border-color:var(--ok);background:#E2F7EA;box-shadow:0 4px 0 #8BD3A7;animation:pop .4s}
+.opt.no{border-color:var(--no);background:#FDE4E6;animation:shake .4s}
+.opt:disabled{cursor:default;transform:none}
+.letter{background:#FFFDF5;border-radius:6px;padding:18px 22px;box-shadow:0 10px 20px -10px rgba(0,0,0,.3);font-family:"Caveat","Comic Sans MS",cursive;font-size:22px;line-height:1.45;transform:rotate(-1deg);border-left:6px solid var(--red);margin:0 0 16px;background-image:repeating-linear-gradient(transparent 0 31px,#E7EEF8 31px 32px)}
+.gapl{display:grid;gap:10px;margin:0 0 10px}
+.gapl li{list-style:none}
+.gapl input{font:700 18px inherit;border:2px solid var(--line);border-bottom:3px solid var(--blue);border-radius:10px;padding:4px 8px;margin:0 4px;width:11ch;background:#F6FAFF}
+.gapl input.ok{border-color:var(--ok);background:#E2F7EA}.gapl input.no{border-color:var(--no);background:#FDE4E6;animation:shake .4s}
+.scene{font-size:48px;text-align:center;background:linear-gradient(#FFF6E0,#FFE6B8);border-radius:18px;padding:14px;letter-spacing:6px;margin:0 0 14px}
+.steps{display:grid;gap:8px;margin:0 0 10px}
+.step{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff}
+.step .n{width:30px;height:30px;border-radius:50%;background:#EEF3FA;display:grid;place-items:center;font-weight:900;flex:none}
+.step .mv{margin-left:auto;display:flex;gap:4px}.step .mv button{border:0;background:#EEF3FA;border-radius:8px;width:34px;height:34px;font-size:16px}
+.steps.ok .step{border-color:var(--ok);background:#E2F7EA}.steps.no{animation:shake .4s}
+.word{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 16px}
+.word span{width:46px;height:56px;border-bottom:4px solid var(--blue);display:grid;place-items:center;font-size:32px;font-weight:900;background:#F6FAFF;border-radius:8px 8px 0 0}
+.word span.sp{border:0;background:none;width:16px}
+.kb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 auto}
+.kb button{width:44px;height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.kb button.hit{background:#E2F7EA;border-color:var(--ok)}.kb button.miss{background:#FDE4E6;border-color:var(--no);opacity:.6}
+.ice{display:flex;justify-content:center;gap:6px;font-size:28px;margin:0 0 6px}
+.ice span{transition:.3s}.ice span.crack{opacity:.25;transform:rotate(20deg) scale(.8)}
+.clue{text-align:center;font-size:19px;background:#EEF6FF;border-radius:14px;padding:10px 14px;margin:0 0 8px}
+.qt{text-align:center}.qt .big{font-size:clamp(22px,4vw,30px);font-weight:900;margin:6px 0 14px}
+.tbar{height:12px;border-radius:999px;background:#E6EDF7;overflow:hidden;margin:0 0 14px}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green))}
+.kh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kh button{border:0;border-radius:16px;color:#fff;font-size:22px;font-weight:900;min-height:74px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.kh button:nth-child(1){background:#E21B3C}.kh button:nth-child(2){background:#1368CE}.kh button:nth-child(3){background:#D89E00}.kh button:nth-child(4){background:#26890C}
+.kh button.dim{opacity:.35}.kh button.right{outline:5px solid var(--ink)}
+.msg{min-height:26px;font-weight:800;text-align:center;margin-top:10px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.hint{background:#EEF6FF;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:16px}
+.found{text-align:center;padding:10px}
+.found .flake{font-size:96px;animation:spin 3s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.found .L{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:20px;background:var(--gold);color:var(--night);font-size:56px;font-weight:900;box-shadow:0 6px 0 #B8901C;margin:8px;animation:pop .6s}
+/* final */
+.tower{text-align:center}
+.bigclock{width:min(260px,70vw);display:block;margin:0 auto 10px}
+.bigclock .mh{transform-origin:100px 100px;transition:transform 2s cubic-bezier(.5,1.8,.5,1)}
+.letters-got{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.letters-got span{width:52px;height:60px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font-size:32px;font-weight:900;box-shadow:0 4px 0 #B8901C}
+.code{font:900 28px "Nunito";letter-spacing:.2em;text-transform:uppercase;text-align:center;border:3px solid var(--gold);border-radius:14px;padding:10px;width:min(320px,100%)}
+.code.no{animation:shake .4s;border-color:var(--no)}
+.cert{text-align:center;border:8px double var(--gold);border-radius:20px;padding:20px;background:linear-gradient(#FFFDF2,#FFF3C9)}
+.cert h2{font-family:"Mountains of Christmas",cursive;font-size:clamp(40px,7vw,60px);margin:0;color:#B3261E}
+.cert .who{font-size:30px;font-weight:900;margin:8px 0}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.stats span{background:#fff;border-radius:999px;padding:6px 14px;border:2px solid var(--line)}
+textarea.wish{width:100%;min-height:80px;border-radius:14px;border:2px solid var(--line);padding:10px;font:600 18px inherit}
+.sent{font-weight:800;margin-top:8px}
+@media (max-width:640px){.kh{grid-template-columns:1fr}.word span{width:34px;height:46px;font-size:24px}.kb button{width:36px;height:42px}.panel{padding:16px}.hud .keys span{width:24px;height:24px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="app">
+ <div class="hud" id="hud" hidden><span class="team" id="h-team"></span><span class="pill">⏱ <span id="h-time">0:00</span></span><span class="pill">❌ <span id="h-mis">0</span></span><span class="pill">💡 <span id="h-hint">0</span></span><div class="keys" id="h-keys"></div></div>
+ <div id="view"></div>
+</div>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id),V=$('view');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='xmas-quest-f1';let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'").replace(/\bisn'?t\b/g,'is not').replace(/\baren'?t\b/g,'are not').replace(/\bweren'?t\b/g,'were not').replace(/\bwasn'?t\b/g,'was not').replace(/\bdidn'?t\b/g,'did not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+const sayEN=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+let AC=null;function tone(f,d,w=0,type='sine',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+w+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+w);o.stop(AC.currentTime+w+d)}catch(e){}}
+const ding=()=>{tone(1318,.25);tone(1760,.35,.09)},buzz=()=>{tone(170,.25,0,'square',.05)},jingle=()=>[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>f&&tone(f,.22,i*.16,'triangle',.12));
+
+/* ---------- rooms ---------- */
+const ROOMS=[
+{id:'post',ic:'✉️',name:"Santa's Post Office",L:'W',x:14,y:70,av:'🧝‍♀️',intro:"Help! Jack Frost froze all the letters! Read this letter to Santa and answer the questions. Then you get the first magic snowflake.",hint:'Read the letter slowly. The answers are in the text: look for “live”, “like”, “because” and “leave”.'},
+{id:'shop',ic:'🔨',name:'Elf Workshop',L:'I',x:32,y:46,av:'🧝',intro:"Look at our workshop! What are the elves doing right now? Write the verbs in the Present Continuous.",hint:'am / is / are + verb-ing. paint → painting, sit → sitting, make → making, wrap → wrapping.'},
+{id:'kitchen',ic:'🍪',name:'Gingerbread Kitchen',L:'S',x:50,y:68,av:'👩‍🍳',intro:"Mrs Claus is baking gingerbread men, but Jack Frost mixed up her recipe! First choose some / any / much / many. Then put the recipe in order.",hint:'some ➕, any ➖ and ❓; much + uncountable (sugar, flour), many + countable (eggs, biscuits).'},
+{id:'stable',ic:'🦌',name:'Reindeer Stable',L:'H',x:66,y:40,av:'🦌',intro:"The reindeer had a crazy adventure last Christmas Eve! Tell the story in the Past Simple.",hint:'Irregular verbs: fly → flew, see → saw, lose → lost, come → came, give → gave. Questions: Did … + verb.'},
+{id:'lake',ic:'❄️',name:'Frozen Lake',L:'E',x:80,y:72,av:'🐧',intro:"The ice is cracking under my feet! Guess the four winter words before the ice breaks. Quick!",hint:'Start with the vowels: A, E, I, O. Read the clue again.'},
+{id:'square',ic:'🎆',name:'Fireworks Square',L:'S',x:88,y:34,av:'🎅',intro:"Ho ho ho! The fireworks are ready, but they need your answers to fly. Answer six questions — you have 20 seconds for each!",hint:'be going to: I am, he/she is, we/you/they are + going to + verb.'}];
+const FINAL={x:50,y:20};
+
+const newGame=team=>{S={team,start:Date.now(),done:[],mis:0,hints:0,end:null,wish:'',sent:false};save()};
+/* ---------- HUD ---------- */
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+setInterval(()=>{if(S&&!$('hud').hidden)$('h-time').textContent=fmt((S.end||Date.now())-S.start+S.hints*60000)},1000);
+const hud=()=>{$('hud').hidden=!S;if(!S)return;$('h-team').textContent='🎄 '+S.team;$('h-mis').textContent=S.mis;$('h-hint').textContent=S.hints;$('h-keys').innerHTML=ROOMS.map(r=>`<span class="${S.done.includes(r.id)?'got':''}">${S.done.includes(r.id)?r.L:'?'}</span>`).join('')};
+const miss=()=>{S.mis++;save();hud();buzz()};
+
+/* ---------- start ---------- */
+const CLOCK=(h=55)=>`<svg class="clock" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#FFF7DA" stroke="#B8901C" stroke-width="10"/>${Array.from({length:12},(_,k)=>{const a=k*30*Math.PI/180;return `<circle cx="${100+76*Math.sin(a)}" cy="${100-76*Math.cos(a)}" r="${k%3?4:7}" fill="#16213E"/>`}).join('')}<line class="mh" x1="100" y1="100" x2="100" y2="30" stroke="#E63946" stroke-width="7" stroke-linecap="round" style="transform:rotate(${h*6}deg);transform-origin:100px 100px"/><line x1="100" y1="100" x2="100" y2="48" stroke="#16213E" stroke-width="9" stroke-linecap="round" style="transform:rotate(${360-2.5}deg);transform-origin:100px 100px"/><circle cx="100" cy="100" r="9" fill="#16213E"/><text x="100" y="140" text-anchor="middle" font-size="22" style="font-family:'Noto Color Emoji'">❄️</text></svg>`;
+function start(){$('hud').hidden=true;V.innerHTML=`<div class="screen start">${CLOCK()}<h1>Save New Year!</h1><p>A Christmas &amp; New Year quest · Focus 1</p>
+ <div class="story">🕰 It's <b>31st December</b>. The New Year clock is at <b>11:55</b>… but it isn't moving! <b>Jack Frost</b> froze it with his magic ice. ❄️<br><br>To start the clock again, you need <b>six magic snowflakes</b>. Each snowflake hides a <b>letter</b>. Visit six places, do the tasks and find the secret word. Then the clock can strike midnight! 🎆<br><br>💡 Hints help, but each hint adds <b>1 minute</b> to your time.</div>
+ ${S&&!S.end?`<p>You have a saved game: <b>${esc(S.team)}</b>, ${S.done.length}/6 snowflakes.</p><div class="row"><button class="btn gold big" id="cont">Continue ➜</button><button class="btn ghost" id="restart">New game</button></div>`:`<p><input id="tn" maxlength="24" placeholder="Your name or team name" aria-label="Team name"></p><div class="row"><button class="btn gold big" id="go">Start the quest! ✨</button></div>`}</div>`;
+ if($('go'))$('go').addEventListener('click',()=>{const n=$('tn').value.trim();if(!n){$('tn').focus();$('tn').style.animation='shake .4s';setTimeout(()=>$('tn').style.animation='',400);return}newGame(n);jingle();map()});
+ if($('tn'))$('tn').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+ if($('cont'))$('cont').addEventListener('click',map);
+ if($('restart'))$('restart').addEventListener('click',()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}start()})}
+
+/* ---------- map ---------- */
+function map(){hud();const next=ROOMS.findIndex(r=>!S.done.includes(r.id));
+ const pts=[...ROOMS.map(r=>[r.x,r.y]),[FINAL.x,FINAL.y]];
+ V.innerHTML=`<div class="screen"><div class="map"><svg class="bg" viewBox="0 0 100 62.5" preserveAspectRatio="none" aria-hidden="true">
+  <circle cx="86" cy="9" r="4" fill="#FFF7DA" opacity=".9"/>
+  ${Array.from({length:30},()=>`<circle cx="${(Math.random()*100).toFixed(1)}" cy="${(Math.random()*30).toFixed(1)}" r=".25" fill="#fff" opacity=".8"/>`).join('')}
+  <path d="M0 36 Q 20 30 35 35 T 70 33 T 100 36 V62.5 H0Z" fill="#F6FAFF"/>
+  ${[8,22,40,58,74,95].map(x=>`<path d="M${x} 34 l-3 6 h6z M${x} 31 l-2.5 5 h5z" fill="#1E8C4E"/>`).join('')}
+  <polyline points="${pts.map(([x,y])=>`${x},${y*0.625}`).join(' ')}" fill="none" stroke="#FFD447" stroke-width=".8" stroke-dasharray="1.6 1.4" stroke-linecap="round"/>
+ </svg>
+ ${ROOMS.map((r,k)=>{const st=S.done.includes(r.id)?'done':k===next?'open':'lock';return `<button class="node ${st}" style="left:${r.x}%;top:${r.y}%" data-k="${k}" ${st==='lock'?'aria-disabled="true"':''}><span class="ic e">${r.ic}</span><span class="lb">${k+1}. ${esc(r.name)}</span></button>`}).join('')}
+ <button class="node ${next===-1?'open':'lock'}" style="left:${FINAL.x}%;top:${FINAL.y}%" data-final="1"><span class="ic e">🕰️</span><span class="lb">Clock Tower</span></button>
+ </div><div class="map-msg">${next===-1?'✨ You have all six snowflakes! Go to the <b>Clock Tower</b>!':`Go to <b>${esc(ROOMS[next].name)}</b> ${ROOMS[next].ic}`}</div>
+ <div class="row"><button class="btn ghost" id="home">🏠 Start screen</button></div></div>`;
+ V.querySelectorAll('.node').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('lock')){b.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-46%,-50%)'},{transform:'translate(-54%,-50%)'},{transform:'translate(-50%,-50%)'}],{duration:300});return}if(b.dataset.final){finale();return}room(+b.dataset.k)}));
+ $('home').addEventListener('click',start);scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- room shell ---------- */
+function room(k){const r=ROOMS[k];
+ V.innerHTML=`<div class="screen"><div class="room-h"><span class="ic e">${r.ic}</span><div><small>Place ${k+1} of 6</small><h2>${esc(r.name)}</h2></div></div><div class="panel"><div class="say"><span class="av e">${r.av}</span><div class="bub">${esc(r.intro)}</div></div><div id="game"></div><div class="row"><button class="btn ghost" id="mapb">🗺 Map</button><button class="btn ghost" id="hintb">💡 Hint (+1 min)</button></div><div class="hint" id="hintt" hidden>💡 ${esc(r.hint)}</div></div></div>`;
+ $('mapb').addEventListener('click',map);$('hintb').addEventListener('click',()=>{if($('hintt').hidden){S.hints++;save();hud();$('hintt').hidden=false}});
+ sayEN(r.intro);GAMES[r.id]($('game'),()=>win(k));scrollTo({top:0,behavior:'smooth'})}
+function win(k){const r=ROOMS[k];if(!S.done.includes(r.id))S.done.push(r.id);save();hud();jingle();
+ const g=$('game');g.innerHTML=`<div class="found"><div class="flake e">❄️</div><div style="font-size:22px;font-weight:900">You found a magic snowflake!</div><div>It hides the letter:</div><div class="L">${r.L}</div></div>`;const [x,y]=at(g.querySelector('.L'));burst(x,y,140);
+ $('hintb').hidden=true;$('hintt').hidden=true;const b=document.createElement('button');b.className='btn gold big';b.textContent=S.done.length===6?'🕰 To the Clock Tower!':'🗺 Next place ➜';b.addEventListener('click',map);g.appendChild(Object.assign(document.createElement('div'),{className:'row'})).appendChild(b)}
+
+/* ---------- helpers ---------- */
+function mcBlock(el,items,done){let i=0;const go=()=>{if(i>=items.length){done();return}const [q,o,c]=items[i];
+ el.innerHTML=`<div class="task-t">Question ${i+1} / ${items.length}</div><div class="q"><b>${esc(q)}</b><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}">${esc(x)}</button>`).join('')}</div></div><div class="msg" id="mm"></div>`;
+ el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.j===c){b.classList.add('ok');el.querySelectorAll('.opt').forEach(x=>x.disabled=true);ding();$('mm').className='msg ok';$('mm').textContent='✅ Correct!';i++;setTimeout(go,900)}else{b.classList.add('no');b.disabled=true;miss();$('mm').className='msg no';$('mm').textContent='❌ Try again!'}}))};go()}
+function gapBlock(el,title,items,done){
+ el.innerHTML=`<div class="task-t">${esc(title)}</div><ol class="gapl">${items.map(([q,a],n)=>{const p=q.split('___');return `<li>${p.map((x,j)=>esc(x)+(j<p.length-1?`<input data-n="${n}" data-j="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap">`:'')).join('')}</li>`}).join('')}</ol><div class="row"><button class="btn" id="chk">Check ✓</button></div><div class="msg" id="gm"></div>`;
+ const ins=[...el.querySelectorAll('input')];ins.forEach((i,n)=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(ins[n+1]||$('chk')).focus();if(!ins[n+1])$('chk').click()}}));
+ $('chk').addEventListener('click',()=>{let bad=0;ins.forEach(i=>{const ok=same(i.value,items[+i.dataset.n][1][+i.dataset.j]);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok);if(!ok)bad++});
+  if(!bad){ding();$('gm').className='msg ok';$('gm').textContent='✅ All correct!';ins.forEach(i=>i.disabled=true);setTimeout(done,900)}else{miss();$('gm').className='msg no';$('gm').textContent=`❌ ${bad} mistake${bad>1?'s':''}. Fix the red gaps and check again.`}})}
+
+/* ---------- games ---------- */
+const GAMES={
+post(el,done){el.innerHTML=`<div class="letter">Dear Santa,<br>My name is Max and I'm eight years old. I live in Lviv with my mum, my dad and my sister Olia. This year I was a good boy: I helped my mum in the kitchen and I walked our dog every day. For Christmas, I'd like a red sledge because there is a big hill near our house. My sister wants a book about horses. Please say hello to the reindeer! I'm going to leave some biscuits and a carrot for them under the tree.<br>Love,<br>Max 🎄</div><div id="pq"></div>`;
+ mcBlock($('pq'),[['Where does Max live?',['in Kyiv','in Lviv','in London'],1],['What would Max like for Christmas?',['a red sledge','a book about horses','a new dog'],0],['Why does he want it?',['because his sister has one','because red is his favourite colour','because there is a big hill near his house'],2],['How did Max help this year?',['He walked the dog every day.','He cooked dinner.','He cleaned the car.'],0],['What is Max going to leave for the reindeer?',['milk and sweets','biscuits and a carrot','a letter'],1]],done)},
+shop(el,done){el.innerHTML=`<div class="scene"><span class="e">🧝🎨🚂 🧝🧝🎁 🧝📦 👶💤? 🎅📬 🧸🧸</span></div><div id="sg"></div>`;
+ gapBlock($('sg'),'Write the verbs in the Present Continuous.',[['Elfie ___ (paint) a toy train.',["is painting|'s painting"]],['Two elves ___ (wrap) presents.',["are wrapping|'re wrapping"]],['Mr Snow ___ (sit) on a big box.',["is sitting|'s sitting"]],['The baby elf ___ (not / sleep)! He’s playing.',["isn't sleeping|is not sleeping|'s not sleeping"]],['___ Santa ___ (read) the letters? Yes, he is.',['Is','reading']],['We ___ (make) teddy bears for the children.',["are making|'re making"]]],done)},
+kitchen(el,done){el.innerHTML=`<div class="scene"><span class="e">🍪 🥚 🧈 🍯 🫚</span></div><div id="kg"></div>`;
+ mcBlock($('kg'),[['We need ___ flour.',['some','any','many'],0],['Have we got ___ eggs?',['some','any','much'],1],['How ___ sugar do we need?',['many','much','any'],1],['How ___ gingerbread men are there?',['much','many','some'],1],["There isn't ___ butter in the fridge!",['some','many','any'],2]],()=>{
+  const ST=['Mix the flour, sugar and ginger.','Add the butter, honey and an egg.','Roll out the dough.','Cut out the gingerbread men.','Bake them for ten minutes.','Decorate them with white icing.'];let ord;do{ord=shuffle(ST.map((_,k)=>k))}while(ord.every((x,k)=>x===k));
+  const draw=()=>{$('kg').innerHTML=`<div class="task-t">Now put the recipe in the right order. Use ▲ ▼.</div><div class="steps" id="steps">${ord.map((k,p)=>`<div class="step"><span class="n">${p+1}</span>${esc(ST[k])}<span class="mv"><button data-p="${p}" data-d="-1" aria-label="up">▲</button><button data-p="${p}" data-d="1" aria-label="down">▼</button></span></div>`).join('')}</div><div class="row"><button class="btn" id="sc">Check ✓</button></div><div class="msg" id="sm"></div>`;
+   $('kg').querySelectorAll('.mv button').forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.p,q=p+ +b.dataset.d;if(q<0||q>=ord.length)return;[ord[p],ord[q]]=[ord[q],ord[p]];draw()}));
+   $('sc').addEventListener('click',()=>{if(ord.every((x,k)=>x===k)){$('steps').classList.add('ok');ding();$('sm').className='msg ok';$('sm').textContent='✅ Yummy! 🍪';setTimeout(done,1000)}else{miss();const s=$('steps');s.classList.remove('no');void s.offsetWidth;s.classList.add('no');const right=ord.filter((x,k)=>x===k).length;$('sm').className='msg no';$('sm').textContent=`❌ ${right} of 6 steps are in the right place. Try again!`}})};draw()})},
+stable(el,done){el.innerHTML=`<div class="scene"><span class="e">🦌🦌🦌 🛷 🌙 ⛰️ 🐻‍❄️ 🎅🎩💨 🥕</span></div><div id="stg"></div>`;
+ gapBlock($('stg'),'Last Christmas Eve… Write the verbs in the Past Simple.',[['The reindeer ___ (fly) over the mountains.',['flew']],['One reindeer ___ (see) a big polar bear.',['saw']],['Santa ___ (lose) his hat in the wind.',['lost']],["The reindeer ___ (not / be) tired.",["weren't|were not"]],['They ___ (come) home at six in the morning.',['came']],['Santa ___ (give) them a lot of carrots.',['gave']],['___ they ___ (have) fun? Yes, they did!',['Did','have']]],done)},
+lake(el,done){const W=[['SNOWMAN',"It's white. It has a carrot nose and it lives outside in winter."],['GLOVES','You wear them on your hands when it is cold.'],['FIREWORKS','Bright colours in the sky at midnight on 31st December.'],['CAROLS','Songs that people sing at Christmas.']];let i=0;
+ const go=()=>{if(i>=W.length){done();return}const [w,c]=W[i];let hit=new Set(),wrong=0;const MAX=6;
+  const draw=()=>{const solved=[...w].every(ch=>hit.has(ch));
+   el.innerHTML=`<div class="task-t">Word ${i+1} / ${W.length}</div><div class="ice">${Array.from({length:MAX},(_,k)=>`<span class="e ${k<wrong?'crack':''}">🧊</span>`).join('')} <span class="e">🐧</span></div><div class="clue">🔎 ${esc(c)}</div><div class="word">${[...w].map(ch=>`<span>${hit.has(ch)||wrong>=MAX?ch:''}</span>`).join('')}</div><div class="kb">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(ch=>`<button data-c="${ch}" class="${hit.has(ch)?'hit':''}${tried.has(ch)&&!hit.has(ch)?'miss':''}" ${tried.has(ch)||solved||wrong>=MAX?'disabled':''}>${ch}</button>`).join('')}</div><div class="msg" id="lm"></div>`;
+   el.querySelectorAll('.kb button').forEach(b=>b.addEventListener('click',()=>guess(b.dataset.c)));
+   if(solved){$('lm').className='msg ok';$('lm').textContent='✅ '+w+'!';sayEN(w.toLowerCase());ding();i++;setTimeout(go,1300)}
+   else if(wrong>=MAX){$('lm').className='msg no';$('lm').innerHTML=`❄️ The ice broke! The word was <b>${w}</b>. <button class="btn" id="nx">Next ➜</button>`;$('nx').addEventListener('click',()=>{i++;go()})}};
+  const tried=new Set();const guess=ch=>{if(tried.has(ch))return;tried.add(ch);if(w.includes(ch)){hit.add(ch);tone(990,.12)}else{wrong++;miss()}draw()};
+  draw()};go()},
+square(el,done){const Q=[['Next year I ___ going to learn Italian.',['am','is','are','be'],0],['My sister ___ going to eat less chocolate.',['am','is','are','be'],1],['___ you going to stay up until midnight?',['Is','Do','Are','Am'],2],["We aren't going ___ to bed early!",['go','to go','going','goes'],1],['The clock strikes twelve at…',['midday','midnight','morning','noon'],1],['31st December is New Year’s…',['Day','Night','Eve','Party'],2]];let i=0,t=null;
+ const go=()=>{clearInterval(t);if(i>=Q.length){done();return}const [q,o,c]=Q[i];let left=20,tried=false;
+  el.innerHTML=`<div class="qt"><div class="task-t">🎆 Firework ${i+1} / ${Q.length}</div><div class="tbar"><i id="tb"></i></div><div class="big">${esc(q)}</div><div class="kh">${o.map((x,j)=>`<button data-j="${j}">${['▲','◆','●','■'][j]} ${esc(x)}</button>`).join('')}</div><div class="msg" id="qm"></div></div>`;
+  requestAnimationFrame(()=>{$('tb').style.transition='width 20s linear';$('tb').style.width='0%'});
+  t=setInterval(()=>{left--;if(left<=0){clearInterval(t);miss();$('qm').className='msg no';$('qm').textContent='⏰ Time’s up! Try this one again.';setTimeout(go,1300)}},1000);
+  el.querySelectorAll('.kh button').forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.j===c){clearInterval(t);el.querySelectorAll('.kh button').forEach(x=>{x.disabled=true;x.classList.add(+x.dataset.j===c?'right':'dim')});$('qm').className='msg ok';$('qm').textContent='🎆 BOOM! Correct!';ding();const [x,y]=at(b);burst(x,y,80);i++;setTimeout(go,1100)}else{b.disabled=true;b.classList.add('dim');miss();$('qm').className='msg no';$('qm').textContent='❌ Not this one!'}}))};go()}
+};
+
+/* ---------- final ---------- */
+function finale(){hud();const letters=ROOMS.map(r=>r.L);
+ V.innerHTML=`<div class="screen tower"><div class="room-h" style="justify-content:center"><span class="ic e">🕰️</span><div><small>The last place</small><h2>The Clock Tower</h2></div></div><div class="panel">${CLOCK(55).replace('class="clock"','class="bigclock" id="bc"')}<div class="say" style="justify-content:center"><span class="av e">🧝‍♀️</span><div class="bub">These are your six letters. Put them in the right order: it's what we all make at midnight! Type the secret word to start the clock.</div></div><div class="letters-got">${shuffle(letters).map(l=>`<span>${l}</span>`).join('')}</div><div class="row"><input class="code" id="code" maxlength="10" placeholder="??????" aria-label="Secret word"></div><div class="row"><button class="btn gold big" id="open">🔑 Start the clock!</button><button class="btn ghost" id="mapb">🗺 Map</button><button class="btn ghost" id="hintb">💡 Hint (+1 min)</button></div><div class="hint" id="hintt" hidden>💡 It starts with W. “Make a ___ at midnight!” (plural)</div><div class="msg" id="cm"></div></div></div>`;
+ $('mapb').addEventListener('click',map);$('hintb').addEventListener('click',()=>{if($('hintt').hidden){S.hints++;save();hud();$('hintt').hidden=false}});
+ const tryit=()=>{const v=$('code').value.trim().toUpperCase();if(v==='WISHES'){if(!S.end){S.end=Date.now();save()}midnight()}else{miss();const c=$('code');c.classList.remove('no');void c.offsetWidth;c.classList.add('no');$('cm').className='msg no';$('cm').textContent='❌ The clock is still frozen… try again!'}};
+ $('open').addEventListener('click',tryit);$('code').addEventListener('keydown',e=>{if(e.key==='Enter')tryit()});scrollTo({top:0,behavior:'smooth'})}
+function midnight(){const mh=document.querySelector('#bc .mh');if(mh)mh.style.transform='rotate(360deg)';$('cm').className='msg ok';$('cm').textContent='🕛 The clock is moving!';
+ let n=10;const cd=setInterval(()=>{$('cm').textContent=n>0?`🕛 ${n}…`:'🎆 HAPPY NEW YEAR! 🎆';tone(n>0?660:1046,.2);if(n<=0){clearInterval(cd);celebrate()}n--},450)}
+function celebrate(){jingle();for(let k=0;k<8;k++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4),120),k*350);
+ const time=fmt(S.end-S.start+S.hints*60000);const stars=S.mis<=3?3:S.mis<=8?2:1;
+ V.innerHTML=`<div class="screen"><div class="panel cert"><div class="e" style="font-size:64px">🎆🕛🎆</div><h2>Happy New Year!</h2><p>This certificate goes to</p><div class="who">${esc(S.team)}</div><p>for saving New Year from Jack Frost! ❄️</p><div class="stats"><span>⏱ ${time}</span><span>❌ ${S.mis} mistakes</span><span>💡 ${S.hints} hints</span><span>${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</span></div>
+ <p style="margin-top:16px"><b>Now make a wish in English!</b> 🌠</p><textarea class="wish" id="wish" placeholder="I wish… / Next year I'm going to…" aria-label="Your wish">${esc(S.wish||'')}</textarea>
+ <div class="row"><button class="btn gold" id="send">📨 Send to teacher</button><button class="btn ghost" id="again">↻ Play again</button></div><div class="sent" id="sm"></div></div></div>`;
+ $('wish').addEventListener('input',e=>{S.wish=e.target.value;save()});
+ $('again').addEventListener('click',()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}start()});
+ $('send').addEventListener('click',()=>{const m=$('sm');const msg=`🎄 Focus 1 · SAVE NEW YEAR quest ✅\n👤 ${S.team}\n⏱ ${time} (hints: ${S.hints})\n❌ mistakes: ${S.mis}\n${'⭐'.repeat(stars)}\n🌠 Wish: ${(S.wish||'—').trim()}`;
+  const b=$('send');b.disabled=true;m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.textContent='✅ Sent! Happy New Year! 🎉';S.sent=true;save()}).catch(()=>{m.innerHTML=`Couldn't send automatically. <a href="https://t.me/${TEACHER}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Open Telegram</a>.`}).finally(()=>{b.disabled=false})})}
+
+/* ---------- fx ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],run=false;const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};fit();addEventListener('resize',fit);
+function burst(x,y,n=80){if(RM)return;const C=['#FFD447','#E63946','#4FA3FF','#2BA84A','#FF8AD8','#fff'];const c0=C[Math.floor(Math.random()*C.length)];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:Math.random()<.6?c0:C[i%C.length],r:1.5+Math.random()*2.5})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<90);P.forEach(p=>{p.t++;p.vy+=.08;p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;cx.globalAlpha=Math.max(0,1-p.t/90);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});cx.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=false}
+const at=n=>{const r=n.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+{const c=$('snow');if(!RM){const g=c.getContext('2d');let W,H,F=[];const sz=()=>{W=c.width=innerWidth;H=c.height=innerHeight;F=Array.from({length:Math.round(W/12)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,s:.3+Math.random()*.9,d:Math.random()*6}))};sz();addEventListener('resize',sz);
+ const loop=t=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.75)';F.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.4;if(f.y>H){f.y=-4;f.x=Math.random()*W}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()});requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+
+if(S&&S.end)celebrate();else start();
+}
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/A2/Focus%201/Christmas%20%26%20New%20Year';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>
