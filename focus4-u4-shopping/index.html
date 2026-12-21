@@ -703,7 +703,7 @@ function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);con
  b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
 function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
 /* ---------- word list ---------- */
-const QUIZLET_URL='';
+const QUIZLET_URL='https://quizlet.com/1249816048/focus-4-41-shopping-around-flash-cards/';
 const WORDS=[
 ['Basics','on special offer','sold at a lower price for a short time','по акції'],
 ['Basics','reduced','cheaper than before','уцінений'],

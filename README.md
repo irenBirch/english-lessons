@@ -4,6 +4,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 
 | Lesson | Level | Folder |
 | --- | --- | --- |
+| The New Year's Eve Mystery: detective quest (Focus 3) | B1 | `focus3-new-year-mystery/` |
 | Christmas & New Year lesson: words, traditions, going to, Christmas Boozle team game (Focus 1) | A2 | `focus1-christmas-lesson/` |
 | Save New Year! Christmas quest (Focus 1) | A2 | `focus1-christmas-quest/` |
 | Winter Wonderland: alphabet, school things, winter & Christmas words, games, quiz, dance breaks | Starters (Grade 1) | `starters-winter-wonderland/` |

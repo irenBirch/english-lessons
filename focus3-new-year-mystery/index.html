@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The New Year's Eve Mystery · Focus 3 Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@500;700;800;900&family=Special+Elite&family=Caveat:wght@600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1026;--navy2:#151D45;--gold:#E8C26A;--gold2:#B8913A;--paper:#FBF6EA;--ink:#1B1E2E;--mute:#6B6F85;--red:#C8323C;--ok:#2E9E5B;--no:#C8323C;--line:#E2D8BF;--card:#FFFDF7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:600 18px/1.5 "Nunito",system-ui,sans-serif;color:var(--ink);background:var(--navy);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse at 50% -10%,#2A3478,var(--navy) 60%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(232,194,106,.05) 79px 80px)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.e{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-weight:400;line-height:1}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#snow{z-index:0}#fx{z-index:80}
+.app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.pf{font-family:"Playfair Display",Georgia,serif}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{40%{transform:scale(1.12)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes stamp{0%{transform:scale(2.4) rotate(-20deg);opacity:0}60%{transform:scale(.9) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+@keyframes swing{50%{transform:rotate(6deg)}}
+.screen{animation:enter .45s ease}
+.hud{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin:0 0 16px;border-radius:0 0 18px 18px;background:rgba(11,16,38,.9);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(232,194,106,.35);border-top:0}
+.hud .pill{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:15px}
+.hud .clock{font:900 18px "Nunito";color:var(--gold);background:rgba(232,194,106,.12);border:1px solid var(--gold2);border-radius:10px;padding:2px 10px}
+.hud .clock.late{color:#FF7A7A;border-color:#FF7A7A}
+.hud .sp{flex:1}
+.hbtn{border:1px solid var(--gold2);background:transparent;color:var(--gold);border-radius:10px;padding:4px 12px;font-weight:800;font-size:15px}
+.panel{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 24px 50px -24px rgba(0,0,0,.8);margin:0 0 16px;border:2px solid var(--gold)}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;font-size:18px;background:var(--gold);color:var(--navy);box-shadow:0 5px 0 var(--gold2);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold2)}
+.btn.dark{background:var(--navy2);color:#fff;box-shadow:0 5px 0 #05081A}
+.btn.ghost{background:#EFE8D6;color:var(--ink);box-shadow:0 5px 0 #CFC3A2}
+.btn.big{font-size:22px;padding:15px 32px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px}
+/* start */
+.start{text-align:center;color:#fff;padding:16px 0}
+.start .kicker{letter-spacing:.3em;font-size:13px;color:var(--gold);text-transform:uppercase}
+.start h1{font-family:"Playfair Display",serif;font-size:clamp(44px,8.5vw,86px);line-height:1;margin:10px 0;color:#fff}
+.start h1 em{color:var(--gold)}
+.start .lead{max-width:680px;margin:0 auto;color:#CFD6F5;font-size:19px}
+.hotel{width:min(320px,80vw);margin:16px auto 6px;display:block}
+.file{max-width:720px;margin:16px auto;text-align:left;background:var(--paper);color:var(--ink);border-radius:6px;padding:18px 22px;font-family:"Special Elite",monospace;font-size:16px;line-height:1.6;box-shadow:0 20px 40px -20px #000;position:relative;transform:rotate(-.6deg)}
+.file::before{content:"CASE FILE #3112";position:absolute;top:-14px;left:18px;background:var(--red);color:#fff;font:900 12px "Nunito";letter-spacing:.15em;padding:4px 10px;border-radius:4px}
+.start input{font:800 20px "Nunito";padding:12px 16px;border-radius:12px;border:2px solid var(--gold);width:min(360px,100%);text-align:center}
+.ql{display:inline-flex;gap:8px;align-items:center;color:var(--gold);text-decoration:none;border:1px solid var(--gold2);border-radius:12px;padding:8px 14px;font-weight:800;margin-top:10px}
+/* suspects */
+.sus{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.s{position:relative;background:var(--paper);border-radius:14px;padding:10px 8px;text-align:center;border:2px solid var(--line);overflow:hidden}
+.s .av{font-size:44px;display:block;margin:4px 0}
+.s b{display:block;font-size:15px;line-height:1.2}.s small{display:block;color:var(--mute);font-size:12px;line-height:1.3;margin-top:4px}
+.s .st{position:absolute;inset:auto 0 32% 0;margin:auto;width:max-content;font:900 18px "Nunito";color:var(--ok);border:3px solid var(--ok);border-radius:8px;padding:2px 8px;background:rgba(255,255,255,.85);animation:stamp .5s ease both;letter-spacing:.06em}
+.s.out{opacity:.6;filter:grayscale(.6)}
+.s.guilty{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,50,60,.35)}.s.guilty .st{color:var(--red);border-color:var(--red)}
+.s.pick{cursor:pointer;transition:transform .15s}.s.pick:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.clues{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.clues li{background:#FFF8DF;border-left:4px solid var(--gold2);border-radius:8px;padding:6px 10px;font-size:15px;animation:enter .4s}
+/* map of hotel */
+.floors{display:grid;gap:10px}
+.fl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(90deg,#1C2659,#151D45);border:1px solid rgba(232,194,106,.4);border-radius:16px;padding:12px 14px;color:#fff;text-align:left;transition:transform .15s}
+.fl .ic{font-size:40px;text-align:center}
+.fl b{font-family:"Playfair Display",serif;font-size:21px;display:block}.fl small{color:#B9C2EA;font-size:14px}
+.fl .tg{font-weight:900;font-size:14px;border-radius:999px;padding:4px 12px}
+.fl.open{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,194,106,.25)}.fl.open:hover{transform:translateX(4px)}
+.fl.open .tg{background:var(--gold);color:var(--navy)}
+.fl.done .tg{background:var(--ok);color:#fff}
+.fl.lock{opacity:.5;cursor:not-allowed}.fl.lock .tg{background:rgba(255,255,255,.12)}
+.mapmsg{color:#fff;text-align:center;margin:12px 0}
+/* room */
+.room-h{display:flex;gap:14px;align-items:center;color:#fff;margin:0 0 12px}
+.room-h .ic{font-size:54px}.room-h h2{margin:0;font-family:"Playfair Display",serif;font-size:clamp(30px,5.5vw,48px);line-height:1.05;color:var(--gold)}
+.room-h small{color:#B9C2EA;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.say{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.say .av{font-size:46px;flex:none;animation:swing 3s ease-in-out infinite;transform-origin:bottom center}
+.say .bub{background:#F3EEDD;border:2px solid var(--line);border-radius:6px 18px 18px 18px;padding:10px 14px;font-size:17px}
+.task-t{font-size:19px;font-weight:900;margin:8px 0 10px}
+.doc{font-family:"Special Elite",monospace;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 18px;line-height:2.1;font-size:17px;box-shadow:inset 0 0 40px rgba(184,145,58,.12)}
+.doc input,.gl input{font:700 17px "Nunito";border:2px solid var(--line);border-bottom:3px solid var(--navy2);border-radius:8px;padding:2px 8px;width:13ch;background:#fff;margin:0 2px}
+.doc input.ok,.gl input.ok{border-color:var(--ok);background:#E5F6EC}.doc input.no,.gl input.no{border-color:var(--no);background:#FBE5E6;animation:shake .4s}
+.gl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.gl li{background:#F7F2E3;border-radius:12px;padding:10px 12px;line-height:2}
+.msgs{display:grid;gap:8px;max-width:520px;margin:0 auto}
+.bubble{background:#DCF7C5;border-radius:16px 16px 4px 16px;padding:8px 12px;justify-self:end;max-width:92%;line-height:2;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.bubble small{display:block;text-align:right;color:#56705A;font-size:12px;line-height:1}
+.phone{background:#ECE5DD;border-radius:26px;padding:14px;border:8px solid #111;max-width:580px;margin:0 auto}
+.phone .top{display:flex;gap:8px;align-items:center;font-weight:900;margin:0 0 10px}
+.q{margin:0 0 14px}.q b{display:block;margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 16px;font-weight:800;box-shadow:0 4px 0 var(--line)}
+.opt:hover{transform:translateY(-2px)}.opt.ok{border-color:var(--ok);background:#E5F6EC;animation:pop .4s}.opt.no{border-color:var(--no);background:#FBE5E6;animation:shake .4s}
+.opt:disabled{cursor:default;transform:none}
+.msg{min-height:26px;font-weight:900;text-align:center;margin-top:10px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.hint{background:#F3EEDD;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:16px}
+.cctv{background:#0E1312;color:#8BF5A8;font-family:"Special Elite",monospace;border-radius:12px;padding:14px;position:relative;overflow:hidden;line-height:1.7}
+.cctv::before{content:"● REC";position:absolute;top:8px;right:12px;color:#FF4D4D;font-size:13px;animation:pop 1s infinite}
+.cctv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,rgba(255,255,255,.03) 3px 4px);pointer-events:none}
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.step .n{width:30px;height:30px;border-radius:50%;background:#EFE8D6;display:grid;place-items:center;font-weight:900;flex:none}
+.step .mv{margin-left:auto;display:flex;gap:4px}.step .mv button{border:0;background:#EFE8D6;border-radius:8px;width:34px;height:34px}
+.steps.ok .step{border-color:var(--ok);background:#E5F6EC}.steps.no{animation:shake .4s}
+.trad{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 14px}
+.trad div{background:#F7F2E3;border-radius:14px;padding:12px;font-size:16px}
+.trad b{display:block;font-family:"Playfair Display",serif;font-size:19px;margin-bottom:4px}
+.sel{display:grid;gap:8px}
+.selr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.selr select{font:800 16px "Nunito";border-radius:10px;border:2px solid var(--line);padding:6px}
+.selr.ok{border-color:var(--ok);background:#E5F6EC}.selr.no{border-color:var(--no);animation:shake .4s}
+.note{font-family:"Caveat",cursive;font-size:30px;background:#FFF9C9;padding:16px 22px;transform:rotate(-2deg);box-shadow:0 10px 20px -10px #000;max-width:460px;margin:14px auto;text-align:center}
+.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+.evidence div{background:#F7F2E3;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:15px}
+.evidence .e{font-size:34px}
+.clue-got{text-align:center;padding:6px}
+.clue-got .big{font-size:84px;display:inline-block;animation:pop .8s}
+.clue-card{background:#FFF8DF;border:2px dashed var(--gold2);border-radius:14px;padding:12px 16px;font-size:18px;margin:10px auto;max-width:620px}
+.interview{display:grid;gap:8px;margin-top:10px}
+.interview div{display:flex;gap:10px;align-items:flex-start;background:#F7F2E3;border-radius:12px;padding:8px 12px;font-size:16px}
+.interview .e{font-size:30px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(5,8,26,.75);display:grid;place-items:center;padding:14px}
+.modal .panel{max-width:900px;width:100%;max-height:90vh;overflow:auto}
+.final h2{font-family:"Playfair Display",serif;text-align:center;font-size:clamp(30px,5vw,44px);margin:0 0 8px}
+.cert{text-align:center;border:6px double var(--gold2);border-radius:18px;padding:20px;background:linear-gradient(#FFFDF4,#F6EBCB)}
+.cert h2{font-family:"Playfair Display",serif;font-size:clamp(34px,6vw,54px);margin:0;color:var(--navy2)}
+.cert .who{font-size:30px;font-weight:900;margin:8px 0}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.stats span{background:#fff;border-radius:999px;padding:6px 14px;border:2px solid var(--line)}
+textarea.w{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--line);padding:10px;font:600 17px "Nunito"}
+.countdown{font:900 clamp(60px,14vw,140px) "Playfair Display",serif;color:var(--gold);text-align:center;text-shadow:0 0 30px rgba(232,194,106,.6)}
+@media (max-width:760px){.sus{grid-template-columns:repeat(3,minmax(0,1fr))}.fl{grid-template-columns:44px minmax(0,1fr)}.fl .tg{grid-column:2}.fl .ic{font-size:30px}.doc input,.gl input{width:10ch}.panel{padding:14px}.selr{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<div class="app">
+ <div class="hud" id="hud" hidden><span class="pill">🕵️ <span id="h-team"></span></span><span class="clock" id="h-clock">23:00</span><span class="pill">❌ <span id="h-mis">0</span></span><span class="pill">💡 <span id="h-hint">0</span></span><span class="pill">🔎 <span id="h-cl">0</span>/6</span><span class="sp"></span><button class="hbtn" id="h-board" type="button">🗂 Case board</button></div>
+ <div id="view"></div>
+</div>
+<div class="modal" id="modal" hidden><div class="panel"><div id="mbody"></div><div class="row"><button class="btn dark" id="mclose" type="button">Close</button></div></div></div>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const QUIZLET_URL='https://quizlet.com/1249817607/focus-3-the-new-years-eve-mystery-flash-cards/';
+const $=id=>document.getElementById(id),V=$('view');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='f3-nye-mystery';let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'").replace(/\bcan'?t\b/g,'cannot').replace(/\bwon'?t\b/g,'will not').replace(/n't\b/g,' not').replace(/'d\b/g,' would').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+const sayEN=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
+let AC=null;function tone(f,d,w=0,type='sine',v=.14){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+w+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+w);o.stop(AC.currentTime+w+d)}catch(e){}}
+const ding=()=>{tone(1046,.2);tone(1568,.3,.08)},buzz=()=>tone(150,.25,0,'square',.05),clue=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.3,i*.12,'triangle'));
+
+/* ---------- data ---------- */
+const SUS=[{id:'victor',av:'🤵',n:'Victor Bell',r:'hotel manager',d:'Has the only copy of the golden key. Very nervous tonight.'},
+ {id:'rosa',av:'👩‍🍳',n:'Rosa Marino',r:'head chef',d:'Is making a giant midnight cake. Hates surprises.'},
+ {id:'max',av:'🎧',n:'Max Volt',r:'DJ from Spain',d:'Plays the music tonight. Black leather jacket, big trainers.'},
+ {id:'lily',av:'🤳',n:'Lily Frost',r:'influencer, 2 million followers',d:'Guest in a gold sequinned dress. Always filming.'},
+ {id:'oleh',av:'👴',n:'Oleh Hrom',r:'night porter',d:'Has worked at the hotel for 40 years. Knows everybody.'}];
+const STAGES=[
+ {id:'office',ic:'🗝️',name:"The Manager's Office",sub:'Read the police report',av:'👮‍♀️',who:'Inspector Kovalenko',intro:"Detective, I'm glad you're here! Somebody stole the golden key for the fireworks control box. Complete my report: use the Past Simple, Past Continuous or Past Perfect.",hint:'Past Perfect (had + V3) = earlier past. Past Continuous (was/were + -ing) = an action in progress. forget → forgot → forgotten.',clue:'A gold sequin was on the desk. The porter, Oleh Hrom, was at the front door all evening — 30 guests saw him.',out:'oleh'},
+ {id:'bar',ic:'🍸',name:'The Hotel Bar',sub:'Interview the suspects',av:'🕵️',who:'Your partner, Detective Pike',intro:"Let's question the suspects. Choose the correct question forms — a good detective asks perfect questions!",hint:'Subject questions have no did: Who took the key? Object questions need did: Who did you see? Present Perfect: How long have you…?',clue:'Rosa Marino was icing the cake in the kitchen from 22:30 to 23:15 with five cooks.',out:'rosa'},
+ {id:'security',ic:'📹',name:'The Security Room',sub:'Watch the CCTV',av:'💂',who:'Security guard',intro:"I wrote notes while I watched the cameras. Complete them with the linkers, then put the events in the right order.",hint:'while = at the same time; as soon as = immediately after; by the time = before that moment; after + past perfect.',clue:"The CCTV shows Victor Bell in the lobby with a VIP guest from 22:48 to 23:05. He wasn't in his office!",out:'victor'},
+ {id:'ballroom',ic:'💃',name:'The Ballroom',sub:'Read about New Year traditions',av:'🎩',who:'A mysterious guest',intro:"Psst… I found a note on the dance floor, but you can only read it if you know New Year traditions around the world. Match the sentences to the countries.",hint:'Read each text again and look for key words: plates, grapes, white clothes, a gift, bells.',clue:'A note on the dance floor: “12 grapes, 12 wishes — see you on the ROOF at 23:58!” Grapes are a Spanish tradition… and DJ Max is from Spain!',out:null},
+ {id:'lab',ic:'🔬',name:'The Evidence Room',sub:'Make deductions',av:'👩‍🔬',who:'Forensic expert',intro:"Look at the evidence and finish my conclusions with must, might or can't. Is the DJ our thief?",hint:"must = I'm sure it's true; can't = I'm sure it's impossible; might = it's possible. Past: must/can't/might + have + V3.",clue:'The thief wore a gold dress and high heels (size 37). Max wears size 44 trainers and was in the car park at 22:56–23:10. It can’t be Max!',out:'max'},
+ {id:'phone',ic:'📱',name:'The Lost Phone',sub:'Read the messages',av:'🧹',who:'A cleaner',intro:"I found this phone under a sofa. It's unlocked! Complete the messages with the correct verb forms — second conditional and wish.",hint:'I wish + Past Simple (I wish I had…). If + Past Simple, would + verb (If I could…, I would…). wish + could.',clue:"The phone belongs to Lily Frost. She wanted to film the fireworks from the roof — and she needed the golden key to open the roof door!",out:null}];
+
+const newGame=team=>{S={team,start:Date.now(),done:[],mis:0,hints:0,end:null,acc:null,txt:'',sent:false};save()};
+/* ---------- HUD ---------- */
+const gameMin=()=>Math.floor(((S.end||Date.now())-S.start)/60000)+S.hints*2;
+const clockStr=()=>{const m=gameMin(),t=23*60+m,h=Math.floor(t/60)%24,mm=t%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+setInterval(()=>{if(S&&!$('hud').hidden){$('h-clock').textContent='🕚 '+clockStr();$('h-clock').classList.toggle('late',gameMin()>=60)}},1000);
+const hud=()=>{$('hud').hidden=!S;if(!S)return;$('h-team').textContent=S.team;$('h-mis').textContent=S.mis;$('h-hint').textContent=S.hints;$('h-cl').textContent=S.done.length;$('h-clock').textContent='🕚 '+clockStr()};
+const miss=()=>{S.mis++;save();hud();buzz()};
+const outIds=()=>STAGES.filter(s=>S.done.includes(s.id)&&s.out).map(s=>s.out);
+const board=(pick)=>`<div class="sus">${SUS.map(s=>{const out=S&&outIds().includes(s.id);const g=S&&S.acc===s.id&&s.id==='lily';return `<div class="s${out?' out':''}${g?' guilty':''}${pick?' pick':''}" data-s="${s.id}"><span class="av e">${s.av}</span><b>${esc(s.n)}</b><small>${esc(s.r)}</small>${pick?'':`<small>${esc(s.d)}</small>`}${out?'<span class="st">ALIBI ✓</span>':g?'<span class="st">GUILTY</span>':''}</div>`}).join('')}</div>`;
+const openBoard=()=>{$('mbody').innerHTML=`<h2 class="pf" style="margin:0 0 10px">🗂 Case board</h2>${board(false)}<ul class="clues">${STAGES.filter(s=>S.done.includes(s.id)).map(s=>`<li>🔎 ${esc(s.clue)}</li>`).join('')||'<li>No clues yet. Start investigating!</li>'}</ul>`;$('modal').hidden=false};
+$('h-board').addEventListener('click',openBoard);$('mclose').addEventListener('click',()=>$('modal').hidden=true);$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true});
+
+/* ---------- start ---------- */
+const HOTEL=`<svg class="hotel" viewBox="0 0 320 200" aria-hidden="true"><rect x="60" y="40" width="200" height="150" fill="#151D45" stroke="#E8C26A" stroke-width="3"/><path d="M50 40 h220 l-20 -24 h-180z" fill="#E8C26A"/><text x="160" y="34" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="16" fill="#0B1026">HOTEL AURORA</text>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${78+c*36}" y="${56+r*28}" width="20" height="16" fill="${Math.random()<.6?'#FFE28A':'#2A3478'}" opacity="${.7+Math.random()*.3}"/>`).join('')).join('')}<rect x="140" y="160" width="40" height="30" fill="#E8C26A"/><circle cx="160" cy="12" r="10" fill="none" stroke="#E8C26A" stroke-width="2"/><path d="M160 12 v-6 M160 12 l4 2" stroke="#E8C26A" stroke-width="2"/></svg>`;
+function start(){$('hud').hidden=true;V.innerHTML=`<div class="screen start"><div class="kicker">Focus 3 · New Year's Eve quest</div><h1>The New Year's Eve <em>Mystery</em></h1>${HOTEL}<p class="lead">31st December, Hotel Aurora. The biggest fireworks display in the city starts at <b>midnight</b>… but the <b>golden key</b> for the fireworks has disappeared!</p>
+ <div class="file">At 23:00 the manager called the police. The golden key opens the fireworks control box — and the door to the roof terrace. There are five suspects. Visit six places in the hotel, do the tasks and collect six clues. Then accuse the thief before midnight!<br><br>🕚 The hotel clock starts at 23:00. Every real minute = one minute in the game. A hint costs 2 minutes.</div>
+ <div style="max-width:900px;margin:0 auto">${board(false)}</div>
+ ${S&&!S.end?`<p>Saved investigation: <b>${esc(S.team)}</b>, ${S.done.length}/6 clues.</p><div class="row"><button class="btn big" id="cont">Continue ➜</button><button class="btn ghost" id="restart">New game</button></div>`:`<p style="margin-top:18px"><input id="tn" maxlength="24" placeholder="Detective name or team" aria-label="Team name"></p><div class="row"><button class="btn big" id="go">Start the investigation 🕵️</button></div>`}
+ ${QUIZLET_URL?`<a class="ql" href="${QUIZLET_URL}" target="_blank" rel="noopener">📚 Learn the words on Quizlet first</a>`:''}</div>`;
+ if($('go')){$('go').addEventListener('click',()=>{const n=$('tn').value.trim();if(!n){$('tn').focus();$('tn').style.animation='shake .4s';setTimeout(()=>$('tn').style.animation='',400);return}newGame(n);clue();hotelMap()});$('tn').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()})}
+ if($('cont'))$('cont').addEventListener('click',hotelMap);
+ if($('restart'))$('restart').addEventListener('click',()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}start()})}
+
+/* ---------- hotel map ---------- */
+function hotelMap(){hud();const next=STAGES.findIndex(s=>!S.done.includes(s.id));
+ V.innerHTML=`<div class="screen"><div class="room-h"><span class="ic e">🏨</span><div><small>Hotel Aurora</small><h2>Where next, detective?</h2></div></div><div class="floors">${STAGES.map((s,k)=>{const st=S.done.includes(s.id)?'done':k===next?'open':'lock';return `<button class="fl ${st}" data-k="${k}" type="button"><span class="ic e">${s.ic}</span><span><b>${k+1}. ${esc(s.name)}</b><small>${esc(s.sub)}</small></span><span class="tg">${st==='done'?'✓ Clue found':st==='open'?'Investigate ➜':'🔒 Locked'}</span></button>`}).join('')}
+ <button class="fl ${next===-1?'open':'lock'}" data-final="1" type="button"><span class="ic e">🎆</span><span><b>The Roof Terrace</b><small>Accuse the thief</small></span><span class="tg">${next===-1?'Go! ➜':'🔒 Find 6 clues'}</span></button></div>
+ <div class="mapmsg">${next===-1?'You have all six clues. Time to name the thief!':'Clues found: '+S.done.length+' / 6. Check the 🗂 Case board any time.'}</div><div class="row"><button class="btn ghost" id="home" type="button">🏠 Start screen</button></div></div>`;
+ V.querySelectorAll('.fl').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('lock')){b.style.animation='shake .4s';setTimeout(()=>b.style.animation='',400);return}if(b.dataset.final)accuse();else stage(+b.dataset.k)}));
+ $('home').addEventListener('click',start);scrollTo({top:0,behavior:'smooth'})}
+
+function stage(k){const s=STAGES[k];
+ V.innerHTML=`<div class="screen"><div class="room-h"><span class="ic e">${s.ic}</span><div><small>Clue ${k+1} of 6</small><h2>${esc(s.name)}</h2></div></div><div class="panel"><div class="say"><span class="av e">${s.av}</span><div class="bub"><b>${esc(s.who)}:</b> ${esc(s.intro)}</div></div><div id="game"></div><div class="row" id="ctrl"><button class="btn ghost" id="back" type="button">🏨 Hotel</button><button class="btn ghost" id="hintb" type="button">💡 Hint (+2 min)</button></div><div class="hint" id="hintt" hidden>💡 ${esc(s.hint)}</div></div></div>`;
+ $('back').addEventListener('click',hotelMap);$('hintb').addEventListener('click',()=>{if($('hintt').hidden){S.hints++;save();hud();$('hintt').hidden=false}});
+ GAMES[s.id]($('game'),()=>found(k));scrollTo({top:0,behavior:'smooth'})}
+function found(k){const s=STAGES[k];if(!S.done.includes(s.id))S.done.push(s.id);save();hud();clue();
+ const g=$('game');g.innerHTML=`<div class="clue-got"><div class="big e">🔎</div><div class="pf" style="font-size:26px">New clue!</div><div class="clue-card">${esc(s.clue)}</div>${s.out?`<p>${esc(SUS.find(x=>x.id===s.out).n)} has an alibi.</p>`:''}<div style="max-width:820px;margin:0 auto">${board(false)}</div></div>`;
+ const [x,y]=at(g.querySelector('.big'));burst(x,y,90);
+ $('ctrl').innerHTML=`<button class="btn big" id="nx" type="button">${S.done.length===6?'🎆 To the roof!':'🏨 Next place ➜'}</button>`;$('hintt').hidden=true;$('nx').addEventListener('click',hotelMap)}
+
+/* ---------- helpers ---------- */
+function gapsIn(el,html,answers,done,btn='Check ✓'){el.innerHTML=html+`<div class="row"><button class="btn dark" id="chk" type="button">${btn}</button></div><div class="msg" id="gm"></div>`;
+ const ins=[...el.querySelectorAll('input[data-g]')];ins.forEach((i,n)=>{i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','off');i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(ins[n+1])ins[n+1].focus();else $('chk').click()}})});
+ $('chk').addEventListener('click',()=>{let bad=0;ins.forEach(i=>{const ok=same(i.value,answers[+i.dataset.g]);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok);if(!ok)bad++});
+  if(!bad){ding();$('gm').className='msg ok';$('gm').textContent='✅ Perfect, detective!';ins.forEach(i=>i.disabled=true);$('chk').disabled=true;setTimeout(done,900)}else{miss();$('gm').className='msg no';$('gm').textContent=`❌ ${bad} mistake${bad>1?'s':''}. Fix the red boxes.`}})}
+const gi=(n,hint)=>`<input data-g="${n}" aria-label="gap ${n+1}">${hint?` <i>(${esc(hint)})</i>`:''}`;
+function mcSeq(el,items,done,after){let i=0;const go=()=>{if(i>=items.length){done();return}const [q,o,c,why]=items[i];
+ el.innerHTML=`<div class="task-t">Question ${i+1} / ${items.length}</div>${after?after(i):''}<div class="q"><b>${q}</b><div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}" type="button">${esc(x)}</button>`).join('')}</div></div><div class="msg" id="mm"></div>`;
+ el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.j===c){b.classList.add('ok');el.querySelectorAll('.opt').forEach(x=>x.disabled=true);ding();$('mm').className='msg ok';$('mm').textContent='✅ '+(why||'Correct!');i++;setTimeout(go,1100)}else{b.classList.add('no');b.disabled=true;miss();$('mm').className='msg no';$('mm').textContent='❌ Not quite. Try again!'}}))};go()}
+
+/* ---------- games ---------- */
+const GAMES={
+office(el,done){gapsIn(el,`<div class="task-t">Police report · 31st December</div><div class="doc">At 22:45 Mr Victor Bell, the hotel manager, ${gi(0,'leave')} his office. In a hurry, he ${gi(1,'forget')} to lock the door. While the guests ${gi(2,'dance')} in the ballroom, somebody ${gi(3,'enter')} the office. At 23:05 Mr Bell ${gi(4,'come')} back and ${gi(5,'discover')} that the golden key ${gi(6,'disappear')}. The thief ${gi(7,'leave')} a gold sequin on the desk. The night porter, Mr Hrom, ${gi(8,'stand')} at the front door all evening — thirty guests saw him there.</div>`,
+ ['left','had forgotten|forgot',"were dancing",'entered','came','discovered','had disappeared','had left','was standing'],done)},
+bar(el,done){mcSeq(el,[['Who ___ the golden key from the office?',['took','did take','did took'],0,'Subject question: Who took…?'],
+ ['What ___ you doing at ten to eleven?',['was','were','did'],1,'Past Continuous: What were you doing?'],
+ ['Where ___ you go after dinner?',['did','were','have'],0,'Past Simple question: Where did you go?'],
+ ['Who ___ you see in the corridor?',['did','have','were'],0,'Object question: Who did you see?'],
+ ['How long ___ you worked at this hotel?',['did','have','are'],1,'Present Perfect: How long have you worked…?'],
+ ['___ anybody help you with the cake?',['Did','Was','Has'],0,'Did anybody help you…?']],()=>{
+  el.innerHTML=`<div class="task-t">The suspects' answers</div><div class="interview">${[['🤵','Victor Bell',"“I was in my office all evening. I didn't go anywhere!”"],['👩‍🍳','Rosa Marino',"“I was icing the midnight cake in the kitchen from half past ten till quarter past eleven. My five cooks were with me.”"],['🎧','Max Volt',"“I was at my DJ desk the whole time. Ask anyone!”"],['🤳','Lily Frost',"“Me? I was dancing in the ballroom, of course. Can I go now? I'm busy.”"],['👴','Oleh Hrom',"“I've worked here for forty years. I was at the front door, like every night.”"]].map(([e,n,t])=>`<div><span class="e">${e}</span><span><b>${n}:</b> ${esc(t)}</span></div>`).join('')}</div><p class="msg">Somebody is lying… 🤔</p><div class="row"><button class="btn" id="ok2" type="button">Get the clue ➜</button></div>`;$('ok2').addEventListener('click',done)})},
+security(el,done){gapsIn(el,`<div class="task-t">1 · Complete the guard's notes with: <i>after, because, while, as soon as, by the time</i></div><div class="cctv">22:30 — Lily Frost arrived. ${gi(0)} she had talked to the porter about the roof terrace, she went to the bar.<br>22:45 — Victor Bell left his office. He didn't lock the door ${gi(1)} he was in a hurry.<br>22:50 — ${gi(2)} Victor was welcoming a VIP guest in the lobby, a woman in a gold dress walked towards the office.<br>22:56 — ${gi(3)} DJ Max had started a 20-minute music mix, he went outside to the car park.<br>23:05 — ${gi(4)} Victor got back to his office, the golden key had disappeared.</div>`,['After','because','While','As soon as','By the time'],()=>{
+  const EV=['Lily Frost asks the porter about the roof terrace.','Victor Bell leaves his office without locking the door.','A woman in a gold dress walks towards the office.','DJ Max starts a long mix and goes to the car park.','Victor finds out that the key is missing.'];let ord;do{ord=shuffle(EV.map((_,k)=>k))}while(ord.every((x,k)=>x===k));
+  const draw=()=>{el.innerHTML=`<div class="task-t">2 · Put the events in the right order (▲ ▼).</div><div class="steps" id="steps">${ord.map((k,p)=>`<div class="step"><span class="n">${p+1}</span>${esc(EV[k])}<span class="mv"><button data-p="${p}" data-d="-1" type="button" aria-label="up">▲</button><button data-p="${p}" data-d="1" type="button" aria-label="down">▼</button></span></div>`).join('')}</div><div class="row"><button class="btn dark" id="sc" type="button">Check ✓</button></div><div class="msg" id="sm"></div>`;
+   el.querySelectorAll('.mv button').forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.p,q=p+ +b.dataset.d;if(q<0||q>=ord.length)return;[ord[p],ord[q]]=[ord[q],ord[p]];draw()}));
+   $('sc').addEventListener('click',()=>{if(ord.every((x,k)=>x===k)){$('steps').classList.add('ok');ding();$('sm').className='msg ok';$('sm').textContent='✅ The timeline is clear!';setTimeout(done,1000)}else{miss();const s=$('steps');s.classList.remove('no');void s.offsetWidth;s.classList.add('no');$('sm').className='msg no';$('sm').textContent=`❌ ${ord.filter((x,k)=>x===k).length} of 5 are in the right place.`}})};draw()})},
+ballroom(el,done){const C=['Spain','Denmark','Brazil','Scotland','Japan'];const Q=[['People listen to the same sound 108 times.','Japan'],['People throw old plates at their friends’ doors.','Denmark'],['People eat a piece of fruit at every chime of the clock.','Spain'],['People wear white clothes and go to the beach.','Brazil'],['The first visitor of the year should bring a small present.','Scotland'],['People jump off furniture at midnight.','Denmark'],['Each wave can bring you a wish.','Brazil'],['Twelve months of good luck come from twelve small things you eat.','Spain']];
+ el.innerHTML=`<div class="task-t">New Year around the world</div><div class="trad">
+ <div><b>🇪🇸 Spain</b>When the clock strikes twelve, people eat twelve grapes — one at each chime. Every grape brings luck for one month of the new year, so you have to be fast!</div>
+ <div><b>🇩🇰 Denmark</b>Danish people stand on chairs and jump off together at midnight to “leap” into January. Some also throw old plates at their friends’ front doors: lots of broken plates means lots of friends!</div>
+ <div><b>🇧🇷 Brazil</b>Many Brazilians wear white for peace and go to the beach. They jump over seven waves and make a wish for each one.</div>
+ <div><b>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</b>New Year is called Hogmanay. The “first foot” — the first person who comes into your home after midnight — should bring a gift like shortbread or coal for good luck.</div>
+ <div><b>🇯🇵 Japan</b>Buddhist temples ring their bells 108 times at midnight. People believe this clears away bad thoughts from the old year.</div></div>
+ <div class="sel">${Q.map(([q],k)=>`<div class="selr" data-k="${k}"><span>${k+1}. ${esc(q)}</span><select aria-label="country ${k+1}"><option value="">— country —</option>${C.map(c=>`<option>${c}</option>`).join('')}</select></div>`).join('')}</div><div class="row"><button class="btn dark" id="tc" type="button">Check ✓</button></div><div class="msg" id="tm"></div>`;
+ $('tc').addEventListener('click',()=>{let bad=0;el.querySelectorAll('.selr').forEach(r=>{const ok=r.querySelector('select').value===Q[+r.dataset.k][1];r.classList.toggle('ok',ok);r.classList.toggle('no',!ok);if(!ok)bad++});
+  if(!bad){ding();el.querySelectorAll('select').forEach(s=>s.disabled=true);$('tm').className='msg ok';$('tm').innerHTML='✅ Excellent! The mysterious guest gives you a note…';el.insertAdjacentHTML('beforeend','<div class="note">12 grapes, 12 wishes —<br>see you on the ROOF at 23:58! 🍇</div><div class="row"><button class="btn" id="ok4" type="button">Get the clue ➜</button></div>');$('tc').disabled=true;$('ok4').addEventListener('click',done)}else{miss();$('tm').className='msg no';$('tm').textContent=`❌ ${bad} wrong. Read again!`}})},
+lab(el,done){const EVD=`<div class="evidence"><div><span class="e">✨</span>A gold sequin on the desk</div><div><span class="e">👠</span>A wet high-heel footprint, size 37</div><div><span class="e">📹</span>CCTV: a woman in a gold dress, 22:50</div><div><span class="e">🚗</span>Car park camera: Max outside, 22:56–23:10</div><div><span class="e">👟</span>Max wears size 44 trainers</div><div><span class="e">❄️</span>It was snowing on the roof at 23:00</div></div>`;
+ mcSeq(el,[["The camera shows a woman in a gold dress. The thief ___ be Max.",['must',"can't",'might'],1,"can't = impossible"],
+ ["The footprint is size 37 with a high heel. It ___ belong to Max — he wears size 44 trainers.",["can't",'must','might'],0,"can't = I'm sure it's not true"],
+ ['Lily is wearing a gold sequinned dress tonight. The sequin ___ be from her dress — or from another guest’s.',['must',"can't",'might'],2,'might = possible, but not sure'],
+ ['Lily asked the porter about the roof terrace twice. She ___ really want to go up there!',['must',"can't",'might'],0,"must = I'm sure"],
+ ["Lily's shoes are wet, and it was snowing on the roof. She ___ have been outside recently.",['must',"can't",'should'],0,'must have + V3 = I’m sure about the past'],
+ ['Rosa was with five cooks all evening. She ___ have taken the key.',['might',"can't",'must'],1,"can't have + V3 = impossible in the past"]],done,()=>EVD)},
+phone(el,done){gapsIn(el,`<div class="phone"><div class="top"><span class="e">🤳</span> Lily ✨ → Bestie Kate 💕</div><div class="msgs">
+ <div class="bubble">I wish I ${gi(0,'have')} a really special video for my followers tonight! 😩<small>22:20</small></div>
+ <div class="bubble">If I ${gi(1,'can')} film the fireworks from the roof, I ${gi(2,'get')} a million views! 🎆<small>22:25</small></div>
+ <div class="bubble">The porter says the roof door is locked. I wish he ${gi(3,'be')} more helpful! 🙄<small>22:40</small></div>
+ <div class="bubble">Got it!!! 🗝️ If anyone ${gi(4,'find out')}, I ${gi(5,'be')} in big trouble… 🤫<small>23:10</small></div>
+ <div class="bubble">I wish I ${gi(6,'can')} give it back without anyone knowing 😬<small>23:40</small></div></div></div>`,
+ ['had','could','would get','was|were','found out','would be','could'],done)}};
+
+/* ---------- accusation ---------- */
+function accuse(){hud();V.innerHTML=`<div class="screen"><div class="room-h"><span class="ic e">🎆</span><div><small>23:58 · the roof terrace</small><h2>Who stole the golden key?</h2></div></div><div class="panel final"><div class="say"><span class="av e">👮‍♀️</span><div class="bub"><b>Inspector Kovalenko:</b> Everybody is here, detective. Look at the case board and your clues. Then point at the thief!</div></div><ul class="clues">${STAGES.map(s=>`<li>🔎 ${esc(s.clue)}</li>`).join('')}</ul><div class="task-t" style="margin-top:14px">Tap the thief:</div>${board(true)}<div class="msg" id="am"></div></div></div>`;
+ V.querySelectorAll('.s.pick').forEach(c=>c.addEventListener('click',()=>{const id=c.dataset.s;if(id==='lily'){S.acc='lily';if(!S.end)S.end=Date.now();save();confess()}else{miss();c.style.animation='shake .4s';setTimeout(()=>c.style.animation='',400);$('am').className='msg no';$('am').textContent='❌ '+SUS.find(s=>s.id===id).n+' looks shocked. “It wasn’t me!” Check the clues again.'}}));scrollTo({top:0,behavior:'smooth'})}
+function confess(){V.innerHTML=`<div class="screen"><div class="panel final"><h2>🤳 Lily Frost</h2><div class="say"><span class="av e">🤳</span><div class="bub">“OK, OK… it was me! I took the key when Mr Bell was in the lobby. I only wanted to film the fireworks from the roof before everybody else. If I had asked, nobody would have said yes! I'm really sorry. Here's the key.” 🗝️</div></div><div class="say"><span class="av e">🤵</span><div class="bub"><b>Victor Bell:</b> “The key! Quick — it's 23:59! Open the fireworks box!”</div></div><div class="countdown" id="cd">10</div></div></div>`;
+ let n=10;const t=setInterval(()=>{n--;$('cd').textContent=n>0?n:'HAPPY NEW YEAR!';tone(n>0?660:1046,.2);if(n<=0){clearInterval(t);for(let k=0;k<10;k++)setTimeout(()=>burst(innerWidth*(.1+Math.random()*.8),innerHeight*(.1+Math.random()*.45),130),k*300);setTimeout(cert,2600)}},600)}
+function cert(){const m=gameMin(),t=clockStr(),stars=S.mis<=3?3:S.mis<=8?2:1,late=m>=60;
+ V.innerHTML=`<div class="screen"><div class="panel cert"><div class="e" style="font-size:60px">🕵️🗝️🎆</div><h2>Case closed!</h2><p>Hotel Aurora thanks detective</p><div class="who">${esc(S.team)}</div><p>for finding the golden key ${late?'— a little late, but the fireworks still happened!':'before midnight!'}</p><div class="stats"><span>🕚 solved at ${t}</span><span>❌ ${S.mis} mistakes</span><span>💡 ${S.hints} hints</span><span>${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</span></div>
+ <p style="margin-top:14px;text-align:left"><b>Last task:</b> Write 2–3 sentences. <i>What would you do if you were the hotel manager? Should Lily get a punishment?</i> (If I were…, I would…)</p><textarea class="w" id="txt" placeholder="If I were Mr Bell, I would…">${esc(S.txt||'')}</textarea>
+ <div class="row"><button class="btn" id="send" type="button">📨 Send to teacher</button><button class="btn ghost" id="again" type="button">↻ New investigation</button></div><div class="msg" id="sm"></div></div></div>`;
+ $('txt').addEventListener('input',e=>{S.txt=e.target.value;save()});
+ $('again').addEventListener('click',()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}start()});
+ $('send').addEventListener('click',()=>{const msg=`🕵️ Focus 3 · NEW YEAR'S EVE MYSTERY ✅\n👤 ${S.team}\n🕚 solved at ${t} (hints: ${S.hints})\n❌ mistakes: ${S.mis}\n${'⭐'.repeat(stars)}\n\n✍️ ${(S.txt||'—').trim()}`;const b=$('send'),sm=$('sm');b.disabled=true;sm.className='msg';sm.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;sm.className='msg ok';sm.textContent='✅ Sent! Happy New Year! 🎆';S.sent=true;save()}).catch(()=>{sm.innerHTML=`Couldn't send automatically. <a href="https://t.me/${TEACHER}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Open Telegram</a>.`}).finally(()=>{b.disabled=false})});scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- fx ---------- */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],run=false;const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};fit();addEventListener('resize',fit);
+function burst(x,y,n=80){if(RM)return;const C=['#E8C26A','#FFF3C4','#FF6B6B','#7FB8FF','#B88CFF','#fff'];const c0=C[Math.floor(Math.random()*C.length)];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:Math.random()<.6?c0:C[i%C.length],r:1.5+Math.random()*2.5})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<90);P.forEach(p=>{p.t++;p.vy+=.07;p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;cx.globalAlpha=Math.max(0,1-p.t/90);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});cx.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=false}
+const at=n=>{const r=n.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+{const c=$('snow');if(!RM){const g=c.getContext('2d');let W,H,F=[];const sz=()=>{W=c.width=innerWidth;H=c.height=innerHeight;F=Array.from({length:Math.round(W/16)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2,s:.25+Math.random()*.7,d:Math.random()*6}))};sz();addEventListener('resize',sz);
+ const loop=t=>{g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.6)';F.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1500+f.d)*.35;if(f.y>H){f.y=-4;f.x=Math.random()*W}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()});requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+
+if(S&&S.end&&S.acc)cert();else start();
+}
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/B1/Focus%203/Christmas%20%26%20New%20Year';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>
