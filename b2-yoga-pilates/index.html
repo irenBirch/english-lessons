@@ -331,6 +331,25 @@ footer{color:var(--mute)}
 .sph{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--blue);color:#fff;font:700 14px "DM Sans";cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:pulse2 2.4s ease-in-out infinite}
 .sph.on{background:#3A2F28}.sph.ok{background:var(--ok)}.sph.no{background:var(--no);animation:shake .4s}
 @keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.25)}}
+/* vibe */
+.masonry{columns:4 180px;column-gap:12px;margin:0 0 16px}
+.masonry figure{margin:0 0 12px;break-inside:avoid;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.masonry img{width:100%;display:block;transition:transform .8s ease,filter .8s}
+.masonry figure:hover img{transform:scale(1.05);filter:saturate(1.15)}
+.masonry figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,201,190,.0),rgba(176,125,98,.18));pointer-events:none}
+.adj{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.aj{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;color:inherit;text-align:left;transition:.3s}
+.aj b{font:italic 600 19px "Cormorant Garamond"}.aj span{display:none;font-size:13px;color:var(--mute)}
+.aj.on{border-radius:18px;background:var(--blue2);border-color:var(--blue)}.aj.on span{display:block}
+.vb-img{display:block;max-height:260px;max-width:100%;margin:0 auto 8px;border-radius:18px}
+.advg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 12px}
+.adv{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:#000;box-shadow:var(--shadow)}
+.adv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .6s}
+.adv-t{position:absolute;inset:auto 0 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(40,28,20,.85));color:#fff;text-align:left;transform:translateY(62%);transition:transform .45s}
+.adv-t b{font:italic 600 22px "Cormorant Garamond";display:block}.adv-t span{font-size:13px;display:block;opacity:0;transition:opacity .4s}.adv-t i{font-size:12px;color:#F2C9BE;font-style:normal}
+.adv.on .adv-t{transform:none}.adv.on .adv-t span{opacity:1}.adv.on img{transform:scale(1.06);filter:brightness(.9)}
+.adv:not(.on) .adv-t b{filter:blur(6px)}
+.advq-img{max-width:280px;margin:0 auto 10px;border-radius:200px 200px 22px 22px;overflow:hidden}.advq-img img{width:100%;display:block}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 </head>
@@ -349,7 +368,7 @@ footer{color:var(--mute)}
    <figure class="a1"><img src="img/reformed.jpg" alt=""></figure>
    <figure class="a2"><img src="img/kit.jpg" alt=""></figure>
    <figure class="a3"><img src="img/cadillac.jpg" alt=""></figure>
-   <figure class="a4"><img src="img/poster.jpg" alt=""></figure>
+   <figure class="a4"><img src="img/v-altar.jpg" alt=""></figure>
   </div>
  </div>
 </section>
@@ -384,6 +403,26 @@ footer{color:var(--mute)}
  </article>
 
  <article class="task speak">
+  <header><span class="no-badge">01b</span><span class="src">Vocabulary · the vibe</span><h3>Describe the vibe ✨</h3></header>
+  <div class="body">
+   <div class="masonry">
+    <figure class="m-tall"><img src="img/v-dancer.jpg" alt="A woman in dancer pose on a porch at sunset" loading="lazy"></figure>
+    <figure><img src="img/v-altar.jpg" alt="Candles, shells, flowers and a singing bowl on a wooden tray" loading="lazy"></figure>
+    <figure><img src="img/v-matcha.jpg" alt="A matcha drink next to a rolled pink yoga mat" loading="lazy"></figure>
+    <figure><img src="img/v-rooftop.jpg" alt="A yoga class on a rooftop by a pool, pink mats" loading="lazy"></figure>
+    <figure class="m-tall"><img src="img/v-crow.jpg" alt="A woman balancing in crow pose in a dark room" loading="lazy"></figure>
+    <figure><img src="img/v-lunge.jpg" alt="A woman in a low lunge backbend in a room with soft pink light" loading="lazy"></figure>
+    <figure><img src="img/v-wheel.jpg" alt="A woman in a one-legged wheel pose in a tropical garden" loading="lazy"></figure>
+   </div>
+   <p class="ins">Words to describe a mood. Tap a word to hear it and see the meaning.</p>
+   <div class="adj" id="adj"></div>
+   <div class="card-big" id="vb-q">Press “Next picture”<small>Describe it with 3 words from the list.</small></div>
+   <div class="btns"><button class="btn blue" type="button" id="vb-n">Next picture</button></div>
+   <div class="phr"><span>It gives off a … vibe.</span><span>It looks so … — I'd love to …</span><span>The lighting makes it feel …</span><span>It's the kind of place where you could …</span></div>
+  </div>
+ </article>
+
+ <article class="task speak">
   <header><span class="no-badge">02</span><span class="src">Speaking</span><h3>This or that?</h3></header>
   <div class="body">
    <p class="ins">Choose and explain in one sentence. Then find someone in class who chose differently.</p>
@@ -409,6 +448,16 @@ footer{color:var(--mute)}
  <article class="task">
   <header><span class="no-badge">05</span><span class="src">Game</span><h3>Name the pose</h3><span class="pts" id="pq-pts"></span></header>
   <div class="body"><div id="pq"></div></div>
+ </article>
+
+ <article class="task">
+  <header><span class="no-badge">05b</span><span class="src">Vocabulary · advanced poses</span><h3>Level up: advanced poses 🔥</h3><span class="pts" id="adv-pts"></span></header>
+  <div class="body">
+   <p class="ins">Real people, real poses. Tap a photo to see its name and how to do it. Then play the quiz.</p>
+   <div class="advg" id="advg"></div>
+   <div class="btns"><button class="btn blue" type="button" id="adv-q">🎯 Quiz: which pose?</button></div>
+   <div id="advq"></div>
+  </div>
  </article>
 
  <article class="task rule">
@@ -622,6 +671,7 @@ const TASKS={
  ['Classes often end in corpse pose and a few minutes of silence.',['Yoga','Pilates','Both'],0,'Savasana (corpse pose) ends most yoga classes.'],
  ['It is a low-impact, mind–body workout.',['Yoga','Pilates','Both'],2,'Both are gentle on the joints and connect mind and body.']]},
 sp:{n:'08',src:'Studio photo',title:'Studio',kind:'game',items:Array(10).fill(0)},
+adv:{n:'05b',src:'Advanced poses',title:'Advanced',kind:'game',items:Array(5).fill(0)},
 pq:{n:'05',src:'Name the pose',title:'Name the pose',kind:'game',items:Array(10).fill(0)},
 'v-cue':{n:'07',src:'Instructor cues',title:'Complete the cues',kind:'gap',
  ins:'Complete the instructions with the verbs from the cue cards.',
@@ -789,6 +839,25 @@ const cards=(id,list)=>{$(id).innerHTML=list.map(([k,n,d,u])=>`<button type="but
  $(id).addEventListener('click',e=>{const b=e.target.closest('.pose');if(!b)return;b.classList.toggle('on');sayEN(b.dataset.n.replace('–',' '))})};
 cards('poses-y',YP);cards('poses-p',PP);
 
+
+/* ---------- vibe ---------- */
+{const A=[['cosy','comfortable, warm and relaxing','затишний'],['serene','calm and peaceful','безтурботний, спокійний'],['dreamy','soft and beautiful, like a dream','мрійливий'],['candlelit','lit by candles','освітлений свічками'],['grounding','making you feel calm and connected to the earth','заземлюючий'],['mindful','paying attention to the present moment','усвідомлений'],['minimalist','simple, with very few things','мінімалістичний'],['earthy','natural colours like brown, beige and green','природний, землистий'],['golden-hour','in the soft light just before sunset','у світлі «золотої години»'],['invigorating','making you feel full of energy','бадьорий, що надає сил'],['effortless','looking easy, although it isn’t','легкий, невимушений'],['slow living','a calm lifestyle with no rush','повільне життя']];
+ $('adj').innerHTML=A.map(([w,d,u])=>`<button type="button" class="aj"><b>${w}</b><span>${esc(d)} · <i>${u}</i></span></button>`).join('');
+ $('adj').addEventListener('click',e=>{const b=e.target.closest('.aj');if(!b)return;b.classList.toggle('on');sayEN(b.querySelector('b').textContent)});
+ const P=[['v-altar','a candlelit altar with shells and a singing bowl'],['v-rooftop','a rooftop class by the pool'],['v-lunge','a low lunge in soft pink light'],['v-dancer','dancer pose on a porch'],['v-wheel','wheel pose in a tropical garden'],['v-matcha','matcha and a rolled-up mat'],['v-crow','crow pose at home']];
+ deck(P.map(p=>p[0]),'vb-q','vb-n',k=>{const p=P.find(x=>x[0]===k);return `<img class="vb-img" src="img/${k}.jpg" alt="${esc(p[1])}"><small>Describe the vibe in 3 words. Would you like to be there?</small>`})}
+
+/* ---------- advanced poses ---------- */
+{const AD=[['v-dancer','dancer pose','Standing on one leg, hold your back foot and kick it up and back while you reach forward.','поза танцюриста'],['v-crow','crow pose','Bending your knees, place them on the backs of your upper arms and lift your feet off the floor.','поза ворони'],['v-wheel','wheel pose','Pressing into your hands and feet, lift your whole body into a backbend. Here: one leg up!','поза колеса'],['v-lunge','low lunge backbend','From a low lunge, sink your hips and reach your arms up and back.','випад із прогином'],['v-rooftop','warrior I','Back foot flat, front knee bent, arms reaching up. The class is in savasana!','воїн I']];
+ $('advg').innerHTML=AD.map(([k,n,d,u])=>`<button type="button" class="adv" data-n="${esc(n)}"><img src="img/${k}.jpg" alt="${esc(n)}" loading="lazy"><span class="adv-t"><b>${esc(n)}</b><span>${esc(d)}</span><i>${esc(u)}</i></span></button>`).join('');
+ $('advg').addEventListener('click',e=>{const b=e.target.closest('.adv');if(!b)return;b.classList.toggle('on');if(b.classList.contains('on'))sayEN(b.dataset.n)});
+ const box=$('advq');let order,i,ok,first;
+ const go=()=>{if(i>=order.length){box.innerHTML=`<div class="g-end">✨ ${ok} / ${order.length} first time</div>`;$('adv-pts').textContent=`${ok}/${order.length}`;setScore('adv',ok,order.length);return}
+  const [k,n]=order[i];first=true;const opts=shuffle([n,...shuffle(AD.filter(x=>x[1]!==n).map(x=>x[1]).concat(['tree pose','pigeon pose','triangle pose'])).slice(0,3)]);
+  box.innerHTML=`<div class="g-round">${i+1} / ${order.length}</div><div class="advq-img"><img src="img/${k}.jpg" alt="Which pose is it?"></div><div class="pq-o">${opts.map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.o===n){if(first)ok++;b.classList.add('ok');sayEN(n);box.querySelectorAll('.opt').forEach(x=>x.disabled=true);i++;setTimeout(go,900)}else{first=false;b.classList.add('no');b.disabled=true}}))};
+ $('adv-q').addEventListener('click',()=>{order=shuffle(AD);i=0;ok=0;go();box.scrollIntoView({behavior:'smooth',block:'center'})})}
+
 /* ---------- this or that ---------- */
 {const T=[['🌅','morning workout','🌙','evening workout'],['🧘‍♀️','yoga mat','🛏️','reformer'],['👯','group class','👤','private session'],['🏛️','studio','💻','online class'],['🌊','slow flow','🔥','power class'],['🎶','music','🤫','silence'],['🍵','matcha','🧊','iced latte'],['🖤','black leggings','🩷','pastel set']];let i=-1;
  const n=()=>{i=(i+1)%T.length;const [e1,a,e2,b]=T[i];$('tot').innerHTML=`<button type="button" class="tt"><span class="e">${e1}</span>${esc(a)}</button><span class="or">or</span><button type="button" class="tt"><span class="e">${e2}</span>${esc(b)}</button>`;$('tot').querySelectorAll('.tt').forEach(x=>x.addEventListener('click',()=>{$('tot').querySelectorAll('.tt').forEach(y=>y.classList.toggle('on',y===x))}))};$('tot-n').addEventListener('click',n);n()}
@@ -866,7 +935,7 @@ deck([...YP,...PP].map(x=>x[1]),'tp-q','tp-n',q=>`${esc(q)}<small>Teach it with 
  if(QUIZLET_URL){$('ql').href=QUIZLET_URL;$('ql').hidden=false}
  const C=[['ck1','120–160 words',''],['ck2','6+ lesson words','poses, equipment, muscles, cues'],['ck3','2+ participle clauses','Keeping…, / Having tried…,'],['ck4','2+ verb patterns','avoid -ing, remember to, try…']];
  $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b>${s?' · '+esc(s):''}<span class="found"></span></div>`).join('');
- const WORDS=[...YP,...PP].map(x=>x[1].replace(/\s*\(.*\)/,'').replace('’',"'").toLowerCase()).concat(['reformer','carriage','footbar','springs','straps','cadillac','pilates ring','resistance band','foam roller','mat','core','abs','obliques','glutes','hamstrings','quads','calves','hip flexors','lats','triceps','biceps','posture','flexibility','supple','breathwork','inhale','exhale','engage','arch','lengthen','low-impact','de-stress','strengthen']);
+ const WORDS=[...YP,...PP].map(x=>x[1].replace(/\s*\(.*\)/,'').replace('’',"'").toLowerCase()).concat(['dancer pose','crow pose','wheel pose','cosy','serene','candlelit','mindful','grounding','reformer','carriage','footbar','springs','straps','cadillac','pilates ring','resistance band','foam roller','mat','core','abs','obliques','glutes','hamstrings','quads','calves','hip flexors','lats','triceps','biceps','posture','flexibility','supple','breathwork','inhale','exhale','engage','arch','lengthen','low-impact','de-stress','strengthen']);
  const VP=[/\bavoid(s|ed|ing)? \w+ing\b/,/\bkeep(s|ing)? \w+ing\b/,/\bremember(s|ed)? to\b/,/\btry(ing)? to\b|\btried to\b/,/\btry(ing)? \w+ing\b|\btried \w+ing\b/,/\bmake sure\b/,/\bmanage(d|s)? to\b/,/\bstop(ped|s)? \w+ing\b/,/\blet(s)? (my|your|the|it|them|me) \w+/,/\benjoy(s|ed)? \w+ing\b/];
  const chk=()=>{const raw=ta.value.replace(/[’`]/g,"'"),t=raw.toLowerCase();const wc=(raw.trim().match(/\S+/g)||[]).length;
   const found=[...new Set(WORDS.filter(w=>t.includes(w)))];const pc=(raw.match(/(?:^|[.!?\n]\s*)((?:Having \w+|Not \w+ing|[A-Z]\w+ing|[A-Z]\w+ed)\b[^.!?\n]{0,80}?,)/g)||[]).length;const vp=VP.filter(r=>r.test(t)).length;
