@@ -4,6 +4,7 @@ Interactive English lessons with exercises, self-check and grammar notes.
 
 | Lesson | Level | Folder |
 | --- | --- | --- |
+| Breathe, stretch, move: Yoga & Pilates (poses, equipment, muscles, verb patterns, participle clauses) | B2 | `b2-yoga-pilates/` |
 | The New Year's Eve Mystery: detective quest (Focus 3) | B1 | `focus3-new-year-mystery/` |
 | Christmas & New Year lesson: words, traditions, going to, Christmas Boozle team game (Focus 1) | A2 | `focus1-christmas-lesson/` |
 | Save New Year! Christmas quest (Focus 1) | A2 | `focus1-christmas-quest/` |

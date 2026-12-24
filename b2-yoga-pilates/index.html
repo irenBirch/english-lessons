@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Yoga &amp; Pilates · B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F6F7;--card:#FFFFFF;--ink:#15232B;--mute:#566872;--line:#D3DEE2;--blue:#8A3FA8;--blue2:#F3E7F8;--star:#E2A72E;--star2:#FBF0D6;--red:#D2463C;--ok:#1E8A4C;--ok2:#DFF3E6;--no:#C2362F;--no2:#FBE1DE;--chip:#E6EEF1;--shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -14px rgba(21,35,43,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#CF97EA;--blue2:#2C1B35;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--paper:#0F171C;--card:#16222A;--ink:#EAF1F4;--mute:#97AAB4;--line:#273842;--blue:#CF97EA;--blue2:#2C1B35;--star:#F1C15A;--star2:#3A3018;--red:#FF7A6E;--ok:#5ED291;--ok2:#163323;--no:#FF7A70;--no2:#3A1D1B;--chip:#1F2E37;--shadow:0 8px 24px -14px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero: night sky of wishes */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#2A1035,#4E1D63 55%,#8A3FA8);color:#F8F2FB;padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.tag{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;color:#E6CCF2}
+.tag .no{background:#F4FAFC;color:#4E1D63;border-radius:12px;padding:2px 10px;font-weight:800;font-size:20px}
+.hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;letter-spacing:-.03em;margin:12px 0 8px}
+.hero h1 em{font-style:normal;color:var(--star)}
+.hero p{max-width:560px;color:#EBDDF2;margin:0 0 10px;font-size:18px}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 10px;font:600 14px "JetBrains Mono",monospace}
+.kit{width:100%;max-width:280px;justify-self:end;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.shoot{animation:sh 6s linear infinite}
+@keyframes sh{0%,70%{transform:translate(0,0);opacity:0}75%{opacity:1}90%{transform:translate(-260px,130px);opacity:0}100%{opacity:0}}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav.tabs .score{margin-left:auto;flex:none;font:600 13px "JetBrains Mono",monospace;color:var(--blue);padding-left:10px}
+main{padding:24px 0 60px}
+.part-h{margin:8px 0 18px}
+.part-h h2{font-size:clamp(28px,4.5vw,40px);font-weight:800;letter-spacing:-.02em}
+.part-h p{color:var(--mute);margin:4px 0 0}
+
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px;overflow:hidden}
+.task>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(90deg,var(--blue2),transparent 60%)}
+.task.speak>header{background:linear-gradient(90deg,var(--star2),transparent 60%)}
+.task.rule>header{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 14%,transparent),transparent 60%)}
+.no-badge{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.src{font:600 11px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;background:var(--blue);color:#fff}
+.task.speak .src{background:var(--star);color:#2A1D00}
+.task.rule .src{background:var(--red)}
+.task h3{font-size:21px;font-weight:700;flex:1 1 220px}
+.pts{font:600 12px "JetBrains Mono",monospace;color:var(--blue)}
+.body{padding:16px 18px 18px}
+.ins{margin:0 0 12px;color:var(--mute)}
+.ins b{color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.bank span{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px}
+ol.items{margin:0;padding:0;list-style:none;counter-reset:it}
+ol.items>li{counter-increment:it;position:relative;padding:9px 0 9px 36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+ol.items>li:last-child{border-bottom:0}
+ol.items>li::before{content:counter(it);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--chip);font:600 13px/26px "JetBrains Mono",monospace;text-align:center}
+ol.items>li.ex{color:var(--mute)}
+ol.items>li.ex::before{content:"e.g.";font-size:10px}
+input.g,select.g{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border:0;border-bottom:2px solid var(--mute);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;min-width:70px;max-width:100%}
+select.g{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-bottom:2px solid var(--mute)}
+input.g.long{display:block;width:100%;margin:6px 0 0;font-size:16px}
+input.g:focus,select.g:focus{outline:2px solid var(--blue);outline-offset:1px}
+.g.ok{background:var(--ok2);border-bottom-color:var(--ok);color:var(--ok)}
+.g.no{background:var(--no2);border-bottom-color:var(--no);color:var(--no)}
+.key{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--ok);margin-left:4px}
+.key.blk{display:block;margin:4px 0 0}
+.prompt{display:block}
+.prompt small{color:var(--mute);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;min-height:42px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.res{font:600 14px "JetBrains Mono",monospace}
+.res.good{color:var(--ok)}
+.mcq{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:999px;font-weight:600;font-size:15px;text-align:left}
+.ab .opt{border-radius:10px}
+.opt.ok{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--no2);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.why{margin-top:8px;font-size:14px;background:var(--blue2);border-radius:10px;padding:8px 12px}
+.hint{background:color-mix(in srgb,var(--star) 12%,var(--card));border:1px solid color-mix(in srgb,var(--star) 40%,transparent);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.tw{overflow-x:auto}
+table.uk{width:100%;border-collapse:collapse;font-size:15px}
+table.uk th,table.uk td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.uk th{font-size:13px;color:var(--mute);font-weight:600}
+.hl{color:var(--blue);font-weight:700}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.light{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.light b{display:flex;gap:8px;align-items:center}
+.light i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.light p{margin:6px 0 0;font-size:14px}
+.card-big{border:2px solid var(--star);border-radius:16px;padding:22px 20px;text-align:center;background:var(--star2);font-size:clamp(20px,3.2vw,28px);font-weight:700;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card-big small{font-size:15px;font-weight:500;color:var(--mute)}
+.timer{font:600 26px "JetBrains Mono",monospace;color:var(--blue);min-width:80px}
+.timer.end{color:var(--red)}
+.phr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phr span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:14px}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.chain div{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--star);border-radius:10px;padding:8px 12px}
+.well{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.well svg{width:100%;max-width:200px;cursor:pointer}
+.ck{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);font-size:14px}
+.ck.done{border-color:var(--ok);background:var(--ok2)}
+.ck .found{display:block;color:var(--mute);font-size:12px;min-height:16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+textarea.w{width:100%;min-height:220px;font:16px/1.6 "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+input.name{font:16px "Bricolage Grotesque",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:min(320px,100%)}
+.msg{margin-top:10px;font-size:15px}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.confirm{border-color:var(--red)!important;color:var(--red)!important}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .kit{max-width:170px;justify-self:start;order:-1}
+ .lights,.checks{grid-template-columns:minmax(0,1fr)}
+ .well{grid-template-columns:minmax(0,1fr)}
+ .well svg{max-width:150px;margin:0 auto}
+ .task h3{font-size:19px}
+ .body{padding:14px}
+ .task>header{padding:10px 14px}
+}
+
+.tilt{transform-origin:140px 57px;animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.facts div{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.facts p{margin:4px 0 0;font-size:15px}
+.essay{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:6px 18px;font-size:17px;line-height:1.7}
+.essay p{margin:12px 0;position:relative;border-radius:10px;transition:background .2s,padding .2s}
+.essay.show-struct p{padding:26px 12px 10px;border:2px dashed var(--line)}
+.essay.show-struct p::before{content:attr(data-k);position:absolute;top:4px;left:12px;font:600 11px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.essay.show-struct p:nth-child(2){border-color:#3BB273;background:color-mix(in srgb,#3BB273 8%,transparent)}
+.essay.show-struct p:nth-child(3){border-color:#E4574B;background:color-mix(in srgb,#E4574B 8%,transparent)}
+.essay.show-fw .f{color:var(--blue);font-weight:700;background:var(--blue2);border-radius:4px;padding:0 3px}
+.essay.show-conc .c{background:color-mix(in srgb,var(--star) 30%,transparent);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.plan div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.plan div:nth-child(2){border-left:4px solid #3BB273}.plan div:nth-child(3){border-left:4px solid #E4574B}
+.plan p{margin:4px 0 0;font-size:15px}
+ul.plan-q{margin:12px 0;padding-left:20px}ul.plan-q li{margin:4px 0}
+.checks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.facts,.plan,.checks{grid-template-columns:minmax(0,1fr)!important}.essay{padding:4px 12px;font-size:16px}}
+/* ---- fx ---- */
+.uk-top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:14px}
+.polaroid{margin:0;background:#fff;padding:8px 8px 6px;border-radius:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transform:rotate(-3deg);transition:transform .35s}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid img{display:block;width:100%;height:auto;border-radius:3px}
+.polaroid figcaption{font:600 13px "JetBrains Mono",monospace;color:#5a4a66;text-align:center;padding-top:6px}
+.uk-today{border:2px solid #C8102E;border-radius:14px;overflow:hidden;background:var(--paper)}
+.uk-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#012169,#24418F);color:#fff}
+.uk-h b{font-size:20px;letter-spacing:.04em}.uk-h span{margin-left:auto;font-size:12px;opacity:.8}
+.flag{width:42px;height:21px;border-radius:3px;flex:none}
+.uk-today .facts{padding:10px;margin:0}
+button.flip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;background:var(--card);min-height:92px;display:flex;flex-direction:column;justify-content:center;transition:transform .25s,box-shadow .25s}
+button.flip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+button.flip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.flip b{font-size:16px}
+button.flip p{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s,margin .4s;margin:0!important}
+button.flip::after{content:"tap to read ↓";font-size:12px;color:var(--mute);margin-top:4px}
+button.flip.on p{max-height:120px;opacity:1;margin-top:4px!important}
+button.flip.on::after{content:none}
+button.flip.on{animation:pop .35s}
+.banner{margin:0 0 22px;position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.banner img{display:block;width:100%;height:clamp(140px,22vw,230px);object-fit:cover;object-position:center 40%;transform:scale(1.08);animation:pan 18s ease-in-out infinite alternate}
+@keyframes pan{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
+.banner figcaption{position:absolute;left:14px;bottom:12px;background:rgba(20,10,30,.72);color:#fff;font-weight:700;padding:6px 12px;border-radius:999px;font-size:15px}
+.ph-right{float:right;width:min(230px,42%);margin:0 0 10px 16px;transform:rotate(2.5deg)}
+.ph-right:hover{transform:rotate(0) scale(1.03)}
+.sb2-clear{clear:both}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+section.enter{animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* feedback */
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.g.ok,.opt.ok{animation:pop .4s}
+.g.no,.opt.no{animation:shake .4s}
+.res.good{animation:pop .5s}
+.task.done-all{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 35%,transparent),var(--shadow)}
+.task.done-all>header h3::after{content:" 🏆";}
+/* progress */
+nav.tabs{position:sticky}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3BB273,#F1C15A,#8A3FA8);border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lvl{flex:none;font-size:20px;margin-left:6px;transition:transform .3s}
+.lvl.bump{animation:pop .5s}
+/* hero particles */
+.hero{isolation:isolate}
+.pm{position:absolute;z-index:0;font:800 26px "Bricolage Grotesque",sans-serif;opacity:.0;animation:float linear infinite;pointer-events:none}
+@keyframes float{0%{transform:translateY(40px) rotate(0);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-380px) rotate(40deg);opacity:0}}
+/* balance in brainstorm */
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0 16px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
+.bal svg{width:100%}
+.bal .beam{transform-origin:110px 40px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.bal .side{font-weight:700;text-align:center}
+.bal .side b{display:block;font-size:34px;line-height:1}
+.bal .for b{color:#3BB273}.bal .ag b{color:#E4574B}
+.bal .msgb{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px}
+/* word meter */
+.meter{position:relative;height:12px;border-radius:999px;background:var(--chip);margin:10px 0 2px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:66.6%;width:16.7%;background:color-mix(in srgb,var(--ok) 25%,transparent)}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:999px;transition:width .3s,background .3s}
+.meter.ok i{background:var(--ok)}.meter.over i{background:var(--red)}
+.meter-l{display:flex;justify-content:space-between;font:600 11px "JetBrains Mono",monospace;color:var(--mute)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:999}
+@media (max-width:760px){.uk-h span{display:none}.uk-h b{font-size:18px}.uk-top{grid-template-columns:minmax(0,1fr)}.polaroid{max-width:280px;margin:0 auto}.ph-right{float:none;display:block;width:min(260px,80%);margin:0 auto 12px}.bal{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.pm{display:none}.banner img{animation:none}}
+.booktools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.bk-sw{display:flex;flex-wrap:wrap;gap:8px}
+.bk-box{border:2px dashed var(--blue);border-radius:14px;padding:12px;margin:0 0 12px;background:var(--blue2)}
+/* ===== aesthetic yoga theme ===== */
+:root,:root:not([data-theme="light"]){--paper:#F7F1EA;--card:#FFFCF8;--ink:#3A2F28;--mute:#8A7A6E;--line:#E9DED2;--blue:#B07D62;--blue2:#F3E6DC;--star:#D9A58C;--star2:#F8EAE2;--red:#C4706A;--ok:#7E9C7A;--ok2:#E8F0E4;--no:#C4706A;--no2:#F7E3E0;--chip:#F1E8DF;--shadow:0 1px 0 rgba(58,47,40,.03),0 18px 40px -26px rgba(90,64,44,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#F7F1EA;--card:#FFFCF8;--ink:#3A2F28;--mute:#8A7A6E;--line:#E9DED2;--blue:#B07D62;--blue2:#F3E6DC;--star:#D9A58C;--star2:#F8EAE2;--red:#C4706A;--ok:#7E9C7A;--ok2:#E8F0E4;--no:#C4706A;--no2:#F7E3E0;--chip:#F1E8DF}}
+html{color-scheme:light}
+body{background:var(--paper);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3,.part-h h2{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600;letter-spacing:.005em}
+.e{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-weight:400;line-height:1}
+/* hero */
+.hero.yh{position:relative;overflow:hidden;background:linear-gradient(180deg,#EFE3D6,#F7F1EA);color:var(--ink);padding:0}
+.hero.yh .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:54px;position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:#F2C9BE;left:-120px;top:-120px}.b2{width:380px;height:380px;background:#E8D3B5;right:-80px;bottom:-160px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.1)}}
+.yh-k{font:600 12px "DM Sans";letter-spacing:.32em;text-transform:uppercase;color:var(--blue)}
+.yh h1{font-size:clamp(48px,7.4vw,92px);line-height:.95;margin:14px 0 16px;color:#3A2F28}
+.yh h1 em{font-style:italic;color:var(--blue)}
+.yh p{font-size:18px;color:#6E5E52;max-width:500px;margin:0 0 18px}
+.yh-tags{display:flex;flex-wrap:wrap;gap:8px}.yh-tags span{border:1px solid #D9C6B4;border-radius:999px;padding:6px 14px;font-size:14px;background:rgba(255,252,248,.6)}
+.yh-col{position:relative;height:440px}
+.yh-col figure{position:absolute;margin:0;overflow:hidden;box-shadow:0 30px 50px -30px rgba(90,64,44,.6);animation:floaty 7s ease-in-out infinite}
+.yh-col img{width:100%;height:100%;object-fit:cover;display:block}
+.yh-col .a1{left:6%;top:0;width:44%;height:72%;border-radius:200px 200px 18px 18px}
+.yh-col .a2{right:4%;top:6%;width:40%;height:44%;border-radius:18px;animation-delay:-2s}
+.yh-col .a3{right:0;bottom:0;width:44%;height:44%;border-radius:200px 200px 18px 18px;animation-delay:-4s}
+.yh-col .a4{left:22%;bottom:-2%;width:30%;height:34%;border-radius:18px;animation-delay:-5s}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+nav.tabs{background:rgba(247,241,234,.9)!important}
+nav.tabs button{font-family:"DM Sans";font-weight:500}
+.part-h h2{font-size:clamp(34px,5vw,48px)!important;font-style:italic}
+.task{border-radius:26px!important;border-color:var(--line)!important}
+.task>header{background:linear-gradient(90deg,#F6EAE0,transparent 70%)!important;border-bottom:1px solid var(--line)!important}
+.task>header h3{font-size:24px!important}
+.no-badge{background:var(--blue)!important;color:#fff!important}
+.btn.blue{background:var(--blue)!important;border-color:var(--blue)!important}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font:500 15px "DM Sans";cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* moodboard */
+.mood{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.mood figure{margin:0;border-radius:160px 160px 16px 16px;overflow:hidden;position:relative;aspect-ratio:3/4;box-shadow:var(--shadow)}
+.mood img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.mood figure:hover img{transform:scale(1.06)}
+.mood figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,rgba(58,47,40,.7));color:#fff;font:italic 600 18px "Cormorant Garamond";text-align:center}
+.tot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.tt{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:18px 22px;min-width:200px;font:600 19px "DM Sans";display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:.25s}
+.tt .e{font-size:46px}.tt.on{border-color:var(--blue);background:var(--blue2);transform:translateY(-3px)}
+.or{font:italic 600 26px "Cormorant Garamond";color:var(--mute)}
+/* poses */
+.poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.pose{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;font:inherit;color:inherit;transition:transform .25s,box-shadow .25s}
+.pose:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pose b{font:600 21px "Cormorant Garamond";line-height:1.1}
+.pose .pd{font-size:14px;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .4s}
+.pose .pd i{display:block;margin-top:4px;color:var(--blue);font-style:normal;font-weight:600}
+.pose.on .pd{max-height:220px}.pose.on{border-color:var(--blue);background:#FFF8F3}
+.fig{width:100%;max-width:170px;display:block}
+.fig .bd{fill:none;stroke:#7A5C4A;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.fig .hd{fill:#7A5C4A}.fig .floor{stroke:#E2CDBB;stroke-width:2;stroke-linecap:round}.fig .dash{fill:none;stroke:#D9A58C;stroke-width:2;stroke-dasharray:3 3}
+.pose.on .fig .bd{stroke:var(--blue)}.pose.on .fig .hd{fill:var(--blue)}
+.pq-fig{max-width:260px;margin:0 auto 10px;background:linear-gradient(#FBF3EC,#F3E6DC);border-radius:200px 200px 24px 24px;padding:30px 20px 10px}
+.pq-o{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.g-round{font:600 13px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 8px;text-align:center}
+.g-end{text-align:center;font:italic 600 28px "Cormorant Garamond";padding:10px}
+.cues{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.cues div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.cues b{color:var(--blue)}.cues span{display:block;font-size:13px;color:var(--mute)}
+/* reformer */
+.ref-w{background:linear-gradient(#FBF5EF,#F2E6DA);border-radius:24px;padding:10px;margin:0 0 10px}
+.ref{width:100%;display:block}
+.hs{cursor:pointer}.hs-c{fill:var(--blue);stroke:#fff;stroke-width:3;transition:r .2s}.hs-t{fill:#fff;font:700 13px "DM Sans";pointer-events:none}
+.hs:hover .hs-c,.hs.on .hs-c{fill:#3A2F28}.hs.ok .hs-c{fill:var(--ok)}.hs.no .hs-c{fill:var(--no)}
+.hs .hs-c{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{stroke-width:7;stroke:rgba(255,255,255,.6)}}
+.eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0 0 12px}
+.eq figure{margin:0;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.eq img{width:100%;height:190px;object-fit:cover;display:block}
+.eq figcaption{padding:10px 12px}.eq b{font:600 20px "Cormorant Garamond"}.eq i{display:block;font-size:13px;color:var(--mute)}
+/* muscles */
+.mu-mode{display:flex;gap:8px;margin:0 0 12px}
+.mu-w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.mu-figs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:linear-gradient(#FBF5EF,#F2E6DA);border-radius:24px;padding:10px}
+.mu-figs svg{width:100%;display:block}
+.sil{pointer-events:none}.sil *{fill:#EADBCB;stroke:#EADBCB;stroke-linecap:round}.sil path[stroke-width]{fill:none}
+.mr{cursor:pointer}.mr *{fill:#D9A58C;opacity:.55;transition:opacity .2s,fill .2s}
+.mr:hover *{opacity:.85}.mr.on *{fill:var(--blue);opacity:1}.mr.ok *{fill:var(--ok);opacity:1}.mr.no *{fill:var(--no);opacity:1}
+.mt{font:600 11px "DM Sans";letter-spacing:.2em;fill:var(--mute)}
+.mu-info{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:180px}
+.mu-info b{font:600 26px "Cormorant Garamond";display:block}.mu-info i{color:var(--blue);font-style:normal;font-weight:600}
+.mu-info .ex{background:var(--blue2);border-radius:12px;padding:8px 10px}.mu-info .find{font:italic 600 30px "Cormorant Garamond";color:var(--blue);margin:6px 0}
+/* reading */
+.article{font-size:18px;line-height:1.75;max-width:760px;margin:0 auto}
+.article .lead{font:italic 600 22px/1.45 "Cormorant Garamond"}
+.art-img{float:right;width:min(260px,42%);margin:6px 0 12px 18px;border-radius:160px 160px 16px 16px;overflow:hidden}
+.art-img img{width:100%;display:block}
+.kw{background:linear-gradient(transparent 60%,#F2C9BE 60%);padding:0 2px}
+.rec{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn.red{background:var(--red)!important;color:#fff!important}
+.found-w{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.found-w span{background:var(--blue2);border-radius:999px;padding:3px 10px;font-size:14px}
+.tw table.uk th{background:#F3E6DC!important;color:var(--ink)!important}
+footer{color:var(--mute)}
+@media (max-width:860px){.hero.yh .wrap{grid-template-columns:minmax(0,1fr)}.yh-col{height:320px}.mood{grid-template-columns:repeat(2,minmax(0,1fr))}.mu-w{grid-template-columns:minmax(0,1fr)}.art-img{float:none;width:100%;margin:0 0 12px}.tt{min-width:0;flex:1}}
+.mr:focus,.hs:focus{outline:none}.mr:focus-visible *{stroke:#3A2F28;stroke-width:2}
+.mr.on *{fill:#8C5A44!important;opacity:1!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<section class="hero yh">
+ <div class="blob b1"></div><div class="blob b2"></div>
+ <div class="wrap">
+  <div class="yh-txt">
+   <div class="yh-k">B2 · Wellness English</div>
+   <h1>Breathe, stretch, <em>move.</em></h1>
+   <p>Yoga &amp; Pilates: poses and exercises, studio equipment, the muscles we work, and the language of a perfect instructor.</p>
+   <div class="yh-tags"><span>downward-facing dog</span><span>reformer</span><span>engage your core</span><span>Keeping your back straight, …</span></div>
+  </div>
+  <div class="yh-col" aria-hidden="true">
+   <figure class="a1"><img src="img/arches.jpg" alt=""></figure>
+   <figure class="a2"><img src="img/kit.jpg" alt=""></figure>
+   <figure class="a3"><img src="img/cadillac.jpg" alt=""></figure>
+   <figure class="a4"><img src="img/poster.jpg" alt=""></figure>
+  </div>
+ </div>
+</section>
+
+<nav class="tabs" aria-label="Lesson parts"><div class="wrap" role="tablist">
+ <button role="tab" data-tab="1" aria-selected="true">🤍 1 · Warm-up</button>
+ <button role="tab" data-tab="2" aria-selected="false">🧘‍♀️ 2 · Yoga poses</button>
+ <button role="tab" data-tab="3" aria-selected="false">🎀 3 · Pilates studio</button>
+ <button role="tab" data-tab="4" aria-selected="false">💪 4 · Muscles</button>
+ <button role="tab" data-tab="5" aria-selected="false">📖 5 · Read</button>
+ <button role="tab" data-tab="6" aria-selected="false">✍️ 6 · Grammar</button>
+ <button role="tab" data-tab="7" aria-selected="false">🎙 Speaking &amp; HW</button>
+ <span class="score" id="score">0 / 0</span>
+</div></nav>
+
+<main class="wrap">
+<section data-part="1">
+ <div class="part-h"><h2>Warm-up</h2><p>Your wellness personality.</p></div>
+
+ <article class="task speak">
+  <header><span class="no-badge">01</span><span class="src">Moodboard · speaking</span><h3>Which studio would you choose?</h3></header>
+  <div class="body">
+   <div class="mood">
+    <figure><img src="img/studio.jpg" alt="A bright Pilates studio with arched windows and reformers"><figcaption>a reformer studio</figcaption></figure>
+    <figure><img src="img/kit.jpg" alt="A pink yoga mat with a Pilates ring, ankle weights, dumbbells and an iced coffee"><figcaption>a home mat session</figcaption></figure>
+    <figure><img src="img/online.jpg" alt="A laptop showing an online Pilates class, a water bottle and a resistance band"><figcaption>an online class</figcaption></figure>
+    <figure><img src="img/hang.jpg" alt="A woman hanging upside down on a Cadillac in a white studio"><figcaption>a Cadillac class</figcaption></figure>
+   </div>
+   <p class="ins">Look at the pictures. Which one is the most “you”? Why? Which looks the most challenging?</p>
+   <div class="phr"><span>I'd go for … because …</span><span>It looks really calming / intense.</span><span>I'm more of a … person.</span><span>I'd never dare to …!</span></div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">02</span><span class="src">Speaking</span><h3>This or that?</h3></header>
+  <div class="body">
+   <p class="ins">Choose and explain in one sentence. Then find someone in class who chose differently.</p>
+   <div class="tot" id="tot"></div>
+   <div class="btns"><button class="btn blue" type="button" id="tot-n">Next ➜</button></div>
+  </div>
+ </article>
+
+ <article class="task" id="w-pre"></article>
+</section>
+
+<section data-part="2" hidden>
+ <div class="part-h"><h2>Yoga poses</h2><p>Asanas in English: tap a card to hear it and see what it does.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">04</span><span class="src">Vocabulary · poses</span><h3>12 yoga poses</h3></header>
+  <div class="body">
+   <p class="ins">Tap a pose: 🔊 listen, read how to do it, and copy the pose (if you're brave 😉).</p>
+   <div class="poses" id="poses-y"></div>
+  </div>
+ </article>
+
+ <article class="task">
+  <header><span class="no-badge">05</span><span class="src">Game</span><h3>Name the pose</h3><span class="pts" id="pq-pts"></span></header>
+  <div class="body"><div id="pq"></div></div>
+ </article>
+
+ <article class="task rule">
+  <header><span class="no-badge">06</span><span class="src">Vocabulary · instructor cues</span><h3>What the instructor says</h3></header>
+  <div class="body">
+   <div class="cues">
+    <div><b>inhale</b> / <b>exhale</b><span>вдихнути / видихнути</span></div><div><b>engage your core</b><span>напружити м'язи кору</span></div><div><b>arch your back</b><span>прогнути спину</span></div><div><b>round your spine</b><span>округлити хребет</span></div>
+    <div><b>tuck your chin</b><span>притиснути підборіддя</span></div><div><b>lengthen</b> your spine<span>витягнути</span></div><div><b>hold</b> the pose<span>утримувати позу</span></div><div><b>roll down</b> / <b>roll up</b><span>скрутитися вниз / вгору</span></div>
+    <div><b>sink</b> your hips<span>опустити таз</span></div><div><b>square</b> your hips<span>вирівняти таз</span></div><div><b>shift</b> your weight<span>перенести вагу</span></div><div><b>keep</b> your knees soft<span>не випрямляти коліна повністю</span></div>
+   </div>
+  </div>
+ </article>
+
+ <article class="task" id="v-cue"></article>
+</section>
+
+<section data-part="3" hidden>
+ <div class="part-h"><h2>The Pilates studio</h2><p>Equipment, parts of the reformer and classic exercises.</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">08</span><span class="src">Vocabulary · equipment</span><h3>Parts of a reformer</h3></header>
+  <div class="body">
+   <p class="ins">Tap the dots to learn the parts. Then press <b>Quiz me</b>.</p>
+   <div class="ref-w"><svg class="ref" id="ref" viewBox="0 0 640 300" role="img" aria-label="A Pilates reformer with labelled parts"></svg></div>
+   <div class="btns"><button class="btn blue" type="button" id="ref-q">🎯 Quiz me</button><span class="res" id="ref-m">Tap a dot ✨</span></div>
+  </div>
+ </article>
+
+ <article class="task">
+  <header><span class="no-badge">09</span><span class="src">Vocabulary · equipment</span><h3>What's in the studio?</h3></header>
+  <div class="body">
+   <div class="eq">
+    <figure><img src="img/reformers.jpg" alt="A row of reformers"><figcaption><b>reformer</b><i>a sliding carriage on a frame with springs</i></figcaption></figure>
+    <figure><img src="img/cadillac.jpg" alt="A Cadillac with a woman stretching"><figcaption><b>Cadillac</b> (trapeze table)<i>a raised table with a metal frame, bars and springs</i></figcaption></figure>
+    <figure><img src="img/kit.jpg" alt="A Pilates ring, ankle weights and dumbbells on a mat"><figcaption><b>Pilates ring, ankle weights, hand weights</b><i>small equipment for mat work</i></figcaption></figure>
+    <figure><img src="img/online.jpg" alt="A resistance band next to a laptop"><figcaption><b>resistance band</b><i>a stretchy band that makes exercises harder</i></figcaption></figure>
+    <figure><img src="img/hang.jpg" alt="A woman upside down on a tower frame"><figcaption><b>tower / trapeze</b><i>you can hang from it</i></figcaption></figure>
+    <figure><img src="img/poster.jpg" alt="A Pilates ring, a rolled mat and a bottle"><figcaption><b>mat, foam roller, magic circle</b><i>basic kit</i></figcaption></figure>
+   </div>
+   <p class="hint">💡 Також: <b>spine corrector</b> (напівкругла опора для спини), <b>Wunda chair</b> (крісло з педаллю), <b>ladder barrel</b> (бочка зі шведською стінкою), <b>grip socks</b> (шкарпетки, що не ковзають).</p>
+  </div>
+ </article>
+
+ <article class="task" id="eq-sel"></article>
+
+ <article class="task">
+  <header><span class="no-badge">11</span><span class="src">Vocabulary · Pilates exercises</span><h3>Classic Pilates exercises</h3></header>
+  <div class="body">
+   <p class="ins">Tap an exercise: 🔊 listen and read how to do it.</p>
+   <div class="poses" id="poses-p"></div>
+  </div>
+ </article>
+
+ <article class="task" id="p-desc"></article>
+</section>
+
+<section data-part="4" hidden>
+ <div class="part-h"><h2>Muscles</h2><p>What are we working today?</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">13</span><span class="src">Vocabulary · body map</span><h3>Explore the muscles</h3><span class="pts" id="mu-pts"></span></header>
+  <div class="body">
+   <div class="mu-mode"><button type="button" class="chip on" data-m="learn">📖 Learn</button><button type="button" class="chip" data-m="quiz">🎯 Find the muscle</button></div>
+   <div class="mu-w"><div class="mu-figs"><svg id="mu-f" viewBox="0 0 200 420" role="img" aria-label="Front of the body"></svg><svg id="mu-b" viewBox="0 0 200 420" role="img" aria-label="Back of the body"></svg></div>
+   <div class="mu-info" id="mu-info"><b>Tap a muscle</b><p>Front and back of the body. Tap any coloured area.</p></div></div>
+  </div>
+ </article>
+
+ <article class="task" id="m-work"></article>
+ <article class="task" id="m-col"></article>
+</section>
+
+<section data-part="5" hidden>
+ <div class="part-h"><h2>Mat vs machine</h2><p>Reading: yoga or Pilates?</p></div>
+
+ <article class="task">
+  <header><span class="no-badge">16</span><span class="src">Reading</span><h3>Yoga or Pilates: which one is for you?</h3></header>
+  <div class="body">
+   <div class="article">
+    <figure class="art-img"><img src="img/stretch.jpg" alt="A woman in a side stretch on a reformer in a studio with arches"></figure>
+    <p class="lead">They're often mentioned in the same breath, and both are low-impact, mind–body workouts. But if you've ever wondered whether to unroll a yoga mat or book a reformer class, here's what sets them apart.</p>
+    <p><b>Where they come from.</b> Yoga has its roots in ancient India and was originally a spiritual practice as much as a physical one. Pilates, on the other hand, is barely a hundred years old. It was developed by Joseph Pilates, a German-born fitness instructor who called his method “Contrology” and used it to help injured dancers and soldiers get back on their feet.</p>
+    <p><b>What they focus on.</b> A typical yoga class flows from one pose to the next, building <span class="kw">flexibility</span> and balance, and it usually ends with relaxation and <span class="kw">breathwork</span>. Pilates is more about <span class="kw">core strength</span>, control and <span class="kw">posture</span>: the movements are small, precise and often repeated, and instructors constantly remind you to keep your pelvis stable and your shoulders away from your ears.</p>
+    <p><b>Mat or machine?</b> You only need a mat for yoga, while Pilates can be done either on a mat or on equipment such as the reformer, whose springs add resistance and make the exercises much harder than they look. That's partly why studio Pilates tends to be more expensive.</p>
+    <p><b>So which should you choose?</b> If you want to <span class="kw">de-stress</span> and become more <span class="kw">supple</span>, yoga might suit you better. If you sit at a desk all day and suffer from back pain, Pilates could help you <span class="kw">strengthen</span> the deep muscles that support your spine. Ideally, of course, you'd do both: having tried them, many people find that they complement each other perfectly.</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task" id="r-tf"></article>
+ <article class="task" id="r-kw"></article>
+</section>
+
+<section data-part="6" hidden>
+ <div class="part-h"><h2>Grammar: the instructor's language</h2><p>Verb patterns and participle clauses.</p></div>
+
+ <article class="task rule">
+  <header><span class="no-badge">19</span><span class="src">Grammar</span><h3>Verb patterns: правило</h3></header>
+  <div class="body">
+   <p style="margin:0 0 10px">Інструктори постійно використовують дієслова, після яких іде <b>to + V</b> або <b>-ing</b>. Деякі змінюють значення!</p>
+   <div class="tw"><table class="uk">
+    <tr><th>+ -ing</th><th>+ to + V</th><th>+ V (без to)</th></tr>
+    <tr><td><span class="hl">avoid</span> locking your knees<br><span class="hl">keep</span> breathing<br><span class="hl">enjoy</span> stretching<br><span class="hl">practise</span> balancing<br><span class="hl">finish</span> stretching</td><td><span class="hl">remember</span> to breathe<br><span class="hl">try</span> to touch your toes<br><span class="hl">make sure</span> → <i>make sure (that) your back is flat</i><br><span class="hl">manage</span> to hold the pose<br><span class="hl">need</span> to warm up</td><td><span class="hl">let</span> your head drop<br><span class="hl">make</span> your body work harder<br><span class="hl">help</span> (to) relax your muscles</td></tr>
+   </table></div>
+   <div class="tw" style="margin-top:12px"><table class="uk">
+    <tr><th>Дієслово</th><th>+ to + V</th><th>+ -ing</th></tr>
+    <tr><td><b>try</b></td><td>намагатися: <i>Try to keep your heels down.</i></td><td>спробувати як експеримент: <i>If your back hurts, try putting a cushion under your knees.</i></td></tr>
+    <tr><td><b>stop</b></td><td>зупинитися, щоб…: <i>Stop to drink some water.</i></td><td>припинити: <i>Stop holding your breath!</i></td></tr>
+    <tr><td><b>remember</b></td><td>не забути зробити: <i>Remember to exhale.</i></td><td>пам'ятати, що робив: <i>I remember doing this pose as a kid.</i></td></tr>
+   </table></div>
+  </div>
+ </article>
+
+ <article class="task" id="g-vp"></article>
+ <article class="task" id="g-mc"></article>
+
+ <article class="task rule">
+  <header><span class="no-badge">22</span><span class="src">Grammar</span><h3>Participle clauses: правило</h3></header>
+  <div class="body">
+   <p style="margin:0 0 10px">Participle clause (дієприслівниковий зворот) робить інструкції коротшими й звучить дуже по-B2. Підмет в обох частинах <b>один і той самий</b>!</p>
+   <div class="tw"><table class="uk">
+    <tr><th>Форма</th><th>Значення</th><th>Приклад</th></tr>
+    <tr><td><b>V-ing</b></td><td>одночасно / як? (= while / by …ing)</td><td><span class="hl">Keeping</span> your back straight, lift your arms. <br>(= Keep your back straight while you lift your arms.)</td></tr>
+    <tr><td><b>Having + V3</b></td><td>спочатку одне, потім інше (= after)</td><td><span class="hl">Having warmed up</span>, we moved on to the reformer. <br>(= After we had warmed up, …)</td></tr>
+    <tr><td><b>V3</b> (passive)</td><td>пасивне значення</td><td><span class="hl">Developed</span> in the 1920s, Pilates is now popular all over the world. <br>(= It was developed…)</td></tr>
+    <tr><td><b>Not + V-ing</b></td><td>заперечення</td><td><span class="hl">Not wanting</span> to get injured, she skipped the class.</td></tr>
+   </table></div>
+   <p class="hint" style="margin-top:12px">⚠️ <s>Lying on the mat, the instructor showed us the pose</s> — виходить, що на маті лежав інструктор! ✅ <i>Lying on the mat, <b>we</b> watched the instructor.</i></p>
+  </div>
+ </article>
+
+ <article class="task" id="g-pc"></article>
+ <article class="task" id="g-pc2"></article>
+</section>
+
+<section data-part="7" hidden>
+ <div class="part-h"><h2>Be the instructor</h2><p>Speaking and homework.</p></div>
+
+ <article class="task speak">
+  <header><span class="no-badge">25</span><span class="src">Speaking</span><h3>Teach a pose in 60 seconds</h3></header>
+  <div class="body">
+   <p class="ins">Take a card. Teach the pose to your partner <b>without showing it</b> — only words! Use 2 cues, 1 verb pattern and 1 participle clause. Your partner does what you say. 😄</p>
+   <div class="card-big" id="tp-q">Press “New card”<small>Explain, don't demonstrate!</small></div>
+   <div class="btns"><button class="btn blue" id="tp-n" type="button">New card</button><button class="btn ghost" id="tp-s" type="button">Start timer</button><span class="timer" id="tp-t">1:00</span></div>
+   <div class="phr"><span>Start by …ing</span><span>Keeping your …, …</span><span>Make sure your …</span><span>Try to …</span><span>Avoid …ing</span><span>Hold it for three breaths.</span></div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">26</span><span class="src">Speaking · record</span><h3>Record a mini class 🎙</h3></header>
+  <div class="body">
+   <p class="ins">Record a 1-minute guided sequence (3 poses or exercises) in a calm instructor voice. Then send it to your teacher.</p>
+   <div class="rec"><button class="btn blue" type="button" id="rec-b">● Start recording</button><span class="timer" id="rec-t">0:00</span><audio id="rec-a" controls hidden></audio><button class="btn ghost" type="button" id="rec-s" hidden>📨 Send recording</button></div>
+   <div class="msg" id="rec-m" role="status"></div>
+  </div>
+ </article>
+
+ <article class="task speak">
+  <header><span class="no-badge">HW</span><span class="src">Writing</span><h3>Blog post: my perfect morning routine</h3></header>
+  <div class="body">
+   <p class="ins">Write a wellness blog post (120–160 words): <i>“My 10-minute morning routine: yoga or Pilates?”</i> Describe at least 3 poses / exercises and the muscles they work. Use lesson words, verb patterns and at least <b>two participle clauses</b>.</p>
+   <div class="checks" id="hw-c"></div>
+   <textarea class="w" id="hw-ta" placeholder="Having tried both yoga and Pilates, I now start every morning with a 10-minute routine…" aria-label="Your blog post"></textarea>
+   <div class="btns"><span class="res" id="hw-wc">0 words</span></div>
+   <div class="found-w" id="hw-found"></div>
+   <label style="display:block;margin-top:10px;font-weight:600">Your name <input class="name" type="text" id="hw-name" placeholder="Name Surname" autocomplete="name"></label>
+   <div class="btns"><button class="btn blue" id="hw-send" type="button">📨 Send to teacher</button><a class="btn ghost" id="ql" href="#" target="_blank" rel="noopener" hidden>📚 Quizlet</a><button class="btn ghost" id="reset-all" type="button">Reset whole lesson</button></div>
+   <div class="msg" id="hw-m" role="status"></div>
+  </div>
+ </article>
+</section>
+</main>
+
+<footer><div class="wrap">B2 · Yoga &amp; Pilates · poses, equipment, muscles, verb patterns, participle clauses. Photos: from the teacher's Pinterest moodboard.</div></footer>
+
+<script>
+{
+const BOT_TOKEN='9082582549:AAH5afPI_udaTM2ZEr-EIv5ive87QNbExbc',CHAT_ID='1197920759',TEACHER='ndlrina';
+const $=id=>document.getElementById(id);
+const KEY='b2-yoga-pilates';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+st.v=st.v||{};st.sc=st.sc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* canonical form: contractions expanded, punctuation removed, were=was */
+const canon=s=>' '+(s||'').toLowerCase().replace(/[’`‘]/g,"'")
+ .replace(/\bwon'?t\b/g,'will not').replace(/\bcan'?t\b|\bcannot\b/g,'can not')
+ .replace(/\b(did|does|do|was|were|would|is|are|has|have|had|could|should)n'?t\b/g,'$1 not')
+ .replace(/'d\b/g,' would').replace(/'ll\b/g,' will').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have')
+ .replace(/[.,!?;:"]/g,' ').replace(/\bwere\b/g,'was').replace(/\s+/g,' ').trim()+' ';
+const same=(v,alts)=>alts.split('|').some(a=>canon(a)===canon(v));
+
+/* ---------- tasks ---------- */
+const TASKS={
+'w-pre':{n:'03',src:'Warm-up quiz',title:'Yoga, Pilates or both?',kind:'mc',ab:true,
+ ins:'Guess! Then check in the reading text later.',
+ items:[['It started thousands of years ago in India.',['Yoga','Pilates','Both'],0,'Yoga has its roots in ancient India.'],
+ ['It was created about a hundred years ago by a German-born instructor.',['Yoga','Pilates','Both'],1,'Joseph Pilates developed it in the 20th century.'],
+ ['Its creator called it “Contrology”.',['Yoga','Pilates','Both'],1,'Joseph Pilates’ name for his method.'],
+ ['You might use a machine called a reformer.',['Yoga','Pilates','Both'],1,'The reformer is Pilates equipment.'],
+ ['Classes often end in corpse pose and a few minutes of silence.',['Yoga','Pilates','Both'],0,'Savasana (corpse pose) ends most yoga classes.'],
+ ['It is a low-impact, mind–body workout.',['Yoga','Pilates','Both'],2,'Both are gentle on the joints and connect mind and body.']]},
+pq:{n:'05',src:'Name the pose',title:'Name the pose',kind:'game',items:Array(10).fill(0)},
+'v-cue':{n:'07',src:'Instructor cues',title:'Complete the cues',kind:'gap',
+ ins:'Complete the instructions with the verbs from the cue cards.',
+ items:[['Breathe in: ___ deeply through your nose.',['inhale']],['___ slowly and let all the air out.',['Exhale']],['Pull your belly button towards your spine and ___ your core.',['engage']],['In cow pose, ___ your back and look up.',['arch']],['In cat pose, ___ your spine like an angry cat.',['round']],['___ your chin slightly towards your chest.',['Tuck']],['Reach up through your fingertips and ___ your spine.',['lengthen']],['___ the pose for five breaths.',['Hold']],['Slowly ___ down, one vertebra at a time.',['roll']],['___ your weight onto your front foot.',['Shift']],['Bend your knees and ___ your hips towards the floor.',['sink|lower']],["Don't lock your knees — ___ them soft.",['keep']]]},
+ref:{n:'08',src:'Reformer parts',title:'Reformer',kind:'game',items:Array(8).fill(0)},
+'eq-sel':{n:'10',src:'Equipment',title:'What is it?',kind:'sel',
+ ins:'Choose the equipment for each definition.',
+ opts:['reformer','carriage','footbar','springs','straps','Cadillac','Pilates ring','resistance band','foam roller','spine corrector'],
+ items:[['the part of the reformer that slides backwards and forwards','carriage'],['they add resistance, and you can change how heavy they are','springs'],['you push against this bar with your feet','footbar'],['you put your hands or feet in these loops','straps'],['a bed-like machine with a sliding carriage','reformer'],['a raised table with a high metal frame and bars','Cadillac'],['a flexible circle you squeeze between your hands or knees','Pilates ring'],['a long stretchy band that makes exercises harder','resistance band'],['a foam cylinder used for massage and balance work','foam roller'],['a curved support that helps you stretch and open your back','spine corrector']]},
+'p-desc':{n:'12',src:'Pilates exercises',title:'Which exercise is it?',kind:'mc',
+ ins:'Read the instructor’s description. Which exercise is it?',
+ items:[['“Lift your head and legs, and pump your arms up and down while you count to a hundred.”',['the roll-up','the hundred','the teaser'],1,'The hundred: 10 breaths × 10 pumps.'],
+ ['“Balancing on your sit bones, lift your legs and upper body into a V shape.”',['the teaser','side kick','leg circles'],0,'The teaser = a V-sit.'],
+ ['“Lying on your side, kick your top leg forward and back without moving your hips.”',['single-leg stretch','side kick','the hundred'],1,'Side kick (side-lying series).'],
+ ['“From lying flat, roll up one vertebra at a time and reach for your toes.”',['the roll-up','the teaser','cobra'],0,'The roll-up.'],
+ ['“Pull one knee into your chest while the other leg stretches out, then switch.”',['leg circles','single-leg stretch','bridge'],1,'Single-leg stretch.'],
+ ['“With one leg up to the ceiling, draw small circles with your foot.”',['side kick','leg circles','the hundred'],1,'Leg circles.']]},
+mu:{n:'13',src:'Body map',title:'Muscles',kind:'game',items:Array(10).fill(0)},
+'m-work':{n:'14',src:'Muscles',title:'Which muscles does it work?',kind:'mc',
+ ins:'Choose the best answer.',
+ items:[['Bridge pose mainly strengthens your…',['biceps','glutes and hamstrings','calves'],1,'Lifting your hips works your bottom and the backs of your thighs.'],
+ ['Plank is great for your…',['core','neck','calves only'],0,'Plank works the whole core (abs, obliques, lower back).'],
+ ['The hundred targets your…',['triceps','abdominals','calves'],1,'Abs, abs, abs!'],
+ ['Downward-facing dog stretches your…',['hamstrings and calves','chest only','biceps'],0,'Pressing your heels down stretches the back of your legs.'],
+ ['Warrior II strengthens your…',['pecs','lats','quads'],2,'The bent front knee works the front of the thigh.'],
+ ['Squeezing a Pilates ring between your knees works your…',['inner thighs (adductors)','triceps','deltoids'],0,'Adductors pull the legs together.'],
+ ['Twisting exercises like “the saw” work your…',['obliques','calves','biceps'],0,'Obliques = side abdominal muscles.'],
+ ['Rowing with the straps on the reformer works your…',['quads','back and arms','hip flexors'],1,'Lats, biceps and shoulders.']]},
+'m-col':{n:'15',src:'Collocations',title:'Muscle collocations',kind:'gap',
+ ins:'Complete with one word.',
+ items:[['I ___ a muscle in my back when I lifted that heavy box.',['pulled|strained']],["My muscles are so ___ after yesterday's class — I can hardly walk!",['sore|stiff|achy|aching']],['If you sit all day, you probably have ___ hips.',['tight|stiff']],['Pilates helps you ___ core strength.',['build|develop|improve|increase']],['Regular yoga can ___ your flexibility.',['improve|increase']],['Always ___ up before you stretch deeply.',['warm']],['___ your hamstrings by folding forward from your hips.',['Stretch']],['Light hand weights help to ___ your arms.',['tone|strengthen']]]},
+'r-tf':{n:'17',src:'Reading',title:'True, false or not given?',kind:'mc',ab:true,
+ ins:'Read the text again.',
+ items:[['Yoga and Pilates are both low-impact workouts.',['True','False','Not given'],0,'“both are low-impact, mind–body workouts”'],
+ ['Pilates was first practised in ancient India.',['True','False','Not given'],1,'Yoga comes from India; Pilates is barely a hundred years old.'],
+ ['Joseph Pilates used his method to help injured people.',['True','False','Not given'],0,'“to help injured dancers and soldiers”'],
+ ['Most yoga classes start with breathwork.',['True','False','Not given'],2,'The text says classes usually END with relaxation and breathwork.'],
+ ['Pilates movements are big and fast.',['True','False','Not given'],1,'They are small, precise and often repeated.'],
+ ['You need a machine to do Pilates.',['True','False','Not given'],1,'It can be done on a mat or on equipment.'],
+ ['Reformer classes are usually cheaper than mat classes.',['True','False','Not given'],1,'Studio Pilates tends to be more expensive.'],
+ ['Joseph Pilates also taught yoga.',['True','False','Not given'],2,'The text doesn’t say this.']]},
+'r-kw':{n:'18',src:'Reading · vocabulary',title:'Words from the text',kind:'gap',
+ ins:'Find the highlighted words in the text.',
+ items:[['___ = able to bend and move easily (adj.)',['supple']],['___ = the way you hold your body when you stand or sit',['posture']],['___ = exercises where you control your breathing',['breathwork']],['___ = to relax and stop feeling worried',['de-stress|destress']],['___ = the ability to bend and stretch easily (noun)',['flexibility']],['___ = to make stronger',['strengthen']],['___ strength = the strength of the muscles in the middle of your body',['core']]]},
+'g-vp':{n:'20',src:'Grammar · verb patterns',title:'-ing, to + infinitive or infinitive?',kind:'gap',
+ ins:'Put the verbs in brackets in the correct form.',
+ items:[['Avoid ___ (lock) your knees.',['locking']],['Remember ___ (breathe) out as you lift.',['to breathe']],['Keep ___ (press) your heels down.',['pressing']],['Let your head ___ (drop) towards the floor.',['drop']],["Try ___ (touch) your toes, but don't force it.",['to touch']],['If your neck hurts, try ___ (put) a folded towel under your head.',['putting']],['Make sure your shoulders ___ (be) away from your ears.',['are']],['I finally managed ___ (hold) a plank for two minutes!',['to hold']],['The springs make the exercise ___ (feel) much harder.',['feel']],["Stop ___ (hold) your breath — breathe naturally!",['holding']]]},
+'g-mc':{n:'21',src:'Grammar · try, stop, remember',title:'Which meaning?',kind:'mc',
+ ins:'Choose the correct form.',
+ items:[['Halfway through the class, we stopped ___ some water.',['to drink','drinking'],0,'stop to do = stop in order to do something'],
+ ["I've stopped ___ coffee before yoga — it made me dizzy.",['to drink','drinking'],1,'stop doing = not do it any more'],
+ ['Do you remember ___ your very first Pilates class? It was so hard!',['to do','doing'],1,'remember doing = remember something from the past'],
+ ["Remember ___ your grip socks — you can't use the reformer without them.",['to bring','bringing'],0,"remember to do = don't forget"],
+ ["I tried ___ the crow pose for weeks, but I just couldn't do it.",['to do','doing'],0,'try to do = make an effort'],
+ ["Can't sleep? Try ___ a few gentle stretches before bed.",['to do','doing'],1,'try doing = do it as an experiment']]},
+'g-pc':{n:'23',src:'Grammar · participle clauses',title:'Choose the participle',kind:'mc',
+ ins:'Choose the correct option.',
+ items:[['___ your back straight, slowly lift your arms.',['Keeping','Kept','Having kept'],0,'Same time → V-ing'],
+ ['___ the warm-up, we moved on to the reformer.',['Finishing','Having finished','Finished'],1,'First one action, then another → Having + V3'],
+ ['___ in the 1920s, Pilates is now popular all over the world.',['Developing','Developed','Having developed'],1,'Passive meaning → V3'],
+ ['___ to get injured, I asked for an easier version.',['Not wanting','Wanting not',"Don't wanting"],0,'Not + V-ing'],
+ ['___ on her mat, she closed her eyes and relaxed.',['Lying','Lain','Laid'],0,'lie → lying'],
+ ['___ the course twice, I now feel much more confident.',['Taking','Having taken','Taken'],1,'Having + V3 = after']]},
+'g-pc2':{n:'24',src:'Grammar · participle clauses',title:'Rewrite with a participle clause',kind:'open',
+ ins:'Rewrite each sentence. Start with the words given.',
+ items:[['Keep your hips square while you lunge forward.','Keeping…','Keeping your hips square, lunge forward.'],
+ ['After she had stretched, she went to the sauna.','Having…','Having stretched, she went to the sauna.'],
+ ['The studio was designed by a famous architect, and it looks amazing.','Designed…','Designed by a famous architect, the studio looks amazing.'],
+ ["Because I didn't know the poses, I watched the teacher carefully.",'Not…','Not knowing the poses, I watched the teacher carefully.'],
+ ['Breathe out slowly while you roll down.','Breathing…','Breathing out slowly, roll down.|Breathing out slowly, roll down slowly.']]}
+};
+
+/* ---------- engine ---------- */
+function count(t){return t.kind==='gap'?t.items.reduce((b,it)=>b+it[1].length,0):t.items.length}
+function totals(){let s=0;Object.values(st.sc).forEach(x=>s+=x.s);const max=Object.values(TASKS).reduce((a,t)=>a+count(t),0);$('score').textContent=`${s} / ${max} points`}
+function setScore(id,s,m){st.sc[id]={s,m};save();totals()}
+function header(t){return `<header><span class="no-badge">${t.n}</span><span class="src">${t.src}</span><h3>${esc(t.title)}</h3><span class="pts" data-pts></span></header>`}
+function ctrls(){return `<div class="btns"><button class="btn" type="button" data-check>Check</button><button class="btn ghost" type="button" data-show>Show answers</button><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div>`}
+function wire(el,id,ins,okFn,keyFn){
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ ins.forEach((i,n)=>{i.addEventListener('input',()=>{i.classList.remove('ok','no');const v=st.v[id]||[];v[n]=i.value;st.v[id]=v;save()});
+  if(i.tagName==='INPUT')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];nx?nx.focus():el.querySelector('[data-check]').click()}})});
+ const check=()=>{let s=0;ins.forEach((i,n)=>{const ok=okFn(i,n);i.classList.toggle('ok',ok);i.classList.toggle('no',!ok&&i.value.trim()!=='');if(ok)s++});res.textContent=`${s} / ${ins.length}`;res.classList.toggle('good',s===ins.length);pts.textContent=`${s}/${ins.length}`;setScore(id,s,ins.length)};
+ el.querySelector('[data-check]').addEventListener('click',check);
+ el.querySelector('[data-show]').addEventListener('click',()=>{el.querySelectorAll('.key').forEach(x=>x.remove());ins.forEach((i,n)=>{if(!okFn(i,n)){const k=document.createElement('span');k.className='key'+(i.classList.contains('long')?' blk':'');k.textContent='→ '+keyFn(i,n);i.after(k)}})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','no')});el.querySelectorAll('.key').forEach(x=>x.remove());st.v[id]=[];delete st.sc[id];save();totals();res.textContent='';pts.textContent=''});
+ const vals=st.v[id]||[];ins.forEach((i,n)=>{if(vals[n])i.value=vals[n]});if(st.sc[id])check();
+}
+function buildGap(id,t){const el=$(id);let k=0;
+ const lis=t.items.map(([q,a])=>{const parts=q.split('___');let h='';parts.forEach((p,i)=>{h+=esc(p);if(i<parts.length-1){const ans=a[i];const w=Math.max(...ans.split('|').map(x=>x.length))+2;h+=`<input class="g" data-i="${k}" data-a="${esc(ans)}" style="width:${Math.min(Math.max(w,7),22)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${k+1}">`;k++}});return `<li>${h}</li>`}).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,i=>same(i.value,i.dataset.a),i=>i.dataset.a.split('|')[0]);
+}
+function buildOpen(id,t){const el=$(id);
+ const lis=t.items.map(([q,start,a],n)=>`<li><span class="prompt">${esc(q)}</span><input class="g long" data-i="${n}" placeholder="${esc(start)}" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="sentence ${n+1}"></li>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p>${t.ex?`<p class="ins" style="font-style:italic">e.g. ${esc(t.ex)}</p>`:''}<ol class="items">${lis}</ol>${ctrls()}<p class="ins" style="margin:10px 0 0;font-size:14px">Other correct answers are possible: if your sentence is marked red, compare it with the answer or ask your teacher.</p></div>`;
+ const ins=[...el.querySelectorAll('input.g')];wire(el,id,ins,(i,n)=>same(i.value,t.items[n][2]),(i,n)=>t.items[n][2].split('|')[0]);
+}
+function buildSel(id,t){const el=$(id);
+ const optH='<option value="">— choose —</option>'+t.opts.map(o=>`<option>${esc(o)}</option>`).join('');
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q],n)=>`<li>${esc(q)} <select class="g" aria-label="ending ${n+1}">${optH}</select></li>`).join('')}</ol>${ctrls()}</div>`;
+ const ins=[...el.querySelectorAll('select')];ins.forEach(s=>s.addEventListener('change',()=>s.dispatchEvent(new Event('input'))));
+ wire(el,id,ins,(s,n)=>s.value===t.items[n][1],(s,n)=>t.items[n][1]);
+}
+function buildMC(id,t){const el=$(id);const saved=st.v[id]&&!Array.isArray(st.v[id])?st.v[id]:{};
+ el.innerHTML=header(t)+`<div class="body"><p class="ins">${esc(t.ins)}</p><ol class="items">${t.items.map(([q,o],n)=>{const p=q.split('___');const qh=p.length>1?esc(p[0])+'<b style="color:var(--blue)">_____</b>'+esc(p[1]):esc(q);return `<li><div class="mcq">${qh}</div><div class="opts${t.ab?' ab':''}" data-n="${n}">${o.map((x,j)=>`<button type="button" class="opt" data-j="${j}">${t.ab?'<b>'+'ABC'[j]+'</b>&nbsp; ':''}${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></li>`}).join('')}</ol><div class="btns"><button class="btn ghost" type="button" data-reset>Reset</button><span class="res" data-res></span></div></div>`;
+ const res=el.querySelector('[data-res]'),pts=el.querySelector('[data-pts]');
+ const upd=()=>{const done=Object.keys(saved).length;const s=Object.values(saved).filter(x=>x.first).length;res.textContent=done?`${s} / ${t.items.length} correct first time`:'';res.classList.toggle('good',s===t.items.length);pts.textContent=done?`${s}/${t.items.length}`:'';if(done)setScore(id,s,t.items.length)};
+ const paint=(box,n)=>{const r=saved[n];if(!r)return;const c=t.items[n][2];(r.tried||[]).forEach(j=>box.children[j].classList.add('no'));if(r.ok){box.children[c].classList.add('ok');[...box.children].forEach(b=>b.disabled=true);const w=t.items[n][3];if(w){const d=box.nextElementSibling;d.textContent='💬 '+w;d.hidden=false}}};
+ el.querySelectorAll('.opts').forEach(box=>{const n=+box.dataset.n;paint(box,n);box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const j=+b.dataset.j,c=t.items[n][2];const r=saved[n]||{first:null,tried:[]};if(r.first===null)r.first=(j===c);if(j===c)r.ok=true;else r.tried.push(j);saved[n]=r;st.v[id]=saved;save();paint(box,n);upd()})});
+ el.querySelector('[data-reset]').addEventListener('click',()=>{for(const k in saved)delete saved[k];st.v[id]=saved;delete st.sc[id];save();el.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});el.querySelectorAll('.why').forEach(d=>d.hidden=true);upd();totals()});
+ upd();
+}
+Object.entries(TASKS).forEach(([id,t])=>{const B={gap:buildGap,open:buildOpen,sel:buildSel,mc:buildMC}[t.kind];B&&B(id,t)});
+totals();
+
+/* ---------- tabs ---------- */
+function showTab(n){document.querySelectorAll('[data-part]').forEach(s=>s.hidden=s.dataset.part!==n);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));st.tab=n;save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'})}));
+showTab(st.tab||'1');
+
+/* ---------- timers & decks ---------- */
+function timerUI(tid,bid,secs){let left=secs,iv=null;const t=$(tid),b=$(bid);const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const reset=()=>{clearInterval(iv);iv=null;left=secs;t.textContent=fmt(left);t.classList.remove('end');b.textContent='Start timer'};
+ b.addEventListener('click',()=>{if(iv){reset();return}b.textContent='Stop';iv=setInterval(()=>{left--;t.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;t.classList.add('end');t.textContent="Time's up!";b.textContent='Start timer';left=secs}},1000)});return reset}
+function deck(list,qid,bid,render,reset){let d=shuffle(list),i=0;$(bid).addEventListener('click',()=>{if(i>=d.length){d=shuffle(list);i=0}$(qid).innerHTML=render(d[i++]);reset&&reset()})}
+const QUIZLET_URL='https://quizlet.com/1250350400/b2-yoga-pilates-poses-equipment-muscles-flash-cards/';
+const sayEN=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.88;speechSynthesis.speak(u)}catch(e){}};
+/* ---------- figures ---------- */
+const FIG={
+mountain:{h:[60,15],L:[[60,22,60,54],[60,54,56,88],[60,54,64,88],[60,29,54,54],[60,29,66,54]]},
+tree:{h:[60,22],L:[[60,29,60,56],[60,56,60,88],[60,56,73,66,62,72],[60,33,52,17,60,5],[60,33,68,17,60,5]]},
+dog:{h:[32,71],L:[[22,88,38,64],[38,64,60,38],[60,38,96,88]]},
+child:{h:[36,80],L:[[58,88,88,88],[58,88,82,76],[82,76,46,79],[44,82,14,87]]},
+cobra:{h:[40,51],L:[[102,88,66,86],[66,86,45,59],[47,63,47,88]]},
+warrior1:{h:[58,23],L:[[58,30,60,58],[60,58,38,62,38,88],[60,58,95,88],[58,34,53,5],[58,34,64,5]]},
+warrior2:{h:[60,21],L:[[60,28,60,56],[60,56,36,64,34,88],[60,56,95,88],[14,33,106,33]]},
+plank:{h:[21,54],L:[[28,60,100,84],[28,60,28,88],[100,84,103,88]]},
+bridge:{h:[14,84],L:[[21,86,60,60],[60,60,80,62,86,88],[24,86,54,88]]},
+cat:{h:[23,70],C:'M32 60 Q57 34 82 60',L:[[30,88,32,60],[82,60,84,88,100,88]]},
+easy:{h:[60,29],L:[[60,36,60,72],[60,74,38,80,70,86],[60,74,82,80,50,86],[60,44,44,62,40,78],[60,44,76,62,80,78]]},
+corpse:{h:[12,82],L:[[19,86,70,86],[70,86,106,84],[70,86,106,88],[26,86,48,83]]},
+hundred:{h:[24,69],L:[[30,75,62,85],[62,85,98,62],[62,85,100,66],[32,76,58,73]]},
+teaser:{h:[36,43],L:[[60,86,40,52],[60,86,94,52],[42,57,82,40]]},
+rollup:{h:[82,63],C:'M50 86 Q58 58 76 62',L:[[50,86,104,86],[74,63,100,76]]},
+sls:{h:[24,71],L:[[30,76,60,84],[60,84,52,64,64,64],[60,84,100,72],[32,77,52,66]]},
+sidekick:{h:[16,71],L:[[22,78,62,86],[62,86,100,86],[62,86,100,70],[19,76,24,88]]},
+circles:{h:[12,82],L:[[19,86,62,86],[62,86,102,86],[62,86,66,40]],D:[66,40,9]}};
+const fig=k=>{const f=FIG[k];return `<svg class="fig" viewBox="0 0 120 100" aria-hidden="true"><line x1="4" y1="90" x2="116" y2="90" class="floor"/>${f.C?`<path d="${f.C}" class="bd"/>`:''}${f.L.map(l=>`<polyline points="${l.join(' ')}" class="bd"/>`).join('')}${f.D?`<circle cx="${f.D[0]}" cy="${f.D[1]}" r="${f.D[2]}" class="dash"/>`:''}<circle cx="${f.h[0]}" cy="${f.h[1]}" r="6" class="hd"/></svg>`};
+const YP=[['mountain','mountain pose','Stand tall with your feet together and your arms by your sides. Lengthen your spine.','гора (тадасана)'],['tree','tree pose','Balancing on one leg, place the other foot on your inner thigh and bring your palms together above your head.','дерево'],['dog','downward-facing dog','Press your hands into the mat, lift your hips high and try to bring your heels towards the floor.','собака мордою вниз'],['child','child’s pose','Kneel, sink your hips onto your heels and stretch your arms forward. A resting pose.','поза дитини'],['cobra','cobra','Lying on your front, press your palms down and lift your chest. Keep your elbows soft.','кобра'],['warrior1','warrior I','Step one foot back, bend your front knee and reach your arms up.','воїн I'],['warrior2','warrior II','With your feet wide apart, bend your front knee and stretch your arms out to the sides.','воїн II'],['plank','plank','Holding your body in one straight line from head to heels, engage your core.','планка'],['bridge','bridge','Lying on your back with your knees bent, lift your hips towards the ceiling.','місток'],['cat','cat–cow','On all fours, round your spine (cat), then arch your back (cow), moving with your breath.','кішка-корова'],['easy','easy pose','Sit cross-legged with a long spine and your hands resting on your knees.','поза лотоса (легка)'],['corpse','corpse pose (savasana)','Lie flat on your back, close your eyes and relax completely.','шавасана']];
+const PP=[['hundred','the hundred','Lying on your back with your head and legs lifted, pump your arms up and down for 100 counts.','«сотня»'],['rollup','roll-up','From lying flat, slowly roll up one vertebra at a time and reach towards your toes.','скручування вгору'],['sls','single-leg stretch','Pull one knee into your chest while the other leg stretches out, then switch.','розтяжка однієї ноги'],['teaser','teaser','Balancing on your sit bones, lift your legs and upper body into a V shape.','«тизер», V-сід'],['sidekick','side kick','Lying on your side, kick your top leg forward and back without moving your hips.','мах ногою лежачи на боці'],['circles','leg circles','With one leg up to the ceiling, draw small circles in the air with your foot.','кола ногою']];
+const cards=(id,list)=>{$(id).innerHTML=list.map(([k,n,d,u])=>`<button type="button" class="pose" data-n="${esc(n)}">${fig(k)}<b>${esc(n)}</b><span class="pd">${esc(d)}<i>${esc(u)}</i></span></button>`).join('');
+ $(id).addEventListener('click',e=>{const b=e.target.closest('.pose');if(!b)return;b.classList.toggle('on');sayEN(b.dataset.n.replace('–',' '))})};
+cards('poses-y',YP);cards('poses-p',PP);
+
+/* ---------- this or that ---------- */
+{const T=[['🌅','morning workout','🌙','evening workout'],['🧘‍♀️','yoga mat','🛏️','reformer'],['👯','group class','👤','private session'],['🏛️','studio','💻','online class'],['🌊','slow flow','🔥','power class'],['🎶','music','🤫','silence'],['🍵','matcha','🧊','iced latte'],['🖤','black leggings','🩷','pastel set']];let i=-1;
+ const n=()=>{i=(i+1)%T.length;const [e1,a,e2,b]=T[i];$('tot').innerHTML=`<button type="button" class="tt"><span class="e">${e1}</span>${esc(a)}</button><span class="or">or</span><button type="button" class="tt"><span class="e">${e2}</span>${esc(b)}</button>`;$('tot').querySelectorAll('.tt').forEach(x=>x.addEventListener('click',()=>{$('tot').querySelectorAll('.tt').forEach(y=>y.classList.toggle('on',y===x))}))};$('tot-n').addEventListener('click',n);n()}
+
+/* ---------- name the pose ---------- */
+{const ALL=[...YP,...PP],box=$('pq');let order,i,ok,first;
+ const start=()=>{order=shuffle(ALL).slice(0,10);i=0;ok=0;go()};
+ const go=()=>{if(i>=order.length){box.innerHTML=`<div class="g-end">✨ ${ok} / ${order.length} first time<div class="btns" style="justify-content:center"><button class="btn blue" type="button" id="pq-a">Again</button></div></div>`;$('pq-pts').textContent=`${ok}/${order.length}`;setScore('pq',ok,order.length);$('pq-a').addEventListener('click',start);return}
+  const [k,n]=order[i];first=true;const opts=shuffle([n,...shuffle(ALL.filter(x=>x[1]!==n)).slice(0,3).map(x=>x[1])]);
+  box.innerHTML=`<div class="g-round">${i+1} / ${order.length}</div><div class="pq-fig">${fig(k)}</div><div class="pq-o">${opts.map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.o===n){if(first)ok++;b.classList.add('ok');sayEN(n);box.querySelectorAll('.opt').forEach(x=>x.disabled=true);i++;setTimeout(go,900)}else{first=false;b.classList.add('no');b.disabled=true}}))};start()}
+
+/* ---------- reformer diagram ---------- */
+{const svg=$('ref');const P=[['frame',95,236,'the frame','рама'],['carriage',210,168,'the carriage','каретка'],['headrest',140,160,'the headrest','підголівник'],['shoulder rests',262,140,'the shoulder rests','упори для плечей'],['springs',380,214,'the springs','пружини'],['footbar',500,120,'the footbar','стопна планка'],['straps',58,96,'the straps (loops)','петлі / ремені'],['rails',440,196,'the rails','рейки']];
+ svg.innerHTML=`<defs><linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E7D3BC"/><stop offset="1" stop-color="#CDB08E"/></linearGradient></defs>
+ <rect x="30" y="222" width="560" height="26" rx="8" fill="url(#wd)" stroke="#A88968"/><rect x="40" y="248" width="16" height="30" rx="4" fill="#A88968"/><rect x="566" y="248" width="16" height="30" rx="4" fill="#A88968"/>
+ <rect x="44" y="200" width="536" height="8" rx="4" fill="#BFC3C7"/><rect x="44" y="212" width="536" height="6" rx="3" fill="#D5D8DB"/>
+ <path d="M300 214 ${Array.from({length:8},(_,k)=>`l7 ${k%2?-8:8}`).join(' ')} M300 206 ${Array.from({length:8},(_,k)=>`l7 ${k%2?-8:8}`).join(' ')}" fill="none" stroke="#C9A24A" stroke-width="3"/>
+ <rect x="110" y="168" width="190" height="34" rx="8" fill="#F4EDE4" stroke="#C9B49A"/><rect x="110" y="150" width="56" height="22" rx="8" fill="#EADFD2" stroke="#C9B49A"/>
+ <rect x="250" y="132" width="12" height="38" rx="5" fill="#EADFD2" stroke="#C9B49A"/><rect x="270" y="132" width="12" height="38" rx="5" fill="#EADFD2" stroke="#C9B49A"/>
+ <path d="M470 222 L486 110 h44 L546 222" fill="none" stroke="#B8BCC0" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="40" y="70" width="10" height="152" rx="4" fill="#B8BCC0"/><circle cx="45" cy="76" r="8" fill="#D5D8DB"/>
+ <path d="M45 76 C 80 90 100 150 120 168" fill="none" stroke="#8C6F55" stroke-width="2.5"/><ellipse cx="62" cy="104" rx="10" ry="14" fill="none" stroke="#8C6F55" stroke-width="5"/>
+ ${P.map(([k,x,y],j)=>`<g class="hs" data-k="${k}" tabindex="0" role="button" aria-label="${k}"><circle cx="${x}" cy="${y}" r="13" class="hs-c"/><text x="${x}" y="${y+5}" text-anchor="middle" class="hs-t">${j+1}</text></g>`).join('')}`;
+ const msg=$('ref-m');let quiz=null,qi=0,ok=0,first=true;
+ const info=k=>{const p=P.find(x=>x[0]===k);msg.innerHTML=`<b>${p[3]}</b> · <i>${p[4]}</i>`;sayEN(p[3])};
+ svg.addEventListener('click',e=>{const g=e.target.closest('.hs');if(!g)return;const k=g.dataset.k;
+  if(!quiz){svg.querySelectorAll('.hs').forEach(x=>x.classList.toggle('on',x===g));info(k);return}
+  if(k===quiz[qi]){if(first)ok++;g.classList.add('ok');sayEN(P.find(x=>x[0]===k)[3]);qi++;first=true;if(qi>=quiz.length){msg.innerHTML=`✨ ${ok} / ${P.length} first time!`;setScore('ref',ok,P.length);quiz=null;setTimeout(()=>svg.querySelectorAll('.hs').forEach(x=>x.classList.remove('ok')),1500)}else{setTimeout(()=>g.classList.remove('ok'),700);msg.innerHTML=`Find: <b>${quiz[qi]}</b>`}}else{first=false;g.classList.add('no');setTimeout(()=>g.classList.remove('no'),450)}});
+ svg.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.hs');if(g)g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ $('ref-q').addEventListener('click',()=>{quiz=shuffle(P.map(p=>p[0]));qi=0;ok=0;first=true;svg.querySelectorAll('.hs').forEach(x=>x.classList.remove('on'));msg.innerHTML=`Find: <b>${quiz[0]}</b>`})}
+
+/* ---------- muscles ---------- */
+{const M={abs:['abdominals (abs)','м’язи преса','Flatten your stomach and protect your back.','the hundred, plank, teaser'],obliques:['obliques','косі м’язи живота','Help you twist and bend sideways.','the saw, side plank, twists'],pecs:['chest muscles (pecs)','грудні м’язи','Push things away from you.','push-ups, chest press with the ring'],delts:['shoulders (deltoids)','дельтоподібні м’язи','Lift your arms.','plank, downward dog, arm circles'],biceps:['biceps','біцепс','Bend your elbows.','arm curls with hand weights, rowing'],hipflex:['hip flexors','згиначі стегна','Lift your knees. Often tight if you sit a lot!','stretched in warrior I and lunges'],quads:['thigh muscles (quadriceps / quads)','чотириголовий м’яз стегна','Straighten your knees.','warrior II, chair pose, footwork'],adductors:['inner thighs (adductors)','привідні м’язи стегна','Pull your legs together.','squeezing a Pilates ring'],traps:['trapezius (traps)','трапецієподібний м’яз','Lift your shoulders — that’s where stress lives!','relax: shoulders away from your ears'],lats:['back muscles (lats)','найширші м’язи спини','Pull your arms down and back.','swimming, rowing on the reformer'],triceps:['triceps','трицепс','Straighten your elbows.','triceps press, plank to push-up'],lowback:['lower back (erector spinae)','м’язи-розгиначі спини','Keep your spine upright.','cobra, swan, bridge'],glutes:['bottom muscles (glutes)','сідничні м’язи','Move your legs back and out.','bridge, side kick, leg press'],hams:['hamstrings','задня поверхня стегна','Bend your knees.','stretched in downward dog and roll-up'],calves:['calves','литкові м’язи','Point your toes and lift your heels.','heel raises; stretched in downward dog']};
+ const body=`<g class="sil"><circle cx="100" cy="38" r="22"/><rect x="92" y="58" width="16" height="16" rx="4"/><path d="M62 82 Q100 70 138 82 L132 150 Q128 196 120 210 L80 210 Q72 196 68 150Z"/><path d="M62 86 Q48 110 46 150 L42 210" stroke-width="20"/><path d="M138 86 Q152 110 154 150 L158 210" stroke-width="20"/><path d="M88 206 L86 300 L88 400" stroke-width="26"/><path d="M112 206 L114 300 L112 400" stroke-width="26"/></g>`;
+ const R=(k,s)=>`<g class="mr" data-k="${k}" tabindex="0" role="button" aria-label="${M[k][0]}">${s}</g>`;
+ const E=(x,y,rx,ry,rot=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})"/>`;
+ $('mu-f').innerHTML=body+R('delts',E(62,90,13,10,-20)+E(138,90,13,10,20))+R('pecs',E(85,106,16,12)+E(115,106,16,12))+R('biceps',E(50,126,8,17,10)+E(150,126,8,17,-10))+R('abs','<rect x="89" y="122" width="22" height="66" rx="8"/>')+R('obliques',E(77,156,7,22,-8)+E(123,156,7,22,8))+R('hipflex',E(87,204,8,9)+E(113,204,8,9))+R('quads',E(85,256,12,36)+E(115,256,12,36))+R('adductors',E(94,232,6,20)+E(106,232,6,20))+'<text x="100" y="416" text-anchor="middle" class="mt">FRONT</text>';
+ $('mu-b').innerHTML=body+R('traps','<path d="M80 80 L100 64 L120 80 L100 112Z"/>')+R('lats',E(80,138,13,28,10)+E(120,138,13,28,-10))+R('triceps',E(50,126,8,17,10)+E(150,126,8,17,-10))+R('lowback','<rect x="90" y="166" width="20" height="28" rx="8"/>')+R('glutes',E(89,212,14,14)+E(111,212,14,14))+R('hams',E(86,262,11,32)+E(114,262,11,32))+R('calves',E(87,330,9,24)+E(113,330,9,24))+'<text x="100" y="416" text-anchor="middle" class="mt">BACK</text>';
+ let mode='learn',q=[],qi=0,ok=0,first=true;const info=$('mu-info');
+ const show=k=>{const [n,u,d,ex]=M[k];info.innerHTML=`<b>${esc(n)}</b><i>${esc(u)}</i><p>${esc(d)}</p><p class="ex">🧘‍♀️ ${esc(ex)}</p>`;sayEN(n.replace(/\(.*\)/,''))};
+ document.querySelectorAll('.mu-mode .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.mu-mode .chip').forEach(x=>x.classList.toggle('on',x===c));mode=c.dataset.m;document.querySelectorAll('.mr').forEach(x=>x.classList.remove('on','ok'));
+  if(mode==='quiz'){q=shuffle(Object.keys(M)).slice(0,10);qi=0;ok=0;first=true;info.innerHTML=`<b>Find:</b><p class="find">${esc(M[q[0]][0])}</p><small>1 / 10</small>`}else info.innerHTML='<b>Tap a muscle</b><p>Front and back of the body. Tap any coloured area.</p>'}));
+ const click=g=>{const k=g.dataset.k;if(mode==='learn'){document.querySelectorAll('.mr').forEach(x=>x.classList.toggle('on',x.dataset.k===k));show(k);return}
+  if(qi>=q.length)return;if(k===q[qi]){if(first)ok++;document.querySelectorAll(`.mr[data-k="${k}"]`).forEach(x=>x.classList.add('ok'));sayEN(M[k][0].replace(/\(.*\)/,''));qi++;first=true;
+   if(qi>=q.length){info.innerHTML=`<b>✨ ${ok} / ${q.length} first time!</b><p>Press “Find the muscle” to play again.</p>`;$('mu-pts').textContent=`${ok}/${q.length}`;setScore('mu',ok,q.length)}else info.innerHTML=`<b>Find:</b><p class="find">${esc(M[q[qi]][0])}</p><small>${qi+1} / 10</small>`}
+  else{first=false;g.classList.add('no');setTimeout(()=>g.classList.remove('no'),450)}};
+ document.querySelectorAll('.mr').forEach(g=>{g.addEventListener('click',()=>click(g));g.addEventListener('keydown',e=>{if(e.key==='Enter')click(g)})})}
+
+/* ---------- teach deck ---------- */
+deck([...YP,...PP].map(x=>x[1]),'tp-q','tp-n',q=>`${esc(q)}<small>Teach it with words only!</small>`,timerUI('tp-t','tp-s',60));
+
+/* ---------- recorder ---------- */
+{let mr=null,chunks=[],blob=null,t0=0,iv=null;const b=$('rec-b'),a=$('rec-a'),s=$('rec-s'),m=$('rec-m');
+ b.addEventListener('click',async()=>{if(mr&&mr.state==='recording'){mr.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>chunks.push(e.data);
+   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(iv);blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});a.src=URL.createObjectURL(blob);a.hidden=false;s.hidden=false;b.textContent='● Record again';b.classList.remove('red')};
+   mr.start();t0=Date.now();b.textContent='■ Stop';b.classList.add('red');iv=setInterval(()=>{const x=Math.floor((Date.now()-t0)/1000);$('rec-t').textContent=Math.floor(x/60)+':'+String(x%60).padStart(2,'0');if(x>=120)mr.stop()},500)}
+  catch(e){m.className='msg no';m.textContent='Microphone is not available. Allow access to the microphone and try again.'}});
+ s.addEventListener('click',()=>{const name=$('hw-name').value.trim()||prompt('Your name?')||'';if(!name){m.className='msg no';m.textContent='Write your name in the homework box first.';return}
+  const fd=new FormData();fd.append('chat_id',CHAT_ID);fd.append('caption',`🎙 Yoga & Pilates B2 · mini class\n👤 ${name}`);fd.append('document',blob,`mini-class-${name.replace(/\s+/g,'_')}.${(blob.type.includes('mp4')?'m4a':'webm')}`);
+  s.disabled=true;m.className='msg';m.textContent='Sending…';fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`,{method:'POST',body:fd}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Namaste 🙏'}).catch(()=>{m.className='msg no';m.textContent='Couldn’t send. Download the recording and send it in Telegram: t.me/'+TEACHER}).finally(()=>s.disabled=false)})}
+
+/* ---------- homework ---------- */
+{const ta=$('hw-ta'),nm=$('hw-name');if(st.hw)ta.value=st.hw;if(st.who)nm.value=st.who;
+ if(QUIZLET_URL){$('ql').href=QUIZLET_URL;$('ql').hidden=false}
+ const C=[['ck1','120–160 words',''],['ck2','6+ lesson words','poses, equipment, muscles, cues'],['ck3','2+ participle clauses','Keeping…, / Having tried…,'],['ck4','2+ verb patterns','avoid -ing, remember to, try…']];
+ $('hw-c').innerHTML=C.map(([id,b,s])=>`<div class="ck" id="${id}"><b>${b}</b>${s?' · '+esc(s):''}<span class="found"></span></div>`).join('');
+ const WORDS=[...YP,...PP].map(x=>x[1].replace(/\s*\(.*\)/,'').replace('’',"'").toLowerCase()).concat(['reformer','carriage','footbar','springs','straps','cadillac','pilates ring','resistance band','foam roller','mat','core','abs','obliques','glutes','hamstrings','quads','calves','hip flexors','lats','triceps','biceps','posture','flexibility','supple','breathwork','inhale','exhale','engage','arch','lengthen','low-impact','de-stress','strengthen']);
+ const VP=[/\bavoid(s|ed|ing)? \w+ing\b/,/\bkeep(s|ing)? \w+ing\b/,/\bremember(s|ed)? to\b/,/\btry(ing)? to\b|\btried to\b/,/\btry(ing)? \w+ing\b|\btried \w+ing\b/,/\bmake sure\b/,/\bmanage(d|s)? to\b/,/\bstop(ped|s)? \w+ing\b/,/\blet(s)? (my|your|the|it|them|me) \w+/,/\benjoy(s|ed)? \w+ing\b/];
+ const chk=()=>{const raw=ta.value.replace(/[’`]/g,"'"),t=raw.toLowerCase();const wc=(raw.trim().match(/\S+/g)||[]).length;
+  const found=[...new Set(WORDS.filter(w=>t.includes(w)))];const pc=(raw.match(/(?:^|[.!?\n]\s*)((?:Having \w+|Not \w+ing|[A-Z]\w+ing|[A-Z]\w+ed)\b[^.!?\n]{0,80}?,)/g)||[]).length;const vp=VP.filter(r=>r.test(t)).length;
+  const set=(id,ok,f)=>{$(id).classList.toggle('done',ok);$(id).querySelector('.found').textContent=f};
+  set('ck1',wc>=120&&wc<=160,wc+' words');set('ck2',found.length>=6,found.length?found.length+' found':'');set('ck3',pc>=2,pc?pc+' found':'');set('ck4',vp>=2,vp?vp+' found':'');
+  $('hw-found').innerHTML=found.map(w=>`<span>${esc(w)}</span>`).join('');$('hw-wc').textContent=wc+' words';st.hw=ta.value;save();return{wc,found,pc,vp}};
+ ta.addEventListener('input',chk);nm.addEventListener('input',()=>{st.who=nm.value;save()});chk();
+ $('hw-send').addEventListener('click',()=>{const name=nm.value.trim(),m=$('hw-m');if(!name){m.className='msg no';m.textContent='Please write your name first.';nm.focus();return}
+  if(!ta.value.trim()){m.className='msg no';m.textContent='Your blog post is empty.';ta.focus();return}
+  const r=chk();const sc=Object.keys(TASKS).filter(k=>st.sc[k]).map(k=>`• ${TASKS[k].src}: ${st.sc[k].s}/${st.sc[k].m}`).join('\n')||'(no tasks checked)';
+  const msg=`🧘‍♀️ B2 · Yoga & Pilates: HOMEWORK (blog post)\n👤 ${name}\n🔢 ${r.wc} words · lesson words: ${r.found.length} · participle clauses: ${r.pc} · verb patterns: ${r.vp}\n\n${ta.value.trim()}\n\n📊 Lesson scores:\n${sc}`;
+  const fallback=()=>{const url=`https://t.me/${TEACHER}?text=${encodeURIComponent(msg.slice(0,3800))}`;m.className='msg';m.innerHTML=`Couldn't send automatically. <a href="${url}" target="_blank" rel="noopener">Open Telegram</a> and press Send there.`};
+  const b=$('hw-send');b.disabled=true;m.className='msg';m.textContent='Sending…';
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text:msg.slice(0,4000)})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;m.className='msg ok';m.textContent='✅ Sent! Namaste 🙏'}).catch(fallback).finally(()=>{b.disabled=false})});
+ let armed=null;$('reset-all').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){b.textContent='Click again to erase everything';b.classList.add('confirm');armed=setTimeout(()=>{armed=null;b.textContent='Reset whole lesson';b.classList.remove('confirm')},3000);return}clearTimeout(armed);try{localStorage.removeItem(KEY)}catch(e){}location.reload()})}
+
+}
+</script>
+<script>(()=>{const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* confetti */
+const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);const cx=cv.getContext('2d');let P=[],run=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};size();addEventListener('resize',size);
+const COL=['#3BB273','#F1C15A','#8A3FA8','#E4574B','#5CC3DE','#FF9BD2'];
+function burst(x,y,n=60,sp=7){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random());P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.6,r:3+Math.random()*4,c:COL[i%COL.length],t:0,rot:Math.random()*6,sh:Math.random()<.5})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<90&&p.y<innerHeight+20);P.forEach(p=>{p.t++;p.vy+=.25;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;cx.save();cx.globalAlpha=Math.max(0,1-p.t/90);cx.fillStyle=p.c;cx.translate(p.x,p.y);cx.rotate(p.rot);p.sh?cx.fillRect(-p.r,-p.r/2,p.r*2,p.r):(cx.beginPath(),cx.arc(0,0,p.r*.8,0,7),cx.fill());cx.restore()});if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+let live=false;setTimeout(()=>live=true,800);
+/* full-marks watcher */
+document.querySelectorAll('article.task').forEach(a=>{const res=a.querySelector('[data-res]');if(!res)return;
+ const upd=()=>{const m=res.textContent.match(/(\d+)\s*\/\s*(\d+)/);const full=m&&m[1]===m[2]&&+m[2]>0;const was=a.classList.contains('done-all');a.classList.toggle('done-all',!!full);if(full&&!was&&live){const [x,y]=at(res);burst(x,y,90,9)}};
+ new MutationObserver(upd).observe(res,{childList:true,characterData:true,subtree:true});upd()});
+/* sparkle on correct option */
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;setTimeout(()=>{if(b.classList.contains('ok')){const [x,y]=at(b);burst(x,y,18,4)}},30)});
+document.addEventListener('click',e=>{if(e.target.matches('[data-check]'))setTimeout(()=>{e.target.closest('article').querySelectorAll('.g.ok').forEach((g,i)=>{if(i<12){const [x,y]=at(g);setTimeout(()=>burst(x,y,8,3),i*40)}})},30)});
+/* progress bar + level */
+const nav=document.querySelector('nav.tabs'),sc=$('score');const pg=document.createElement('div');pg.className='prog';pg.innerHTML='<i></i>';nav.appendChild(pg);
+const lv=document.createElement('span');lv.className='lvl';lv.title='Your level';sc.after(lv);let lastL='';
+const prog=()=>{const m=sc.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(!m)return;const f=+m[2]?m[1]/m[2]:0;pg.firstChild.style.width=(f*100)+'%';const L=f>=.95?'🏆':f>=.7?'🚀':f>=.4?'🔥':f>0?'🌱':'🥚';if(L!==lastL){lv.textContent=L;if(lastL&&live){lv.classList.remove('bump');void lv.offsetWidth;lv.classList.add('bump');if(L==='🏆'){const [x,y]=at(lv);burst(x,y,140,11)}}lastL=L}};
+new MutationObserver(prog).observe(sc,{childList:true,characterData:true,subtree:true});prog();
+/* reveal on scroll */
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08});document.querySelectorAll('article.task,.banner').forEach(a=>{a.classList.add('rv');io.observe(a)})}
+/* tab enter animation */
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const s=document.querySelector(`[data-part="${b.dataset.tab}"]`);if(!s)return;s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}));
+/* flip facts */
+document.querySelectorAll('button.flip').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');if(b.classList.contains('on')){const [x,y]=at(b);burst(x,y,10,3)}}));
+/* photo in ex 2 */
+{const body=document.querySelector('#sb2 .body');if(body){const f=document.createElement('figure');f.className='polaroid ph-right';f.innerHTML='<img src="img/room.jpg" alt="A first-year student laughing in his room in halls" width="345" height="215"><figcaption>life in halls 🎧</figcaption>';body.insertBefore(f,body.firstChild);const cl=document.createElement('div');cl.className='sb2-clear';body.querySelector('.ins').after(cl)}}
+/* balance for brainstorm */
+{const box=document.querySelector('#x-sort .body');if(box){const d=document.createElement('div');d.className='bal';d.innerHTML='<div class="side for"><b id="bf">0</b>FOR ➕</div><svg viewBox="0 0 220 150" aria-hidden="true"><rect x="105" y="40" width="10" height="96" rx="5" fill="var(--mute)"/><path d="M80 140h60l-8-10H88z" fill="var(--mute)"/><g class="beam" id="beam"><rect x="20" y="35" width="180" height="9" rx="4.5" fill="#F1C15A"/><path d="M30 40 L12 96 M30 40 L48 96 M190 40 L172 96 M190 40 L208 96" stroke="var(--mute)" stroke-width="2"/><path d="M6 96h48a24 14 0 0 1-48 0z" fill="#3BB273"/><path d="M166 96h48a24 14 0 0 1-48 0z" fill="#E4574B"/><text x="30" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#3BB273">+</text><text x="190" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#E4574B">−</text></g><circle cx="110" cy="38" r="8" fill="#F1C15A"/></svg><div class="side ag"><b id="ba">0</b>AGAINST ➖</div><div class="msgb" id="bm">Sort the arguments and watch the scales.</div>';box.insertBefore(d,box.querySelector('ol.items'));
+ const upd=()=>{let f=0,a=0;box.querySelectorAll('.opts').forEach(o=>{const ok=o.querySelector('.opt.ok');if(ok)(ok.dataset.j==='0'?f++:a++)});$('bf').textContent=f;$('ba').textContent=a;const ang=Math.max(-14,Math.min(14,(a-f)*4));$('beam').style.transform=`rotate(${ang}deg)`;$('bm').textContent=f+a===0?'Sort the arguments and watch the scales.':f+a<8?'Keep going…':'Balanced! 4 for and 4 against: now choose your best 2–3 on each side.'};
+ box.addEventListener('click',()=>setTimeout(upd,40));box.querySelector('[data-reset]').addEventListener('click',()=>setTimeout(upd,40));upd()}}
+/* celebrate homework sent */
+{const m=$('hw-m');if(m)new MutationObserver(()=>{if(m.classList.contains('ok')){const [x,y]=at($('hw-send'));burst(x,y,160,12)}}).observe(m,{attributes:true,attributeFilter:['class']})}
+})();
+</script>
+<style id="el-back-css">.el-back{flex:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:7px 13px;min-height:36px;margin-right:6px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important;vertical-align:middle;cursor:pointer;align-self:center;justify-self:start;height:auto;box-sizing:border-box}.el-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.el-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}.el-topbar{background:#14181E;color:#fff;padding:8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}.el-topbar .el-back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;min-height:32px;padding:5px 12px}body.locked .el-back,body.locked .el-topbar{display:none!important}@media print{.el-back,.el-topbar{display:none!important}}</style>
+<script id="el-back-js">(()=>{const URL='https://irenbirch.github.io/english-lessons/#/B2/Sport';const a=document.createElement('a');a.className='el-back';a.href=URL;a.textContent='← Усі уроки';a.setAttribute('aria-label','Back to all lessons');
+const ok=e=>{const cs=getComputedStyle(e);return(cs.position==='sticky'||cs.position==='fixed')&&parseFloat(cs.top||'0')<=2&&cs.display!=='none'&&e.offsetHeight>20&&e.offsetHeight<200};
+const nav=[...document.querySelectorAll('nav,.bar,.tabs,[role=tablist]')].find(ok);
+if(nav){let best=null,bc=0;[nav,...nav.querySelectorAll('*')].forEach(el=>{const c=[...el.children].filter(x=>/^(A|BUTTON)$/.test(x.tagName)).length;if(c>=2&&c>bc){best=el;bc=c}});const fc=nav.firstElementChild;const box=(fc&&/flex|grid/.test(getComputedStyle(fc).display))?fc:(best||fc||nav);const items=[...box.querySelectorAll('a,button')];const cnt={};items.forEach(x=>{const c=getComputedStyle(x).color;cnt[c]=(cnt[c]||0)+1});const top=Object.entries(cnt).sort((p,q)=>q[1]-p[1])[0];a.style.color=(items.length>=3&&top)?top[0]:getComputedStyle(box).color;box.insertBefore(a,box.firstChild)}
+else{const bar=document.createElement('div');bar.className='el-topbar';bar.appendChild(a);document.body.insertBefore(bar,document.body.firstChild)}})();</script>
+</body>
+</html>
